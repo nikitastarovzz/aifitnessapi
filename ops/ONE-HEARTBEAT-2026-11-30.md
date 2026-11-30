@@ -34,7 +34,7 @@ travels the line once per beat, at the reader's rate.
 | 2 | Radio | Heart Rate Measurement (0x2A37) bytes, field by field | `compileHrmLayout` + `encodeHrm` / `decodeHrm` over `src/data/bluetoothGatt.ts` |
 | 3 | Phone health store | HealthKit sample · Health Connect record (tabs) | `healthkitIdentifiers.ts`, `healthkitMetadataKeys.ts`, `healthConnectRecords.ts`, `unifiedSchema.ts` |
 | 4 | Cloud API | Google Health API data point (JSON) + a resolution ladder: Google 1 second, Oura and Polar 5 minutes, WHOOP per cycle | `googleHealthApi.ts`, `vendorCoverage.mjs` |
-| 5 | Webhook | Polar · Oura · WHOOP documented notification (tabs), verbatim | `webhookPayloads.ts` |
+| 5 | Webhook | Polar's documented `CONTINUOUS_HEART_RATE` notification, verbatim | `webhookPayloads.ts` |
 | 6 | Your database | unified-schema `heartRate` row | `unifiedSchema.ts` + `unifiedConvert.mjs` |
 
 Beside the line, six properties of the original beat, the ledger:
@@ -179,9 +179,9 @@ Owner of each file is the agent that writes it; nobody else edits it.
 
 ## 5. DOM contract (B renders it, C's gate and e2e read it)
 
-- root: `section[data-one-heartbeat][data-source][data-bpm][data-rr-ms]`
+- root: `section[data-one-heartbeat][data-source][data-bpm][data-rr-ms][data-camera][data-live]`
 - station: `article[data-station="beat|radio|phone|cloud|webhook|database"]`
-- output: `pre[data-format="gatt|healthkit|health-connect|google-health-api|polar-webhook|oura-webhook|whoop-webhook|unified"]`
+- output: `pre[data-format="gatt|healthkit|health-connect|google-health-api|polar-webhook|unified"]`; the gatt one also carries `data-hex`
 - chip: `li[data-ledger-prop][data-ledger-state]` inside each station
 - lamps: `[data-lamps] [data-lamp-prop][data-lamp-state]`
 - controls: `button[data-action="tap|pair|camera|reset|share-download|share-copy"]`
@@ -241,3 +241,14 @@ auto-merge (squash) once `gates` is green → Vercel deploys → T10.
 ## Status
 
 - 2026-11-30: plan written; build in progress.
+- 2026-11-30, after review of the core: nine formats, not eleven. The Oura and
+  WHOOP webhook examples were cut because both are sleep events; Polar's
+  `CONTINUOUS_HEART_RATE` is the only documented heart-rate webhook in the
+  data. The matrix is 6 × 9 = 54 cells. The phone-station sentence about apps
+  writing heart rate was cut: the HealthKit data holds no statement on it.
+  The HealthKit absences (sensor contact, UTC offset) are now derived from
+  Apple's property lists for HKQuantitySample, HKSample, HKObject and HKDevice,
+  read 2026-11-30 and held in the evidence file.
+- Motion rule added after reading `scripts/perf-audit.mjs`: transform and
+  opacity only, and every animation pauses when the journey is off screen, the
+  tab is hidden, or the reader has not interacted for 20 seconds.
