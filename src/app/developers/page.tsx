@@ -4,6 +4,8 @@ import Container from "@/components/Container";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageSummary from "@/components/PageSummary";
 import AiRulesDownloads from "@/components/AiRulesDownloads";
+import CopyButton from "@/components/CopyButton";
+import { OPEN_EXERCISES_API_COLLECTION, OPEN_EXERCISES_API_EXAMPLE_ID } from "@/lib/openExercisesPage";
 import { absoluteUrl, site } from "@/lib/site";
 import { orgRef, publishedDate } from "@/lib/schema";
 import { formatDate } from "@/lib/posts";
@@ -107,6 +109,31 @@ export default function DevelopersPage() {
   if (!example) throw new Error("/developers: no HealthKit item to show as the example response");
   const exampleUrl = absoluteUrl(`${API_BASE}/${example.path}`);
 
+  // The exercise collection (free-exercise-db), from the same built list.
+  const exercises = all.find((c) => c.path === OPEN_EXERCISES_API_COLLECTION);
+  if (!exercises) throw new Error(`/developers: no ${OPEN_EXERCISES_API_COLLECTION} collection in src/lib/publicApi.ts`);
+  const exerciseExampleId = exercises.rows.some((r) => r.id === OPEN_EXERCISES_API_EXAMPLE_ID)
+    ? OPEN_EXERCISES_API_EXAMPLE_ID
+    : exercises.key(exercises.rows[0]);
+  const exerciseExampleUrl = absoluteUrl(`${API_BASE}/${exercises.path}/${exerciseExampleId}`);
+  const exerciseCommit = /\/blob\/([0-9a-f]{40})\//.exec(String(exercises.rows[0].source))?.[1];
+  if (!exerciseCommit) throw new Error("/developers: the exercise rows' source URL names no pinned commit");
+  const exerciseNotice = exercises.doc.sourceTerms?.split("\n")[0];
+  if (!exerciseNotice) throw new Error("/developers: the exercise dataset carries no sourceTerms");
+  const exerciseTyped = exercises.rows.filter((r) => r.healthConnectExerciseType !== null || r.healthConnectSegmentType !== null).length;
+  const exerciseHk = exercises.rows.filter((r) => r.healthkitWorkoutType !== null).length;
+  const exerciseListBytes = JSON.stringify(apiDocument(exercises.path)?.body ?? {}, null, 2);
+  const exerciseCurl = `curl ${exercises.url}
+curl ${exerciseExampleUrl}`;
+  const exerciseFetch = `const res = await fetch("${exercises.url}");
+if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+const { items, count, licenseNote } = await res.json(); // count: ${exercises.rows.length}
+// Lists are "; "-joined strings and steps " | "-joined, as in the dataset.
+const e = items.find((x) => x.id === "${exerciseExampleId}");
+const muscles = e.primaryMuscles.split("; ");
+const steps = e.instructions ? e.instructions.split(" | ") : [];
+const images = e.images ? e.images.split("; ") : []; // URLs on GitHub`;
+
   // The language-model files, sized from the same builders that serve them.
   const llmsSections = fullSections();
   const answerIndex = answersIndexDoc();
@@ -194,6 +221,13 @@ export default function DevelopersPage() {
                 {absoluteUrl(API_BASE)}
               </a>
               , then one collection per dataset and one URL per row. GET only.
+            </li>
+            <li>
+              <strong>Exercise API.</strong>{" "}
+              <a href="#exercises" className={ext}>
+                {`${API_BASE}/${exercises.path}`}
+              </a>
+              {`: the ${exercises.rows.length} public-domain exercises of free-exercise-db, with muscles, equipment, instructions and image links, under the same rules.`}
             </li>
             <li>
               <strong>OpenAPI 3.1.</strong>{" "}
@@ -295,6 +329,76 @@ const { item, source, verified, citeAs } = await res.json();`}</Code>
             directory entry adds the pages on this site that cover the product and the tracked changes that
             name it.
           </p>
+        </section>
+
+        <section className="mt-12 scroll-mt-20" id="exercises" data-api-exercises>
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)]">A free exercise API: free-exercise-db as JSON, no key</h2>
+          <p className="mt-3 text-[var(--fg)]">
+            {`${exercises.rows.length} exercises from free-exercise-db, read at commit ${exerciseCommit.slice(0, 7)} on ${formatDate(exercises.verifiedNow.date)}, are served as two kinds of static file: `}
+            <a href={exercises.url} className={ext} data-cta="exercise-api-list" data-cta-source="developers-exercise-api">
+              {`${API_BASE}/${exercises.path}`}
+            </a>
+            {" is the whole list in one response, and "}
+            <a href={exerciseExampleUrl} className={ext} data-cta="exercise-api-item" data-cta-source="developers-exercise-api">
+              {`${API_BASE}/${exercises.path}/${exerciseExampleId}`}
+            </a>
+            {` is one exercise, by free-exercise-db’s own id (the enum in the OpenAPI document lists all ${exercises.rows.length}). No key, no sign-up, GET from any origin. Each item has every column of the Open Exercises dataset: ${exercises.columns.join(", ")}.`}
+          </p>
+          <div data-copy-scope className="mt-3">
+            <Code>{exerciseCurl}</Code>
+            <span className="mt-2 inline-block" data-cta="exercise-api-copy-curl" data-cta-source="developers-exercise-api">
+              <CopyButton label="Copy the curl commands" />
+            </span>
+          </div>
+          <div data-copy-scope className="mt-3">
+            <Code>{exerciseFetch}</Code>
+            <span className="mt-2 inline-block" data-cta="exercise-api-copy-fetch" data-cta-source="developers-exercise-api">
+              <CopyButton label="Copy the fetch example" />
+            </span>
+          </div>
+          <ul className="mt-5 list-disc space-y-2 pl-6 text-[var(--fg)]">
+            <li>
+              {"License. The exercise records are free-exercise-db’s, and its LICENSE.md is the Unlicense: “"}
+              {exerciseNotice}
+              {"” The columns this site adds (the step and image counts and the HealthKit and Health Connect types from the crosswalk) are under the dataset’s CC BY 4.0. Every response carries that statement as "}
+              <code>licenseNote</code>
+              {", the list response carries the Unlicense whole as "}
+              <code>sourceTerms</code>
+              {", and the "}
+              <a href={`/datasets/${exercises.dataset}.md`} className={ext} data-cta="exercise-api-card" data-cta-source="developers-exercise-api">
+                dataset card
+              </a>
+              {" states both."}
+            </li>
+            <li>
+              {"Images. The image URLs point at free-exercise-db’s GitHub repository (raw.githubusercontent.com) at the pinned commit, so they keep naming the bytes that were read; this site copies and serves none of them."}
+            </li>
+            <li>
+              {`Static files. Every response is written when the site is built; nothing runs per request. This site promises no rate limit, quota or uptime for them. The list is about ${kb(exerciseListBytes)} before compression, so cache it, or download the `}
+              <a href={`/datasets/${exercises.dataset}.json`} className={ext}>
+                JSON
+              </a>
+              {" or "}
+              <a href={`/datasets/${exercises.dataset}.csv`} className={ext}>
+                CSV
+              </a>
+              {" file instead of fetching items one by one."}
+            </li>
+            <li>
+              {"Types. The Health Connect columns are copied from the "}
+              <Link href="/tools/exercise-taxonomy-crosswalk" className="text-brand-600 hover:text-brand-500">
+                exercise taxonomy crosswalk
+              </Link>
+              {`, which matches by normalized name only: ${exerciseTyped} of the ${exercises.rows.length} exercises carry one, and ${exerciseHk === 0 ? "none" : exerciseHk} a HealthKit type.`}
+            </li>
+            <li>
+              {"In code. "}
+              <code>packages/exercise-adapter</code>
+              {" in the repository reads this endpoint with its "}
+              <code>aifitnessapi()</code>
+              {" provider and maps it to the same Exercise type as free-exercise-db, wger and ExerciseDB V1."}
+            </li>
+          </ul>
         </section>
 
         <section className="mt-12" id="typed-client" data-api-client>

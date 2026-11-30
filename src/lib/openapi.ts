@@ -81,7 +81,7 @@ const PROVENANCE: Record<string, Schema> = {
 const OPTIONAL_PROVENANCE: Record<string, Schema> = {
   licenseNote: {
     type: "string",
-    description: "What the license covers, where the dataset limits it (for example, facts restated from a source that is not relicensed); present only on such datasets",
+    description: "What the license covers, where the dataset limits it (for example, facts restated from a source that is not relicensed, or public-domain records that may be used under their own notice); present only on such datasets",
   },
 };
 
@@ -284,10 +284,10 @@ export function openApiDocument(tools: { name: string; description: string }[]):
       version: API_VERSION,
       summary: "Verified fitness and health API reference data as read-only JSON.",
       description: [
-        `Read-only JSON over the datasets ${site.name} publishes at ${absoluteUrl("/datasets")}: HealthKit type identifiers and metadata keys, Health Connect record types and permission strings, Wear OS Health Services data types, Google Health API data types, the HealthKit to Health Connect matrix, Bluetooth fitness GATT characteristic fields, pose-estimation keypoint maps, health and fitness MCP servers, dated ecosystem changes, the glossary, and the API directory.`,
+        `Read-only JSON over the datasets ${site.name} publishes at ${absoluteUrl("/datasets")}: HealthKit type identifiers and metadata keys, Health Connect record types and permission strings, Wear OS Health Services data types, Google Health API data types, the HealthKit to Health Connect matrix, Bluetooth fitness GATT characteristic fields, pose-estimation keypoint maps, health and fitness MCP servers, the free-exercise-db exercises (public domain, with image links to GitHub), dated ecosystem changes, the glossary, and the API directory.`,
         "",
         "- No key and no sign-up. GET only; nothing is written and no user data is involved.",
-        "- Every response is a static file built from the CC BY 4.0 downloads and regenerated on each deploy. Collections are served whole, with no pagination.",
+        "- Every response is a static file built from the CC BY 4.0 downloads and regenerated on each deploy. Collections are served whole, with no pagination. Where a dataset's records are its source's, `licenseNote` says what CC BY 4.0 covers: the free-exercise-db exercises are public domain under the Unlicense, carried verbatim as `sourceTerms`.",
         "- Every response carries `source` (the page carrying the sourced claims), `license`, `attribution` and `verified` (the date and what it means).",
         "- `null` means the source does not state it or it could not be verified. It never means zero, and it is never a guess.",
         "",

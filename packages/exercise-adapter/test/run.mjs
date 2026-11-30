@@ -6,6 +6,10 @@
  *   node --test packages/exercise-adapter/test/run.mjs   (npm run test:exercise-adapter;
  *   also run by `npm test` through scripts/exercise-adapter.test.mjs)
  *
+ * The aifitnessapi fixtures are not fetched: scripts/build-exercise-adapter-fixtures.mjs
+ * renders them from the site's own /api/v1 collection code, and
+ * scripts/public-api-exercises.test.mjs fails when they are stale.
+ *
  * 1. The package type-checks on its own with tsconfig.build.json.
  * 2. Each provider, given a fetch that serves the fixture for the exact URL it
  *    asks for, maps every field the fixture has, pages with the source's own
@@ -173,6 +177,64 @@ test("ExerciseDB V1: fields, gif media, after cursor, 404 is null", async () => 
   assert.equal(next.next, "0CXGHya");
   assert.equal((await p.get("01qpYSe")).name, "upward facing dog");
   assert.equal(await p.get("zzzzzzz"), null);
+});
+
+test("aifitnessapi: the site's /api/v1/exercises, lists split back, images as served, 404 is null", async () => {
+  const list = fixture("aifitnessapi-exercises-list.json");
+  const one = fixture("aifitnessapi-exercises-Plank.json");
+  const f = fakeFetch({
+    "https://aifitnessapi.com/api/v1/exercises": { file: "aifitnessapi-exercises-list.json" },
+    "https://aifitnessapi.com/api/v1/exercises/Plank": { file: "aifitnessapi-exercises-Plank.json" },
+    "https://aifitnessapi.com/api/v1/exercises/Not_An_Exercise": { status: 404 },
+  });
+  const p = m.aifitnessapi({ fetch: f });
+  assert.equal(p.id, "aifitnessapi");
+  const page = await p.list({ limit: 2 });
+  assert.equal(page.items.length, 2);
+  assert.equal(page.next, "2");
+  assert.equal(page.total, list.items.length);
+  const first = page.items[0];
+  const row = list.items[0];
+  assert.equal(first.provider, "aifitnessapi");
+  assert.equal(first.id, row.id);
+  assert.equal(first.name, row.name);
+  assert.equal(first.instructions.length, row.steps, "steps split back on ' | ' match the dataset's step count");
+  assert.equal(first.media.length, row.imageCount, "images split back on '; ' match the dataset's image count");
+  assert.deepEqual(first.primaryMuscles, row.primaryMuscles.split("; "));
+  assert.deepEqual(first.secondaryMuscles, row.secondaryMuscles === null ? [] : row.secondaryMuscles.split("; "));
+  assert.deepEqual(first.raw, row);
+  const rest = await p.list({ limit: 2, cursor: page.next });
+  assert.equal(rest.next, null);
+  assert.equal(f.asked.filter((u) => u.endsWith("/api/v1/exercises")).length, 1, "the list file is fetched once");
+
+  const e = await p.get("Plank");
+  assert.equal(e.id, "Plank");
+  assert.equal(e.name, one.item.name);
+  assert.equal(e.category, one.item.category);
+  assert.deepEqual(e.equipment, [one.item.equipment]);
+  assert.equal(e.level, one.item.level);
+  assert.equal(e.instructions.length, one.item.steps);
+  assert.deepEqual(
+    e.media.map((x) => x.url),
+    one.item.images.split("; "),
+  );
+  assert.ok(e.media.every((x) => x.kind === "image" && x.url.startsWith("https://raw.githubusercontent.com/yuhonas/free-exercise-db/")));
+  assert.equal(e.license.name, "Unlicense (public domain)");
+  assert.equal(e.sourceUrl, "https://aifitnessapi.com/api/v1/exercises/Plank");
+  assert.equal(e.raw.healthConnectSegmentType, one.item.healthConnectSegmentType, "the site's added columns stay in raw");
+  assert.equal(await p.get("Not_An_Exercise"), null);
+  assert.equal(await p.get("../etc/passwd"), null);
+  assert.ok(!f.asked.some((u) => u.includes("..")), "an id that cannot exist is never requested");
+});
+
+test("aifitnessapi: the response envelope the fixtures carry is the site's (license note, Unlicense, pinned commit)", () => {
+  const list = fixture("aifitnessapi-exercises-list.json");
+  assert.equal(list.key, "id");
+  assert.equal(list.license, "CC-BY-4.0");
+  assert.ok(list.licenseNote.includes("public domain"));
+  assert.ok(list.sourceTerms.startsWith("This is free and unencumbered software released into the public domain."));
+  assert.ok(list.count >= 876);
+  for (const r of list.items) assert.match(r.source, /\/blob\/[0-9a-f]{40}\/exercises\//);
 });
 
 test("a non-404 error is a ProviderError, not an empty result", async () => {

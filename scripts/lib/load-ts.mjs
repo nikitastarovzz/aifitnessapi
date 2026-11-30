@@ -28,6 +28,12 @@ export async function loadTs(rel) {
   if (!registered) {
     registerHooks({
       resolve(spec, ctx, next) {
+        // The bundler imports JSON without `with { type: "json" }`; Node
+        // requires the attribute, so supply it for a .json file under src/.
+        if (spec.endsWith(".json") && (spec.startsWith("@/") || ctx.parentURL?.startsWith(pathToFileURL(path.join(ROOT, "src")).href))) {
+          const r = next(spec.startsWith("@/") ? resolveAlias(spec) : spec, { ...ctx, importAttributes: { ...ctx.importAttributes, type: "json" } });
+          return { ...r, importAttributes: { ...r.importAttributes, type: "json" } };
+        }
         if (spec.startsWith("@/")) return next(resolveAlias(spec), ctx);
         // A relative import written for the bundler ("./fix.entries") names no
         // file extension; inside src/, when the file as named does not exist,
