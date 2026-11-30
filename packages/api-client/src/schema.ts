@@ -672,7 +672,7 @@ export interface McpServer {
   packageLatestVersion: string | null;
   packageLastPublished: string | null;
   packageLicense: string | null;
-  packageNotFound: string | null;
+  packageNotFound: unknown;
   repositoryUrl: string | null;
   websiteUrl: string | null;
   registryRecord: string | null;
