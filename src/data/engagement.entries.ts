@@ -657,6 +657,10 @@ export const engagementEntries: ClusterEntry[] =
       {
         "href": "/engagement/leaderboards-and-challenges",
         "label": "Leaderboards and challenges"
+      },
+      {
+        "href": "/engagement/gta-6-fitness-system",
+        "label": "GTA 6's fitness system, read as app design"
       }
     ],
     "cta": {

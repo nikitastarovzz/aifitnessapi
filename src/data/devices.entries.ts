@@ -52,6 +52,10 @@ export const devicesEntries: ClusterEntry[] =
       {
         "href": "/bluetooth-fitness/heart-rate-measurement",
         "label": "Heart Rate Measurement byte layout"
+      },
+      {
+        "href": "/devices/heart-rate-overlay-for-streaming",
+        "label": "Heart rate overlays for streaming"
       }
     ],
     "cta": {
@@ -470,6 +474,10 @@ export const devicesEntries: ClusterEntry[] =
       {
         "href": "/data/heart-rate-api",
         "label": "Heart rate APIs"
+      },
+      {
+        "href": "/devices/track-gaming-session-apple-watch",
+        "label": "Tracking a gaming session on Apple Watch"
       }
     ],
     "cta": {
@@ -663,6 +671,10 @@ export const devicesEntries: ClusterEntry[] =
       {
         "href": "/bluetooth-fitness",
         "label": "Bluetooth GATT byte layouts"
+      },
+      {
+        "href": "/devices/heart-rate-api-for-games",
+        "label": "Heart rate APIs for games and overlays"
       }
     ],
     "cta": {
