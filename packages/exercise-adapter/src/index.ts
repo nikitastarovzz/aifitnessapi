@@ -1,16 +1,19 @@
 /**
- * @aifitnessapi/exercise-adapter — one Exercise type over three free exercise
+ * @aifitnessapi/exercise-adapter — one Exercise type over four free exercise
  * sources: free-exercise-db (a public-domain JSON file), wger (its public REST
- * API v2) and ExerciseDB V1's free tier (oss.exercisedb.dev). No API keys, no
- * paid providers, no dependencies.
+ * API v2), ExerciseDB V1's free tier (oss.exercisedb.dev) and aifitnessapi.com's
+ * static copy of free-exercise-db at /api/v1/exercises. No API keys, no paid
+ * providers, no dependencies.
  *
  * Every field mapping below was written from real responses read on
  * 2026-11-24 (test/fixtures, with their URLs and snapshot run ids in
- * test/fixtures/sources.json). A field a source does not give is an empty list
- * or null, never a guess, and `raw` keeps the upstream record unchanged.
+ * test/fixtures/sources.json); the aifitnessapi fixtures are rendered from the
+ * site's own collection code by scripts/build-exercise-adapter-fixtures.mjs.
+ * A field a source does not give is an empty list or null, never a guess, and
+ * `raw` keeps the upstream record unchanged.
  */
 
-export type ProviderId = "free-exercise-db" | "wger" | "exercisedb-v1";
+export type ProviderId = "free-exercise-db" | "wger" | "exercisedb-v1" | "aifitnessapi";
 
 export interface ExerciseMedia {
   url: string;
@@ -291,6 +294,86 @@ export function exerciseDbV1(options: ExerciseDbV1Options = {}): ExerciseProvide
       const body = await getJson("exercisedb-v1", f(), `${baseUrl}/api/v1/exercises/${encodeURIComponent(id)}`, true);
       if (body === null || !isObj(body) || !isObj(body.data)) return null;
       return fromExerciseDbV1(body.data, baseUrl);
+    },
+  };
+}
+
+/* ── aifitnessapi.com /api/v1/exercises ────────────────────────────────── */
+
+export const AIFITNESSAPI_BASE_URL = "https://aifitnessapi.com";
+
+/** The site's ids are free-exercise-db's, and its API serves only [A-Za-z0-9._-] ids. */
+const AIFITNESSAPI_ID = /^[A-Za-z0-9._-]+$/;
+
+/** A dataset column joined with `sep` ("; " for lists, " | " for steps), split back; [] for null. */
+const split = (v: unknown, sep: string): string[] => (typeof v === "string" && v !== "" ? v.split(sep) : []);
+
+/**
+ * One item of aifitnessapi.com's /api/v1/exercises: a row of its Open Exercises
+ * dataset, which is free-exercise-db at a pinned commit with lists joined by
+ * "; ", instruction steps by " | " and image paths made absolute. Every field
+ * mapped here is one of free-exercise-db's own columns, so the license is its
+ * Unlicense; the columns the site adds (steps, imageCount and the HealthKit and
+ * Health Connect types, CC BY 4.0 per the response's licenseNote) stay in `raw`.
+ */
+export function fromAifitnessapi(rec: unknown, baseUrl = AIFITNESSAPI_BASE_URL): Exercise {
+  if (!isObj(rec) || typeof rec.id !== "string" || typeof rec.name !== "string") throw new TypeError("not an aifitnessapi exercise");
+  return {
+    provider: "aifitnessapi",
+    id: rec.id,
+    name: rec.name,
+    category: str(rec.category),
+    bodyParts: [],
+    equipment: str(rec.equipment) ? [rec.equipment as string] : [],
+    primaryMuscles: split(rec.primaryMuscles, "; "),
+    secondaryMuscles: split(rec.secondaryMuscles, "; "),
+    instructions: split(rec.instructions, " | "),
+    description: null,
+    level: str(rec.level),
+    // Already absolute: raw.githubusercontent.com at the commit the site read.
+    media: split(rec.images, "; ").map((url) => ({ url, kind: "image" as const })),
+    license: FREE_EXERCISE_DB_LICENSE,
+    sourceUrl: `${baseUrl}/api/v1/exercises/${encodeURIComponent(rec.id)}`,
+    raw: rec,
+  };
+}
+
+export interface AifitnessapiOptions {
+  /** Default https://aifitnessapi.com. */
+  baseUrl?: string;
+  fetch?: FetchLike;
+}
+
+/**
+ * aifitnessapi.com's static exercise API. The list is one file holding every
+ * exercise, so `list` fetches it once and pages over it by offset, like
+ * freeExerciseDb(); `get` reads /api/v1/exercises/<id>, which answers 404 for
+ * an id the edition does not have.
+ */
+export function aifitnessapi(options: AifitnessapiOptions = {}): ExerciseProvider {
+  const baseUrl = (options.baseUrl ?? AIFITNESSAPI_BASE_URL).replace(/\/$/, "");
+  const f = () => options.fetch ?? defaultFetch();
+  let all: Promise<Exercise[]> | null = null;
+  const load = () =>
+    (all ??= (async () => {
+      const body = await getJson("aifitnessapi", f(), `${baseUrl}/api/v1/exercises`);
+      if (!isObj(body) || !Array.isArray(body.items)) throw new TypeError("aifitnessapi: not a collection response");
+      return body.items.map((r) => fromAifitnessapi(r, baseUrl));
+    })());
+  return {
+    id: "aifitnessapi",
+    async list({ limit = 20, cursor = null } = {}) {
+      const items = await load();
+      const offset = cursor ? Number(cursor) : 0;
+      if (!Number.isInteger(offset) || offset < 0) throw new RangeError(`aifitnessapi: bad cursor ${cursor}`);
+      const end = offset + limit;
+      return { items: items.slice(offset, end), next: end < items.length ? String(end) : null, total: items.length, skipped: 0 };
+    },
+    async get(id) {
+      if (!AIFITNESSAPI_ID.test(id)) return null;
+      const body = await getJson("aifitnessapi", f(), `${baseUrl}/api/v1/exercises/${id}`, true);
+      if (body === null || !isObj(body) || !isObj(body.item)) return null;
+      return fromAifitnessapi(body.item, baseUrl);
     },
   };
 }

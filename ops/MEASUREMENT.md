@@ -215,6 +215,18 @@ so what a reader types or pastes stays in the tab.
 |---|---|---|---|
 | `open-exercises-json`, `open-exercises-csv`, `open-exercises-card` | `exercise-normalizer` | The "Normalize a gym-floor exercise name" section of `/tools/exercise-taxonomy-crosswalk` | a direct download of `/datasets/open-exercises-2026.json` or `.csv`, or opening its dataset card `.md` |
 
+Added 2026-11-30 (the keyless exercise API, `/api/v1/exercises`). Plain
+links and copy buttons with fixed ids; a copy click is counted, the copied
+command is not sent, and nothing new goes to analytics.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `exercise-api-list`, `exercise-api-item` | `developers-exercise-api` | The "A free exercise API" section of `/developers#exercises` | opening `/api/v1/exercises` (the whole list) or the example item `/api/v1/exercises/Plank` |
+| `exercise-api-copy-curl`, `exercise-api-copy-fetch` | `developers-exercise-api` | The copy buttons under the curl and fetch examples in that section | copying the example (the click is counted; the text is not sent) |
+| `exercise-api-card` | `developers-exercise-api` | "dataset card" in that section's license line | opening `/datasets/open-exercises-2026.md` |
+| `exercise-api-docs` | `exercise-normalizer`, `cluster-exercise-api` | "How to call it" under the normalizer on `/tools/exercise-taxonomy-crosswalk#normalize`, and "Fields, license and examples" in the "A keyless JSON copy of free-exercise-db" box (`components/OpenExercisesApiNote`) on the English `/fitness-apis/exercise-database-apis` and `/alternatives/exercisedb-alternatives` | a link to `/developers#exercises` |
+| `exercise-api-copy` | `exercise-normalizer`, `cluster-exercise-api` | The "Copy the curl command" button in the same two places | copying `curl https://aifitnessapi.com/api/v1/exercises/Plank` |
+
 Added 2026-11-24 (pose tools for the Pose Model Picker). Both are downloads
 of something made or published locally; the event carries only the fixed id,
 never the clip, its size or anything from the camera.

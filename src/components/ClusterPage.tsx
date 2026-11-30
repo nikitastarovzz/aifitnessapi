@@ -21,6 +21,7 @@ import { preflightFor } from "@/data/accessPreflight";
 import PoseModelFiles from "@/components/PoseModelFiles";
 import CameraAngleSection from "@/components/CameraAngleSection";
 import ContentLicences from "@/components/ContentLicences";
+import OpenExercisesApiNote from "@/components/OpenExercisesApiNote";
 import FoodDatabaseTest from "@/components/FoodDatabaseTest";
 import ContentAge from "@/components/ContentAge";
 import ReferenceCallout from "@/components/ReferenceCallout";
@@ -771,6 +772,12 @@ export default function ClusterPage({
             held to the English entry alone. Renders nothing off the pages
             src/lib/contentLicences.ts lists. */}
         {!tr && <ContentLicences path={path} />}
+
+        {/* A pointer to the keyless /api/v1/exercises copy of free-exercise-db,
+            on the two English exercise-database pages in
+            OPEN_EXERCISES_API_PAGES (lib/openExercisesPage). English only, and
+            outside the translatable body. */}
+        {!tr && <OpenExercisesApiNote path={path} />}
 
         {/* The food-database test: 50 generic foods in USDA FoodData Central and
             Open Food Facts, from data/foodDatabaseTest.ts, with the ODbL notice

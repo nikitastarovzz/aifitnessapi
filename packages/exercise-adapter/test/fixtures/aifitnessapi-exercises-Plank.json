@@ -1,0 +1,52 @@
+{
+  "apiVersion": "v1",
+  "self": "https://aifitnessapi.com/api/v1/exercises/Plank",
+  "collection": "https://aifitnessapi.com/api/v1/exercises",
+  "title": "Open exercises (free-exercise-db)",
+  "source": "https://aifitnessapi.com/tools/exercise-taxonomy-crosswalk#normalize",
+  "verified": {
+    "date": "2026-11-24",
+    "meaning": "The date the generator read free-exercise-db at its pinned commit (5 sources, listed in the dataset's isBasedOn) for every row: the dataset's sourceReadOn."
+  },
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNote": "The exercise records (every column except steps, imageCount, healthkitWorkoutType, healthConnectExerciseType, healthConnectSegmentType and crosswalkBasis) are free-exercise-db's, copied with lists joined and image paths made absolute as the method below says, and free-exercise-db's LICENSE.md is the Unlicense, quoted whole below: \"This is free and unencumbered software released into the public domain.\" They may be used under that notice without this site's license. CC BY 4.0 covers only this compilation's own columns. The images stay on GitHub at the pinned commit; this file links them and copies none. free-exercise-db's README says it restructured the data of https://github.com/wrkout/exercises.json, whose LICENSE.md at 5994bea opens: \"This is free and unencumbered software released into the public domain.\"",
+  "attribution": "aifitnessapi.com",
+  "citeAs": "AIFitnessAPI, \"Open Exercises 2026 (free-exercise-db, public domain, with HealthKit and Health Connect types),\" version 2026.1, aifitnessapi.com, https://aifitnessapi.com/datasets/open-exercises-2026.json",
+  "dataset": {
+    "slug": "open-exercises-2026",
+    "name": "Open Exercises 2026 (free-exercise-db, public domain, with HealthKit and Health Connect types)",
+    "version": "2026.1",
+    "json": "https://aifitnessapi.com/datasets/open-exercises-2026.json",
+    "csv": "https://aifitnessapi.com/datasets/open-exercises-2026.csv",
+    "isBasedOn": [
+      "https://github.com/yuhonas/free-exercise-db",
+      "https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/dist/exercises.json",
+      "https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/LICENSE.md",
+      "https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/README.md",
+      "https://github.com/wrkout/exercises.json/blob/5994bea047eee4d39a2c0872be3dd8fdd258ba31/LICENSE.md"
+    ]
+  },
+  "key": "id",
+  "id": "Plank",
+  "item": {
+    "id": "Plank",
+    "name": "Plank",
+    "category": "strength",
+    "equipment": "body only",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "force": "static",
+    "primaryMuscles": "abdominals",
+    "secondaryMuscles": null,
+    "steps": 2,
+    "instructions": "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder. | Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised.",
+    "imageCount": 2,
+    "images": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Plank/0.jpg; https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Plank/1.jpg",
+    "healthkitWorkoutType": null,
+    "healthConnectExerciseType": null,
+    "healthConnectSegmentType": "EXERCISE_SEGMENT_TYPE_PLANK",
+    "crosswalkBasis": "exercise-name",
+    "source": "https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Plank.json"
+  }
+}
