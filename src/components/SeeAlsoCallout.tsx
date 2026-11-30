@@ -45,6 +45,9 @@ const CP_LAB = { href: "/tools/cycling-power-lab", label: name("/tools/cycling-p
 const GATT = { href: "/tools/ble-gatt-explorer", label: name("/tools/ble-gatt-explorer") };
 const COVERAGE = { href: "/tools/api-coverage-matrix", label: name("/tools/api-coverage-matrix") };
 const RATE_CALC = { href: "/tools/rate-limit-calculator", label: name("/tools/rate-limit-calculator") };
+// Added 2026-11-30 (ops/ONE-HEARTBEAT-2026-11-30.md): the heartbeat journey,
+// from the heart-rate pages whose format is one of its six stations.
+const ONE_HEARTBEAT = { href: "/one-heartbeat", label: name("/one-heartbeat") };
 // Pages, not tools: added 2026-11-13 (ops/GSC-10-2026-11-13.md item 8) because
 // Google had shown neither once since they shipped on 2026-11-02, and the
 // pages below are among the ones it shows most.
@@ -325,6 +328,40 @@ const MAP: Record<string, Pointer[]> = {
     {
       ...HR_LAB,
       why: "This characteristic decoded live from your own strap: flags, BPM, energy expended and RR intervals.",
+    },
+    {
+      ...ONE_HEARTBEAT,
+      why: "These bytes as the first hop of one heartbeat, followed through HealthKit, Health Connect, a cloud API and a webhook to a database row, with which of six properties each format keeps.",
+    },
+  ],
+  "/devices/bluetooth-heart-rate-monitor": [
+    {
+      ...ONE_HEARTBEAT,
+      why: "Follow one heartbeat, yours if you tap it or pair a strap, from Bluetooth bytes through HealthKit, Health Connect, a cloud API and a webhook to a database row.",
+    },
+  ],
+  "/data/heart-rate-api": [
+    {
+      ...ONE_HEARTBEAT,
+      why: "One heartbeat followed from Bluetooth bytes through HealthKit, Health Connect, a cloud API and a webhook to a database row, and which of six properties each format keeps.",
+    },
+  ],
+  "/data/hrv-api": [
+    {
+      ...ONE_HEARTBEAT,
+      why: "Which formats keep the beat-to-beat interval, followed hop by hop from Bluetooth bytes through HealthKit, Health Connect, a cloud API and a webhook to a database row.",
+    },
+  ],
+  "/healthkit-identifiers/heart-rate": [
+    {
+      ...ONE_HEARTBEAT,
+      why: "This type's sample beside the Bluetooth bytes, Health Connect record, cloud API data point and webhooks the same heartbeat passes through, and which of six properties each keeps.",
+    },
+  ],
+  "/google-health-api/heart-rate": [
+    {
+      ...ONE_HEARTBEAT,
+      why: "This data point beside the Bluetooth bytes, HealthKit sample, Health Connect record and webhooks the same heartbeat passes through, and which of six properties each keeps.",
     },
   ],
   "/google-health-api/steps": [
