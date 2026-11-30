@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -497,6 +497,7 @@
     "/healthkit-identifiers/cycling-power": "2026-10-24",
     "/healthkit-identifiers/cycling-speed": "2026-10-26",
     "/healthkit-identifiers/dietary-biotin": "2026-11-13",
+    "/healthkit-identifiers/dietary-caffeine": "2026-11-29",
     "/healthkit-identifiers/dietary-calcium": "2026-10-29",
     "/healthkit-identifiers/dietary-carbohydrates": "2026-10-25",
     "/healthkit-identifiers/dietary-cholesterol": "2026-10-24",
