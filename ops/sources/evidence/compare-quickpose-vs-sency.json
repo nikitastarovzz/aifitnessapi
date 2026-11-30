@@ -90,29 +90,29 @@
     "quote": "The plans differ only in device limits and support level."
   },
   {
-    "claim": "Sency's packages page lists a free Starter plan.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Build & Launch FREE"
+    "claim": "Sency's pricing page: up to 100 users is $99.99 a month, a fixed price.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "Up to 100 users | $99.99 | Fixed price"
   },
   {
-    "claim": "Sency's Starter plan covers up to 100 monthly active users.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Up to 100 monthly active users"
+    "claim": "Sency's free trial covers up to 100 unique monthly users.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "You can launch or test your product with up to 100 unique monthly users."
   },
   {
-    "claim": "Sency's Starter plan includes full access to the SDK.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Full access to SencyMotion SDK"
+    "claim": "Sency's free trial includes full access to the SDK.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "The free trial includes full access to Sency's SDK"
   },
   {
-    "claim": "Sency's first published paid plan, Growth, starts from $499 a month.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Publish & Monetize From $499 / month"
+    "claim": "Sency's pricing page: the 101-500 band is $499 a month.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "101 - 500 | $499 | $0.99"
   },
   {
-    "claim": "Sency's Growth plan covers up to 3,800 monthly active users.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Up to 3,800 monthly active users"
+    "claim": "Sency's pricing page: bands run to 3,001-3,800 users at $3,000 a month.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "3,001 - 3,800 | $3,000 | $0.79"
   },
   {
     "claim": "Sency's FAQ says data is analyzed directly on the user's device and never sent to the cloud.",
@@ -177,12 +177,12 @@
   {
     "claim": "Sency models are downloaded from Sency's server at configuration, with no bundled fallback.",
     "url": "https://raw.githubusercontent.com/sency-ai/smkit-ios-demo/main/README.md",
-    "quote": "SMKit 2.3.6 downloads models and required SDK assets from the server. It does not include bundled fallback models."
+    "quote": "SMKit 2.7.3 downloads models and required SDK assets from the server. It does not include bundled fallback models."
   },
   {
     "claim": "SMKitUI downloads models from the server during configuration too.",
     "url": "https://raw.githubusercontent.com/sency-ai/smkit-ui-ios-demo/main/README.md",
-    "quote": "SMKitUI 2.5.1 downloads models and required SDK assets from the server during configuration and before a relevant session begins."
+    "quote": "SMKitUI 2.7.3 downloads models and required SDK assets from the server during configuration and before a relevant session begins."
   },
   {
     "claim": "A valid cache works offline later.",
@@ -192,7 +192,7 @@
   {
     "claim": "Sency's Android SDK obtains its models from the server.",
     "url": "https://raw.githubusercontent.com/sency-ai/smkit-android-demo/main/README.md",
-    "quote": "SMKit 1.9.6 obtains configuration and required models from the server and validates them before use."
+    "quote": "SMKit 1.9.9 obtains configuration and required models from the server and validates them before use."
   },
   {
     "claim": "Sency: CocoaPods and SPM from Sency's Bitbucket.",
@@ -202,7 +202,7 @@
   {
     "claim": "Sency: Maven (com.sency).",
     "url": "https://raw.githubusercontent.com/sency-ai/smkit-android-demo/main/app/build.gradle",
-    "quote": "implementation \"com.sency.smkit:smkit:1.9.6\""
+    "quote": "implementation \"com.sency.smkit:smkit:1.9.9\""
   },
   {
     "claim": "Sency's iOS demo documents body calibration.",
