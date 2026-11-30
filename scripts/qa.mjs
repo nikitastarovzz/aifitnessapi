@@ -996,6 +996,260 @@ if (fs.existsSync(matrixPath)) {
   console.log(`Ship It: ${events.length} events, each held to its source page's text.`);
 }
 
+// ── One heartbeat (/one-heartbeat, ops/ONE-HEARTBEAT-2026-11-30.md). The page
+// renders a ledger of 6 properties × 9 formats compiled from the generated data
+// modules by compileHeartbeatFacts (src/lib/heartbeatJourney.mjs, wired by
+// src/lib/heartbeatFacts.ts). The quiet failure is a page that still builds
+// while showing a state, a byte string or a quote the data no longer carries.
+// So the facts are recomputed here from the same modules, by relative import
+// as scripts/one-heartbeat.test.mjs does, and the built page is held to them:
+// the server render, every matrix cell, every quote, the capsule, the
+// stations, the FAQs, the sitemap date, the H1 and the markdown mirror.
+{
+  const PAGE = "/one-heartbeat";
+  const bad = (m) => problems.push(`ONE-HEARTBEAT  ${m}`);
+  // Evidence rows that back a derivation (a complete property list read off a
+  // reference page, or a field of Apple's docs JSON) rather than a sentence
+  // the page quotes. Each is named, with why it is not on the page; any other
+  // row's quote must appear in the built page text.
+  const EVIDENCE_NOT_QUOTED = {
+    '"introducedAt":"13.0","name":"iOS"': "a field of Apple's docs JSON; the page states iOS 13.0, derived from it",
+    "The quantity for this sample.": "backs reading HKQuantitySample.quantity as the rate; the page names the property, not its doc line",
+    "The device that generated the data for this object.": "backs reading HKObject.device as the device; the page names the property, not its doc line",
+    "Long beatsPerMinute Heart beats per minute. Instant time The point in time when the measurement was taken. Public constructors":
+      "the scraped property table of HeartRateRecord.Sample: backs the list of its properties (beatsPerMinute, time), which the page derives",
+    "clientRecordId Optional client supplied record unique data identifier associated with the data. Long clientRecordVersion Optional client supplied version associated with the data. DataOrigin dataOrigin Where the data comes from, such as application information originally generated this data.":
+      "the scraped property table of Metadata (first half): backs the derived property list",
+    "device Optional client supplied device information associated with the data. String id Unique identifier of this data, assigned by Health Connect at insertion time. Instant lastModifiedTime Automatically populated to when data was last modified (or originally created). Int recordingMethod Client supplied data recording method to help to understand how the data was recorded. Extension functions":
+      "the scraped property table of Metadata (second half): backs the derived property list",
+    "Client supplied data recording method to help to understand how the data was recorded.":
+      "backs reading Metadata.recordingMethod as a recording method, not a sensor location; the page names the property",
+    "manufacturer an optional client supplied manufacturer of the device String ? model an optional client supplied model of the device Int type a client supplied type of the device":
+      "the scraped property table of Device: backs the derived property list (manufacturer, model, type)",
+  };
+  const fullDecode = (s) =>
+    decode(s)
+      .replace(/&nbsp;/g, " ")
+      .replace(/&lsquo;/g, "‘")
+      .replace(/&ldquo;/g, "“")
+      .replace(/&rdquo;/g, "”")
+      .replace(/&ndash;/g, "–")
+      .replace(/&hellip;/g, "…")
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+  // The page-mirror gates' normalisation: letters and digits only, so markup,
+  // <q> marks, dashes and whitespace never decide a match.
+  const norm = (s) => String(s).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const ws = (s) => String(s).replace(/\s+/g, " ").trim();
+  const textOf = (html) =>
+    fullDecode(
+      html
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, " ")
+        .replace(/<[^>]+>/g, " "),
+    );
+  const attrsOf = (tag) => Object.fromEntries([...tag.matchAll(/\s([a-zA-Z-:]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? ""]));
+  /** Inner HTML of the first element whose opening tag matches `re`. */
+  const innerOf = (html, re) => {
+    const open = re.exec(html);
+    if (!open) return null;
+    const name = /^<([a-zA-Z0-9-]+)/.exec(open[0])[1];
+    let depth = 1;
+    const tagRe = new RegExp(`<(/?)${name}\\b[^>]*>`, "gi");
+    tagRe.lastIndex = open.index + open[0].length;
+    for (let m; (m = tagRe.exec(html)); ) {
+      depth += m[1] ? -1 : 1;
+      if (depth === 0) return html.slice(open.index + open[0].length, m.index);
+    }
+    return null;
+  };
+
+  let facts = null;
+  let hj = null;
+  let pg = null;
+  let pageH1 = null;
+  try {
+    const src = new URL("../src/", import.meta.url);
+    const load = (p) => import(new URL(p, src).href);
+    const [j, hm, bt, hk, hkm, hc, gh, us, vc, wp, ie, page, titles] = await Promise.all([
+      load("lib/heartbeatJourney.mjs"),
+      load("lib/hrMeasurement.mjs"),
+      load("data/bluetoothGatt.ts"),
+      load("data/healthkitIdentifiers.ts"),
+      load("data/healthkitMetadataKeys.ts"),
+      load("data/healthConnectRecords.ts"),
+      load("data/googleHealthApi.ts"),
+      load("data/unifiedSchema.ts"),
+      load("lib/vendorCoverage.mjs"),
+      load("data/webhookPayloads.ts"),
+      load("data/integrate.entries.ts"),
+      load("lib/oneHeartbeatPage.ts"),
+      load("data/pageTitles.ts"),
+    ]);
+    // The vendors' checked dates as src/lib/coverageView.ts takes them (each
+    // integration guide's `updated`); they date the sources, not any state.
+    const guideUpdated = (slug) => ie.integrateEntries.find((e) => e.slug === slug)?.updated;
+    facts = j.compileHeartbeatFacts({
+      compileHrmLayout: hm.compileHrmLayout,
+      compileBodySensorLocation: hm.compileBodySensorLocation,
+      bluetooth: {
+        hrm: bt.BT_CHARACTERISTICS.find((c) => c.id === "org.bluetooth.characteristic.heart_rate_measurement"),
+        bsl: bt.BT_CHARACTERISTICS.find((c) => c.id === "org.bluetooth.characteristic.body_sensor_location"),
+        source: bt.BT_GATT_SOURCE,
+        fetchedOn: bt.BT_GATT_FETCHED_ON,
+      },
+      healthkit: { identifiers: hk.HK_IDENTIFIERS, fetchedOn: hk.HK_FETCHED_ON, metadataKeys: hkm.HK_METADATA_KEYS, metadataFetchedOn: hkm.HK_METADATA_KEYS_FETCHED_ON },
+      healthConnect: { records: hc.HC_RECORDS, fetchedOn: hc.HC_FETCHED_ON },
+      google: { dataTypes: gh.GHAPI_DATA_TYPES, schemas: gh.GHAPI_SCHEMAS, tableKey: gh.GHAPI_TABLE_KEY, sources: gh.GHAPI_SOURCES, fetchedOn: gh.GHAPI_FETCHED_ON },
+      unified: { records: us.UNIFIED_RECORDS, timeFields: us.UNIFIED_TIME_FIELDS, converter: us.UNIFIED_CONVERTER, readOn: us.UNIFIED_READ_ON, schemaId: us.UNIFIED_SCHEMA_ID },
+      coverage: { vendors: vc.COVERAGE_VENDORS, checked: { oura: guideUpdated("oura-api"), polar: guideUpdated("polar-api"), whoop: guideUpdated("whoop-api") } },
+      webhooks: { vendors: wp.WEBHOOK_VENDORS, sources: wp.WEBHOOK_SOURCES, fetchedOn: wp.WEBHOOKS_FETCHED_ON },
+    });
+    hj = j;
+    pg = page;
+    pageH1 = titles.PAGE_H1[PAGE];
+  } catch (err) {
+    bad(`the facts could not be recomputed from the data modules: ${err.message}`);
+  }
+
+  const h = htmls.find((x) => routeOf(x) === PAGE);
+  if (!h) bad(`${PAGE} was not built`);
+  let cellsChecked = 0;
+  let quotesChecked = 0;
+  if (h && facts) {
+    const html = fs.readFileSync(h, "utf8");
+    const text = textOf(html);
+    const ntext = norm(text);
+    const beat = hj.syntheticBeat();
+
+    // The server render: the synthetic beat, six stations in order.
+    const rootTag = /<section\b[^>]*\bdata-one-heartbeat\b[^>]*>/.exec(html)?.[0];
+    if (!rootTag) bad("no section[data-one-heartbeat] in the built page");
+    else {
+      const a = attrsOf(rootTag);
+      if (a["data-source"] !== "synthetic") bad(`the server render's data-source is ${JSON.stringify(a["data-source"])}, not "synthetic"`);
+      if (a["data-bpm"] !== String(facts.synthetic.bpm)) bad(`the server render's data-bpm is ${JSON.stringify(a["data-bpm"])}, not "${facts.synthetic.bpm}"`);
+    }
+    const stations = [...html.matchAll(/<article\b[^>]*\bdata-station="([a-z]+)"/g)].map((m) => m[1]);
+    const wantStations = facts.stations.map((s) => s.id);
+    if (stations.join() !== wantStations.join()) bad(`stations render as [${stations.join(", ")}], expected [${wantStations.join(", ")}] in that order`);
+
+    // The SSR GATT bytes are the core's own encoding of the synthetic beat.
+    const hexNorm = (s) => ws(String(s ?? "").replace(/0x/gi, "")).toUpperCase();
+    const want = hexNorm(hj.renderGatt(facts.gatt.layout, beat).hex);
+    const preRe = /<pre\b[^>]*\bdata-format="gatt"[^>]*>/;
+    const preTag = preRe.exec(html)?.[0];
+    const pre = innerOf(html, preRe);
+    if (pre === null) bad('no pre[data-format="gatt"] in the built page');
+    else {
+      const shown = hexNorm(textOf(pre));
+      if (shown !== want) bad(`pre[data-format="gatt"] shows ${JSON.stringify(shown)}; renderGatt of the synthetic beat is ${JSON.stringify(want)}`);
+      const dh = attrsOf(preTag)["data-hex"];
+      if (dh !== undefined && hexNorm(dh) !== want) bad(`pre[data-format="gatt"] data-hex is ${JSON.stringify(dh)}, not ${JSON.stringify(want)}`);
+    }
+
+    // The matrix: every cell, each equal to the recomputed ledger.
+    const table = innerOf(html, /<table\b[^>]*\bdata-ledger-matrix\b[^>]*>/);
+    if (table === null) bad("no table[data-ledger-matrix] in the built page");
+    else {
+      const shown = new Map();
+      for (const [tag] of table.matchAll(/<td\b[^>]*\bdata-prop="[^"]*"[^>]*>/g)) {
+        const a = attrsOf(tag);
+        const key = `${a["data-format"]}|${a["data-prop"]}`;
+        if (shown.has(key)) bad(`the matrix has two cells for ${a["data-format"]} × ${a["data-prop"]}`);
+        shown.set(key, a["data-state"]);
+      }
+      const expected = facts.formatIds.length * facts.props.length;
+      if (shown.size !== expected) bad(`the matrix has ${shown.size} cells; ${facts.formatIds.length} formats × ${facts.props.length} properties is ${expected}`);
+      for (const f of facts.formatIds) {
+        for (const cell of facts.formats[f].ledger) {
+          const got = shown.get(`${f}|${cell.prop}`);
+          if (got === undefined) bad(`the matrix has no cell for ${f} × ${cell.prop}`);
+          else if (got !== cell.state) bad(`the matrix shows ${f} × ${cell.prop} as ${got}; the data gives ${cell.state}`);
+          else cellsChecked++;
+          if (cell.state === "unread" && !hj.UNREAD_FORMATS.includes(f)) bad(`${f} × ${cell.prop} is unread, but ${f} is not one of the formats whose field list this site has not read (${hj.UNREAD_FORMATS.join(", ")})`);
+          if (cell.state === "gone" && !cell.derived) bad(`${f} × ${cell.prop} is gone with no derived field list behind it`);
+          for (const e of cell.evidence) {
+            quotesChecked++;
+            if (!ntext.includes(norm(e.quote))) bad(`the evidence quote for ${f} × ${cell.prop} is not on the page: "${e.quote.slice(0, 90)}"`);
+          }
+        }
+        const r = facts.formats[f].resolution;
+        if (r) {
+          quotesChecked++;
+          if (!ntext.includes(norm(r.quote))) bad(`${f}'s resolution quote is not on the page: "${r.quote.slice(0, 90)}"`);
+        }
+      }
+      for (const [key, st] of shown) {
+        const [f] = key.split("|");
+        if (!facts.formatIds.includes(f)) bad(`the matrix has a cell for ${f}, which is not a format (${key} = ${st})`);
+        if (st === "unread" && !hj.UNREAD_FORMATS.includes(f)) bad(`the matrix shows ${key} as unread outside ${hj.UNREAD_FORMATS.join(", ")}`);
+      }
+    }
+
+    // Copy built from the facts: capsule, station titles, FAQs, H1.
+    const answer = innerOf(html, /<[a-z0-9]+\b[^>]*\bid="answer"[^>]*>/);
+    if (answer === null) bad('no id="answer" element in the built page');
+    else if (ws(textOf(answer)) !== ws(pg.capsule(facts))) bad(`the #answer text is not capsule(facts): ${JSON.stringify(ws(textOf(answer)).slice(0, 120))}`);
+    for (const s of facts.stations) if (!ntext.includes(norm(s.title))) bad(`station title "${s.title}" is not on the page`);
+    const faqs = pg.faqs(facts);
+    for (const q of faqs) if (!ntext.includes(norm(q.q))) bad(`FAQ "${q.q}" is not on the page`);
+    const ld = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => {
+      try {
+        const v = JSON.parse(m[1]);
+        return Array.isArray(v) ? v : v["@graph"] ?? [v];
+      } catch {
+        return [];
+      }
+    });
+    const faqLd = ld.filter((x) => [].concat(x?.["@type"]).includes("FAQPage"));
+    const ldQs = faqLd.flatMap((x) => x.mainEntity ?? []).map((q) => q?.name);
+    if (faqLd.length !== 1 || ldQs.length !== faqs.length) bad(`FAQPage JSON-LD: ${faqLd.length} blocks with ${ldQs.length} questions; faqs(facts) has ${faqs.length}`);
+    else for (const q of faqs) if (!ldQs.includes(q.q)) bad(`FAQPage JSON-LD lacks "${q.q}"`);
+    if (pageH1 !== pg.H1) bad(`PAGE_H1["${PAGE}"] is ${JSON.stringify(pageH1)}; oneHeartbeatPage.ts H1 is ${JSON.stringify(pg.H1)}`);
+    const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => ws(textOf(m[1])));
+    if (h1s.length !== 1 || h1s[0] !== pg.H1) bad(`the built h1 is ${JSON.stringify(h1s)}, not ${JSON.stringify(pg.H1)}`);
+
+    // The session evidence file: every quote on the page, or named above.
+    let evidence = [];
+    try {
+      evidence = JSON.parse(fs.readFileSync("ops/sources/evidence/one-heartbeat.json", "utf8"));
+    } catch (err) {
+      bad(`ops/sources/evidence/one-heartbeat.json could not be read: ${err.message}`);
+    }
+    for (const row of evidence) {
+      if (Object.hasOwn(EVIDENCE_NOT_QUOTED, row.quote)) continue;
+      quotesChecked++;
+      if (!ntext.includes(norm(row.quote))) bad(`evidence row "${row.claim.slice(0, 60)}…": its quote is not on the page ("${row.quote.slice(0, 80)}")`);
+    }
+    for (const q of Object.keys(EVIDENCE_NOT_QUOTED)) {
+      if (!evidence.some((r) => r.quote === q)) bad(`EVIDENCE_NOT_QUOTED names a quote the evidence file no longer has: "${q.slice(0, 60)}" — remove the exemption`);
+    }
+
+    // The sitemap row carries the page's review date.
+    const SITE = "https://aifitnessapi.com";
+    const row = [...SITEMAP.xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]).find((u) => /<loc>([^<]*)<\/loc>/.exec(u)?.[1] === `${SITE}${PAGE}`);
+    if (!row) bad(`the sitemap has no row for ${PAGE}`);
+    else {
+      const lastmod = /<lastmod>([^<]*)<\/lastmod>/.exec(row)?.[1]?.slice(0, 10);
+      if (lastmod !== pg.UPDATED) bad(`the sitemap dates ${PAGE} ${lastmod ?? "(none)"}; the page's UPDATED is ${pg.UPDATED}`);
+    }
+
+    // The markdown mirror names every format.
+    const mdFile = path.join(ROOT, `${PAGE.slice(1)}.md.body`);
+    if (!fs.existsSync(mdFile)) bad(`${PAGE}.md was not built`);
+    else {
+      const md = norm(fs.readFileSync(mdFile, "utf8"));
+      for (const f of facts.formatIds) if (!md.includes(norm(facts.formats[f].name))) bad(`${PAGE}.md does not name the format "${facts.formats[f].name}"`);
+    }
+  }
+  if (facts && h) {
+    console.log(
+      `One heartbeat: ${cellsChecked} of ${facts.formatIds.length * facts.props.length} ledger cells match the data, ${quotesChecked} quotes on the page, ${Object.keys(EVIDENCE_NOT_QUOTED).length} evidence rows exempted by name.`,
+    );
+  }
+}
+
 // ── Vendor menus (ops/EXPANSION-3-2026-10-17.md, item 1.2). src/data/vendorHubs.ts
 // lists every page about each vendor; each of them renders the same menu
 // (components/VendorHubMenu), and the vendor's hub links them all, so a search
@@ -1596,7 +1850,7 @@ if (fs.existsSync(matrixPath)) {
     const rendered = new Set(
       htmls.filter((h) => fs.readFileSync(h, "utf8").includes("data-see-also")).map(routeOf),
     );
-    const EXPECTED = 41; // +3 nutrition pages pointing at /alternatives/nutritics-alternatives (ops/MORE-20-2026-11-14.md item 19)
+    const EXPECTED = 46; // +5 heart-rate pages pointing at /one-heartbeat (ops/ONE-HEARTBEAT-2026-11-30.md); 41 before
     if (mapped.size !== EXPECTED) {
       problems.push(`SEE-ALSO-MAP  SeeAlsoCallout maps ${mapped.size} paths, expected ${EXPECTED} — update the count with the map`);
     }
@@ -2535,7 +2789,7 @@ if (fs.existsSync(matrixPath)) {
   pageMirrors.sort();
 
   // The pages ops/MORE-30 item 20 names, plus every built /tools/<slug>.
-  const REQUIRED = ["/tools", "/graveyard", "/datasets", "/changes", "/market-map", "/fitness-api-index", "/2026", "/daily", "/play/ship-it", "/challenge"];
+  const REQUIRED = ["/tools", "/graveyard", "/datasets", "/changes", "/market-map", "/fitness-api-index", "/2026", "/daily", "/play/ship-it", "/challenge", "/one-heartbeat"];
   const toolPages = htmls.map(routeOf).filter((r) => /^\/tools\/[a-z0-9-]+$/.test(r) && !notFoundSet.has(r));
   for (const r of [...new Set([...REQUIRED, ...toolPages])]) {
     if (!pageMirrors.includes(r)) problems.push(`GEO-PAGE-MD-MISSING  ${r} has no markdown mirror at ${r}.md`);

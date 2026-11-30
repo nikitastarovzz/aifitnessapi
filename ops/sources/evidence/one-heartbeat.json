@@ -1,0 +1,117 @@
+[
+  {
+    "claim": "Apple keeps a series of heartbeats in a different object, HKHeartbeatSeriesSample.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkheartbeatseriessample.json",
+    "quote": "A sample that represents a series of heartbeats."
+  },
+  {
+    "claim": "HKHeartbeatSeriesQuery reads the beats inside an HKHeartbeatSeriesSample.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkheartbeatseriessample.json",
+    "quote": "to access the underlying heartbeat data."
+  },
+  {
+    "claim": "HKHeartbeatSeriesSample was introduced in iOS 13.0.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkheartbeatseriessample.json",
+    "quote": "\"introducedAt\":\"13.0\",\"name\":\"iOS\""
+  },
+  {
+    "claim": "A HealthKit heart-rate sample is an HKQuantitySample, whose instance properties are quantity, count and quantityType.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkquantitysample.json",
+    "quote": "A sample that represents a quantity, including the value and the units."
+  },
+  {
+    "claim": "HKQuantitySample's quantity property is the sample's value.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkquantitysample.json",
+    "quote": "The quantity for this sample."
+  },
+  {
+    "claim": "HKSample's instance properties are startDate, endDate, hasUndeterminedDuration and sampleType; none is a UTC offset or sensor contact.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hksample.json",
+    "quote": "A HealthKit sample represents a piece of data associated with a start and end time."
+  },
+  {
+    "claim": "HKObject's instance properties are uuid, metadata, device, sourceRevision and the deprecated source; none is a UTC offset or sensor contact.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkobject.json",
+    "quote": "A piece of data that can be stored inside the HealthKit store."
+  },
+  {
+    "claim": "HKObject.device is the device that generated the data.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkobject.json",
+    "quote": "The device that generated the data for this object."
+  },
+  {
+    "claim": "HKDevice's instance properties are udiDeviceIdentifier, firmwareVersion, hardwareVersion, localIdentifier, manufacturer, model, name and softwareVersion; none is a sensor location or contact.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkdevice.json",
+    "quote": "A device that generates data for HealthKit."
+  },
+  {
+    "claim": "A Health Connect HeartRateRecord.Sample has a time: the instant the measurement was taken.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HeartRateRecord.Sample?hl=en",
+    "quote": "The point in time when the measurement was taken."
+  },
+  {
+    "claim": "A Health Connect HeartRateRecord.Sample has beatsPerMinute, validated from 1 to 300.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HeartRateRecord.Sample?hl=en",
+    "quote": "Heart beats per minute. Validation range: 1-300."
+  },
+  {
+    "claim": "HeartRateRecord.Sample's public properties are beatsPerMinute and time, and no other.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HeartRateRecord.Sample?hl=en",
+    "quote": "Long beatsPerMinute Heart beats per minute. Instant time The point in time when the measurement was taken. Public constructors"
+  },
+  {
+    "claim": "Metadata is the set of shared metadata fields every Health Connect record carries.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/metadata/Metadata?hl=en",
+    "quote": "Set of shared metadata fields for Record"
+  },
+  {
+    "claim": "Metadata's public properties are clientRecordId, clientRecordVersion, dataOrigin, device, id, lastModifiedTime and recordingMethod; none is a sensor location or sensor contact.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/metadata/Metadata?hl=en",
+    "quote": "clientRecordId Optional client supplied record unique data identifier associated with the data. Long clientRecordVersion Optional client supplied version associated with the data. DataOrigin dataOrigin Where the data comes from, such as application information originally generated this data."
+  },
+  {
+    "claim": "Metadata's public properties continue with device, id, lastModifiedTime and recordingMethod.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/metadata/Metadata?hl=en",
+    "quote": "device Optional client supplied device information associated with the data. String id Unique identifier of this data, assigned by Health Connect at insertion time. Instant lastModifiedTime Automatically populated to when data was last modified (or originally created). Int recordingMethod Client supplied data recording method to help to understand how the data was recorded. Extension functions"
+  },
+  {
+    "claim": "Metadata.device is optional client-supplied device information.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/metadata/Metadata?hl=en",
+    "quote": "Optional client supplied device information associated with the data."
+  },
+  {
+    "claim": "Metadata.recordingMethod is a client-supplied recording method.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/metadata/Metadata?hl=en",
+    "quote": "Client supplied data recording method to help to understand how the data was recorded."
+  },
+  {
+    "claim": "A Health Connect Device has manufacturer, model and type; type names the kind of device, not where its sensor sits.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/metadata/Device?hl=en",
+    "quote": "manufacturer an optional client supplied manufacturer of the device String ? model an optional client supplied model of the device Int type a client supplied type of the device"
+  },
+  {
+    "claim": "Device.type is a client-supplied type of device.",
+    "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/metadata/Device?hl=en",
+    "quote": "a client supplied type of the device"
+  },
+  {
+    "claim": "Oura's heart rate is time-series heart rate in 5-minute increments.",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "quote": "Heart rate is provided at 5-minute increments."
+  },
+  {
+    "claim": "Polar's continuous heart rate samples come in 5-minute intervals, excluding training sessions.",
+    "url": "https://www.polar.com/accesslink-api/swagger.yaml",
+    "quote": "Samples are recording in 5 minute intervals. Heart rate samples from training sessions are not available through this resource."
+  },
+  {
+    "claim": "WHOOP's read:cycles scope reads cycles data, including average heart rate during a physiological cycle.",
+    "url": "https://developer.whoop.com/api/",
+    "quote": "read:cycles - Read cycles data, including day Strain and average heart rate during a physiological cycle."
+  },
+  {
+    "claim": "Polar AccessLink documents a payload example for the CONTINUOUS_HEART_RATE webhook event.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "Payload example for webhook payload for event type CONTINUOUS_HEART_RATE."
+  }
+]

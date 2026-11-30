@@ -636,6 +636,12 @@ export const GATES: { code: string; refuses: string; area: string }[] = [
       "A Ship It game event whose quote or date no longer appears on the page on this site that sources it, a vendor quote that is not in quotation marks there, an event whose /changes entry has a different date or page, a cited page that was not built, or an event whose title does not name exactly the stacks it hits, or whose source page does not name each of them — the game may never present a vendor event the record does not carry.",
   },
   {
+    code: "ONE-HEARTBEAT",
+    area: "Content integrity",
+    refuses:
+      "A /one-heartbeat page whose server render, matrix or copy no longer matches the facts recomputed from the data modules: a root not rendered as the synthetic 72 bpm beat, the six stations out of order, GATT bytes that are not the 0x2A37 encoding of that beat, a matrix cell missing or in a different state from the ledger, an unread cell outside Oura, Polar and WHOOP, a not-carried cell with no field list behind it, a ledger, resolution or session-evidence quote that is not on the page, an answer capsule, station title or FAQ that differs from the copy built from the facts, a sitemap date other than the page's review date, an H1 that is not its PAGE_H1 entry, or a markdown mirror that is missing or does not name all nine formats.",
+  },
+  {
     code: "MARKET-MAP-FUNDER",
     area: "Disclosure",
     refuses:
@@ -835,7 +841,7 @@ export const GATES: { code: string; refuses: string; area: string }[] = [
     code: "GEO-PAGE-MD-MISSING",
     area: "Feeds and mirrors",
     refuses:
-      "A tool page, or one of /graveyard, /datasets, /changes, /market-map, /fitness-api-index, /2026, /daily, /play/ship-it and /challenge, built without its markdown mirror at the page's URL with .md appended.",
+      "A tool page, or one of /graveyard, /datasets, /changes, /market-map, /fitness-api-index, /2026, /daily, /play/ship-it, /challenge and /one-heartbeat, built without its markdown mirror at the page's URL with .md appended.",
   },
   {
     code: "GEO-PAGE-MD-ORPHAN",

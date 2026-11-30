@@ -194,6 +194,12 @@ export const TOOL_PLANNERS: Tool[] = [
       "Pick a product and a data stack, then live through the real, dated API events that hit it: Fitbit turn-off, Google Fit end of support, Garmin approval, Strava rules.",
   },
   {
+    path: "/one-heartbeat",
+    name: "One heartbeat: how a beat becomes JSON",
+    blurb:
+      "Follow one heartbeat, yours if you tap it or pair a strap, from Bluetooth bytes through HealthKit, Health Connect, a cloud API and a webhook to a database row, and see which of six properties each format keeps.",
+  },
+  {
     path: "/tools/pose-benchmark",
     name: "Pose model benchmark",
     blurb:
@@ -403,8 +409,8 @@ const GROUPS: { id: string; title: string; blurb: string; paths: string[] }[] = 
     id: "search-and-play",
     title: "Search, puzzles and demos",
     blurb:
-      "Full-text answer search, the daily puzzle, the day-boundary bug demo and a survival game built on dated API events.",
-    paths: ["/answers-search", "/daily", "/day-boundaries", "/play/ship-it"],
+      "Full-text answer search, the daily puzzle, the day-boundary bug demo, a survival game built on dated API events and one heartbeat followed from Bluetooth bytes to a database row.",
+    paths: ["/answers-search", "/daily", "/day-boundaries", "/play/ship-it", "/one-heartbeat"],
   },
 ];
 

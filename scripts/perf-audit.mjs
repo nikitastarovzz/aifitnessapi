@@ -89,6 +89,18 @@ async function session(path, { scrollAway = false, settle = SETTLE_MS } = {}) {
   if (r.cls > BUDGET.cls) fails.push(`homepage CLS ${r.cls} (budget ${BUDGET.cls})`);
 }
 
+// /one-heartbeat animates a travelling dot once per beat, by design, while
+// the reader is using it. Left alone (no input since load), it must pause
+// like any hero, so the steady-state budget is the content page's.
+{
+  const r = await session("/one-heartbeat");
+  console.log("/one-heartbeat (steady state, no input since load):");
+  note(`idle ${r.idleMs}ms/5s | js ${r.jsKB}KB | LCP ${r.lcp}ms | CLS ${r.cls}`);
+  if (r.idleMs > BUDGET.idleMsPer5s) fails.push(`/one-heartbeat idles at ${r.idleMs}ms/5s (budget ${BUDGET.idleMsPer5s}) — the heartbeat animation is not pausing`);
+  if (r.jsKB > BUDGET.jsKB) fails.push(`/one-heartbeat ships ${r.jsKB}KB of JS (budget ${BUDGET.jsKB})`);
+  if (r.cls > BUDGET.cls) fails.push(`/one-heartbeat CLS ${r.cls} (budget ${BUDGET.cls})`);
+}
+
 await browser.close();
 console.log(fails.length ? "\nBUDGET EXCEEDED:\n  " + fails.join("\n  ") : "\nPERFORMANCE BUDGET OK");
 process.exit(fails.length ? 1 : 0);
