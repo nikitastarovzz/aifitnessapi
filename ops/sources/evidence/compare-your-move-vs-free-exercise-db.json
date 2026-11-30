@@ -67,7 +67,7 @@
   {
     "claim": "The docs cap the unique exercises a key can access with video per month; the limits table lists Trial at 100.",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "To prevent bulk scraping, the number of unique exercises you can access with video URLs per month is capped."
+    "quote": "To prevent bulk scraping, the number of unique exercises you can access with video URLs is capped"
   },
   {
     "claim": "Brand License per registered brand, one website and one app",
@@ -75,9 +75,9 @@
     "quote": "Every API subscription includes a Brand License that limits API content use to the Brands you register with us. Each Brand covers one website and one mobile application under the same brand name."
   },
   {
-    "claim": "General terms grant content for non-commercial or internal use",
+    "claim": "API Terms section 4: commercial use is allowed on every paid plan, including Starter (read November 30, 2026).",
     "url": "https://ymove.app/terms-and-conditions",
-    "quote": "for your personal, non-commercial use or internal business purpose only."
+    "quote": "Commercial use is allowed on every paid plan, including Starter."
   },
   {
     "claim": "Videos licensed only while subscribed",
@@ -100,14 +100,9 @@
     "quote": "needs a separate data license."
   },
   {
-    "claim": "Monthly cap of distinct exercises: 250 Starter, 350 Pro",
+    "claim": "Exercise video limit: 250 on Starter and 350 on Pro per rolling 30 days on monthly billing; 500 and 800 per rolling 365 days on yearly billing (pricing page as of November 30, 2026).",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "The exercise video limit is about variety: it counts how many different exercises you have pulled with video in a rolling 30-day window, 250 on Starter and 350 on Pro with monthly billing."
-  },
-  {
-    "claim": "Exercise API repo has 3 stars",
-    "url": "https://github.com/ymove-app/exercise-api",
-    "quote": "Star 3 ( 3 ) You must be signed in to star a repository"
+    "quote": "On monthly billing that is 250 on Starter and 350 on Pro per rolling 30 days; on yearly billing, 500 on Starter and 800 on Pro per rolling 365 days."
   },
   {
     "claim": "includeVideos defaults to false for keys created on or after 2026-07-07",
@@ -240,13 +235,33 @@
     "quote": "\"3_4_Sit-Up/0.jpg\","
   },
   {
-    "claim": "Repository stars",
-    "url": "https://github.com/yuhonas/free-exercise-db",
-    "quote": "Star 2.1k ( 2.1k ) You must be signed in to star a repository"
+    "claim": "API Terms section 4: commercial products and services for the Brands registered on the license.",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "You may use API content, including Videos, in commercial products and services for the Brands registered on your license, such as paid or subscription apps, websites, coaching platforms, client programs and gym screens."
   },
   {
-    "claim": "Repository forks",
-    "url": "https://github.com/yuhonas/free-exercise-db",
-    "quote": "Fork 535 ( 535 )"
+    "claim": "Enterprise is $349 a month (pricing page as of November 30, 2026); it was $299 on November 11, 2026.",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "For large platforms with many brands. $349 /mo"
+  },
+  {
+    "claim": "Growth is $149 a month (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "For white-label platforms with many clients. $149 /mo"
+  },
+  {
+    "claim": "Offline cache on Scale, Growth and Enterprise (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "On Scale, Growth and Enterprise your app can also cache videos on the user's device for offline workouts."
+  },
+  {
+    "claim": "Enterprise has unlimited video minutes under fair use (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "Unlimited exercise video minutes (fair use)"
+  },
+  {
+    "claim": "Starter includes 10,000 video minutes a month.",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "10,000 exercise video minutes/mo (~40K plays)"
   }
 ]

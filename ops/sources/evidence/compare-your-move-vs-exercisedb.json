@@ -67,12 +67,12 @@
   {
     "claim": "The docs cap the unique exercises a key can access with video per month; the limits table lists Trial at 100.",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "To prevent bulk scraping, the number of unique exercises you can access with video URLs per month is capped."
+    "quote": "To prevent bulk scraping, the number of unique exercises you can access with video URLs is capped"
   },
   {
-    "claim": "The pricing FAQ gives 250 on Starter and 350 on Pro with monthly billing, and no limit on Scale, Enterprise and yearly plans.",
+    "claim": "Exercise video limit: 250 on Starter and 350 on Pro per rolling 30 days on monthly billing; 500 and 800 per rolling 365 days on yearly billing (pricing page as of November 30, 2026).",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "250 on Starter and 350 on Pro with monthly billing"
+    "quote": "On monthly billing that is 250 on Starter and 350 on Pro per rolling 30 days; on yearly billing, 500 on Starter and 800 on Pro per rolling 365 days."
   },
   {
     "claim": "Every paid plan starts with a 7-day free trial.",
@@ -120,9 +120,9 @@
     "quote": "Videos are licensed to you only while your subscription is active."
   },
   {
-    "claim": "The general terms grant content for personal, non-commercial use or internal business purpose only.",
+    "claim": "The general terms now grant content for personal use, internal business purpose, or commercial use as permitted under the API Terms (read November 30, 2026).",
     "url": "https://ymove.app/terms-and-conditions",
-    "quote": "for your personal, non-commercial use or internal business purpose only."
+    "quote": "for your personal use, internal business purpose, or commercial use as permitted under the API Terms above only"
   },
   {
     "claim": "The docs' POST /upgrade route starts subscriptions immediately with no trial.",
@@ -133,11 +133,6 @@
     "claim": "The SDK and MCP server are MIT licensed.",
     "url": "https://ymove.app/exercise-api/docs",
     "quote": "Official open-source TypeScript SDK and Model Context Protocol (MCP) server, both MIT licensed."
-  },
-  {
-    "claim": "The main exercise-api repository showed 3 stars.",
-    "url": "https://github.com/ymove-app/exercise-api",
-    "quote": "Star 3 ( 3 ) You must be signed in to star a repository"
   },
   {
     "claim": "Starter is $19 a month with watermarked video (Your Move's roundup page; the pricing page lists $19 /mo as a line too short to quote).",
@@ -245,8 +240,53 @@
     "quote": "ExerciseDB offers a limited free tier through RapidAPI, but it stays GIF-only."
   },
   {
-    "claim": "The exercisedb-api repo has 764 stars (November 14, 2026).",
-    "url": "https://github.com/ExerciseDB/exercisedb-api",
-    "quote": "Star 764 ( 764 ) You must be signed in to star a repository"
+    "claim": "API Terms section 4: commercial use is allowed on every paid plan, including Starter (read November 30, 2026).",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "Commercial use is allowed on every paid plan, including Starter."
+  },
+  {
+    "claim": "API Terms section 4: commercial products and services for the Brands registered on the license.",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "You may use API content, including Videos, in commercial products and services for the Brands registered on your license, such as paid or subscription apps, websites, coaching platforms, client programs and gym screens."
+  },
+  {
+    "claim": "API Terms section 4: the API Terms prevail over the general terms where they conflict.",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "If these API Terms and the general terms conflict, these API Terms prevail."
+  },
+  {
+    "claim": "Enterprise is $349 a month (pricing page as of November 30, 2026); it was $299 on November 11, 2026.",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "For large platforms with many brands. $349 /mo"
+  },
+  {
+    "claim": "Growth is $149 a month (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "For white-label platforms with many clients. $149 /mo"
+  },
+  {
+    "claim": "Brand licenses per plan: 1 on Starter and Pro, 3 on Scale, 10 on Growth, 25 on Enterprise (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "Starter and Pro include 1 brand, Scale 3, Growth 10 and Enterprise 25."
+  },
+  {
+    "claim": "Offline cache on Scale, Growth and Enterprise (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "On Scale, Growth and Enterprise your app can also cache videos on the user's device for offline workouts."
+  },
+  {
+    "claim": "Scale, Growth and Enterprise have no exercise video limit (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "Scale, Growth and Enterprise have no exercise video limit."
+  },
+  {
+    "claim": "The license page calls itself the short version of the API Terms of Use.",
+    "url": "https://ymove.app/exercise-api/license",
+    "quote": "This page is the short version of the API Terms of Use"
+  },
+  {
+    "claim": "The license page was last updated 30 November 2026.",
+    "url": "https://ymove.app/exercise-api/license",
+    "quote": "Last updated 30 November 2026"
   }
 ]

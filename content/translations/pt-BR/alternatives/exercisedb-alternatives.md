@@ -1,8 +1,8 @@
 ---
 path: "/alternatives/exercisedb-alternatives"
-translatedOn: "2026-11-11"
+translatedOn: "2026-11-30"
 sourceUpdated: "2026-10-22"
-sourceHash: "7a49d38e3dd539e8"
+sourceHash: "78503b7db11c3d20"
 metaTitle: "Alternativas ao ExerciseDB (2026): 5 opções comparadas"
 metaDescription: >-
   Alternativas ao ExerciseDB: free-exercise-db (domínio público), wger (AGPL), API Ninjas (US$ 39/mês), Your Move (vídeo, US$ 19/mês) e bancos de vídeo.
@@ -74,7 +74,7 @@ Uma API hospedada que, segundo o fabricante, cobre "over 3000 exercises" [mais d
 
 ### Your Move Exercise API
 
-Uma API hospedada da Your Move (ymove.app) que se apresenta aos usuários do ExerciseDB: a página de comparação dela diz "ExerciseDB and most alternatives ship animated GIFs" [o ExerciseDB e a maioria das alternativas entregam GIFs animados]. Na nossa leitura, isso descreve o ExerciseDB V1, já que o V2 da AscendAPI entrega um MP4 por exercício. Conforme lido em 11 de novembro de 2026, o README da Your Move no GitHub diz que todo exercício vem com "an HD video (HLS + MP4)" [um vídeo em HD (HLS + MP4)], miniaturas, instruções e dados de músculos, e as contagens dela vão de 2.005+ exercícios (README) a 2.200+ (página do produto). A página de preços lista o Starter a US$ 19 por mês com vídeo com marca d'água, o Pro a US$ 29 com vídeo limpo, o Scale a US$ 79 e o Enterprise a US$ 299, cada um após um teste gratuito de 7 dias, e vende licenças de marca para uso white-label. Nos planos mensais Starter e Pro, há um teto de exercícios diferentes puxados com vídeo: 250 e 350 em uma janela móvel de 30 dias; os planos anuais não têm teto. Ela publica um documento OpenAPI e um SDK em TypeScript e um servidor MCP sob licença MIT. Melhor para vídeo filmado em HD com streaming e uma tabela de preços legível. Contrapartida: nenhum plano gratuito, enquanto o ExerciseDB tem dois, nada de auto-hospedagem sem uma licença separada, nada de revenda dos vídeos, e uma página de licença que não conseguimos ler: as URLs que tentamos devolveram 404.
+Uma API hospedada da Your Move (ymove.app) que se apresenta aos usuários do ExerciseDB: a página de comparação dela diz "ExerciseDB and most alternatives ship animated GIFs" [o ExerciseDB e a maioria das alternativas entregam GIFs animados]. Na nossa leitura, isso descreve o ExerciseDB V1, já que o V2 da AscendAPI entrega um MP4 por exercício. Conforme lido em 11 de novembro de 2026, o README da Your Move no GitHub diz que todo exercício vem com "an HD video (HLS + MP4)" [um vídeo em HD (HLS + MP4)], miniaturas, instruções e dados de músculos, e as contagens dela vão de 2.005+ exercícios (README) a 2.200+ (página do produto). Em 30 de novembro de 2026, a página de preços dela lista o Starter a US$ 19 por mês com vídeo com marca d'água, o Pro a US$ 29 com vídeo limpo, o Scale a US$ 79, o Growth a US$ 149 e o Enterprise a US$ 349, cada um após um teste gratuito de 7 dias, e vende licenças de marca para uso white-label. O Starter e o Pro têm um teto de exercícios diferentes puxados com vídeo: 250 e 350 em uma janela móvel de 30 dias na cobrança mensal, e 500 e 800 em uma janela móvel de 365 dias na cobrança anual; o Scale, o Growth e o Enterprise não têm limite. Ela publica um documento OpenAPI e um SDK em TypeScript e um servidor MCP sob licença MIT. Melhor para vídeo filmado em HD com streaming e uma tabela de preços legível. Contrapartida: nenhum plano gratuito, enquanto o ExerciseDB tem dois, nada de auto-hospedagem sem uma licença separada e nada de revenda dos vídeos. O uso comercial é permitido: em 30 de novembro de 2026, os termos da API dela dizem "Commercial use is allowed on every paid plan, including Starter" [o uso comercial é permitido em todo plano pago, inclusive o Starter], para as marcas registradas na sua licença, e uma página de licença traz a versão curta.
 
 ### Um banco de vídeos de exercícios
 
@@ -87,7 +87,7 @@ Se o que você quer do ExerciseDB é mídia de demonstração, comprar arquivos 
 | free-exercise-db | Ser dono dos dados de vez | Unlicense; US$ 0 | 1.746 JPEGs | Arquivos estáticos, sem API, só em inglês |
 | wger | Uma plataforma aberta auto-hospedada | Código AGPL-3.0-or-later, dados Creative Commons; US$ 0 mais hospedagem | Imagens estáticas; vídeo que você fornece | Você roda o app; compartilhamento pela mesma licença em boa parte dos dados |
 | API Ninjas Exercises | Uma consulta hospedada simples | Uso comercial de US$ 39 a US$ 59 por mês | Fotos de início e fim (premium) | Cinco resultados por chamada; armazenar exige o Business |
-| Your Move Exercise API | Vídeo em HD hospedado com preço publicado | Proprietária; de US$ 19 a US$ 299 por mês após um teste de 7 dias | Vídeo em HD, MP4 e HLS; marca d'água no Starter | Sem plano gratuito; 250 a 350 exercícios por mês nos planos mensais Starter e Pro |
+| Your Move Exercise API | Vídeo em HD hospedado com preço publicado | Proprietária; de US$ 19 a US$ 349 por mês após um teste de 7 dias | Vídeo em HD, MP4 e HLS; marca d'água no Starter | Sem plano gratuito; 250 a 350 exercícios por mês nos planos mensais Starter e Pro |
 | Banco de mídia (ex.: GymVisual) | Arquivos de vídeo sob seu controle | Licença royalty-free, por arquivo | Vídeo, GIFs, ilustrações | Sem API; sem redistribuição nem uso em IA |
 
 ## Qual escolher?

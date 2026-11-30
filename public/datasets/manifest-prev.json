@@ -1,17 +1,17 @@
 {
-  "generated": "2026-11-24",
+  "generated": "2026-11-30",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
       "bytes": 203249,
       "rows": 378,
-      "sha256": "0877eaad9b9294fba4ef5e2117d1d41870c2673d386945dcf7db26356d39a9ff"
+      "sha256": "70718a687ca72345fd0bf12576a5ec3c6babc764d73cdff5bfed5869b617dae6"
     },
     {
       "file": "bluetooth-fitness-gatt-2026.json",
       "bytes": 384778,
       "rows": 378,
-      "sha256": "e57b0b1cf85eb2796b5e43caafd4662d95f463ed8bf10439755d577ceabefa2a"
+      "sha256": "ca8f807fa6f76d363e7c7cb072a5e8a3113b2a08d24cc59fbb92ecd2846c5296"
     },
     {
       "file": "exercise-form-rules-2026.csv",
@@ -39,27 +39,27 @@
     },
     {
       "file": "fitness-api-changes-2026.csv",
-      "bytes": 18330,
-      "rows": 29,
-      "sha256": "1f799cb243e374184bbbda1fb6037110de4ecf49697fa6b56ddda1e9bd7225f2"
+      "bytes": 19291,
+      "rows": 30,
+      "sha256": "d133a3615b4f294aea8e9904dc973ed6c2c6c0eaea8255fc4bdd308620500d0f"
     },
     {
       "file": "fitness-api-changes-2026.json",
-      "bytes": 24615,
-      "rows": 29,
-      "sha256": "d4b01081b6d1533dd8dcbd26fb5a4a9cd19cd838f3cdf11c9ee228585ada64c1"
+      "bytes": 25733,
+      "rows": 30,
+      "sha256": "03060820cae412137ed944e3726097b2e60d5270938eb6d9b2efaf6f465dc2bf"
     },
     {
       "file": "fitness-api-docs-drift-2026.csv",
-      "bytes": 178917,
-      "rows": 1467,
-      "sha256": "40eb30e5e9d914ce0a08ef93c2f2125a7b76a58c1f042214961285c8b7f0ece9"
+      "bytes": 199779,
+      "rows": 1673,
+      "sha256": "25dca72aece4ea51383b636c800fb50f8513144d0312f2108fba1ed54c99ab18"
     },
     {
       "file": "fitness-api-docs-drift-2026.json",
-      "bytes": 517320,
-      "rows": 1467,
-      "sha256": "4e93c547237a7a1d4b59d1e31562e580b8732d02c0874a21e1c4d6c196b0a0c7"
+      "bytes": 585570,
+      "rows": 1673,
+      "sha256": "b5f39a10296f604e3c1afec078c64e5439b5df8b5ddc1e75cfd52e87f7c6f902"
     },
     {
       "file": "fitness-api-glossary-2026.csv",
@@ -171,15 +171,15 @@
     },
     {
       "file": "health-mcp-servers-2026.csv",
-      "bytes": 180355,
-      "rows": 283,
-      "sha256": "e9b707c110abe256c8d9c61a52fe559692e497cdc2e4ef7bbf839bd5cc609c29"
+      "bytes": 187437,
+      "rows": 295,
+      "sha256": "3d909aa91050e5c69783e62d9a632a7a66c54a19734f10c6a02d13aff8bfe35c"
     },
     {
       "file": "health-mcp-servers-2026.json",
-      "bytes": 341594,
-      "rows": 283,
-      "sha256": "ff8c28186f5fc2a6beb3efde98b7fc72a0fd8a317c4c769b7c97aa89d747b637"
+      "bytes": 355456,
+      "rows": 295,
+      "sha256": "29e60554ce494c2bf952aad5a1295cfecd056d82ef12d4991447902d20a75bb1"
     },
     {
       "file": "healthkit-metadata-keys-2026.csv",

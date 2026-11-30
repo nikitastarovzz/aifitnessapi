@@ -52,17 +52,17 @@
   {
     "claim": "The docs cap the unique exercises a key can access with video per month; the limits table lists Trial at 100.",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "To prevent bulk scraping, the number of unique exercises you can access with video URLs per month is capped."
+    "quote": "To prevent bulk scraping, the number of unique exercises you can access with video URLs is capped"
   },
   {
-    "claim": "The pricing FAQ gives 250 on Starter and 350 on Pro with monthly billing, and no limit on Scale, Enterprise and yearly plans.",
+    "claim": "Exercise video limit: 250 on Starter and 350 on Pro per rolling 30 days on monthly billing; 500 and 800 per rolling 365 days on yearly billing (pricing page as of November 30, 2026).",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "250 on Starter and 350 on Pro with monthly billing"
+    "quote": "On monthly billing that is 250 on Starter and 350 on Pro per rolling 30 days; on yearly billing, 500 on Starter and 800 on Pro per rolling 365 days."
   },
   {
-    "claim": "Scale, Enterprise and every yearly plan have no exercise video limit.",
+    "claim": "Scale, Growth and Enterprise have no exercise video limit (pricing page as of November 30, 2026).",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "Scale, Enterprise and every yearly plan have no exercise video limit."
+    "quote": "Scale, Growth and Enterprise have no exercise video limit."
   },
   {
     "claim": "Over the cap, video properties are removed from new exercises.",
@@ -100,9 +100,9 @@
     "quote": "Videos are licensed to you only while your subscription is active."
   },
   {
-    "claim": "The general terms grant content for personal, non-commercial use or internal business purpose only.",
+    "claim": "The general terms now grant content for personal use, internal business purpose, or commercial use as permitted under the API Terms (read November 30, 2026).",
     "url": "https://ymove.app/terms-and-conditions",
-    "quote": "for your personal, non-commercial use or internal business purpose only."
+    "quote": "for your personal use, internal business purpose, or commercial use as permitted under the API Terms above only"
   },
   {
     "claim": "The docs' POST /upgrade route starts subscriptions immediately with no trial.",
@@ -248,5 +248,45 @@
     "claim": "Free plan: 3,000 calls a month; Developer 100,000; Business 1,000,000.",
     "url": "https://api-ninjas.com/pricing",
     "quote": "Custom | 10,000,000 | 1,000,000 | 100,000 | 3,000 |"
+  },
+  {
+    "claim": "API Terms section 4: commercial use is allowed on every paid plan, including Starter (read November 30, 2026).",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "Commercial use is allowed on every paid plan, including Starter."
+  },
+  {
+    "claim": "API Terms section 4: commercial products and services for the Brands registered on the license.",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "You may use API content, including Videos, in commercial products and services for the Brands registered on your license, such as paid or subscription apps, websites, coaching platforms, client programs and gym screens."
+  },
+  {
+    "claim": "Brand licenses per plan: 1 on Starter and Pro, 3 on Scale, 10 on Growth, 25 on Enterprise (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "Starter and Pro include 1 brand, Scale 3, Growth 10 and Enterprise 25."
+  },
+  {
+    "claim": "Enterprise is $349 a month (pricing page as of November 30, 2026); it was $299 on November 11, 2026.",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "For large platforms with many brands. $349 /mo"
+  },
+  {
+    "claim": "Growth is $149 a month (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "For white-label platforms with many clients. $149 /mo"
+  },
+  {
+    "claim": "Growth and Enterprise come with a written uptime SLA and a DPA (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "Both plans come with a written uptime SLA and a Data Processing Agreement (DPA) for GDPR"
+  },
+  {
+    "claim": "Offline cache on Scale, Growth and Enterprise (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "On Scale, Growth and Enterprise your app can also cache videos on the user's device for offline workouts."
+  },
+  {
+    "claim": "The license page was last updated 30 November 2026.",
+    "url": "https://ymove.app/exercise-api/license",
+    "quote": "Last updated 30 November 2026"
   }
 ]
