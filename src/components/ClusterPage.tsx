@@ -22,6 +22,7 @@ import PoseModelFiles from "@/components/PoseModelFiles";
 import CameraAngleSection from "@/components/CameraAngleSection";
 import ContentLicences from "@/components/ContentLicences";
 import FoodDatabaseTest from "@/components/FoodDatabaseTest";
+import GarminOwnData from "@/components/GarminOwnData";
 import ContentAge from "@/components/ContentAge";
 import ReferenceCallout from "@/components/ReferenceCallout";
 import SeeAlsoCallout from "@/components/SeeAlsoCallout";
@@ -777,6 +778,12 @@ export default function ClusterPage({
             the Open Food Facts data needs. Renders nothing off
             /fitness-apis/nutrition-apis, and English only. */}
         {!tr && <FoodDatabaseTest path={path} />}
+
+        {/* "Get your own Garmin data": export, the unofficial-library script
+            (public/kit/garmin-daily-sync.py) and the official program, on
+            /fix/garmin-api-personal-use only (also on the garminconnect and
+            garth library pages). English only, outside the entry body. */}
+        {!tr && <GarminOwnData path={path} />}
 
         {entry.faqs.length > 0 && (
           <section className="mt-14">

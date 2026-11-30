@@ -198,5 +198,270 @@
     "claim": "Table: the asterisk means Supported with Enterprise Access only.",
     "url": "https://developer.garmin.com/gc-developer-program/enterprise/health-api/",
     "quote": "Supported with Enterprise Access only"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the per-activity Export File is the device's original file, typically .fit.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "The file type will be in the original file format from the device, typically a .fit file."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity export to TCX.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export to TCX"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity export to GPX.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export to GPX"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity export to Google Earth.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export to Google Earth"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity splits to CSV.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export Splits to CSV"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity steps: the settings gear icon in the top right corner.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Select the settings gear icon in the top right corner."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity steps: choose the format from the drop-down menu.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Select the export format you would like to use from the drop-down menu."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the activity-list CSV is a summary of the activities.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "The file will contain a summary of the activities that can be viewed as a spreadsheet or potentially in certain 3rd party programs."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the activity-list button is Export CSV.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "located on the top right side of the activities list."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the account export covers all associated Garmin data.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "This will provide an export of all your associated Garmin data."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the account export button is Request Data Export.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Request Data Export"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the link is emailed, typically within 48 hours, up to 30 days.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Your request will be submitted and a download link will be emailed to you. Links typically are sent in 48 hours but can take up to 30 days."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): activity files sit in the DI_CONNECT folder of the zip.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "DI-Connect-Fitness-Uploaded-Files"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): activities show as FIT files in the export.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Your activities will show as FIT files."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): one day of wellness data exports as original .fit files in a zip.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export a day's worth of wellness FIT files. This includes data such as steps, sleep, stress, HRV and more. The data will be exported as original .fit files in a zip folder."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the wellness export is chosen by date at the bottom of Account information.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "At the bottom of the screen, select a date to export wellness data from."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): weight and blood pressure export as CSV.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Weight and blood pressure data over a longer time period can be exported in a separate report as a CSV file."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): reports export as CSV only.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Reports can only be exported in CSV format."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"Accessing your Personal Data from Garmin\", read 2026-11-30 through the support site's FAQ JSON): the export is a copy of all personal data, including profile, fitness activities, order history and information from Garmin applications.",
+    "url": "https://support.garmin.com/capi/faq/details/?locale=en-US&faqId=q22kMdCbU23NUT2Wmspz16",
+    "quote": "Request a copy of all personal data, including your profile, fitness activities, order history and information from Garmin applications."
+  },
+  {
+    "claim": "Own-data routes, export: files typically take about 48 hours to prepare, up to 30 days.",
+    "url": "https://support.garmin.com/capi/faq/details/?locale=en-US&faqId=q22kMdCbU23NUT2Wmspz16",
+    "quote": "Files typically take about 48 hours to prepare but, depending on the number of requests being processed and the amount of data associated with the account, could take up to 30 days."
+  },
+  {
+    "claim": "Own-data routes, program (re-read 2026-11-30): the Business FAQ asks the personal-use question.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/program-faq/",
+    "quote": "What if I would like API access to my data for personal use?"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect example.py at its release tag, read 2026-11-30): example.py lines 26-32, licenses Garmin, GarminConnectAuthenticationError, GarminConnectConnectionError, GarminConnectNotFoundError, GarminConnectTooManyRequestsError.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/example.py",
+    "quote": "from garminconnect import ( Garmin, GarminConnectAuthenticationError, GarminConnectConnectionError, GarminConnectNotFoundError, GarminConnectTooManyRequestsError, )"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect example.py at its release tag, read 2026-11-30): example.py line 98, licenses os.getenv(\"GARMINTOKENS\", \"~/.garminconnect\").",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/example.py",
+    "quote": "tokenstore = os.getenv(\"GARMINTOKENS\", \"~/.garminconnect\")"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect example.py at its release tag, read 2026-11-30): example.py line 99, licenses str(Path(TOKENSTORE).expanduser()).",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/example.py",
+    "quote": "tokenstore_path = str(Path(tokenstore).expanduser())"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect example.py at its release tag, read 2026-11-30): example.py lines 103-104, licenses Garmin(), .login(tokenstore).",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/example.py",
+    "quote": "garmin = Garmin() garmin.login(tokenstore_path)"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect example.py at its release tag, read 2026-11-30): example.py line 112, licenses except (GarminConnectAuthenticationError, GarminConnectConnectionError):.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/example.py",
+    "quote": "except (GarminConnectAuthenticationError, GarminConnectConnectionError):"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect example.py at its release tag, read 2026-11-30): example.py lines 121-125, licenses Garmin( email=email, password=password, prompt_mfa=lambda: input(\"MFA code: \").strip(), ).",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/example.py",
+    "quote": "garmin = Garmin( email=email, password=password, prompt_mfa=lambda: input(\"MFA code: \").strip(), )"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect example.py at its release tag, read 2026-11-30): example.py line 128, licenses .login(tokenstore).",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/example.py",
+    "quote": "garmin.login(tokenstore_path)"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect README.md at its release tag, read 2026-11-30): README.md line 231, licenses get_stats.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "`get_stats(cdate)` | Return the daily summary for 'cdate' format 'YYYY-MM-DD'"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect README.md at its release tag, read 2026-11-30): README.md line 227, licenses get_sleep_data.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "`get_sleep_data(cdate)` | Return sleep data for 'cdate' format 'YYYY-MM-DD'."
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect README.md at its release tag, read 2026-11-30): README.md line 205, licenses get_heart_rates.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "`get_heart_rates(cdate)` | Fetch available heart rates data 'cDate' format 'YYYY-MM-DD'."
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect README.md at its release tag, read 2026-11-30): README.md line 107.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "pip install --upgrade garminconnect curl_cffi"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect README.md at its release tag, read 2026-11-30): README.md line 102.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "Requires Python 3.12 or later."
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect README.md at its release tag, read 2026-11-30): README.md line 634.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "~/.garminconnect/garmin_tokens.json # saved automatically, mode 0600"
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect README.md at its release tag, read 2026-11-30): README.md line 640.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "prefer `getpass()` or another interactive secret prompt."
+  },
+  {
+    "claim": "Own-data routes, script (public/kit/garmin-daily-sync.py, garminconnect README.md at its release tag, read 2026-11-30): README.md line 696.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "This is an unofficial client for Garmin's web services"
+  },
+  {
+    "claim": "Own-data routes, script notes (garminconnect README.md at its release tag line 696, read 2026-11-30): unofficial.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "This is an unofficial client for Garmin's web services"
+  },
+  {
+    "claim": "Own-data routes, script notes (garminconnect README.md at its release tag line 637, read 2026-11-30): tokenFile.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "Treat the token file like a password: the refresh token can provide persistent account access."
+  },
+  {
+    "claim": "Own-data routes, script notes (garminconnect README.md at its release tag line 628, read 2026-11-30): autoRefresh.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "DI tokens auto-refresh indefinitely as long as the refresh token remains valid."
+  },
+  {
+    "claim": "Own-data routes, script notes (garminconnect README.md at its release tag line 644, read 2026-11-30): strategies.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "`login()` tries several authentication strategies in order (mobile, SSO widget, web portal — each with and without TLS impersonation)"
+  },
+  {
+    "claim": "Own-data routes, script notes (garminconnect README.md at its release tag line 698, read 2026-11-30): credentials.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "your credentials and MFA code are sent over HTTPS to Garmin's login service."
+  },
+  {
+    "claim": "Own-data routes, script notes (garminconnect README.md at its release tag line 690, read 2026-11-30): logout.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "It does **not** revoke a token that has already been issued by Garmin."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): per-activity and list steps start at All Activities.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "All Activities"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): per-activity steps: open the activity by its name.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Select the name of the activity you would like to export."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): the activity-list CSV covers the whole list once scrolled to the bottom.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Scrolling to the bottom of the list of activities then selecting Export to CSV will export all activities in the list."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): wellness steps: the profile icon in the upper right.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Select your profile icon in the upper right."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): wellness steps: Account Settings.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Account Settings"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): wellness steps: Account information.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Account information"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): weight and blood pressure steps start at Health Stats.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Health Stats"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): the account export option is Export Your Data.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export Your Data"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): the account export runs from Garmin Account Data Management.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Garmin Account Data Management"
+  },
+  {
+    "claim": "Own-data routes, script notes (garminconnect README.md at its release tag line 689, read 2026-11-30): logoutFile.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "`logout()` removes only the local `garmin_tokens.json` file"
+  },
+  {
+    "claim": "Own-data routes, script notes (garminconnect README.md at its release tag line 692, read 2026-11-30): revoke.",
+    "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/0.3.20/README.md",
+    "quote": "Revoke account access from Garmin's account/security settings"
   }
 ]
