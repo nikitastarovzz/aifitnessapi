@@ -23,6 +23,10 @@ export function GattBytes({ facts, view }: { facts: HeartbeatFacts; view: GattVi
   const fmtBit = view.decoded.bits.find((b) => b.values.length === 1 && b.description.includes("\n"));
   const field = (name: string) => layout.fields.find((f) => f.name === name || name.startsWith(f.name));
   const divisor = facts.gatt.rrScale.divisor;
+  const rrSpans = view.spans.filter((s) => s.kind === "rr");
+  const rrName = layout.fields.find((f) => f.kind === "rr")?.name ?? "RR-interval";
+  const label = (s: (typeof view.spans)[number]) =>
+    s.kind !== "rr" ? s.name : rrSpans.length === 1 ? rrName : `${rrName} ${rrSpans.indexOf(s) + 1} of ${rrSpans.length}`;
 
   return (
     <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5" aria-hidden="true">
@@ -59,7 +63,7 @@ export function GattBytes({ facts, view }: { facts: HeartbeatFacts; view: GattVi
             <li key={s.start} data-field={s.kind} className="flex items-baseline gap-2.5">
               <span className="ohb-swatch mt-0.5 inline-block h-3 w-3 shrink-0 self-start rounded-sm" />
               <span className="min-w-0">
-                <span className="font-medium text-[var(--fg)]">{s.name}</span>
+                <span className="font-medium text-[var(--fg)]">{label(s)}</span>
                 <span className="font-mono text-xs text-[var(--muted)]"> {s.text}</span>
                 {value ? <span className="block text-[13px] text-[var(--muted)]">{value}</span> : null}
               </span>

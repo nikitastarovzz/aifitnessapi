@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { beatsPerValue, type FormatId, type HeartbeatFacts } from "@/lib/heartbeatJourney.mjs";
+import { LADDER_HEADING } from "@/lib/oneHeartbeatPage";
 
 /**
  * The resolution ladder: one row per cloud format with a documented step, and
@@ -9,7 +10,7 @@ export function Ladder({ facts, formats, bpm }: { facts: HeartbeatFacts; formats
   const rows = formats.map((id) => facts.formats[id]).filter((f) => f?.resolution);
   return (
     <div className="mt-8">
-      <h3 className="text-lg font-bold tracking-tight text-[var(--fg)]">The ladder</h3>
+      <h3 className="text-lg font-bold tracking-tight text-[var(--fg)]">{LADDER_HEADING}</h3>
       <ol className="mt-4 space-y-3">
         {rows.map((f) => {
           const r = f.resolution!;

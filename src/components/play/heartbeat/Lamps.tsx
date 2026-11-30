@@ -1,5 +1,6 @@
 import type { FormatFacts, HeartbeatFacts } from "@/lib/heartbeatJourney.mjs";
-import { STATE_GLYPH, stateSentence } from "@/lib/oneHeartbeatPage";
+import { stateSentence } from "@/lib/oneHeartbeatPage";
+import { BeatIcon, StateIcon } from "./StateIcon";
 import { propOf, stateLabel } from "./Ledger";
 
 /**
@@ -42,8 +43,8 @@ export function LampBar({
                 title={cell ? `${p.label}: ${stateLabel(facts, cell.state)}` : `${p.label}: present`}
                 className="ohb-lamp inline-flex items-center gap-1 rounded-full border bg-[var(--bg)] px-2 py-0.5 text-xs text-[var(--fg)]"
               >
-                <span key={st} aria-hidden="true" className="ohb-lamp-glyph ohb-glyph w-3 text-center font-semibold">
-                  {cell ? STATE_GLYPH[cell.state] : "♥"}
+                <span key={st} aria-hidden="true" className="ohb-lamp-glyph ohb-glyph inline-flex">
+                  {cell ? <StateIcon state={cell.state} size={12} /> : <BeatIcon size={12} />}
                 </span>
                 <span aria-hidden="true">{p.id}</span>
                 <span className="sr-only">{cell && format ? stateSentence(p, cell, format.name) : `${p.label}: present in the beat.`}</span>
@@ -69,7 +70,7 @@ export function BigLamps({ facts, format }: { facts: HeartbeatFacts; format: For
           className="ohb-lamp-big rounded-2xl border bg-[var(--surface)] px-4 py-3.5"
         >
           <span aria-hidden="true" className="block">
-            <span className="ohb-glyph text-2xl leading-none">{STATE_GLYPH[c.state]}</span>
+            <span className="ohb-glyph block"><StateIcon state={c.state} size={24} /></span>
             <span className="mt-2 block text-sm font-medium text-[var(--fg)]">{propOf(facts, c.prop).label}</span>
             <span className="block text-xs text-[var(--muted)]">{stateLabel(facts, c.state)}</span>
           </span>

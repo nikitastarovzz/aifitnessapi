@@ -24,6 +24,9 @@ export const H1 = "One heartbeat: how a beat becomes JSON";
 export const DESCRIPTION =
   "Follow one heartbeat from a Bluetooth packet to a database row, through HealthKit, Health Connect, a cloud API and a webhook, and see what each drops.";
 
+/** Heading of the cloud station's resolution ladder (the component and the mirror both print it). */
+export const LADDER_HEADING = "The ladder";
+
 export type Part = string | { q: string; url: string } | { a: string; href: string } | { code: string };
 export type Paragraph = Part[];
 export type StationCopy = {
@@ -95,7 +98,7 @@ export function stationCopy(facts: HeartbeatFacts, beat: Pick<Beat, "bpm" | "rrM
   const title = (id: StationId) => facts.stations.find((s) => s.id === id)!.title;
   const rrUnits = rrTo1024(beat.rrMs);
   const step = vendorStep(facts);
-  const res = (id: "oura" | "polar" | "whoop") => facts.formats[id].resolution ?? fail(`${id} has no resolution`);
+  for (const id of ["oura", "polar", "whoop"] as const) if (!facts.formats[id].resolution) fail(`${id} has no resolution`);
   const unifiedFields = facts.unified.fields;
   const u = survival(facts.formats.unified.ledger);
   return {
@@ -162,13 +165,7 @@ export function stationCopy(facts: HeartbeatFacts, beat: Pick<Beat, "bpm" | "rrM
       ],
       after: [
         [
-          "Other clouds publish a coarser step. Oura: ",
-          { q: res("oura").quote, url: res("oura").url },
-          " Polar: ",
-          { q: res("polar").quote, url: res("polar").url },
-          " WHOOP's cycles scope: ",
-          { q: res("whoop").quote, url: res("whoop").url },
-          ` At ${beat.bpm} beats per minute, ${step.minutes} is about ${beatsPerValue(beat.bpm, step.seconds)} beats behind one value. Every vendor's documented resolution is in the `,
+          `Other clouds publish a coarser step, and the ladder below draws each one beside the vendor's own sentence. At ${beat.bpm} beats per minute, ${step.minutes} is about ${beatsPerValue(beat.bpm, step.seconds)} beats behind one value. Every vendor's documented resolution is in the `,
           { a: "coverage matrix", href: links.coverage },
           ".",
         ],

@@ -1,5 +1,6 @@
 import type { FormatFacts, HeartbeatFacts, LedgerCell, PropId, StateId } from "@/lib/heartbeatJourney.mjs";
-import { STATE_GLYPH, stateSentence } from "@/lib/oneHeartbeatPage";
+import { stateSentence } from "@/lib/oneHeartbeatPage";
+import { StateIcon } from "./StateIcon";
 
 export const stateLabel = (facts: HeartbeatFacts, s: StateId) => facts.states.find((x) => x.id === s)?.label ?? s;
 export const propOf = (facts: HeartbeatFacts, id: PropId) => facts.props.find((p) => p.id === id) ?? { id, label: id };
@@ -14,10 +15,10 @@ export function Chips({ facts, format }: { facts: HeartbeatFacts; format: Format
           data-ledger-prop={c.prop}
           data-ledger-state={c.state}
           data-st={c.state}
-          className="ohb-chip flex items-baseline gap-2 rounded-lg border bg-[var(--surface)] py-2 pl-3.5 pr-3 text-sm"
+          className="ohb-chip flex items-center gap-2 rounded-lg border bg-[var(--surface)] py-2 pl-3.5 pr-3 text-sm"
         >
-          <span aria-hidden="true" className="flex min-w-0 flex-1 items-baseline gap-2">
-            <span className="ohb-glyph w-4 shrink-0 text-center font-semibold">{STATE_GLYPH[c.state]}</span>
+          <span aria-hidden="true" className="flex min-w-0 flex-1 items-center gap-2">
+            <StateIcon state={c.state} className="ohb-glyph" />
             <span className="min-w-0 flex-1 text-[var(--fg)]">{propOf(facts, c.prop).label}</span>
             <span className="shrink-0 font-semibold text-[var(--fg)]">{stateLabel(facts, c.state)}</span>
           </span>
@@ -33,7 +34,7 @@ function Cell({ facts, c }: { facts: HeartbeatFacts; c: LedgerCell }) {
     <div className="border-t border-[var(--border)] py-3 first:border-t-0">
       <p className="text-sm font-semibold text-[var(--fg)]">
         <span data-st={c.state} className="ohb-glyph mr-1.5" aria-hidden="true">
-          {STATE_GLYPH[c.state]}
+          <StateIcon state={c.state} />
         </span>
         {propOf(facts, c.prop).label}: {stateLabel(facts, c.state)}
       </p>

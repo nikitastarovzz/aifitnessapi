@@ -1,19 +1,7 @@
 import { PAGE_H1 } from "@/data/pageTitles";
 import { HEARTBEAT_FACTS } from "@/lib/heartbeatFacts";
 import { renderGatt, type FormatId, type HeartbeatFacts, type LedgerCell, type StateId } from "@/lib/heartbeatJourney.mjs";
-import {
-  DESCRIPTION,
-  LIMITS,
-  PATH,
-  PRIVACY,
-  STATE_GLYPH,
-  UPDATED,
-  capsule,
-  faqs,
-  formatCopy,
-  partsToMarkdown,
-  stationCopy,
-} from "@/lib/oneHeartbeatPage";
+import { DESCRIPTION, LIMITS, PATH, PRIVACY, STATE_GLYPH, UPDATED, capsule, faqs, formatCopy, partsToMarkdown, stationCopy, LADDER_HEADING } from "@/lib/oneHeartbeatPage";
 import { site } from "@/lib/site";
 import { faqSection, interactiveNote, link, table, type MirrorDoc } from "./core";
 
@@ -85,6 +73,19 @@ export function oneHeartbeatMirror(): MirrorDoc {
     }
     if (st.id === "radio") out.push("```", renderGatt(facts.gatt.layout, beat).hex, "```", "");
     for (const p of c.after) out.push(md(p), "");
+    // The cloud station's ladder: each format with a documented step, in the
+    // words the component's ladder rows show (vendor, step, the vendor's sentence).
+    const steps = st.formats.map((id) => facts.formats[id]).filter((f) => f.resolution);
+    if (steps.length > 1) {
+      out.push(
+        `### ${LADDER_HEADING}`,
+        "",
+        ...table(
+          ["Cloud", "Documented step", "In the source's words"],
+          steps.map((f) => [link(f.vendor, f.href), f.resolution!.text, link(`“${f.resolution!.quote}”`, f.resolution!.url)]),
+        ),
+      );
+    }
     return out;
   });
 

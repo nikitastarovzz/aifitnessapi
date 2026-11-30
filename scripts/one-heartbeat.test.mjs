@@ -404,7 +404,8 @@ test("every quote in the copy is verbatim in the facts' evidence", () => {
   const quotes = new Set(facts.formatIds.flatMap((f) => facts.formats[f].ledger.flatMap((c) => c.evidence.map((e) => e.quote))));
   for (const f of ["oura", "polar", "whoop", "google-health-api"]) quotes.add(facts.formats[f].resolution.quote);
   const qs = allParagraphs().flat().filter((p) => typeof p === "object" && "q" in p);
-  assert.ok(qs.length >= 12);
+  // The three vendor sentences are printed by the ladder from facts.formats[id].resolution, not by the copy.
+  assert.ok(qs.length >= 9, `only ${qs.length} quotes in the copy`);
   for (const q of qs) {
     assert.ok(quotes.has(q.q), `not in the evidence: ${q.q}`);
     assert.match(q.url, /^https:\/\//);

@@ -164,7 +164,7 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
     },
     [announce],
   );
-  const camera = useCameraPulse(onCamera, spark);
+  const camera = useCameraPulse(onCamera, spark, root);
 
   const tap = useCallback(() => {
     const now = performance.now();

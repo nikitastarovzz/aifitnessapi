@@ -6,9 +6,10 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ClusterHero from "@/components/ClusterHero";
 import ToolNextStep from "@/components/ToolNextStep";
 import OneHeartbeat from "@/components/play/OneHeartbeat";
+import { StateIcon } from "@/components/play/heartbeat/StateIcon";
 import { PAGE_H1 } from "@/data/pageTitles";
 import { HEARTBEAT_FACTS } from "@/lib/heartbeatFacts";
-import { DESCRIPTION, LIMITS, PATH, PRIVACY, STATE_GLYPH, TITLE, UPDATED, capsule, faqs, stateSentence } from "@/lib/oneHeartbeatPage";
+import { DESCRIPTION, LIMITS, PATH, PRIVACY, TITLE, UPDATED, capsule, faqs, stateSentence } from "@/lib/oneHeartbeatPage";
 import {
   FAQ_HEADING,
   LIMITS_HEADING,
@@ -133,8 +134,8 @@ export default function OneHeartbeatPage() {
                         const sentence = stateSentence(propLabel(c.prop), c, f.name);
                         return (
                           <td key={c.prop} className="p-3 text-[var(--fg)]" data-prop={c.prop} data-format={id} data-state={c.state} title={sentence}>
-                            <span aria-hidden="true">
-                              {STATE_GLYPH[c.state]} {stateLabel(facts, c.state)}
+                            <span aria-hidden="true" className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                              <StateIcon state={c.state} /> {stateLabel(facts, c.state)}
                             </span>
                             <span className="sr-only">{sentence}</span>
                           </td>
@@ -150,8 +151,8 @@ export default function OneHeartbeatPage() {
           <dl className="mt-6 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[max-content_1fr]">
             {facts.states.map((s) => (
               <div key={s.id} className="contents">
-                <dt className="font-semibold text-[var(--fg)]">
-                  {STATE_GLYPH[s.id]} {s.label}
+                <dt className="flex items-center gap-1.5 font-semibold text-[var(--fg)]">
+                  <StateIcon state={s.id} /> {s.label}
                 </dt>
                 <dd className="text-[var(--muted)]">{s.meaning}</dd>
               </div>

@@ -189,7 +189,7 @@ function resample(ts: number[], vs: number[], hz: number): number[] {
   return out;
 }
 
-export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObject<HTMLCanvasElement | null>) {
+export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObject<HTMLCanvasElement | null>, host: RefObject<HTMLElement | null>) {
   const [on, setOn] = useState(false);
   const cb = useRef(onEvent);
   cb.current = onEvent;
@@ -226,9 +226,18 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
     } catch {
       /* no torch: ambient light has to do */
     }
+    // In the DOM, because Safari may never decode frames for a detached
+    // <video>; 1×1 px, transparent and out of the accessibility tree.
     const video = document.createElement("video");
     video.muted = true;
     video.playsInline = true;
+    video.autoplay = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("aria-hidden", "true");
+    video.tabIndex = -1;
+    Object.assign(video.style, { position: "absolute", left: "0", top: "0", width: "1px", height: "1px", opacity: "0", pointerEvents: "none", overflow: "hidden" });
+    (host.current ?? document.body).appendChild(video);
     video.srcObject = stream;
     const canvas = document.createElement("canvas");
     canvas.width = 32;
@@ -327,6 +336,7 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
       document.removeEventListener("visibilitychange", onVis);
       for (const t of stream.getTracks()) t.stop();
       video.srcObject = null;
+      video.remove();
       run.current = null;
       setOn(false);
       cb.current({ kind: "off", reason });
@@ -341,7 +351,7 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
     setOn(true);
     cb.current({ kind: "on" });
     loop();
-  }, [spark]);
+  }, [spark, host]);
 
   useEffect(() => () => run.current?.stop("stopped"), []);
   return { on, start, stop };

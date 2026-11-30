@@ -1388,7 +1388,12 @@ async function mirror(run) {
     .filter((m) => /\bdata-format="/.test(m[1]))
     .map((m) => (/<th\b[^>]*>([\s\S]*?)<\/th>/.exec(m[1])?.[1] ?? "").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").trim())
     .filter(Boolean);
-  const tableLines = text.split("\n").filter((l) => /^\s*\|.*\|\s*$/.test(l));
+  // A row's first cell is a markdown link followed by its station; the page's
+  // <th> is the same words without the link syntax, so compare on plain text.
+  const tableLines = text
+    .split("\n")
+    .filter((l) => /^\s*\|.*\|\s*$/.test(l))
+    .map((l) => l.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));
   const names = formatNames.length === MATRIX_FORMATS ? formatNames : [];
   run.check(
     tableLines.length > 2 && names.length === MATRIX_FORMATS && names.every((n) => tableLines.some((l) => l.includes(n))),
