@@ -17,6 +17,11 @@ export function matrixIntro(facts: HeartbeatFacts): string {
   return `${cap(WORDS[n] ?? String(n))} formats, ${WORDS[p] ?? String(p)} properties. Each mark is derived from the format's own field list or quoted from its source; the states are defined under the table.`;
 }
 
+/** The page's review date is newer than most of its quotes: say when the sources were read. */
+export function readRangeLine(facts: HeartbeatFacts): string {
+  return `Sources were read between ${facts.readRange.oldest} and ${facts.readRange.newest}; each line shows its own date.`;
+}
+
 /** A state's label (from facts.states). */
 export function stateLabel(facts: HeartbeatFacts, state: StateId): string {
   const s = facts.states.find((x) => x.id === state);
@@ -127,6 +132,8 @@ export function oneHeartbeatMirror(): MirrorDoc {
       `## ${MATRIX_HEADING}`,
       "",
       matrixIntro(facts),
+      "",
+      readRangeLine(facts),
       "",
       ...matrix,
       ...legend,

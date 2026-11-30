@@ -17,6 +17,7 @@ import {
   PRIVACY_SUMMARY,
   cellSourceText,
   matrixIntro,
+  readRangeLine,
   stateLabel,
   stationOf,
 } from "@/lib/pageMirrors/oneHeartbeat";
@@ -105,6 +106,7 @@ export default function OneHeartbeatPage() {
         <section className="mt-14">
           <h2 className={h2Cls}>{MATRIX_HEADING}</h2>
           <p className="mt-4 leading-relaxed text-[var(--muted)]">{matrixIntro(facts)}</p>
+          <p className="mt-2 text-sm text-[var(--muted)]">{readRangeLine(facts)}</p>
           <div className="relative mt-6 overflow-x-auto rounded-xl border border-[var(--border)]">
             <table className="w-full min-w-[40rem] text-left text-sm" data-ledger-matrix>
               <thead className="bg-[var(--surface)] text-[var(--muted)]">

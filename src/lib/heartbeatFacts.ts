@@ -20,6 +20,8 @@ import { COVERAGE_VENDORS } from "@/lib/vendorCoverage.mjs";
 import { COVERAGE_CHECKED } from "@/lib/coverageView";
 import { compileBodySensorLocation, compileHrmLayout } from "@/lib/hrMeasurement.mjs";
 import { compileHeartbeatFacts, type HeartbeatFacts } from "@/lib/heartbeatJourney.mjs";
+// The unified record's complete field list is the published schema's.
+import UNIFIED_JSON_SCHEMA from "../../public/schema/v1/unified-health-data.schema.json";
 
 const HRM = BT_CHARACTERISTICS.find((c) => c.id === "org.bluetooth.characteristic.heart_rate_measurement");
 const BSL = BT_CHARACTERISTICS.find((c) => c.id === "org.bluetooth.characteristic.body_sensor_location");
@@ -43,13 +45,9 @@ export const HEARTBEAT_FACTS: HeartbeatFacts = compileHeartbeatFacts({
     converter: UNIFIED_CONVERTER,
     readOn: UNIFIED_READ_ON,
     schemaId: UNIFIED_SCHEMA_ID,
+    schema: UNIFIED_JSON_SCHEMA,
   },
   coverage: { vendors: COVERAGE_VENDORS, checked: COVERAGE_CHECKED },
   webhooks: { vendors: WEBHOOK_VENDORS, sources: WEBHOOK_SOURCES, fetchedOn: WEBHOOKS_FETCHED_ON },
 });
 
-/** The newest read date among the facts' sources: the page's dateModified candidate. */
-export const HEARTBEAT_FACTS_READ_ON: string = Object.values(HEARTBEAT_FACTS.formats)
-  .flatMap((f) => [f.source.readOn, ...f.ledger.flatMap((c) => c.evidence.map((e) => e.readOn))])
-  .sort()
-  .at(-1)!;

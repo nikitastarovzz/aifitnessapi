@@ -35,6 +35,7 @@ const [hj, hm, conv, bt, hk, hkm, hc, gh, us, vc, wp, ie, page, titles] = await 
   load("data/pageTitles.ts"),
 ]);
 const mappings = JSON.parse(readFileSync(new URL("../public/schema/v1/mappings.json", import.meta.url), "utf8"));
+const unifiedJsonSchema = JSON.parse(readFileSync(new URL("../public/schema/v1/unified-health-data.schema.json", import.meta.url), "utf8"));
 const evidenceFile = JSON.parse(readFileSync(new URL("../ops/sources/evidence/one-heartbeat.json", import.meta.url), "utf8"));
 
 // The vendors' checked dates as src/lib/coverageView.ts computes them: each integration guide's `updated`.
@@ -53,7 +54,7 @@ function inputs() {
     healthkit: { identifiers: hk.HK_IDENTIFIERS, fetchedOn: hk.HK_FETCHED_ON, metadataKeys: hkm.HK_METADATA_KEYS, metadataFetchedOn: hkm.HK_METADATA_KEYS_FETCHED_ON },
     healthConnect: { records: hc.HC_RECORDS, fetchedOn: hc.HC_FETCHED_ON },
     google: { dataTypes: gh.GHAPI_DATA_TYPES, schemas: gh.GHAPI_SCHEMAS, tableKey: gh.GHAPI_TABLE_KEY, sources: gh.GHAPI_SOURCES, fetchedOn: gh.GHAPI_FETCHED_ON },
-    unified: { records: us.UNIFIED_RECORDS, timeFields: us.UNIFIED_TIME_FIELDS, converter: us.UNIFIED_CONVERTER, readOn: us.UNIFIED_READ_ON, schemaId: us.UNIFIED_SCHEMA_ID },
+    unified: { records: us.UNIFIED_RECORDS, timeFields: us.UNIFIED_TIME_FIELDS, converter: us.UNIFIED_CONVERTER, readOn: us.UNIFIED_READ_ON, schemaId: us.UNIFIED_SCHEMA_ID, schema: unifiedJsonSchema },
     coverage: { vendors: vc.COVERAGE_VENDORS, checked: { oura: guideUpdated("oura-api"), polar: guideUpdated("polar-api"), whoop: guideUpdated("whoop-api") } },
     webhooks: { vendors: wp.WEBHOOK_VENDORS, sources: wp.WEBHOOK_SOURCES, fetchedOn: wp.WEBHOOKS_FETCHED_ON },
   };
@@ -94,6 +95,7 @@ test("beatFromBpm: rr = round(60000 / bpm), clamped to 30–240 and rounded", ()
   assert.deepEqual(hj.beatFromBpm(400), { bpm: 240, rrMs: 250 });
   assert.deepEqual(hj.beatFromBpm(71.6), { bpm: 72, rrMs: 833 });
   assert.throws(() => hj.beatFromBpm(Number.NaN));
+  for (const bad of [null, undefined, "", "  ", "abc"]) assert.throws(() => hj.beatFromBpm(bad), String(bad));
 });
 
 test("tapTempo: steady taps, an outlier gap, and too few taps", () => {
@@ -150,6 +152,60 @@ test("estimatePulse: pure noise has confidence under 0.3; too short or flat is n
   assert.equal(hj.estimatePulse(signal({ seconds: 5 }), 30), null, "5 s is too short");
   assert.equal(hj.estimatePulse(new Array(300).fill(128), 30), null, "flat");
   assert.equal(hj.estimatePulse([], 30), null);
+});
+
+/** A PPG-like pulse: fast upstroke, slow decay and a dicrotic bump, so it is rich in harmonics. */
+function ppg({ bpm, fs, seconds = 12, noise = 0.05, seed = 3 }) {
+  const rand = mulberry32(seed);
+  const hz = bpm / 60;
+  const shape = (ph) => Math.exp(-(((ph - 0.12) / 0.05) ** 2)) + 0.35 * Math.exp(-(((ph - 0.42) / 0.09) ** 2)) + 0.6 * Math.exp(-ph * 2.5) * (ph > 0.12 ? 1 : ph / 0.12);
+  return Array.from({ length: Math.round(fs * seconds) }, (_, i) => {
+    const t = i / fs;
+    return 120 + 4 * shape((t * hz) % 1) + noise * gauss(rand) + 0.5 * Math.sin(2 * Math.PI * 0.1 * t);
+  });
+}
+/** A 15 fps camera delivered into a 30 Hz loop: every frame held for two samples. */
+const heldFrom15 = (bpm) => ppg({ bpm, fs: 15 }).flatMap((v) => [v, v]);
+
+test("estimatePulse: PPG-shaped pulses read at their rate, never half or double", () => {
+  for (const bpm of [60, 72, 100, 150, 180]) {
+    for (const [what, x, fs] of [
+      ["30 Hz", ppg({ bpm, fs: 30 }), 30],
+      ["15 fps held at 30 Hz", heldFrom15(bpm), 30],
+      ["15 Hz", ppg({ bpm, fs: 15 }), 15],
+    ]) {
+      const r = hj.estimatePulse(x, fs);
+      assert.ok(r, `${bpm} bpm ${what}: a result`);
+      assert.ok(Math.abs(r.bpm - bpm) <= 3, `${bpm} bpm ${what}: read ${r.bpm}`);
+      assert.ok(r.confidence > 0.5, `${bpm} bpm ${what}: confidence ${r.confidence}`);
+    }
+  }
+  // The reported half-rate case at 15 fps (180 read as 90) is covered above. At
+  // 7.5 fps a 100 bpm pulse has a period of 4.5 samples, so no sample-aligned
+  // lag sits on it and a harmonic-rich wave repeats exactly at 9 samples: the
+  // estimator cannot tell, which is why the UI refuses such a camera.
+  assert.equal(hj.frameRateOk(Array.from({ length: 60 }, (_, i) => (i * 1000) / 7.5)), false);
+});
+
+test("frameRateOk refuses cameras slower than about 14 fps", () => {
+  const at = (ms, n = 30) => Array.from({ length: n }, (_, i) => i * ms);
+  assert.equal(hj.frameRateOk(at(33.3)), true);
+  assert.equal(hj.frameRateOk(at(66.7)), true);
+  assert.equal(hj.frameRateOk(at(70)), true);
+  assert.equal(hj.frameRateOk(at(71)), false);
+  assert.equal(hj.frameRateOk(at(133)), false);
+  assert.equal(hj.frameRateOk([0]), false);
+  assert.equal(hj.frameRateOk([]), false);
+  // One slow frame among fast ones does not refuse the camera.
+  const jitter = at(33);
+  jitter.push(jitter.at(-1) + 400);
+  assert.equal(hj.frameRateOk(jitter), true);
+});
+
+test("rrMsFromUnits rounds as the legend does", () => {
+  assert.equal(hj.rrMsFromUnits(576), 563);
+  assert.equal(hj.rrMsFromUnits(853), 833);
+  assert.equal(hj.rrMsFromUnits(1024), 1000);
 });
 
 test("rrTo1024 / rrFrom1024 round trip within one unit", () => {
@@ -311,15 +367,33 @@ test("every cell carries what it needs: gone has a derivation, the rest evidence
   assert.match(d("gatt", "time"), /Flags, Heart Rate Measurement Value \(8 bit resolution\)/);
   assert.match(d("health-connect", "location"), /clientRecordId, clientRecordVersion, dataOrigin, device, id, lastModifiedTime and recordingMethod/);
   assert.match(d("google-health-api", "interval"), /beatsPerMinute, sampleTime and metadata/);
+  assert.match(d("google-health-api", "contact"), /DataPoint has name, dataSource, food and foodMeasurementUnit besides one property per data type \(40, heartRate among them\); DataSource has device, recordingMethod, platform and application; its Device has manufacturer, displayName and formFactor/);
   assert.match(d("healthkit", "contact"), new RegExp(`none of the ${hkm.HK_METADATA_KEYS.length} metadata keys`));
-  assert.match(d("healthkit", "contact"), /HKQuantitySample: quantity, count and quantityType; HKSample: startDate, endDate, hasUndeterminedDuration and sampleType; HKObject: uuid, metadata, device, sourceRevision and source \(deprecated\)/);
+  assert.match(d("healthkit", "contact"), /HKDiscreteQuantitySample: averageQuantity, maximumQuantity, minimumQuantity, mostRecentQuantity and mostRecentQuantityDateInterval; HKQuantitySample: quantity, count and quantityType; HKSample: startDate, endDate, hasUndeterminedDuration and sampleType; HKObject: uuid, metadata, device, sourceRevision and source \(deprecated\)/);
   assert.match(d("healthkit", "offset"), /none is a UTC offset\. The one time-zone item is the metadata key HKMetadataKeyTimeZone/);
   assert.match(d("polar-webhook", "rate"), /event, user_id, date, timestamp and url/);
-  assert.match(d("unified", "contact"), /time, utcOffset and beatsPerMinute/);
+  assert.match(d("unified", "contact"), /type, source, time, utcOffset and beatsPerMinute, and source has platform, nativeType and sourceName/);
+  assert.deepEqual(facts.unified.fields, Object.keys(unifiedJsonSchema.$defs.HeartRate.properties));
+  // Notes say what each source says.
+  const n = (f, p) => facts.formats[f].ledger.find((c) => c.prop === p).note;
+  assert.equal(n("oura", "rate"), "Oura provides heart rate at 5-minute increments.");
+  assert.equal(n("polar", "rate"), "Polar records continuous heart-rate samples in 5-minute intervals, and samples from training sessions are not included.");
+  assert.equal(n("whoop", "rate"), "WHOOP gives an average heart rate per physiological cycle, and an average per workout.");
+  assert.equal(facts.formats.whoop.ledger[1].evidence.length, 2);
+  assert.equal(n("healthkit", "offset"), "No property is a UTC offset; the optional HKMetadataKeyTimeZone metadata can hold a time-zone name.");
+  assert.equal(facts.props.find((p) => p.id === "offset").label, "UTC offset or time zone");
+  assert.equal(facts.states.find((s) => s.id === "reduced").label, "coarser step");
 });
 
 test("the facts are plain JSON and small enough to pass as a prop", () => {
   const s = JSON.stringify(facts);
+  assert.match(facts.readRange.oldest, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(facts.readRange.oldest <= facts.readRange.newest);
+  assert.equal(facts.readRange.newest, "2026-11-30");
+  assert.deepEqual(
+    { vendor: facts.webhookCounterExample.vendor, payload: facts.webhookCounterExample.payload, field: facts.webhookCounterExample.field },
+    { vendor: "Wahoo", payload: "workout_summary", field: "heart_rate_avg" },
+  );
   assert.deepEqual(JSON.parse(s), facts);
   assert.ok(s.length < 64 * 1024, `facts are ${s.length} bytes`);
 });
@@ -337,6 +411,9 @@ test("compileHeartbeatFacts throws on missing or no-longer-supported data", () =
   const i4 = inputs();
   i4.google = { ...i4.google, schemas: { ...i4.google.schemas, HeartRateMetadata: { ...i4.google.schemas.HeartRateMetadata, fields: [...i4.google.schemas.HeartRateMetadata.fields, { name: "sensorContact", required: false }] } } };
   assert.throws(() => hj.compileHeartbeatFacts(i4), /contact/);
+  const i5 = inputs();
+  i5.unified = { ...i5.unified, schema: { ...i5.unified.schema, $defs: { ...i5.unified.schema.$defs, HeartRate: { ...i5.unified.schema.$defs.HeartRate, properties: { ...i5.unified.schema.$defs.HeartRate.properties, rrIntervals: { type: "array" } } } } } };
+  assert.throws(() => hj.compileHeartbeatFacts(i5), /schema's heartRate fields/);
 });
 
 /* ── evidence ── */
@@ -347,12 +424,12 @@ test("session sources match the evidence file, row for row", () => {
     assert.ok(r.claim && r.url && r.quote, JSON.stringify(r));
     assert.match(r.url, /^https:\/\//);
   }
-  const has = (url, quote) => evidenceFile.some((r) => r.url === url && r.quote === quote);
+  // Apple's docs JSON escapes "/" as "\/": the evidence file quotes the raw form the checker reads.
+  const has = (url, quote) => evidenceFile.some((r) => r.url === url && (r.quote === quote || r.quote.replace(/\\\//g, "/") === quote));
   const S = hj.SESSION_SOURCES;
   for (const [url, q] of [
     [S.heartbeatSeries.url, S.heartbeatSeries.abstract],
     [S.heartbeatSeries.url, S.heartbeatSeries.query],
-    [S.heartbeatSeries.url, S.heartbeatSeries.introducedQuote],
     [S.hcSample.url, S.hcSample.time],
     [S.hcSample.url, S.hcSample.beatsPerMinute],
     [S.hcMetadata.url, S.hcMetadata.summary],
@@ -361,6 +438,10 @@ test("session sources match the evidence file, row for row", () => {
     [S.hcDevice.url, S.hcDevice.type],
     ...S.hkClasses.map((c) => [c.url, c.abstract]),
     [S.hkDevice.url, S.hkDevice.abstract],
+    [S.heartRateType.url, S.heartRateType.condensed],
+    ...["oneOrMore", "eachQuantity", "abstractSince", "abstractSuperclass", "sameTimes"].flatMap((k) => S.hkClasses.filter((c) => c[k]).map((c) => [c.url, c[k]])),
+    ...["dataPoint", "dataSource", "device", "application"].map((k) => [S.google.url, S.google[k].description]),
+    [S.google.url, S.google.device.formFactor],
   ]) assert.ok(has(url, q), `evidence file holds ${q}`);
   for (const id of ["oura", "polar", "whoop"]) {
     const r = facts.formats[id].resolution;
@@ -370,6 +451,10 @@ test("session sources match the evidence file, row for row", () => {
     const e = facts.formats[id].ledger[0].evidence[0];
     assert.ok(has(e.url, e.quote), `evidence file repeats ${id}'s payload sentence`);
   }
+  const cx = facts.webhookCounterExample.source;
+  assert.ok(has(cx.url, cx.quote), "evidence file repeats Wahoo's payload sentence");
+  // Every vendor-dated ledger quote is repeated too.
+  for (const f of ["oura", "polar", "whoop"]) for (const e of facts.formats[f].ledger.flatMap((c) => c.evidence)) assert.ok(has(e.url, e.quote), `${f}: ${e.quote}`);
   // Every session-dated ledger quote is in the evidence file.
   for (const f of facts.formatIds) for (const c of facts.formats[f].ledger) for (const e of c.evidence) {
     if (e.readOn === S.readOn) assert.ok(has(e.url, e.quote), `${f}.${c.prop}: ${e.quote}`);
@@ -424,42 +509,59 @@ test("copy is interpolated from the facts and free of em dashes", () => {
   assert.equal(page.partsToText(st.beat.paragraphs[0]), "At 72 beats per minute, the gap between one beat and the next is 833 ms (60,000 ÷ 72).");
   assert.match(page.partsToText(st.radio.after[0]), /So 833 ms goes on the air as 853 \(853 ÷ 1024 s\)\./);
   assert.match(page.partsToText(st.cloud.after[0]), /five minutes is about 360 beats behind one value/);
-  assert.match(page.partsToText(st.database.paragraphs[0]), /three fields: time, utcOffset and beatsPerMinute/);
+  assert.match(page.partsToText(st.database.paragraphs[0]), /The heartRate record has five fields: type, source, time, utcOffset and beatsPerMinute\./);
   assert.equal(page.partsToText(st.database.after[0]), "Of the six properties of the original beat, this row keeps two, and one more is optional.");
+  // A strap's packet: the copy uses the packet's units, never a recomputation.
+  const sp = page.stationCopy(facts, { bpm: 72, rrMs: 563, rr: { kind: "packet", units: 576 } });
+  assert.equal(page.partsToText(sp.beat.paragraphs[0]), "This strap reports 72 beats per minute, and its last RR-interval puts 563 ms between two beats.");
+  assert.match(page.partsToText(sp.radio.after[0]), / This packet's last RR-interval is 576, and 576 ÷ 1024 s is 563 ms\.$/);
+  assert.ok(!page.partsToText(sp.radio.after[0]).includes("577"));
+  const sa = page.stationCopy(facts, { bpm: 64, rrMs: 938, rr: { kind: "absent" } });
+  assert.equal(page.partsToText(sa.beat.paragraphs[0]), "This strap reports 64 beats per minute. Its packet carries no RR-interval, so the gap shown, 938 ms, is only 60,000 ÷ 64.");
+  assert.match(page.partsToText(sa.radio.after[0]), / This packet does not set that bit, so it says nothing about the gap between beats\.$/);
+  assert.deepEqual(page.stationCopy(facts, { ...beat, rr: { kind: "derived" } }).beat, st.beat);
+  // Radio and cloud openings say only what the sources say.
+  assert.equal(page.partsToText(st.radio.paragraphs[0]), "The Bluetooth SIG defines a characteristic for this, Heart Rate Measurement (0x2A37): “The Heart Rate Measurement characteristic is used to represent data related to a heart rate measurement.” These are the bytes for this beat, built from the SIG's published structure and decoded again by the same code as the heart-rate lab.");
+  assert.equal(page.partsToText(st.cloud.paragraphs[0]), "From here on the formats are web APIs, read from a vendor's servers. This page does not claim one beat visits every station: the stations are ordered by distance from the heart.");
   // A different beat moves the numbers.
   const st2 = page.stationCopy(facts, hj.beatFromBpm(60));
   assert.match(page.partsToText(st2.radio.after[0]), /1000 ms goes on the air as 1024/);
   assert.match(page.partsToText(st2.cloud.after[0]), /about 300 beats/);
   const fc = page.formatCopy(facts, beat);
   assert.deepEqual(Object.keys(fc).sort(), ["health-connect", "healthkit", "polar-webhook"]);
-  assert.equal(page.partsToText(fc["polar-webhook"][0]), "When new data lands, the cloud tells your server that something changed. This is Polar's documented CONTINUOUS_HEART_RATE notification, verbatim. The ids and dates are Polar's, not yours.");
+  assert.equal(page.partsToText(fc["polar-webhook"][0]), "Polar tells your server that new continuous heart-rate data exists with a notification. This is its documented CONTINUOUS_HEART_RATE example, verbatim. The ids and dates are Polar's, not yours.");
   assert.match(page.partsToText(fc["polar-webhook"][1]), /^Its fields: event, user_id, date, timestamp and url\. None is a heart rate, so your server calls back for the data\. The samples are behind the URL\.$/);
-  assert.match(page.partsToText(st.webhook.after[0]), /webhooks\. Other vendors' documented payloads are there too\.$/);
+  assert.match(page.partsToText(st.webhook.after[0]), /^Not every vendor works this way: Wahoo's documented workout_summary payload has a heart-rate field, heart_rate_avg\. Checking that a notification is real is its own step: webhook verifier, with every documented payload on webhooks\. Other vendors' documented payloads are there too\.$/);
   assert.match(page.partsToText(fc.healthkit[0]), /Apple gives its unit family as count\/time and its values as discrete\./);
   assert.ok(!page.partsToText(fc.healthkit[0]).includes("described in"));
+  assert.match(page.partsToText(fc.healthkit[0]), /The sample has a start date, an end date and a quantity, and Apple adds: “Sample data may be condensed and\/or coalesced by HealthKit\.” The gap between beats is not part of this type\. Apple has a separate object for beats, HKHeartbeatSeriesSample: /);
+  assert.ok(!/one quantity|different object/.test(page.partsToText(fc.healthkit[0])));
   assert.match(page.partsToText(st.cloud.paragraphs[1]), /arrives as a string, in the range 1 to 300: “The heart rate value in beats per minute\.”/);
   assert.deepEqual(facts.googleHealth.bpmRange, { min: 1, max: 300 });
-  assert.match(page.faqs(facts)[3].a, /^Polar's documented one does not\. Its CONTINUOUS_HEART_RATE notification has event, user_id, date, timestamp and url, and no heart rate: the url points at the data, which Polar describes as "Samples are recording in 5 minute intervals\." Your server fetches the samples after the notification arrives\.$/);
+  assert.match(page.faqs(facts)[3].a, /^Polar's documented one does not\. Its CONTINUOUS_HEART_RATE notification has event, user_id, date, timestamp and url, and no heart rate: the url points at the data, which Polar describes as "Samples are recording in 5 minute intervals\." Your server fetches the samples after the notification arrives\. Wahoo's documented workout_summary payload does have a heart-rate field, heart_rate_avg, so it depends on the vendor\.$/);
+  assert.match(page.faqs(facts)[0].a, /^Not in the Google Health API heart-rate type, the one cloud format this page reads field by field: a data point holds beatsPerMinute, sampleTime and metadata\. For Oura, Polar and WHOOP this page has read only the documented step, for example Oura's "Heart rate is provided at 5-minute increments\." The gap between beats is carried by a Bluetooth Heart Rate Measurement packet when bit 4 is set, /);
+  assert.match(page.faqs(facts)[4].a, /turns off when you stop it, leave the tab or after a minute\.$/);
   assert.match(page.partsToText(fc["health-connect"][0]), /Its Metadata has seven properties/);
   // No writability claim at station 3.
   assert.equal(page.partsToText(st.phone.paragraphs[0]), "The next format is the phone's health store. HealthKit and Health Connect each define a heart-rate type, and neither has a wire format, so what you see is this page's encoding of the fields each one defines.");
   assert.ok(!/write|save/i.test(page.partsToText(st.phone.paragraphs[0])));
   assert.equal(page.faqs(facts).length, 5);
   assert.equal(page.PRIVACY.length, 3);
-  assert.match(page.PRIVACY[1], /^The pulse code makes no network request and stores nothing\./);
+  assert.match(page.PRIVACY[0], /the page keeps only the last few seconds of those numbers\.$/);
+  assert.match(page.PRIVACY[1], /^The pulse code makes no network request and stores nothing\. The site's ordinary analytics run here as on every page: a page view, once per session a landing event/);
+  assert.match(page.PRIVACY[2], /after a minute\.$/);
+  assert.ok(!/(strap|device) name/i.test(hj.shareText({ bpm: 72, hex: "16 48", source: "strap", kept: 2, optional: 1, total: 6, url: "u" })));
   const md = page.partsToMarkdown(st.radio.paragraphs[0]);
   assert.match(md, /\[heart-rate lab\]\(https:\/\/aifitnessapi\.com\/tools\/heart-rate-lab\)/);
 });
 
 test("no quote that reaches the page carries markup or a dropped-link gap", () => {
-  const bad = (q) => /`|\(\s*\)|\(described in \)|\s\.|\s{2}/.test(q);
+  const bad = (q) => /`|\(\s*\)|\(described in\b[^)]*\)|\s\.|\s{2}/.test(q);
   const copyQuotes = allParagraphs().flat().filter((p) => typeof p === "object" && "q" in p).map((p) => p.q);
   for (const q of copyQuotes) assert.ok(!bad(q), `copy quote: ${q}`);
   const faqText = page.faqs(facts).map((f) => f.a).join(" ");
   for (const m of faqText.matchAll(/"([^"]+)"/g)) assert.ok(!bad(m[1]), `faq quote: ${m[1]}`);
-  // Ledger evidence may hold Apple's aggregation sentence (the reader checks it there); nothing else may.
   for (const f of facts.formatIds) for (const c of facts.formats[f].ledger) for (const e of c.evidence) {
-    if (e.quote === facts.healthkit.aggregationEvidence) continue;
     assert.ok(!bad(e.quote), `${f}.${c.prop}: ${e.quote}`);
   }
   for (const f of ["google-health-api", "oura", "polar", "whoop"]) assert.ok(!bad(facts.formats[f].resolution.quote), f);

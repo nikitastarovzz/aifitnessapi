@@ -18,15 +18,21 @@ import {
   type StationId,
 } from "@/lib/heartbeatJourney.mjs";
 import { decodeHrm, type HrmDecoded } from "@/lib/hrMeasurement.mjs";
+import type { RrSource } from "@/lib/oneHeartbeatPage";
 
 export type Source = "synthetic" | "tap" | "strap" | "camera";
 
 export type Pulse = {
   source: Source;
   beat: Beat;
-  /** Only for source "strap": the device name and the last packet's own bytes. */
-  strap?: { name: string; bytes: number[] };
+  /** Where the interval came from: the strap's packet, absent from it, or 60,000 ÷ bpm. */
+  rr: RrSource;
+  /** Only for source "strap": the device name (shown on the page, never put in the card or copied text). */
+  strap?: { name: string };
 };
+
+/** The last 0x2A37 value a strap sent, shown in station 2 whether or not it set the beat. */
+export type Packet = { name: string; bytes: number[] };
 
 /** The badge text for a source ("strap: Polar H10"). */
 export function sourceBadge(p: Pulse): string {
@@ -42,7 +48,7 @@ export function sourceBadge(p: Pulse): string {
   }
 }
 
-/** The same, capitalised for the start of a line on the share card. */
+/** The same, capitalised for the start of a line on the share card; never a device name. */
 export function sourceLine(p: Pulse): string {
   switch (p.source) {
     case "synthetic":
@@ -50,7 +56,7 @@ export function sourceLine(p: Pulse): string {
     case "tap":
       return "Tapped";
     case "strap":
-      return `Strap ${p.strap?.name ?? "unnamed"}`;
+      return "Strap";
     case "camera":
       return "Camera, experimental";
   }
@@ -76,10 +82,10 @@ export type GattView = {
   own: boolean;
 };
 
-export function gattView(facts: HeartbeatFacts, p: Pulse): GattView {
+export function gattView(facts: HeartbeatFacts, p: Pulse, packet: Packet | null): GattView {
   const layout = facts.gatt.layout;
-  if (p.strap) {
-    const bytes = p.strap.bytes;
+  if (packet) {
+    const bytes = packet.bytes;
     const decoded = decodeHrm(Uint8Array.from(bytes), layout);
     return {
       bytes,

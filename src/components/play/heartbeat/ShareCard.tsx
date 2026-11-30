@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { beatsPerValue, shareText, survival, type HeartbeatFacts } from "@/lib/heartbeatJourney.mjs";
 import { canvasBlob, drawShareCard, localDate, CARD_H, CARD_W } from "@/lib/shareCard";
-import { sourceBadge, sourceLine, type GattView, type Pulse } from "./model";
+import { rr1024, sourceLine, type GattView, type Pulse } from "./model";
 
 const btn =
   "ohb-btn inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--fg)]";
@@ -30,17 +30,19 @@ export function ShareCard({
 
   const spec = useCallback(() => {
     const div = facts.gatt.rrScale.divisor;
+    // The interval as this beat carries it; never the strap's name (the privacy text promises that).
+    const rr = pulse.rr;
     const first =
-      gatt.rrUnits == null
+      rr.kind === "absent"
         ? `${sourceLine(pulse)}: ${bpm} bpm, no RR-interval in its packet`
-        : `${sourceLine(pulse)}: RR ${rrMs} ms sent as ${gatt.rrUnits} / ${div} s`;
+        : `${sourceLine(pulse)}: RR ${rrMs} ms sent as ${rr.kind === "packet" ? rr.units : rr1024(rrMs)} / ${div} s`;
     const lines = [first];
     const a = facts.formats.oura?.resolution?.seconds;
     const b = facts.formats.polar?.resolution?.seconds;
     if (a && a === b && a % 60 === 0) lines.push(`≈ ${beatsPerValue(bpm, a)} beats behind one ${a / 60}-minute cloud value`);
     lines.push(`The database row keeps ${u.kept} of ${total} properties, ${u.optional} optional`);
     return { eyebrow: "One heartbeat", headline: `${bpm} bpm → ${gatt.hex}`, lines, url: "aifitnessapi.com/one-heartbeat", stamp: localDate() };
-  }, [bpm, facts, gatt.hex, gatt.rrUnits, pulse, rrMs, total, u.kept, u.optional]);
+  }, [bpm, facts, gatt.hex, pulse, rrMs, total, u.kept, u.optional]);
 
   const draw = useCallback(() => {
     if (!canvas.current) return;
@@ -48,25 +50,42 @@ export function ShareCard({
     setDrawn(true);
   }, [spec]);
 
-  // Draw when the last station nears the viewport; redraw on a new beat once drawn.
+  // Draw when the last station nears the viewport. Once drawn, redraw for a new
+  // beat at most once a second, and only while the card is near the viewport.
+  const near = useRef(false);
+  const lastDraw = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const drawRef = useRef(draw);
+  drawRef.current = draw;
   useEffect(() => {
     const el = watch.current;
-    if (!el || drawn) return;
+    if (!el) return;
     const io = new IntersectionObserver(
       (es) => {
-        if (es.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          draw();
+        near.current = es.some((e) => e.isIntersecting);
+        if (near.current) {
+          lastDraw.current = Date.now();
+          drawRef.current();
         }
       },
       { rootMargin: "600px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [watch, drawn, draw]);
+  }, [watch]);
   useEffect(() => {
-    if (drawn) draw();
+    if (!drawn || !near.current || document.hidden || timer.current) return;
+    const wait = lastDraw.current + 1000 - Date.now();
+    const go = () => {
+      timer.current = null;
+      if (!near.current || document.hidden) return;
+      lastDraw.current = Date.now();
+      drawRef.current();
+    };
+    if (wait <= 0) go();
+    else timer.current = setTimeout(go, wait);
   }, [drawn, draw]);
+  useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
 
   const download = async () => {
     draw();
@@ -83,7 +102,7 @@ export function ShareCard({
   };
 
   const copy = async () => {
-    const text = shareText({ bpm, hex: gatt.hex, source: sourceBadge(pulse), kept: u.kept, optional: u.optional, total, url: "https://aifitnessapi.com/one-heartbeat" });
+    const text = shareText({ bpm, hex: gatt.hex, source: pulse.source, kept: u.kept, optional: u.optional, total, url: "https://aifitnessapi.com/one-heartbeat" });
     try {
       await navigator.clipboard.writeText(text);
       announce("Copied the text to the clipboard.");

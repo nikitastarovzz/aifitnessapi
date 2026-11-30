@@ -236,6 +236,14 @@ function selftest() {
   t("16 48 55 03 → RR 853/1024 s = 833 ms", b.rr1024[0] === 853 && Math.round(b.rrMs[0]) === 833, `${b.rrMs[0].toFixed(3)} ms`);
   const c = decodeHrmBytes([0x19, 0x2c, 0x01, 0x10, 0x00, 0x00, 0x02]);
   t("19 2C 01 10 00 00 02 → uint16 300 bpm, energy 16, RR 512 = 500 ms", c.bpm === 300 && c.energy === 16 && c.rrMs[0] === 500);
+  const d = decodeHrmBytes(extractHexBytes("16 48 20 03 40 02").bytes);
+  t("16 48 20 03 40 02 → 72 bpm, RR 800 and 576; last RR 562.5 → 563 ms", d.bpm === 72 && d.rr1024.join() === "800,576" && d.rrMs[1] === 562.5 && Math.round(d.rrMs[1]) === 563, `rr ${d.rr1024} → ${d.rrMs}`);
+  const e = decodeHrmBytes([0x00, 0x48]);
+  t("00 48 → 72 bpm, no RR-interval, contact not supported", e.bpm === 72 && e.rr1024.length === 0 && e.contactSupported === false);
+  const g6 = decodeHrmBytes([0x06, 0x00]);
+  t("06 00 → rate 0, contact supported and detected (bits 1 and 2)", g6.bpm === 0 && g6.contactSupported === true && g6.contactDetected === true);
+  const g4 = decodeHrmBytes([0x04, 0x00]);
+  t("04 00 → rate 0, contact supported, not detected", g4.bpm === 0 && g4.contactSupported === true && g4.contactDetected === false);
   const f = extractHexBytes("Flags\n10        flags 0b00010000\n40        heart rate 64\nA8 03     RR 936/1024 s");
   t("field-by-field listing → 10 40 A8 03", f && hexOf(f.bytes) === "10 40 A8 03" && f.how === "field lines", f ? `${hexOf(f.bytes)} (${f.how})` : "null");
   t("data-hex attribute wins", extractHexBytes("junk", "0x10 0x40")?.how === "attribute");
@@ -692,11 +700,26 @@ async function keyboard(run) {
   const { ctx, errors } = await newContext(run);
   try {
     const page = await open(ctx);
+    // Space on the page itself is the browser's: it scrolls and taps nothing.
     await page.evaluate(() => {
+      window.scrollTo(0, 0);
       document.activeElement?.blur?.();
       document.body.focus();
     });
     const y0 = await page.evaluate(() => scrollY);
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press("Space");
+      await page.waitForTimeout(150);
+    }
+    await page.waitForTimeout(300);
+    const s0 = await rootState(page);
+    const y1 = await page.evaluate(() => scrollY);
+    run.check(s0.source === "synthetic", "Space with focus on the body does not tap (data-source stays synthetic)", JSON.stringify(s0));
+    run.check(y1 > y0, "Space with focus on the body scrolls the page", `scrollY ${y0} → ${y1}`);
+
+    // Space on the focused tap button taps.
+    const tapBtn = (await need(page, 'button[data-action="tap"]', { state: "visible" })).first();
+    await tapBtn.focus();
     const t0 = Date.now();
     for (let i = 0; i < 6; i++) {
       const wait = t0 + i * 600 - Date.now();
@@ -704,9 +727,34 @@ async function keyboard(run) {
       await page.keyboard.press("Space");
     }
     const s = await waitForState(page, (x) => x.source === "tap" && near(x.bpm, 100, 4), 3000);
-    run.check(s.source === "tap" && near(s.bpm, 100, 4), "Space × 6 at 600 ms → tap, 100 ± 4 bpm", JSON.stringify(s));
-    const y1 = await page.evaluate(() => scrollY);
-    run.check(near(y1, y0, 2), "Space did not scroll the page", `scrollY ${y0} → ${y1}`);
+    run.check(s.source === "tap" && near(s.bpm, 100, 4), "Space × 6 at 600 ms on the tap button → tap, 100 ± 4 bpm", JSON.stringify(s));
+
+    // Holding Space (auto-repeat keydowns) counts once: hold + two presses is
+    // three taps, under the four a tempo needs; a third press makes four.
+    const reset = (await need(page, 'button[data-action="reset"]')).first();
+    await reset.click();
+    await waitForState(page, (x) => x.source === "synthetic", 3000);
+    await tapBtn.focus();
+    const h0 = Date.now();
+    await page.keyboard.down("Space");
+    for (let i = 0; i < 6; i++) {
+      await page.waitForTimeout(30);
+      await page.keyboard.down("Space"); // repeat: true
+    }
+    await page.keyboard.up("Space");
+    for (let i = 1; i <= 2; i++) {
+      const wait = h0 + i * 600 - Date.now();
+      if (wait > 0) await page.waitForTimeout(wait);
+      await page.keyboard.press("Space");
+    }
+    await page.waitForTimeout(300);
+    const held = await rootState(page);
+    run.check(held.source === "synthetic", "a held Space counts once (hold + 2 presses is not yet a tempo)", JSON.stringify(held));
+    const wait3 = h0 + 3 * 600 - Date.now();
+    if (wait3 > 0) await page.waitForTimeout(wait3);
+    await page.keyboard.press("Space");
+    const four = await waitForState(page, (x) => x.source === "tap", 2000);
+    run.check(four.source === "tap" && near(four.bpm, 100, 6), "a third press makes four taps → tap, ≈ 100 bpm", JSON.stringify(four));
 
     // Tab order: the tap button and every tablist's selected tab (the ARIA tab
     // pattern keeps only the selected tab of a tablist in the Tab sequence).
@@ -780,6 +828,10 @@ async function tabs(run) {
     await need(page, 'article[data-station="webhook"] pre[data-format="polar-webhook"]', { state: "visible" });
     const pw = (await preText(page, "polar-webhook")).text.trim();
     run.check(pw.length > 0 && pw.includes("CONTINUOUS_HEART_RATE"), 'pre[data-format="polar-webhook"] is non-empty and names CONTINUOUS_HEART_RATE', JSON.stringify(pw.slice(0, 120)));
+    const wh = await textOfStations(page, ["webhook"]);
+    run.check(wh.includes("Wahoo") && wh.includes("heart_rate_avg"), "the webhook station names Wahoo's heart_rate_avg", JSON.stringify(wh.slice(-300)));
+    const db = await textOfStations(page, ["database"]);
+    run.check(/five fields/.test(db), 'the database station says "five fields"', JSON.stringify(db.slice(0, 300)));
     finishErrors(run, errors);
   } finally {
     await ctx.close();
@@ -839,6 +891,12 @@ async function ledger(run) {
     }
     const missing = CHIP_FORMATS.filter((f) => !compared.has(f));
     run.check(missing.length === 0, `chips compared for ${CHIP_FORMATS.join(", ")}`, `not compared: ${missing.join(", ")}`);
+    const labels = await page.evaluate(() => {
+      const t = document.querySelector("table[data-ledger-matrix]");
+      return { head: t.querySelector("thead")?.innerText ?? "", oura: t.querySelector('td[data-format="oura"][data-prop="rate"]')?.innerText ?? "" };
+    });
+    run.check(labels.head.includes("UTC offset or time zone"), 'the matrix header says "UTC offset or time zone"', JSON.stringify(labels.head.slice(0, 200)));
+    run.check(/coarser step/i.test(labels.oura) && !/averaged/i.test(labels.oura), 'Oura × rate reads "coarser step", not "averaged"', JSON.stringify(labels.oura));
     for (const f of UNREAD_ROWS) {
       const row = cols[f];
       const ok = row && row.rate === "reduced" && PROPS.filter((p) => p !== "rate").every((p) => row[p] === "unread");
@@ -892,7 +950,7 @@ async function share(run) {
 }
 
 /** A fake navigator.bluetooth with one heart-rate strap, "Fake H10". */
-function fakeBluetoothInit() {
+function fakeBluetoothInit(initial = [[0x10, 0x40, 0xa8, 0x03]]) {
   const BASE_UUID = "-0000-1000-8000-00805f9b34fb";
   const full = (n) => `0000${n.toString(16).padStart(4, "0")}${BASE_UUID}`;
   const NAMES = { heart_rate: 0x180d, heart_rate_measurement: 0x2a37, body_sensor_location: 0x2a38, battery_service: 0x180f, battery_level: 0x2a19 };
@@ -911,6 +969,13 @@ function fakeBluetoothInit() {
     return Promise.reject(e);
   };
   const log = (window.__fakeBtLog = []);
+  // The packets the strap notifies, in turn; a test swaps them with __fakeBtSet.
+  let packets = initial;
+  let next = 0;
+  window.__fakeBtSet = (list) => {
+    packets = list;
+    next = 0;
+  };
   const props = { read: false, write: false, writeWithoutResponse: false, notify: true, indicate: false, broadcast: false, authenticatedSignedWrites: false, reliableWrite: false, writableAuxiliaries: false };
   const hrm = new EventTarget();
   let timer = null;
@@ -922,7 +987,7 @@ function fakeBluetoothInit() {
       log.push("startNotifications");
       if (!timer) {
         timer = setInterval(() => {
-          hrm.value = new DataView(new Uint8Array([0x10, 0x40, 0xa8, 0x03]).buffer);
+          hrm.value = new DataView(new Uint8Array(packets[next++ % packets.length]).buffer);
           hrm.dispatchEvent(new Event("characteristicvaluechanged"));
         }, 300);
       }
@@ -1010,16 +1075,25 @@ function fakeBluetoothInit() {
   }
 }
 
+async function pairStrap(run, ctx, packets) {
+  await ctx.addInitScript(fakeBluetoothInit, packets);
+  const page = await open(ctx);
+  const pair = page.locator('button[data-action="pair"]');
+  if (!(await pair.count())) throw new Missing('selector not found: button[data-action="pair"] (navigator.bluetooth is faked, so the button must render)');
+  await pair.first().scrollIntoViewIfNeeded();
+  if (await pair.first().isDisabled()) throw new Missing('button[data-action="pair"] is disabled although navigator.bluetooth is faked');
+  await pair.first().click();
+  return page;
+}
+
+const textOfStations = (page, ids) =>
+  page.evaluate((ids) => ids.map((id) => document.querySelector(`article[data-station="${id}"]`)?.innerText ?? "").join("\n").replace(/\s+/g, " "), ids);
+
 async function strap(run) {
   const { ctx, errors } = await newContext(run);
   try {
-    await ctx.addInitScript(fakeBluetoothInit);
-    const page = await open(ctx);
-    const pair = page.locator('button[data-action="pair"]');
-    if (!(await pair.count())) throw new Missing('selector not found: button[data-action="pair"] (navigator.bluetooth is faked, so the button must render)');
-    await pair.first().scrollIntoViewIfNeeded();
-    if (await pair.first().isDisabled()) throw new Missing('button[data-action="pair"] is disabled although navigator.bluetooth is faked');
-    await pair.first().click();
+    await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(BASE).origin });
+    const page = await pairStrap(run, ctx, [[0x10, 0x40, 0xa8, 0x03]]);
     const s = await waitForState(page, (x) => x.source === "strap" && x.bpm === 64 && near(x.rrMs, 914, 2), 8000);
     const btLog = await page.evaluate(() => window.__fakeBtLog ?? []);
     run.note(`Web Bluetooth calls: ${btLog.join(" → ")}`);
@@ -1030,6 +1104,70 @@ async function strap(run) {
     run.check(hexOf(g.bytes) === "10 40 A8 03", "pre[data-format=gatt] shows the strap's own bytes 10 40 A8 03", `got ${hexOf(g.bytes)} (${g.how})`);
     const text = await page.locator("section[data-one-heartbeat]").innerText();
     run.check(text.includes("Fake H10"), "the device name is shown", "\"Fake H10\" not in the component text");
+    // One stray tap must not take the beat away from a connected strap.
+    await (await need(page, 'button[data-action="tap"]', { state: "visible" })).first().click();
+    await page.waitForTimeout(700);
+    run.check((await rootState(page)).source === "strap", "one tap click while a strap is connected keeps data-source strap", JSON.stringify(await rootState(page)));
+    // The share text names the source, never the device.
+    await (await need(page, 'button[data-action="share-copy"]', { state: "visible" })).first().click();
+    await page.waitForTimeout(400);
+    const clip = await page.evaluate(() => navigator.clipboard.readText()).catch((e) => `<<${e.message}>>`);
+    run.check(!clip.includes("Fake H10"), "the copied share text does not name the device", JSON.stringify(clip.slice(0, 200)));
+    run.check(/strap/i.test(clip), 'the copied share text says "strap"', JSON.stringify(clip.slice(0, 200)));
+    finishErrors(run, errors);
+  } finally {
+    await ctx.close();
+  }
+}
+
+async function strapRr(run) {
+  const { ctx, errors } = await newContext(run);
+  try {
+    // 72 bpm, two RR-intervals, 800 and 576 units: the last one is the gap shown.
+    const page = await pairStrap(run, ctx, [[0x16, 0x48, 0x20, 0x03, 0x40, 0x02]]);
+    const s = await waitForState(page, (x) => x.source === "strap" && x.bpm === 72 && near(x.rrMs, 563, 1), 8000);
+    run.check(s.source === "strap" && s.bpm === 72, "strap at 72 bpm", JSON.stringify(s));
+    run.check(near(s.rrMs, 563, 1), "data-rr-ms is the packet's last RR (576/1024 s = 563 ms ± 1)", `got ${s.rrMs}`);
+    const t = await textOfStations(page, ["beat", "radio"]);
+    run.check(t.includes("576") && t.includes("563 ms"), 'beat and radio stations say "576" and "563 ms"', JSON.stringify(t.slice(0, 300)));
+    run.check(!t.includes("60,000 ÷ 72"), 'no "60,000 ÷ 72" when the packet carries the gap', JSON.stringify(t.slice(0, 300)));
+    const g = await gattBytes(page);
+    run.check(hexOf(g.bytes) === "16 48 20 03 40 02", "pre[data-format=gatt] shows 16 48 20 03 40 02", `got ${hexOf(g.bytes)}`);
+    finishErrors(run, errors);
+  } finally {
+    await ctx.close();
+  }
+}
+
+async function strapNoRr(run) {
+  const { ctx, errors } = await newContext(run);
+  try {
+    const page = await pairStrap(run, ctx, [[0x00, 0x48]]);
+    const s = await waitForState(page, (x) => x.source === "strap" && x.bpm === 72, 8000);
+    run.check(s.source === "strap" && s.bpm === 72, "strap at 72 bpm with no RR-interval", JSON.stringify(s));
+    const t = await textOfStations(page, ["radio"]);
+    run.check(t.includes("does not set that bit"), 'radio station says the packet "does not set that bit"', JSON.stringify(t.slice(0, 300)));
+    run.check(!t.includes("goes on the air as"), 'radio station does not say "goes on the air as"', JSON.stringify(t.slice(0, 300)));
+    finishErrors(run, errors);
+  } finally {
+    await ctx.close();
+  }
+}
+
+async function strapNoContact(run) {
+  const { ctx, errors } = await newContext(run);
+  try {
+    const page = await pairStrap(run, ctx, [[0x10, 0x40, 0xa8, 0x03]]);
+    const s = await waitForState(page, (x) => x.source === "strap" && x.bpm === 64, 8000);
+    run.check(s.bpm === 64, "a valid reading first (64 bpm)", JSON.stringify(s));
+    // Rate 0: 06 00 (the brief's packet; bits 1 and 2 are contact detected and
+    // contact supported) and 04 00 (contact supported, not detected).
+    for (const pkt of [[0x06, 0x00], [0x04, 0x00]]) {
+      await page.evaluate((p) => window.__fakeBtSet([p]), pkt);
+      await page.waitForTimeout(1500);
+      const after = await rootState(page);
+      run.check(after.bpm === 64 && after.source === "strap", `packet ${hexOf(pkt)} (rate 0) keeps data-bpm at the previous 64`, JSON.stringify(after));
+    }
     finishErrors(run, errors);
   } finally {
     await ctx.close();
@@ -1071,10 +1209,116 @@ async function camera(run) {
   }
 }
 
+/** Records every stream getUserMedia hands out; optionally delays each by `delayMs`. */
+function cameraSpyInit(delayMs) {
+  const md = navigator.mediaDevices;
+  if (!md?.getUserMedia) return;
+  const real = md.getUserMedia.bind(md);
+  window.__streams = [];
+  md.getUserMedia = async (c) => {
+    if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
+    const st = await real(c);
+    window.__streams.push(st);
+    return st;
+  };
+}
+const liveTracks = (page) => page.evaluate(() => (window.__streams ?? []).flatMap((s) => s.getTracks()).filter((t) => t.readyState === "live").length);
+
+async function cameraRace(run) {
+  const file = ensureY4m();
+  const browser = await chromium.launch({
+    args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${file}`],
+  });
+  try {
+    // 1. Two clicks within 50 ms, then stop.
+    {
+      const { ctx, errors } = await newContext(run, {}, browser);
+      try {
+        await ctx.grantPermissions(["camera"], { origin: new URL(BASE).origin });
+        await ctx.addInitScript(cameraSpyInit, 0);
+        const page = await open(ctx);
+        const btn = await need(page, 'button[data-action="camera"]', { state: "visible" });
+        await btn.first().scrollIntoViewIfNeeded();
+        const box = await btn.first().boundingBox();
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        await page.waitForTimeout(30);
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        const on = await waitForState(page, (x) => x.camera === "on", 10_000);
+        run.check(on.camera === "on", 'double click: data-camera="on" (the second click did not cancel or double-start)', JSON.stringify(on));
+        await page.waitForTimeout(500);
+        if (await btn.first().isDisabled()) await page.waitForFunction(() => !document.querySelector('button[data-action="camera"]').disabled, null, { timeout: 5000 }).catch(() => {});
+        await btn.first().click();
+        const off = await waitForState(page, (x) => x.camera === "off", 2000, 50);
+        run.check(off.camera === "off", 'stop: data-camera="off" within 2 s', JSON.stringify(off));
+        const src0 = off.source;
+        let flipped = null;
+        for (let i = 0; i < 25; i++) {
+          await page.waitForTimeout(200);
+          const x = await rootState(page);
+          if (x.camera !== "off" || x.source !== src0) {
+            flipped = x;
+            break;
+          }
+        }
+        run.check(!flipped, `stays off for 5 s with data-source ${src0}`, JSON.stringify(flipped));
+        run.check((await liveTracks(page)) === 0, "no live camera track after stopping", `${await liveTracks(page)} live`);
+        finishErrors(run, errors);
+      } finally {
+        await ctx.close();
+      }
+    }
+    // 2. Start, then reset before the (delayed) stream arrives.
+    {
+      const { ctx, errors } = await newContext(run, {}, browser);
+      try {
+        await ctx.grantPermissions(["camera"], { origin: new URL(BASE).origin });
+        await ctx.addInitScript(cameraSpyInit, 1500);
+        const page = await open(ctx);
+        const btn = await need(page, 'button[data-action="camera"]', { state: "visible" });
+        await btn.first().scrollIntoViewIfNeeded();
+        await btn.first().click();
+        await page.waitForTimeout(100);
+        run.check(await btn.first().isDisabled(), "the camera button is disabled while starting", "enabled");
+        const reset = await need(page, 'button[data-action="reset"]');
+        if (await reset.first().isDisabled()) run.fail("reset while the camera starts", 'button[data-action="reset"] is disabled while the camera is starting, so a start cannot be cancelled');
+        else await reset.first().click();
+        const seen = [];
+        let onAt = null;
+        const t0 = Date.now();
+        while (Date.now() - t0 < 5000) {
+          const x = await rootState(page);
+          seen.push(x.camera);
+          if (x.camera === "on" && onAt === null) onAt = Date.now();
+          if (x.camera !== "on" && onAt !== null && Date.now() - onAt <= 2000) onAt = -1;
+          await page.waitForTimeout(100);
+        }
+        const last = await rootState(page);
+        run.check(last.camera === "off" && (onAt === null || onAt === -1), 'reset before the stream: data-camera never on, or off again within 2 s', `sequence ${[...new Set(seen)].join("→")}, final ${last.camera}`);
+        run.check((await liveTracks(page)) === 0, "the late stream's tracks are stopped", `${await liveTracks(page)} live`);
+        run.check(last.source !== "camera", "data-source is not camera after the cancelled start", JSON.stringify(last));
+        finishErrors(run, errors);
+      } finally {
+        await ctx.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
 async function privacy(run) {
   const { ctx, errors } = await newContext(run, { acceptDownloads: true });
   try {
     await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(BASE).origin });
+    // Every storage write from page load on, by key and value.
+    await ctx.addInitScript(() => {
+      window.__storageWrites = [];
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        window.__storageWrites.push({ area: this === window.sessionStorage ? "session" : "local", key: String(k), value: String(v) });
+        return set.call(this, k, v);
+      };
+    });
     const page = await open(ctx);
     await page.waitForTimeout(1500);
     const storage = () =>
@@ -1136,6 +1380,12 @@ async function privacy(run) {
     run.check(bad.length === 0, "no request carries pulse data or goes to a third party", bad.slice(0, 6).join(" | "));
     const after = await storage();
     run.check(JSON.stringify(before) === JSON.stringify(after), "localStorage, sessionStorage and cookies unchanged", `before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
+    const writes = await page.evaluate(() => window.__storageWrites ?? []);
+    const foreign = writes.filter((w) => w.key !== "aifa_landed");
+    run.check(foreign.length === 0, "no storage key written other than the site-wide aifa_landed", foreign.map((w) => `${w.area}:${w.key}`).join(", "));
+    const word = (v) => new RegExp(`(^|[^0-9A-Za-z])${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^0-9A-Za-z]|$)`);
+    const leaky = writes.filter((w) => w.key === "aifa_landed" && ([...values].some((v) => word(v).test(w.value)) || hexes.some((h) => w.value.includes(h))));
+    run.check(leaky.length === 0, "aifa_landed holds no bpm, RR or GATT hex", leaky.map((w) => w.value.slice(0, 80)).join(" | "));
     finishErrors(run, errors);
   } finally {
     await ctx.close();
@@ -1218,7 +1468,22 @@ async function responsive(run) {
       });
       if (bar.missing) throw new Missing("selector not found: [data-lamps]");
       if (bar.none) run.fail(`${label}: sticky lamp bar`, "no position: sticky/fixed element at or above [data-lamps]");
-      else run.check(bar.h <= 0.3 * bar.vh, `${label}: sticky lamp bar ≤ 30% of the viewport height`, `${Math.round(bar.h)} of ${bar.vh} px (${Math.round((100 * bar.h) / bar.vh)}%)`, `${Math.round((100 * bar.h) / bar.vh)}%`);
+      else if (label.startsWith("320")) {
+        const rows = await page.evaluate(() => {
+          let n = document.querySelector("[data-lamps]");
+          while (n && !["sticky", "fixed"].includes(getComputedStyle(n).position)) n = n.parentElement;
+          const leaves = [...n.querySelectorAll("*")].filter((e) => !e.children.length && e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== "hidden");
+          const bands = [];
+          for (const r of leaves.map((e) => e.getBoundingClientRect()).sort((a, b) => a.top - b.top)) {
+            const last = bands.at(-1);
+            if (last && r.top < last.bottom - 2) last.bottom = Math.max(last.bottom, r.bottom);
+            else bands.push({ top: r.top, bottom: r.bottom });
+          }
+          return bands.length;
+        });
+        run.check(rows <= 2, `${label}: sticky lamp bar is at most two rows tall`, `${rows} rows`);
+      }
+      if (!bar.none) run.check(bar.h <= 0.3 * bar.vh, `${label}: sticky lamp bar ≤ 30% of the viewport height`, `${Math.round(bar.h)} of ${bar.vh} px (${Math.round((100 * bar.h) / bar.vh)}%)`, `${Math.round((100 * bar.h) / bar.vh)}%`);
       const after = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
       run.check(after, `${label}: no overflow with the bar stuck`, "overflow after scrolling");
       finishErrors(run, errors);
@@ -1485,6 +1750,18 @@ async function ladder(run) {
     for (const q of ["5-minute increments", "5 minute intervals", "physiological cycle"]) {
       run.check(text.includes(q), `cloud station still quotes "${q}"`, "missing");
     }
+    // The vendor quotes live on the ladder rows, not in the station's paragraphs.
+    const split = await page.$eval('article[data-station="cloud"]', (el) => {
+      const rows = [...el.querySelectorAll("[data-ladder]")].map((r) => [r.getAttribute("data-ladder"), r.innerText.replace(/\s+/g, " ")]);
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll("[data-ladder]").forEach((r) => r.remove());
+      return { rows, rest: copy.textContent.replace(/\s+/g, " ") };
+    });
+    if (!split.rows.length) throw new Missing('selector not found: article[data-station="cloud"] [data-ladder]');
+    const row = (id) => split.rows.find(([x]) => x === id)?.[1] ?? "";
+    run.check(row("oura").includes(String(per)), `the Oura ladder row shows ${per}`, JSON.stringify(row("oura").slice(0, 200)));
+    run.check(row("oura").includes("5-minute increments") && row("polar").includes("5 minute intervals") && row("whoop").includes("physiological cycle"), "each vendor's quote is on its ladder row", JSON.stringify(split.rows.map(([x, t]) => [x, t.slice(0, 60)])));
+    run.check(!["5-minute increments", "5 minute intervals", "physiological cycle"].some((q) => split.rest.includes(q)), "the cloud station's paragraphs no longer carry the vendor quotes", JSON.stringify(split.rest.slice(0, 300)));
     finishErrors(run, errors);
   } finally {
     await ctx.close();
@@ -1510,6 +1787,10 @@ const SCENARIOS = {
   mirror,
   idle,
   ladder,
+  "strap-rr": strapRr,
+  "strap-no-rr": strapNoRr,
+  "strap-no-contact": strapNoContact,
+  "camera-race": cameraRace,
 };
 
 // ── Main ──────────────────────────────────────────────────────────────────

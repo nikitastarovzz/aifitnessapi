@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { bluetooth, bytesOf, errorText, type BtDevice, type GattChar } from "@/lib/webBluetooth";
-import { estimatePulse } from "@/lib/heartbeatJourney.mjs";
+import { estimatePulse, frameRateOk } from "@/lib/heartbeatJourney.mjs";
 
 /* ── live region, at most one update every 2 s ── */
 
@@ -101,17 +101,23 @@ export function useStrap(uuidNumber: number, onReading: (r: StrapReading) => voi
   const device = useRef<BtDevice | null>(null);
   const ch = useRef<GattChar | null>(null);
   const name = useRef("unnamed heart-rate device");
+  const hadReading = useRef(false);
   const cb = useRef({ onReading, onStatus });
   cb.current = { onReading, onStatus };
 
   const onValue = useCallback((e: Event) => {
     const v = (e.target as GattChar).value;
-    if (v) cb.current.onReading({ name: name.current, bytes: Array.from(bytesOf(v)) });
+    if (!v) return;
+    hadReading.current = true;
+    cb.current.onReading({ name: name.current, bytes: Array.from(bytesOf(v)) });
   }, []);
   const onGone = useCallback(() => {
+    ch.current?.removeEventListener("characteristicvaluechanged", onValue);
+    ch.current = null;
+    device.current = null;
     setState("idle");
-    cb.current.onStatus(`Strap ${name.current} disconnected; its last reading stays on the page.`);
-  }, []);
+    cb.current.onStatus(hadReading.current ? `Strap ${name.current} disconnected; its last reading stays on the page.` : `Strap ${name.current} disconnected.`);
+  }, [onValue]);
 
   const disconnect = useCallback(async () => {
     const c = ch.current;
@@ -137,23 +143,38 @@ export function useStrap(uuidNumber: number, onReading: (r: StrapReading) => voi
     const bt = bluetooth();
     if (!bt) return;
     setState("connecting");
+    hadReading.current = false;
+    let dev: BtDevice | null = null;
+    let c: GattChar | null = null;
     try {
-      const dev = await bt.requestDevice({ filters: [{ services: ["heart_rate"] }] });
+      dev = await bt.requestDevice({ filters: [{ services: ["heart_rate"] }] });
       device.current = dev;
       name.current = dev.name || "unnamed heart-rate device";
       dev.addEventListener("gattserverdisconnected", onGone);
       if (!dev.gatt) throw new Error("This device exposes no GATT server.");
       const server = await dev.gatt.connect();
       const svc = await server.getPrimaryService("heart_rate");
-      const c = await svc.getCharacteristic(uuidNumber);
+      c = await svc.getCharacteristic(uuidNumber);
       ch.current = c;
       c.addEventListener("characteristicvaluechanged", onValue);
       await c.startNotifications();
       setState("live");
       cb.current.onStatus(`Strap ${name.current} connected. Waiting for its first reading.`);
     } catch (err) {
+      // Close whatever was opened, quietly: there was never a reading to keep.
+      c?.removeEventListener("characteristicvaluechanged", onValue);
+      dev?.removeEventListener("gattserverdisconnected", onGone);
+      try {
+        dev?.gatt?.disconnect();
+      } catch {
+        /* not connected */
+      }
+      ch.current = null;
+      device.current = null;
       setState("idle");
-      cb.current.onStatus(errorText(err));
+      // errorText reads every NotFoundError as a closed chooser; once a device
+      // was picked, a missing service or characteristic is a different story.
+      cb.current.onStatus(dev ? `Strap ${name.current}: could not read its Heart Rate Measurement. Nothing was connected.` : errorText(err));
     }
   }, [onGone, onValue, uuidNumber]);
 
@@ -168,10 +189,11 @@ const WINDOW_MS = 10_000;
 const RATE_HZ = 30;
 const MAX_ON_MS = 60_000;
 
+type OffReason = "stopped" | "hidden" | "timeout" | "ended";
 export type CameraEvent =
   | { kind: "on" }
-  | { kind: "estimate"; bpm: number | null }
-  | { kind: "off"; reason: "stopped" | "hidden" | "timeout" | "ended" }
+  | { kind: "estimate"; bpm: number | null; slow?: boolean }
+  | { kind: "off"; reason: OffReason }
   | { kind: "error"; text: string };
 
 /** Linear resampling of (t, v) pairs onto a uniform grid. */
@@ -189,20 +211,45 @@ function resample(ts: number[], vs: number[], hz: number): number[] {
   return out;
 }
 
+/**
+ * The camera, started once at a time. A start is a numbered attempt: stop(),
+ * a second start, or unmount during the permission prompt bumps the number,
+ * and the attempt then stops whatever stream it was handed and returns.
+ */
 export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObject<HTMLCanvasElement | null>, host: RefObject<HTMLElement | null>) {
   const [on, setOn] = useState(false);
+  const [starting, setStarting] = useState(false);
   const cb = useRef(onEvent);
   cb.current = onEvent;
-  const run = useRef<{ stop: (reason: "stopped" | "hidden" | "timeout" | "ended") => void } | null>(null);
+  const run = useRef<{ stop: (reason: OffReason) => void } | null>(null);
+  const attempt = useRef(0);
+  const pending = useRef(false);
+  const mounted = useRef(true);
 
-  const stop = useCallback((reason: "stopped" | "hidden" | "timeout" | "ended" = "stopped") => {
+  const stop = useCallback((reason: OffReason = "stopped") => {
+    if (pending.current) {
+      attempt.current++;
+      pending.current = false;
+      setStarting(false);
+    }
     run.current?.stop(reason);
   }, []);
 
   const start = useCallback(async () => {
-    if (run.current) return;
+    if (run.current || pending.current) return;
+    const my = ++attempt.current;
+    pending.current = true;
+    setStarting(true);
+    const live = () => mounted.current && attempt.current === my;
+    const giveUp = () => {
+      if (attempt.current === my) {
+        pending.current = false;
+        if (mounted.current) setStarting(false);
+      }
+    };
     const md = typeof navigator !== "undefined" ? navigator.mediaDevices : undefined;
     if (!md?.getUserMedia) {
+      giveUp();
       cb.current({ kind: "error", text: "This browser gives the page no camera access." });
       return;
     }
@@ -213,6 +260,8 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
         audio: false,
       });
     } catch (err) {
+      if (!live()) return;
+      giveUp();
       const n = (err as { name?: string })?.name;
       cb.current({
         kind: "error",
@@ -220,14 +269,23 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
       });
       return;
     }
+    const drop = () => {
+      for (const t of stream.getTracks()) t.stop();
+    };
+    if (!live()) return drop();
     const track = stream.getVideoTracks()[0];
     try {
       await track?.applyConstraints({ advanced: [{ torch: true } as MediaTrackConstraintSet] });
     } catch {
       /* no torch: ambient light has to do */
     }
-    // In the DOM, because Safari may never decode frames for a detached
-    // <video>; 1×1 px, transparent and out of the accessibility tree.
+    const parent = host.current;
+    if (!live() || !parent) {
+      giveUp();
+      return drop();
+    }
+    // In the component's root, because Safari may never decode frames for a
+    // detached <video>; 1×1 px, transparent and out of the accessibility tree.
     const video = document.createElement("video");
     video.muted = true;
     video.playsInline = true;
@@ -237,7 +295,7 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
     video.setAttribute("aria-hidden", "true");
     video.tabIndex = -1;
     Object.assign(video.style, { position: "absolute", left: "0", top: "0", width: "1px", height: "1px", opacity: "0", pointerEvents: "none", overflow: "hidden" });
-    (host.current ?? document.body).appendChild(video);
+    parent.appendChild(video);
     video.srcObject = stream;
     const canvas = document.createElement("canvas");
     canvas.width = 32;
@@ -245,6 +303,7 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     const ts: number[] = [];
     const vs: number[] = [];
+    const history: (number | null)[] = [];
     let raf = 0;
     let vfc = 0;
     let stopped = false;
@@ -311,14 +370,18 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
         cb.current({ kind: "estimate", bpm: null });
         return;
       }
-      const u = resample(ts.slice(i0), vs.slice(i0), RATE_HZ);
-      const r = estimatePulse(u, RATE_HZ);
+      const win = ts.slice(i0);
+      if (!frameRateOk(win)) {
+        history.length = 0;
+        cb.current({ kind: "estimate", bpm: null, slow: true });
+        return;
+      }
+      const r = estimatePulse(resample(win, vs.slice(i0), RATE_HZ), RATE_HZ);
       history.push(r && r.confidence >= 0.5 ? r.bpm : null);
       if (history.length > 3) history.shift();
       const ok = history.length === 3 && history.every((x) => x != null) && Math.max(...(history as number[])) - Math.min(...(history as number[])) <= 5;
       cb.current({ kind: "estimate", bpm: ok ? [...(history as number[])].sort((a, b) => a - b)[1] : null });
     }, 1000);
-    const history: (number | null)[] = [];
     const limit = setTimeout(() => finish("timeout"), MAX_ON_MS);
     const onVis = () => {
       if (document.visibilityState === "hidden") finish("hidden");
@@ -326,7 +389,7 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
     document.addEventListener("visibilitychange", onVis);
     track?.addEventListener("ended", () => finish("ended"));
 
-    function finish(reason: "stopped" | "hidden" | "timeout" | "ended") {
+    function finish(reason: OffReason) {
       if (stopped) return;
       stopped = true;
       clearInterval(tick);
@@ -334,25 +397,35 @@ export function useCameraPulse(onEvent: (e: CameraEvent) => void, spark: RefObje
       cancelAnimationFrame(raf);
       if (vfc && rv.cancelVideoFrameCallback) rv.cancelVideoFrameCallback(vfc);
       document.removeEventListener("visibilitychange", onVis);
-      for (const t of stream.getTracks()) t.stop();
+      drop();
       video.srcObject = null;
       video.remove();
       run.current = null;
-      setOn(false);
+      if (mounted.current) setOn(false);
       cb.current({ kind: "off", reason });
     }
 
     run.current = { stop: finish };
+    pending.current = false;
+    setStarting(false);
+    setOn(true);
+    cb.current({ kind: "on" });
+    loop();
     try {
       await video.play();
     } catch {
       /* frames still arrive for drawImage in most engines */
     }
-    setOn(true);
-    cb.current({ kind: "on" });
-    loop();
   }, [spark, host]);
 
-  useEffect(() => () => run.current?.stop("stopped"), []);
-  return { on, start, stop };
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      attempt.current++;
+      pending.current = false;
+      run.current?.stop("stopped");
+    };
+  }, []);
+  return { on, starting, start, stop };
 }

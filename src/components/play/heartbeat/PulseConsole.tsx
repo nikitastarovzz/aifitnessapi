@@ -54,6 +54,9 @@ export type ConsoleProps = {
   onPair: () => void;
   cam: "checking" | "ok" | "no-api";
   cameraOn: boolean;
+  cameraStarting: boolean;
+  /** The interval the trace is drawn at: clamped and quantised by the caller. */
+  traceRrMs: number;
   onCamera: () => void;
   onReset: () => void;
   status: string;
@@ -83,7 +86,7 @@ export function PulseConsole(p: ConsoleProps) {
             RR <span className="font-semibold">{pulse.beat.rrMs}</span> ms
           </p>
         </div>
-        <Trace rrMs={pulse.beat.rrMs} />
+        <Trace rrMs={p.traceRrMs} />
       </div>
 
       <div className="border-t border-[var(--border)] bg-[var(--bg)]/60 p-5 sm:px-8 sm:py-6">
@@ -93,6 +96,10 @@ export function PulseConsole(p: ConsoleProps) {
             type="button"
             data-action="tap"
             onClick={p.onTap}
+            onKeyDown={(e) => {
+              // One physical press counts once: a held key's auto-repeat does not tap again.
+              if (e.repeat) e.preventDefault();
+            }}
             className="ohb-btn inline-flex min-h-14 w-full touch-manipulation select-none items-center justify-center gap-2 rounded-xl bg-[#e11d48] px-7 text-lg font-semibold text-white shadow-sm transition-colors hover:bg-[#be123c] active:bg-[#9f1239] sm:w-auto"
           >
             <span aria-hidden="true">♥</span> Tap your pulse
@@ -101,10 +108,10 @@ export function PulseConsole(p: ConsoleProps) {
             <button type="button" data-action="pair" className={btn} onClick={p.onPair} disabled={p.bt !== "ok" || p.strapState === "connecting"}>
               {p.strapState === "connecting" ? "Pairing…" : p.strapState === "live" ? "Disconnect the strap" : "Pair a strap"}
             </button>
-            <button type="button" data-action="camera" className={btn} onClick={p.onCamera} disabled={p.cam !== "ok"} aria-pressed={p.cameraOn}>
-              {p.cameraOn ? "Stop the camera" : "Use the camera"}
+            <button type="button" data-action="camera" className={btn} onClick={p.onCamera} disabled={p.cam !== "ok" || p.cameraStarting} aria-busy={p.cameraStarting} aria-pressed={p.cameraOn}>
+              {p.cameraStarting ? "Starting the camera…" : p.cameraOn ? "Stop the camera" : "Use the camera"}
             </button>
-            <button type="button" data-action="reset" className={btn} onClick={p.onReset} disabled={pulse.source === "synthetic" && !p.cameraOn && p.strapState === "idle"}>
+            <button type="button" data-action="reset" className={btn} onClick={p.onReset} disabled={pulse.source === "synthetic" && !p.cameraOn && !p.cameraStarting && p.strapState === "idle"}>
               Back to synthetic
             </button>
           </div>

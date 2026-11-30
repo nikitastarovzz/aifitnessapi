@@ -29,8 +29,8 @@ export function GattBytes({ facts, view }: { facts: HeartbeatFacts; view: GattVi
     s.kind !== "rr" ? s.name : rrSpans.length === 1 ? rrName : `${rrName} ${rrSpans.indexOf(s) + 1} of ${rrSpans.length}`;
 
   return (
-    <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5" aria-hidden="true">
-      <div className="flex flex-wrap gap-2">
+    <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+      <div className="flex flex-wrap gap-2" aria-hidden="true">
         {view.bytes.map((b, i) => (
           <span
             key={`${i}-${b}`}
@@ -42,7 +42,7 @@ export function GattBytes({ facts, view }: { facts: HeartbeatFacts; view: GattVi
           </span>
         ))}
       </div>
-      <ul className="mt-4 space-y-2 text-sm">
+      <ul className="mt-4 space-y-2 text-sm" aria-label="The bytes, field by field">
         {view.spans.map((s) => {
           const f = field(s.name);
           let value = "";
@@ -61,10 +61,11 @@ export function GattBytes({ facts, view }: { facts: HeartbeatFacts; view: GattVi
           }
           return (
             <li key={s.start} data-field={s.kind} className="flex items-baseline gap-2.5">
-              <span className="ohb-swatch mt-0.5 inline-block h-3 w-3 shrink-0 self-start rounded-sm" />
+              <span aria-hidden="true" className="ohb-swatch mt-0.5 inline-block h-3 w-3 shrink-0 self-start rounded-sm" />
               <span className="min-w-0">
                 <span className="font-medium text-[var(--fg)]">{label(s)}</span>
                 <span className="font-mono text-xs text-[var(--muted)]"> {s.text}</span>
+                <span className="sr-only">: </span>
                 {value ? <span className="block text-[13px] text-[var(--muted)]">{value}</span> : null}
               </span>
             </li>

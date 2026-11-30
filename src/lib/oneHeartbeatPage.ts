@@ -15,7 +15,7 @@
  * relative path under plain node.
  */
 import type { Beat, FormatId, HeartbeatFacts, LedgerCell, PropId, StateId, StationId } from "./heartbeatJourney.mjs";
-import { beatsPerValue, rrTo1024, survival } from "./heartbeatJourney.mjs";
+import { beatsPerValue, rrMsFromUnits, rrTo1024, survival } from "./heartbeatJourney.mjs";
 
 export const PATH = "/one-heartbeat";
 export const UPDATED = "2026-11-30";
@@ -29,6 +29,15 @@ export const LADDER_HEADING = "The ladder";
 
 export type Part = string | { q: string; url: string } | { a: string; href: string } | { code: string };
 export type Paragraph = Part[];
+/**
+ * What stationCopy prints the beat from. `rr` says where the gap between beats
+ * came from: `derived` (60,000 ÷ bpm: synthetic, tap, camera), `packet` (a
+ * strap's last RR-interval, in units of 1/1024 s) or `absent` (a strap whose
+ * packets carry none). A bare { bpm, rrMs } is read as `derived`.
+ */
+export type RrSource = { kind: "derived" } | { kind: "packet"; units: number } | { kind: "absent" };
+export type BeatView = { bpm: number; rrMs: number; rr?: RrSource };
+
 export type StationCopy = {
   title: string;
   /** Before the station's output (or its tabs). */
@@ -93,10 +102,28 @@ export function capsule(facts: HeartbeatFacts): string {
 
 /* ── stations ── */
 
-export function stationCopy(facts: HeartbeatFacts, beat: Pick<Beat, "bpm" | "rrMs">): Record<StationId, StationCopy> {
+export function stationCopy(facts: HeartbeatFacts, beat: BeatView | Pick<Beat, "bpm" | "rrMs">): Record<StationId, StationCopy> {
   const { gatt: g, googleHealth: gh, links } = facts;
   const title = (id: StationId) => facts.stations.find((s) => s.id === id)!.title;
-  const rrUnits = rrTo1024(beat.rrMs);
+  const rr: RrSource = ("rr" in beat && beat.rr) || { kind: "derived" };
+  const div = g.rrScale.divisor;
+  // From a packet the units are the strap's; the ms shown is those units, rounded as the legend rounds them.
+  const rrUnits = rr.kind === "packet" ? rr.units : rrTo1024(beat.rrMs);
+  const rrMs = rr.kind === "packet" ? rrMsFromUnits(rr.units) : beat.rrMs;
+  const beatLine =
+    rr.kind === "packet"
+      ? `This strap reports ${beat.bpm} beats per minute, and its last RR-interval puts ${rrMs} ms between two beats.`
+      : rr.kind === "absent"
+        ? `This strap reports ${beat.bpm} beats per minute. Its packet carries no RR-interval, so the gap shown, ${rrMs} ms, is only 60,000 ÷ ${beat.bpm}.`
+        : `At ${beat.bpm} beats per minute, the gap between one beat and the next is ${rrMs} ms (60,000 ÷ ${beat.bpm}).`;
+  const airLine =
+    rr.kind === "packet"
+      ? ` This packet's last RR-interval is ${rrUnits}, and ${rrUnits} ÷ ${div} s is ${rrMs} ms.`
+      : rr.kind === "absent"
+        ? " This packet does not set that bit, so it says nothing about the gap between beats."
+        : ` So ${rrMs} ms goes on the air as ${rrUnits} (${rrUnits} ÷ ${div} s).`;
+  const cx = facts.webhookCounterExample;
+  if (!facts.unified.fields.includes("utcOffset")) fail("the unified heartRate record no longer has utcOffset");
   const step = vendorStep(facts);
   for (const id of ["oura", "polar", "whoop"] as const) if (!facts.formats[id].resolution) fail(`${id} has no resolution`);
   const unifiedFields = facts.unified.fields;
@@ -105,7 +132,7 @@ export function stationCopy(facts: HeartbeatFacts, beat: Pick<Beat, "bpm" | "rrM
     beat: {
       title: title("beat"),
       paragraphs: [
-        [`At ${beat.bpm} beats per minute, the gap between one beat and the next is ${beat.rrMs} ms (60,000 ÷ ${beat.bpm}).`],
+        [beatLine],
         [
           "That gap is the beat-to-beat interval. ",
           { a: "Heart rate variability", href: links.hrv },
@@ -118,7 +145,9 @@ export function stationCopy(facts: HeartbeatFacts, beat: Pick<Beat, "bpm" | "rrM
       title: title("radio"),
       paragraphs: [
         [
-          `A chest strap that implements the Bluetooth Heart Rate profile sends each reading as a Heart Rate Measurement (${g.uuid}) notification. These are the bytes for this beat, built from the Bluetooth SIG's published structure and decoded again by the same code as the `,
+          `The Bluetooth SIG defines a characteristic for this, Heart Rate Measurement (${g.uuid}): `,
+          { q: g.description, url: g.fileUrl },
+          " These are the bytes for this beat, built from the SIG's published structure and decoded again by the same code as the ",
           { a: "heart-rate lab", href: links.heartRateLab },
           ".",
         ],
@@ -129,7 +158,7 @@ export function stationCopy(facts: HeartbeatFacts, beat: Pick<Beat, "bpm" | "rrM
           { q: g.rrPresenceEvidence, url: g.fileUrl },
           " Its unit: ",
           { q: g.rrScale.evidence, url: g.fileUrl },
-          ` So ${beat.rrMs} ms goes on the air as ${rrUnits} (${rrUnits} ÷ ${g.rrScale.divisor} s).`,
+          airLine,
         ],
         [
           `No field in the structure holds a time, so any timestamp a later format carries was added by whatever received the packet. Where the sensor sits is a separate characteristic, Body Sensor Location (${g.bsl.uuid}). The field-by-field reference is `,
@@ -151,7 +180,7 @@ export function stationCopy(facts: HeartbeatFacts, beat: Pick<Beat, "bpm" | "rrM
       title: title("cloud"),
       paragraphs: [
         [
-          "From here on the formats are web APIs. A wearable that syncs to its maker's cloud is read this way, and that road does not pass through stations 2 and 3. It is shown here because it is one step further from the heart.",
+          "From here on the formats are web APIs, read from a vendor's servers. This page does not claim one beat visits every station: the stations are ordered by distance from the heart.",
         ],
         [
           "Google's Health API returns a ",
@@ -176,7 +205,9 @@ export function stationCopy(facts: HeartbeatFacts, beat: Pick<Beat, "bpm" | "rrM
       paragraphs: [],
       after: [
         [
-          "Checking that a notification is real is its own step: ",
+          `Not every vendor works this way: ${cx.vendor}'s documented ${cx.payload} payload has a heart-rate field, `,
+          { code: cx.field },
+          ". Checking that a notification is real is its own step: ",
           { a: "webhook verifier", href: links.verifier },
           ", with every documented payload on ",
           { a: "webhooks", href: links.webhooks },
@@ -218,7 +249,9 @@ export function formatCopy(facts: HeartbeatFacts, _beat?: Pick<Beat, "bpm" | "rr
         { a: hk.objc, href: links.healthkitHeartRate },
         ": ",
         { q: hk.abstract, url: hk.docUrl },
-        ` Apple gives its unit family as ${hk.unitFamily} and its values as ${hk.aggregation}. The sample has a start date and one quantity. The gap between beats is not part of this type. Apple keeps it in a different object, ${S.name}: `,
+        ` Apple gives its unit family as ${hk.unitFamily} and its values as ${hk.aggregation}. The sample has a start date, an end date and a quantity, and Apple adds: `,
+        { q: hk.condensed.quote, url: hk.condensed.docUrl },
+        ` The gap between beats is not part of this type. Apple has a separate object for beats, ${S.name}: `,
         { q: S.abstract, url: S.docUrl },
         ` Sensor location is optional metadata (${hk.sensorLocationKey.name}), and a sample has no UTC offset property; a time-zone name can ride along in ${hk.timeZoneKey.name}.`,
       ],
@@ -244,7 +277,7 @@ export function formatCopy(facts: HeartbeatFacts, _beat?: Pick<Beat, "bpm" | "rr
   if (pw.ledger.find((c) => c.prop === "rate")!.state !== "gone") fail("Polar's webhook now carries a rate");
   if (!ex.fields.includes("url")) fail("Polar's webhook no longer has a url field");
   out["polar-webhook"] = [
-    [`When new data lands, the cloud tells your server that something changed. This is Polar's documented ${ex.payload} notification, verbatim. The ids and dates are Polar's, not yours.`],
+    [`Polar tells your server that new continuous heart-rate data exists with a notification. This is its documented ${ex.payload} example, verbatim. The ids and dates are Polar's, not yours.`],
     [`Its fields: ${list(ex.fields)}. None is a heart rate, so your server calls back for the data. The samples are behind the URL.`],
   ];
   return out;
@@ -274,7 +307,7 @@ export function stateSentence(prop: { id?: PropId; label: string } | string, cel
     kept: "kept",
     optional: "optional",
     elsewhere: "kept elsewhere",
-    reduced: "averaged",
+    reduced: "coarser step",
     gone: "not carried",
     unread: "not read here",
   };
@@ -296,9 +329,9 @@ export function LIMITS(_facts: HeartbeatFacts): Paragraph[] {
 }
 
 export const PRIVACY: string[] = [
-  "Nothing about your pulse leaves this tab. Taps, strap notifications and camera frames are processed in the page and held in memory until you close it.",
-  "The pulse code makes no network request and stores nothing. The site's ordinary analytics run here as on every page: a page view, clicks on links, and for a small sample of visits three page-speed numbers. None of them carries your pulse, your taps or a camera frame. The share card is drawn in the tab and goes only where you save or paste it.",
-  "The camera turns on only after you press its button. Each frame is reduced to one brightness number and discarded.",
+  "Nothing about your pulse leaves this tab. Taps and strap readings are processed in the page and held in memory until you leave it. A camera frame is reduced to one brightness number and discarded; the page keeps only the last few seconds of those numbers.",
+  "The pulse code makes no network request and stores nothing. The site's ordinary analytics run here as on every page: a page view, once per session a landing event with the kind of referrer and the landing path, clicks on links, and for a small sample of visits the path, three page-speed numbers and a coarse connection type. None of them carries your pulse, your taps, a strap's bytes or a camera frame. The share card is drawn in the tab and goes only where you save or paste it.",
+  "The camera turns on only after you press its button, together with the phone's light where the device allows it, and turns off when you stop it, leave the tab or after a minute.",
 ];
 
 export function faqs(facts: HeartbeatFacts): { q: string; a: string }[] {
@@ -306,11 +339,12 @@ export function faqs(facts: HeartbeatFacts): { q: string; a: string }[] {
   const oura = facts.formats.oura.resolution ?? fail("oura has no resolution");
   const polar = facts.formats.polar.resolution ?? fail("polar has no resolution");
   const pw = facts.formats["polar-webhook"].example ?? fail("polar webhook has no example");
+  const cx = facts.webhookCounterExample;
   const def = gh.storageResolutionDefinition;
   return [
     {
       q: "Does a heart-rate API give you individual heartbeats?",
-      a: `Not the cloud APIs this page follows. A Google Health API heart-rate data point holds ${list(gh.fields.HeartRate)}, and Oura's documentation says "${oura.quote}" The gap between beats survives in a Bluetooth Heart Rate Measurement packet, where "${g.rrScale.evidence}" HealthKit keeps beats in a separate object, ${hk.heartbeatSeries.name}: "${hk.heartbeatSeries.abstract}"`,
+      a: `Not in the Google Health API heart-rate type, the one cloud format this page reads field by field: a data point holds ${list(gh.fields.HeartRate)}. For Oura, Polar and WHOOP this page has read only the documented step, for example Oura's "${oura.quote}" The gap between beats is carried by a Bluetooth Heart Rate Measurement packet when bit ${g.rrBit} is set, where "${g.rrScale.evidence}", and Apple has a separate object for beats, ${hk.heartbeatSeries.name}: "${hk.heartbeatSeries.abstract}"`,
     },
     {
       q: "Why does a Bluetooth heart-rate packet have no timestamp?",
@@ -322,11 +356,11 @@ export function faqs(facts: HeartbeatFacts): { q: string; a: string }[] {
     },
     {
       q: "Does a heart-rate webhook contain the heart rate?",
-      a: `Polar's documented one does not. Its ${pw.payload} notification has ${list(pw.fields)}, and no heart rate: the url points at the data, which Polar describes as "${firstSentence(polar.quote)}" Your server fetches the samples after the notification arrives.`,
+      a: `Polar's documented one does not. Its ${pw.payload} notification has ${list(pw.fields)}, and no heart rate: the url points at the data, which Polar describes as "${firstSentence(polar.quote)}" Your server fetches the samples after the notification arrives. ${cx.vendor}'s documented ${cx.payload} payload does have a heart-rate field, ${cx.field}, so it depends on the vendor.`,
     },
     {
       q: "Does this page record my pulse or my camera?",
-      a: "No. Taps, strap notifications and camera frames are processed in this tab and held in memory until you close it. The pulse code sends nothing over the network and stores nothing; the site's ordinary analytics (a page view, clicks on links and, for a small sample of visits, three page-speed numbers) run here as on every page and carry none of it. The camera turns on only after you press its button, and each frame is reduced to one brightness number and discarded.",
+      a: "No. Taps and strap readings are processed in this tab and held in memory until you leave it; a camera frame is reduced to one brightness number and discarded, and only the last few seconds of those numbers are kept. The pulse code sends nothing over the network and stores nothing. The site's ordinary analytics (a page view, a landing event, clicks on links and, for a small sample of visits, page-speed numbers and a coarse connection type) carry none of it. The camera turns on only after you press its button and turns off when you stop it, leave the tab or after a minute.",
     },
   ];
 }

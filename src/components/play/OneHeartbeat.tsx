@@ -15,8 +15,8 @@
  * analytics. There is deliberately no data-cta attribute and no track() here.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { beatFromBpm, syntheticBeat, tapTempo, type FormatFacts, type FormatId, type HeartbeatFacts, type StationId } from "@/lib/heartbeatJourney.mjs";
-import { formatCopy, stationCopy } from "@/lib/oneHeartbeatPage";
+import { beatFromBpm, rrMsFromUnits, syntheticBeat, tapTempo, type FormatFacts, type FormatId, type HeartbeatFacts, type StationId } from "@/lib/heartbeatJourney.mjs";
+import { formatCopy, stationCopy, type RrSource } from "@/lib/oneHeartbeatPage";
 import { useBluetoothSupport } from "@/lib/webBluetooth";
 import { decodeHrm } from "@/lib/hrMeasurement.mjs";
 import { useAnnouncer, useCameraPulse, useLiveness, useStrap, type CameraEvent, type StrapReading } from "./heartbeat/hooks";
@@ -24,16 +24,18 @@ import { GattBytes } from "./heartbeat/GattBytes";
 import { Ladder } from "./heartbeat/Ladder";
 import { BigLamps, LampBar } from "./heartbeat/Lamps";
 import { Chips, Sources } from "./heartbeat/Ledger";
-import { gattView, liveBeat, outputs, sourceBadge, stationFormats, type Pulse } from "./heartbeat/model";
+import { gattView, liveBeat, outputs, sourceBadge, stationFormats, type Packet, type Pulse } from "./heartbeat/model";
 import { PulseConsole } from "./heartbeat/PulseConsole";
 import { Paragraphs } from "./heartbeat/Rich";
 import { ShareCard } from "./heartbeat/ShareCard";
 
-const HINT = "Find your pulse at your wrist or neck, then tap the button or press Space once per beat.";
+const HINT = "Find your pulse at your wrist or neck, then tap the button once per beat. On a keyboard, press Space while the button has focus.";
 const NO_SIGNAL = "Camera: no steady signal yet. Cover the lens fully with a fingertip and hold still.";
+const SLOW = "Camera: this camera is too slow for a pulse reading here.";
 const KEEP_TAPS = 12;
+const DERIVED: RrSource = { kind: "derived" };
 
-const SYNTH: Pulse = { source: "synthetic", beat: syntheticBeat() };
+const SYNTH: Pulse = { source: "synthetic", beat: syntheticBeat(), rr: DERIVED };
 
 /** Taps in the current run (a gap outside 250–2000 ms starts a new one), as tapTempo counts them. */
 function runLength(ts: number[]): number {
@@ -53,10 +55,17 @@ function statusFor(p: Pulse): string {
     case "tap":
       return `Tapped: ${bpm} beats per minute.`;
     case "strap":
-      return `Strap ${p.strap?.name}: ${bpm} beats per minute, RR ${rrMs} ms.`;
+      return p.rr.kind === "packet"
+        ? `Strap ${p.strap?.name}: ${bpm} beats per minute, RR ${rrMs} ms.`
+        : `Strap ${p.strap?.name}: ${bpm} beats per minute, no RR-interval in its packets.`;
     case "camera":
       return `Camera, experimental: ${bpm} beats per minute. Not a measurement.`;
   }
+}
+
+/** The interval a packet carries for the copy: its last RR value, or none. */
+function packetRr(units: number[]): RrSource {
+  return units.length ? { kind: "packet", units: units[units.length - 1] } : { kind: "absent" };
 }
 
 function Station({ id, n, children }: { id: StationId; n: number; children: ReactNode }) {
@@ -124,22 +133,69 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
 
   /* ── sources ── */
 
+  const [packet, setPacket] = useState<Packet | null>(null);
+  const lastSaid = useRef<number | null>(null);
+  const contact = useRef(true);
+  const heldReading = useRef<StrapReading | null>(null);
+
+  const applyStrap = useCallback(
+    (r: StrapReading) => {
+      setPacket({ name: r.name, bytes: r.bytes });
+      const d = decodeHrm(Uint8Array.from(r.bytes), facts.gatt.layout);
+      // No reading for the beat: a zero rate, or contact supported and not detected.
+      if (d.heartRate == null || d.heartRate === 0 || d.sensorContact === "not detected") {
+        if (contact.current) {
+          contact.current = false;
+          announce(`Strap ${r.name}: no skin contact, waiting for a reading.`);
+        }
+        return;
+      }
+      contact.current = true;
+      const bpm = d.heartRate;
+      const units = d.rr.length ? d.rr[d.rr.length - 1] : null;
+      const ms = units == null ? null : rrMsFromUnits(units);
+      const rr: RrSource = units != null && ms != null && ms >= 250 && ms <= 2000 ? { kind: "packet", units } : { kind: "absent" };
+      const rrMs = rr.kind === "packet" ? (ms as number) : beatFromBpm(bpm).rrMs;
+      const p: Pulse = { source: "strap", beat: liveBeat(bpm, rrMs), rr, strap: { name: r.name } };
+      setPulse(p);
+      if (lastSaid.current == null || Math.abs(bpm - lastSaid.current) >= 5) {
+        lastSaid.current = bpm;
+        announce(statusFor(p));
+      }
+    },
+    [announce, facts.gatt.layout],
+  );
+
   const strap = useStrap(
     facts.gatt.layout.uuidNumber,
     useCallback(
       (r: StrapReading) => {
-        const d = decodeHrm(Uint8Array.from(r.bytes), facts.gatt.layout);
-        if (d.heartRate == null) return;
-        const bpm = beatFromBpm(d.heartRate).bpm;
-        const rrMs = d.rrMs.length ? Math.round(d.rrMs[d.rrMs.length - 1]) : beatFromBpm(bpm).rrMs;
-        const p: Pulse = { source: "strap", beat: liveBeat(bpm, rrMs), strap: { name: r.name, bytes: r.bytes } };
-        setPulse(p);
-        announce(d.rrMs.length ? statusFor(p) : `Strap ${r.name}: ${bpm} beats per minute, no RR-interval in its packets.`);
+        // Nothing visual while the tab is hidden; the latest reading is shown when it returns.
+        if (document.hidden) heldReading.current = r;
+        else applyStrap(r);
       },
-      [announce, facts.gatt.layout],
+      [applyStrap],
     ),
-    announce,
+    useCallback(
+      (t: string) => {
+        lastSaid.current = null;
+        contact.current = true;
+        announce(t);
+      },
+      [announce],
+    ),
   );
+  useEffect(() => {
+    const vis = () => {
+      if (!document.hidden && heldReading.current) {
+        const r = heldReading.current;
+        heldReading.current = null;
+        applyStrap(r);
+      }
+    };
+    document.addEventListener("visibilitychange", vis);
+    return () => document.removeEventListener("visibilitychange", vis);
+  }, [applyStrap]);
 
   const onCamera = useCallback(
     (e: CameraEvent) => {
@@ -148,11 +204,12 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
         announce(NO_SIGNAL);
       } else if (e.kind === "estimate") {
         if (e.bpm == null) {
-          if (pulseRef.current.source !== "camera") announce(NO_SIGNAL);
+          if (e.slow) announce(SLOW);
+          else if (pulseRef.current.source !== "camera") announce(NO_SIGNAL);
           return;
         }
         const b = beatFromBpm(e.bpm);
-        const p: Pulse = { source: "camera", beat: liveBeat(b.bpm, b.rrMs) };
+        const p: Pulse = { source: "camera", beat: liveBeat(b.bpm, b.rrMs), rr: DERIVED };
         setPulse(p);
         announce(statusFor(p));
       } else if (e.kind === "off") {
@@ -170,23 +227,27 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
     const now = performance.now();
     const ts = [...taps.current, now].slice(-KEEP_TAPS);
     taps.current = ts;
-    if (camera.on) camera.stop();
-    if (strap.state !== "idle") void strap.disconnect();
     const r = tapTempo(ts);
     if (!r) {
       const n = runLength(ts);
       announce(`${n} tap${n === 1 ? "" : "s"}, keep going.`);
       return;
     }
-    const p: Pulse = { source: "tap", beat: liveBeat(r.bpm, r.rrMs) };
+    // Only a rate switches away from the strap or the camera.
+    if (camera.on || camera.starting) camera.stop();
+    if (strap.state !== "idle") void strap.disconnect();
+    setPacket(null);
+    const p: Pulse = { source: "tap", beat: liveBeat(r.bpm, r.rrMs), rr: DERIVED };
     setPulse(p);
     announce(`Tapped, ${r.taps} taps: ${r.bpm} beats per minute.`);
   }, [announce, camera, strap]);
 
   const reset = useCallback(() => {
     taps.current = [];
-    if (camera.on) camera.stop();
+    camera.stop();
     if (strap.state !== "idle") void strap.disconnect();
+    heldReading.current = null;
+    setPacket(null);
     beforeCamera.current = SYNTH;
     setPulse(SYNTH);
     announce(statusFor(SYNTH));
@@ -198,47 +259,36 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
       announce("Strap disconnected.");
       return;
     }
-    if (camera.on) camera.stop();
+    camera.stop();
     void strap.connect();
   }, [announce, camera, strap]);
 
   const toggleCamera = useCallback(() => {
     if (camera.on) camera.stop();
-    else {
+    else if (!camera.starting) {
       if (strap.state !== "idle") void strap.disconnect();
       void camera.start();
     }
   }, [camera, strap]);
 
-  // Space taps when nothing else that uses Space has focus.
-  useEffect(() => {
-    const isTarget = (t: EventTarget | null) => t === document.body || t === document.documentElement || t === null || t === tapBtn.current;
-    const down = (e: KeyboardEvent) => {
-      if (e.code !== "Space" && e.key !== " ") return;
-      if (e.ctrlKey || e.metaKey || e.altKey || !isTarget(document.activeElement)) return;
-      e.preventDefault();
-      if (!e.repeat) tap();
-    };
-    const up = (e: KeyboardEvent) => {
-      if ((e.code === "Space" || e.key === " ") && document.activeElement === tapBtn.current) e.preventDefault();
-    };
-    window.addEventListener("keydown", down);
-    window.addEventListener("keyup", up);
-    return () => {
-      window.removeEventListener("keydown", down);
-      window.removeEventListener("keyup", up);
-    };
-  }, [tap]);
-
   /* ── derived ── */
 
   const beat = pulse.beat;
-  const gatt = useMemo(() => gattView(facts, pulse), [facts, pulse]);
+  // Station 2 shows the strap's own last packet while one is paired or is the source.
+  const shownPacket = packet && (strap.state !== "idle" || pulse.source === "strap") ? packet : null;
+  const gatt = useMemo(() => gattView(facts, pulse, shownPacket), [facts, pulse, shownPacket]);
   const out = useMemo(() => outputs(facts, beat, gatt.hex), [facts, beat, gatt.hex]);
-  const copy = useMemo(() => stationCopy(facts, beat), [facts, beat]);
+  const copy = useMemo(() => stationCopy(facts, { bpm: beat.bpm, rrMs: beat.rrMs, rr: pulse.rr }), [facts, beat, pulse.rr]);
+  // The radio copy describes the bytes on screen, which are the packet's when a strap sent them.
+  const radioCopy = useMemo(
+    () => (shownPacket ? stationCopy(facts, { bpm: beat.bpm, rrMs: beat.rrMs, rr: packetRr(gatt.decoded.rr) }).radio : copy.radio),
+    [shownPacket, facts, beat, gatt.decoded.rr, copy.radio],
+  );
   const fcopy = useMemo(() => formatCopy(facts), [facts]);
   const formatsOf = useCallback((s: StationId) => stationFormats(facts, s), [facts]);
   const activeOf = useCallback((s: StationId): FormatId | null => tab[s] ?? formatsOf(s)[0] ?? null, [tab, formatsOf]);
+  // Animation timing: the interval clamped to 250–2000 ms in 10 ms steps, so a strap's jitter does not rewrite it.
+  const rrVar = Math.round(Math.min(2000, Math.max(250, beat.rrMs)) / 10) * 10;
 
   // The station nearest the middle of the viewport drives the lamps.
   useEffect(() => {
@@ -344,7 +394,6 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
   };
 
   const heads = (sid: StationId) => <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)] sm:pt-0.5 sm:text-[1.75rem] sm:leading-9">{copy[sid].title}</h2>;
-  const rrBit = facts.gatt.rrBit;
   const unified = facts.formats.unified;
   const record = out.unifiedRecord;
 
@@ -371,21 +420,18 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
     ),
     radio: () => (
       <>
-        <Paragraphs ps={copy.radio.paragraphs} className="mt-4" />
+        <Paragraphs ps={radioCopy.paragraphs} className="mt-4" />
         {formatsBlock("radio", () => ({
           above: (
             <>
               <GattBytes facts={facts} view={gatt} />
               {gatt.own ? (
-                <p className="mt-3 text-sm text-[var(--fg)]">
-                  These are your strap&rsquo;s bytes.{" "}
-                  {gatt.decoded.rrPresent ? `It sets bit ${rrBit}, so the RR-interval is in the packet.` : `It does not set bit ${rrBit}: this packet carries no RR-interval.`}
-                </p>
+                <p className="mt-3 text-sm text-[var(--fg)]">These are your strap&rsquo;s bytes.</p>
               ) : null}
             </>
           ),
         }))}
-        <Paragraphs ps={copy.radio.after} className="mt-6" />
+        <Paragraphs ps={radioCopy.after} className="mt-6" />
       </>
     ),
     phone: () => (
@@ -469,7 +515,7 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
       data-camera={camera.on ? "on" : "off"}
       data-live={live ? "on" : "off"}
       data-hydrated={hydrated ? "true" : "false"}
-      style={{ ["--rr" as string]: `${beat.rrMs}ms` } as CSSProperties}
+      style={{ ["--rr" as string]: `${rrVar}ms` } as CSSProperties}
       aria-label="One heartbeat, followed through six formats"
     >
       <PulseConsole
@@ -481,6 +527,8 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
         onPair={pair}
         cam={cam}
         cameraOn={camera.on}
+        cameraStarting={camera.starting}
+        traceRrMs={rrVar}
         onCamera={toggleCamera}
         onReset={reset}
         status={status}

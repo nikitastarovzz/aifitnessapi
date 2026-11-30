@@ -21,16 +21,18 @@ export function LampBar({
 }) {
   return (
     <div className="ohb-bar sticky top-16 z-40 -mx-5 mt-6 border-y border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p className="flex shrink-0 items-baseline gap-1.5 text-sm">
+      <div className="flex flex-wrap items-center gap-x-1 gap-y-1.5 sm:gap-x-1.5 md:gap-x-4">
+        <p className="mr-1.5 flex shrink-0 items-baseline gap-1.5 text-sm md:mr-0">
           <span aria-hidden="true" className="ohb-pulse text-[var(--ohb-beat)]">
             ♥
           </span>
           <span className="ohb-tnum text-base font-bold text-[var(--fg)]">{bpm}</span>
-          <span className="text-[var(--muted)]">bpm · {source}</span>
+          <span className="text-[var(--muted)]">
+            bpm<span className="hidden min-[400px]:inline"> · {source}</span>
+          </span>
         </p>
         <p className="hidden min-w-0 flex-1 truncate text-xs text-[var(--muted)] md:block">{format ? format.name : "the beat"}</p>
-        <div data-lamps className="flex flex-wrap gap-1.5 md:ml-auto" aria-label={format ? `What ${format.name} keeps` : "The beat: all six properties present"}>
+        <div data-lamps role="group" className="contents md:ml-auto md:flex md:flex-wrap md:gap-1.5" aria-label={format ? `What ${format.name} keeps` : "The beat: all six properties present"}>
           {facts.props.map((p) => {
             const cell = format?.ledger.find((c) => c.prop === p.id);
             const st = cell?.state ?? "present";
@@ -41,7 +43,7 @@ export function LampBar({
                 data-lamp-state={st}
                 data-st={st}
                 title={cell ? `${p.label}: ${stateLabel(facts, cell.state)}` : `${p.label}: present`}
-                className="ohb-lamp inline-flex items-center gap-1 rounded-full border bg-[var(--bg)] px-2 py-0.5 text-xs text-[var(--fg)]"
+                className="ohb-lamp inline-flex items-center gap-1 rounded-full border bg-[var(--bg)] px-1.5 py-0.5 text-[11px] text-[var(--fg)] sm:px-2 sm:text-xs"
               >
                 <span key={st} aria-hidden="true" className="ohb-lamp-glyph ohb-glyph inline-flex">
                   {cell ? <StateIcon state={cell.state} size={12} /> : <BeatIcon size={12} />}
@@ -60,7 +62,7 @@ export function LampBar({
 /** The ending: six large lamps for the database row. */
 export function BigLamps({ facts, format }: { facts: HeartbeatFacts; format: FormatFacts }) {
   return (
-    <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" aria-label={`What ${format.name} keeps`}>
+    <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" aria-label={`In the end, what ${format.name} keeps`}>
       {format.ledger.map((c) => (
         <li
           key={c.prop}

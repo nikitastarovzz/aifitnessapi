@@ -68,6 +68,8 @@ export type HeartbeatFacts = {
     layout: HrmLayout;
     uuid: string;
     name: string;
+    /** "The Heart Rate Measurement characteristic is used to represent data related to a heart rate measurement." */
+    description: string;
     bsl: { uuid: string; name: string; sentence: string; url: string };
     /** The SIG structure's field names, Flags first. */
     fieldNames: string[];
@@ -99,8 +101,16 @@ export type HeartbeatFacts = {
     timeZoneKey: { name: string; abstract: string; valueTypeEvidence: string; url: string };
     startDate: { quote: string; url: string };
     utcOffsetReason: string;
-    /** HKQuantitySample, HKSample, HKObject: every instance property in each docs page's topicSections (read 2026-11-30). */
+    /** HKDiscreteQuantitySample, HKQuantitySample, HKSample, HKObject: every instance property in each docs page's topicSections (read 2026-11-30). */
     classes: { name: string; properties: string[]; url: string }[];
+    /** "These samples use count/time units": the clean literal run of aggregationEvidence that the ledger quotes. */
+    unitQuote: string;
+    /** "Sample data may be condensed and/or coalesced by HealthKit." (the heart-rate type's discussion). */
+    condensed: { quote: string; url: string; docUrl: string };
+    /** HKSample: start and end can be the same for data at one instant. */
+    sameTimes: { quote: string; url: string };
+    /** HKQuantitySample: "A quantity sample contains one or more" (plain run before a linked class name). */
+    quantities: { quote: string; url: string };
     /** HKObject.device's class. */
     device: { name: string; properties: string[]; url: string };
     heartbeatSeries: { name: string; abstract: string; query: string; introducedIn: string; url: string; docUrl: string; readOn: string };
@@ -132,15 +142,33 @@ export type HeartbeatFacts = {
     /** beatsPerMinute holds bpmQuote when the full description has backticks. */
     descriptions: { heartRate: string; beatsPerMinute: string; physicalTime: string; utcOffset: string; sensorLocation: string; metadata: string };
     sensorLocations: string[];
+    /** The envelope a heart-rate value travels in, from the discovery document read 2026-11-30: each schema's complete property keys. */
+    envelope: { url: string; revision: string; readOn: string; DataPoint: string[]; DataSource: string[]; Device: string[]; Application: string[] };
   };
   unified: {
     /** The slice of public/schema/v1/mappings.json that convert() needs for a Google heart-rate data point. */
     spec: unknown;
+    /** The heartRate record's properties in public/schema/v1/unified-health-data.schema.json: type, source, time, utcOffset, beatsPerMinute. */
     fields: string[];
+    /** $defs.Source's properties: platform, nativeType, sourceName. */
+    sourceFields: string[];
     descriptions: Record<string, string>;
     readOn: string;
     schemaId: string;
   };
+  /** A documented webhook payload that carries heart rate itself, for the webhook station's contrast (Wahoo's workout_summary). */
+  webhookCounterExample: {
+    vendor: string;
+    payload: string;
+    /** The heart-rate field's name in the documented example (heart_rate_avg). */
+    field: string;
+    /** Its path in the payload (workout_summary.heart_rate_avg). */
+    path: string;
+    guide: string;
+    source: { label: string; url: string; readOn: string; quote: string };
+  };
+  /** Oldest and newest read date across every evidence item and source. */
+  readRange: { oldest: string; newest: string };
   synthetic: typeof SYNTHETIC;
 };
 
@@ -157,7 +185,8 @@ export type HeartbeatInputs = {
   /** googleHealthApi.ts. */
   google: { dataTypes: readonly unknown[]; schemas: Record<string, unknown>; tableKey: readonly unknown[]; sources: readonly unknown[]; fetchedOn: string };
   /** unifiedSchema.ts. */
-  unified: { records: readonly unknown[]; timeFields: Record<string, unknown>; converter: unknown; readOn: string; schemaId: string };
+  /** unifiedSchema.ts, plus the published JSON Schema (public/schema/v1/unified-health-data.schema.json). */
+  unified: { records: readonly unknown[]; timeFields: Record<string, unknown>; converter: unknown; readOn: string; schemaId: string; schema: unknown };
   /** vendorCoverage.mjs COVERAGE_VENDORS, and each vendor's sources-read date (coverageView COVERAGE_CHECKED). */
   coverage: { vendors: readonly unknown[]; checked: Record<string, string> };
   /** webhookPayloads.ts. */
@@ -198,7 +227,28 @@ export const SYNTHETIC: { bpm: number; rrMs: number; instant: string; utcOffset:
 export const SESSION_SOURCES: {
   readOn: string;
   heartbeatSeries: { name: string; label: string; url: string; docUrl: string; abstract: string; query: string; introducedQuote: string; introducedIn: string };
-  hkClasses: { name: string; label: string; url: string; abstract: string; properties: string[] }[];
+  hkClasses: {
+    name: string;
+    label: string;
+    url: string;
+    abstract: string;
+    properties: string[];
+    oneOrMore?: string;
+    eachQuantity?: string;
+    abstractSince?: string;
+    abstractSuperclass?: string;
+    sameTimes?: string;
+  }[];
+  heartRateType: { label: string; url: string; docUrl: string; condensed: string; condensedRaw: string };
+  google: {
+    url: string;
+    label: string;
+    revision: string;
+    dataPoint: { name: string; description: string; properties: string[]; dataTypeProperties: number };
+    dataSource: { name: string; description: string; properties: string[] };
+    device: { name: string; description: string; properties: string[]; formFactor: string };
+    application: { name: string; description: string; properties: string[] };
+  };
   hkDevice: { name: string; label: string; url: string; abstract: string; properties: string[] };
   hcSample: { name: string; label: string; url: string; properties: string[]; time: string; beatsPerMinute: string };
   hcMetadata: { name: string; label: string; url: string; properties: string[]; summary: string; device: string; recordingMethod: string };
@@ -207,12 +257,16 @@ export const SESSION_SOURCES: {
 export const BPM_MIN: number;
 export const BPM_MAX: number;
 
-/** bpm rounded and clamped to 30–240; rrMs = round(60000 / bpm). Throws on a non-finite input. */
+/** bpm rounded and clamped to 30–240; rrMs = round(60000 / bpm). Throws on NaN, null, undefined or "". */
 export function beatFromBpm(bpm: number): { bpm: number; rrMs: number };
 /** Median of the last 8 in-range gaps of the current run; null under 4 taps. */
 export function tapTempo(timestampsMs: number[]): { bpm: number; rrMs: number; taps: number; steady: boolean } | null;
-/** Camera brightness series → dominant pulse (42–210 bpm) with an autocorrelation confidence; null under 6 s or flat. */
+/** Camera brightness series → pulse (42–210 bpm) from the first strong autocorrelation peak, with a multi-period confidence; null under 6 s or flat. */
 export function estimatePulse(samples: ArrayLike<number>, sampleRateHz: number): { bpm: number; confidence: number } | null;
+/** False when the median frame interval exceeds 70 ms (or fewer than two frames): the UI refuses such a camera. */
+export function frameRateOk(timestampsMs: number[]): boolean;
+/** RR units of 1/1024 s → whole ms, Math.round(units × 1000 / 1024), as the legend shows it. */
+export function rrMsFromUnits(units: number): number;
 export function rrTo1024(rrMs: number): number;
 export function rrFrom1024(units: number): number;
 /** decodeHrm's spans for any 0x2A37 value, with names and hex text. */
@@ -226,6 +280,7 @@ export function renderGoogleHealth(beat: Beat, facts: HeartbeatFacts): { text: s
 export function renderUnified(googleText: string, spec: unknown): { text: string; record: Record<string, unknown>; steps: unknown[] };
 export function beatsPerValue(bpm: number, seconds: number): number;
 export function survival(cells: Pick<LedgerCell, "state">[]): Record<StateId, number>;
+/** `source` is the kind of source (synthetic, tap, strap, camera), never a device name. */
 export function shareText(o: { bpm: number; hex: string; source: string; kept: number; optional: number; total: number; url: string }): string;
 /** "5-minute increments" → 300; null when no step is stated. */
 export function resolutionSeconds(text: string): number | null;

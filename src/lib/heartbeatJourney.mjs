@@ -32,7 +32,7 @@ export const PROPS = [
   { id: "interval", label: "Beat-to-beat interval" },
   { id: "rate", label: "Rate, beats per minute" },
   { id: "time", label: "Time of the reading" },
-  { id: "offset", label: "UTC offset" },
+  { id: "offset", label: "UTC offset or time zone" },
   { id: "contact", label: "Sensor contact" },
   { id: "location", label: "Sensor location" },
 ];
@@ -41,7 +41,7 @@ export const STATES = [
   { id: "kept", label: "kept", meaning: "A required field of the format." },
   { id: "optional", label: "optional", meaning: "A field that may be absent or null." },
   { id: "elsewhere", label: "kept elsewhere", meaning: "Not in this type; the platform has another object for it." },
-  { id: "reduced", label: "averaged", meaning: "Present, at a coarser step than one reading." },
+  { id: "reduced", label: "coarser step", meaning: "Present, at a coarser step than one reading." },
   { id: "gone", label: "not carried", meaning: "The format's full field list has no such field." },
   { id: "unread", label: "not read here", meaning: "This site has not read the format's full field list." },
 ];
@@ -121,11 +121,24 @@ export const SESSION_SOURCES = {
    */
   hkClasses: [
     {
+      /** Since iOS 13 HKQuantitySample is abstract; a discrete type's samples are this concrete subclass. */
+      name: "HKDiscreteQuantitySample",
+      label: "Apple Developer, HKDiscreteQuantitySample",
+      url: "https://developer.apple.com/tutorials/data/documentation/healthkit/hkdiscretequantitysample.json",
+      abstract: "A sample that represents a discrete quantity.",
+      properties: ["averageQuantity", "maximumQuantity", "minimumQuantity", "mostRecentQuantity", "mostRecentQuantityDateInterval"],
+    },
+    {
       name: "HKQuantitySample",
       label: "Apple Developer, HKQuantitySample",
       url: "https://developer.apple.com/tutorials/data/documentation/healthkit/hkquantitysample.json",
       abstract: "A sample that represents a quantity, including the value and the units.",
       properties: ["quantity", "count", "quantityType"],
+      /** Plain runs (the class names between them are links). */
+      oneOrMore: "A quantity sample contains one or more",
+      eachQuantity: "Each quantity represents a single piece of data with a single numeric value and the value’s associated units.",
+      abstractSince: "In iOS 13 and later and watchOS 6 and later,",
+      abstractSuperclass: "is an abstract superclass for the",
     },
     {
       name: "HKSample",
@@ -133,6 +146,7 @@ export const SESSION_SOURCES = {
       url: "https://developer.apple.com/tutorials/data/documentation/healthkit/hksample.json",
       abstract: "A HealthKit sample represents a piece of data associated with a start and end time.",
       properties: ["startDate", "endDate", "hasUndeterminedDuration", "sampleType"],
+      sameTimes: "If the sample represents data at a particular instant, the start and end times can be the same.",
     },
     {
       name: "HKObject",
@@ -149,6 +163,31 @@ export const SESSION_SOURCES = {
     url: "https://developer.apple.com/tutorials/data/documentation/healthkit/hkdevice.json",
     abstract: "A device that generates data for HealthKit.",
     properties: ["udiDeviceIdentifier", "firmwareVersion", "hardwareVersion", "localIdentifier", "manufacturer", "model", "name", "softwareVersion"],
+  },
+  /** The heart-rate type's own docs JSON (its discussion). */
+  heartRateType: {
+    label: "Apple Developer, HKQuantityTypeIdentifier.heartRate",
+    url: "https://developer.apple.com/tutorials/data/documentation/healthkit/hkquantitytypeidentifier/heartrate.json",
+    docUrl: "https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartrate",
+    /** As the decoded JSON reads; the raw JSON escapes the slash ("and\/or"), which is the form the evidence file quotes. */
+    condensed: "Sample data may be condensed and/or coalesced by HealthKit.",
+    condensedRaw: "Sample data may be condensed and\\/or coalesced by HealthKit.",
+  },
+  /**
+   * Google Health API discovery document v4 (revision 20261120), read
+   * 2026-11-30: the envelope a heart-rate value travels in. Each `properties`
+   * list is the schema's complete `properties` keys. DataPoint has one
+   * property per data type besides these (`dataTypeProperties` of them,
+   * heartRate among them).
+   */
+  google: {
+    url: "https://health.googleapis.com/$discovery/rest?version=v4",
+    label: "Google Health API discovery document (v4)",
+    revision: "20261120",
+    dataPoint: { name: "DataPoint", description: "A computed or recorded metric.", properties: ["name", "dataSource", "food", "foodMeasurementUnit"], dataTypeProperties: 40 },
+    dataSource: { name: "DataSource", description: "Data Source definition to track the origin of data.", properties: ["device", "recordingMethod", "platform", "application"] },
+    device: { name: "Device", description: "Captures metadata about the device that recorded the measurement.", properties: ["manufacturer", "displayName", "formFactor"], formFactor: "Optional. Captures the form factor of the device." },
+    application: { name: "Application", description: "Optional metadata for the application that provided this data.", properties: ["googleWebClientId", "packageName", "webClientId"] },
   },
   hcSample: {
     name: "HeartRateRecord.Sample",
@@ -185,6 +224,7 @@ export const BPM_MAX = 240;
 
 /** bpm (any finite number) → { bpm, rrMs }: bpm rounded to an integer and clamped to 30–240, rrMs = round(60000 / bpm). */
 export function beatFromBpm(bpm) {
+  if (bpm === null || bpm === undefined || (typeof bpm === "string" && bpm.trim() === "")) throw new TypeError(`beatFromBpm: ${JSON.stringify(bpm)} is not a number`);
   const n = Number(bpm);
   if (!Number.isFinite(n)) throw new TypeError(`beatFromBpm: ${bpm} is not a number`);
   const b = Math.min(BPM_MAX, Math.max(BPM_MIN, Math.round(n)));
@@ -327,11 +367,15 @@ export function estimatePulse(samples, sampleRateHz) {
     for (let i = 0; i + k < n; i++) s += x[i] * x[i + k];
     r[k] = s / energy;
   }
-  let best = -1;
-  for (let k = minLag; k <= maxLag; k++) {
-    if (r[k] > r[k - 1] && r[k] >= r[k + 1] && (best < 0 || r[k] > r[best])) best = k;
-  }
-  if (best < 0 || r[best] <= 0) return null;
+  // The first strong peak, not the global maximum: at low frame rates the
+  // autocorrelation at twice the period can edge out the true one, which would
+  // read a half rate. Take the smallest in-band lag whose peak is at least 0.85
+  // of the highest in-band peak.
+  const peaks = [];
+  for (let k = minLag; k <= maxLag; k++) if (r[k] > r[k - 1] && r[k] >= r[k + 1] && r[k] > 0) peaks.push(k);
+  if (!peaks.length) return null;
+  const top = Math.max(...peaks.map((k) => r[k]));
+  const best = peaks.find((k) => r[k] >= 0.85 * top);
   const y0 = r[best - 1];
   const y1 = r[best];
   const y2 = r[best + 1];
@@ -366,6 +410,23 @@ export function estimatePulse(samples, sampleRateHz) {
 /* ---------------------------------------------------------------------- *
  * Station 2: the Bluetooth packet
  * ---------------------------------------------------------------------- */
+
+/**
+ * True when a camera delivers frames fast enough for estimatePulse: the median
+ * interval between frame timestamps is at most 70 ms (about 14 fps). False with
+ * fewer than two frames.
+ */
+export function frameRateOk(timestampsMs) {
+  if (!timestampsMs || timestampsMs.length < 2) return false;
+  const gaps = [];
+  for (let i = 1; i < timestampsMs.length; i++) gaps.push(timestampsMs[i] - timestampsMs[i - 1]);
+  return median(gaps) <= 70;
+}
+
+/** RR-interval units of 1/1024 s → whole ms, rounded as the page's legend shows it. */
+export function rrMsFromUnits(units) {
+  return Math.round((units * 1000) / 1024);
+}
 
 /** ms → RR-interval units of 1/1024 s (rounded). */
 export function rrTo1024(rrMs) {
@@ -493,7 +554,7 @@ export function survival(cells) {
   return out;
 }
 
-/** A short plain string for the clipboard. */
+/** A short plain string for the clipboard. `source` is the kind of source (synthetic, tap, strap, camera), never a device name. */
 export function shareText({ bpm, hex, source, kept, optional, total, url }) {
   const more = optional ? `, and ${optional} more ${optional === 1 ? "is" : "are"} optional` : "";
   return `One heartbeat at ${bpm} bpm (${source}) went on the air as ${hex}. By the time it was a database row, ${kept} of its ${total} properties were kept${more}. ${url}`;
@@ -569,7 +630,7 @@ function compileGatt({ hrm, bsl, source, fetchedOn, compileLayout, compileBsl })
     cell("interval", "optional", `The RR-interval field is present only when bit ${rr.presence.bit} of Flags is set, in units of ${rr.scale.label}.`, [e(rr.presence.evidence), e(rr.scale.evidence)]),
     cell("rate", "kept", `Bit ${hr[0].presence.bit} of Flags picks a uint8 or a uint16 heart-rate field, so one of them is always there.`, [e(hr[0].presence.evidence), e(hr[0].unit.evidence)]),
     cell("time", "gone", "No field in the packet holds a time; the receiver adds one.", [e(what)], `${listText}; none is a time.`),
-    cell("offset", "gone", "No field in the packet holds a time, so none holds an offset.", [e(what)], `${listText}; none is a time or a UTC offset.`),
+    cell("offset", "gone", "No field in the packet holds a time, a UTC offset or a time zone.", [e(what)], `${listText}; none is a time, a UTC offset or a time zone.`),
     cell("contact", "optional", `Flags bit ${sup} says whether contact is supported and bit ${det} whether it is detected.`, [e(bitText(sup)), e(bitText(det))]),
     cell("location", "elsewhere", `Where the sensor sits is a separate characteristic, ${bslLayout.name} (${bslLayout.uuid}).`, [ev(bslSentence, bslFileUrl, `Bluetooth SIG, ${short(bsl.gss.file)}`, readOn)], `${listText}; none is a location.`),
   ];
@@ -587,6 +648,8 @@ function compileGatt({ hrm, bsl, source, fetchedOn, compileLayout, compileBsl })
       layout,
       uuid: layout.uuid,
       name: layout.name,
+      /** The SIG's first sentence for the characteristic. */
+      description: what,
       bsl: { uuid: bslLayout.uuid, name: bslLayout.name, sentence: bslSentence, url: bslFileUrl },
       fieldNames,
       rrBit: rr.presence.bit,
@@ -627,19 +690,33 @@ function compileHealthKit({ identifiers, fetchedOn, metadataKeys, metadataFetche
   const D = SESSION_SOURCES.hkDevice;
   const classProps = [...classes.flatMap((c) => c.properties), ...D.properties];
   if (hits(classProps, NAME.contact).length || hits(classProps, NAME.offset).length) throw new Error("one-heartbeat facts: a HealthKit class property now names contact or an offset; review the ledger");
-  const classText = `${list(classes.map((c) => c.name))} define ${classes.map((c) => `${c.name}: ${list(c.properties)}`).join("; ")}; HKObject.device is an HKDevice with ${list(D.properties)}`;
+  const QS = need(classes.find((c) => c.name === "HKQuantitySample"), "HKQuantitySample session source");
+  const SM = need(classes.find((c) => c.name === "HKSample"), "HKSample session source");
+  const HR = SESSION_SOURCES.heartRateType;
+  // Quote a clean literal run of Apple's aggregation sentence: its "(described in …)" links are dropped in the data.
+  const unitRun = "These samples use count/time units";
+  if (!String(id.aggregationEvidence).includes(unitRun)) throw new Error("one-heartbeat facts: Apple's heart-rate sentence no longer says \"These samples use count/time units\"");
+  const classText = `${list(classes.map((c) => c.name))} define ${classes.map((c) => `${c.name}: ${list(c.properties)}`).join("; ")} (since iOS 13 a discrete type's samples are HKDiscreteQuantitySample, a subclass of the abstract HKQuantitySample); HKObject.device is an HKDevice with ${list(D.properties)}`;
   const classEv = classes.map((c) => ev(c.abstract, c.url, c.label, sOn));
   const ledger = [
     cell("interval", "elsewhere", `The gap between beats is not part of this type; Apple keeps beats in ${S.name}.`, [
       ev(S.abstract, S.url, S.label, SESSION_SOURCES.readOn),
       ev(S.query, S.url, S.label, SESSION_SOURCES.readOn),
     ]),
-    cell("rate", "kept", "Each sample holds one heart-rate quantity in a count/time unit.", [ev(id.abstract, id.docUrl, typeLabel, readOn), ev(id.aggregationEvidence, id.docUrl, typeLabel, readOn)]),
-    cell("time", "kept", "A sample has a start date; a reading at one moment has the same end date.", [ev(t.evidence.quote, t.evidence.url, "Apple Developer, HKSample.startDate", unifiedReadOn)]),
+    cell("rate", "kept", "A quantity sample contains one or more quantities in a count/time unit, and Apple says HealthKit may condense or coalesce heart-rate sample data.", [
+      ev(id.abstract, id.docUrl, typeLabel, readOn),
+      ev(unitRun, id.docUrl, typeLabel, readOn),
+      ev(QS.oneOrMore, QS.url, QS.label, sOn),
+      ev(HR.condensed, HR.url, HR.label, sOn),
+    ]),
+    cell("time", "kept", "A sample has a start date and an end date, which Apple says can be the same for data at one instant.", [
+      ev(t.evidence.quote, t.evidence.url, "Apple Developer, HKSample.startDate", unifiedReadOn),
+      ev(SM.sameTimes, SM.url, SM.label, sOn),
+    ]),
     cell(
       "offset",
       "optional",
-      "A sample has no UTC offset property; the optional HKMetadataKeyTimeZone metadata holds a time-zone name, not an offset.",
+      "No property is a UTC offset; the optional HKMetadataKeyTimeZone metadata can hold a time-zone name.",
       [ev(tz.abstract, tz.docUrl, "Apple Developer, HKMetadataKeyTimeZone", mdOn), ev(tz.valueTypeEvidence, tz.docUrl, "Apple Developer, HKMetadataKeyTimeZone", mdOn), ...classEv],
       `${classText}; none is a UTC offset. The one time-zone item is the metadata key ${tz.objcName}, which holds a zone name.`,
     ),
@@ -647,7 +724,7 @@ function compileHealthKit({ identifiers, fetchedOn, metadataKeys, metadataFetche
       "contact",
       "gone",
       "No property of the sample and none of Apple's metadata keys records sensor contact.",
-      [...classEv, ev(D.abstract, D.url, D.label, sOn)],
+      [...classEv, ev(QS.abstractSuperclass, QS.url, QS.label, sOn), ev(D.abstract, D.url, D.label, sOn)],
       `${classText}; none is a sensor contact, and none of the ${metadataKeys.length} metadata keys (${list(metadataKeys.map((k) => k.objcName))}) names one in its name, abstract or discussion.`,
     ),
     cell("location", "optional", "Sensor location is optional metadata, HKMetadataKeyHeartRateSensorLocation.", [
@@ -682,6 +759,11 @@ function compileHealthKit({ identifiers, fetchedOn, metadataKeys, metadataFetche
       startDate: { quote: t.evidence.quote, url: t.evidence.url },
       utcOffsetReason: o.reason,
       classes: classes.map((c) => ({ name: c.name, properties: c.properties, url: c.url })),
+      /** Clean literal run of aggregationEvidence, the form the ledger quotes. */
+      unitQuote: unitRun,
+      condensed: { quote: HR.condensed, url: HR.url, docUrl: HR.docUrl },
+      sameTimes: { quote: SM.sameTimes, url: SM.url },
+      quantities: { quote: QS.oneOrMore, url: QS.url },
       device: { name: D.name, properties: D.properties, url: D.url },
       heartbeatSeries: { name: S.name, abstract: S.abstract, query: S.query, introducedIn: S.introducedIn, url: S.url, docUrl: S.docUrl, readOn: SESSION_SOURCES.readOn },
     },
@@ -714,7 +796,7 @@ function compileHealthConnect({ records, fetchedOn }) {
     cell("interval", "gone", `A Sample holds a time and beats per minute. Heart rate variability is a separate record, ${hrv.className}, which holds a statistic.`, [sev(S.time), sev(S.beatsPerMinute), ev(hrvDescription, hrv.sourceUrl, "Android Developers, HeartRateVariabilityRmssdRecord", readOn)], `HeartRateRecord: ${list(props)}. Sample: ${list(S.properties)}. None is a beat-to-beat interval.`),
     cell("rate", "kept", "Each Sample has beatsPerMinute, from 1 to 300.", [ev(description, r.sourceUrl, label, readOn), sev(S.beatsPerMinute)]),
     cell("time", "kept", "Each Sample has the instant it was taken.", [sev(S.time)]),
-    cell("offset", "optional", "The record, not the sample, carries the zone offset, and it can be null.", [ev(firstSentence(sz.description), r.sourceUrl, label, readOn)]),
+    cell("offset", "optional", `The record, not the sample, carries a zone offset (${sz.type}), and it can be null.`, [ev(firstSentence(sz.description), r.sourceUrl, label, readOn)]),
     cell("contact", "gone", "No property of the record, its samples or its metadata records sensor contact.", [ev(M.summary, M.url, M.label, sOn), ev(M.device, M.url, M.label, sOn)], `${lists}. None is sensor contact.`),
     cell("location", "gone", "No property of the record, its samples or its metadata records where the sensor sits.", [ev(M.device, M.url, M.label, sOn), ev(D.type, D.url, D.label, sOn)], `${lists}. None is a sensor location.`),
   ];
@@ -744,6 +826,9 @@ function compileHealthConnect({ records, fetchedOn }) {
 }
 
 function compileGoogle({ dataTypes, schemas, tableKey, sources, fetchedOn }) {
+  const G = SESSION_SOURCES.google;
+  const discoveryUrl = need(sources?.find((x) => x.key === "discoveryV4")?.url, "Google discovery v4 url");
+  if (discoveryUrl !== G.url) throw new Error(`one-heartbeat facts: the discovery document read this session (${G.url}) is not the one the dataset names (${discoveryUrl})`);
   const dt = need(dataTypes?.find((d) => d.dataType === "heart-rate"), "Google Health API heart-rate data type");
   const hr = need(schemas?.HeartRate, "HeartRate schema");
   const st = need(schemas.ObservationSampleTime, "ObservationSampleTime schema");
@@ -775,14 +860,19 @@ function compileGoogle({ dataTypes, schemas, tableKey, sources, fetchedOn }) {
   const allNames = [...names.HeartRate, ...names.ObservationSampleTime, ...names.HeartRateMetadata];
   if (hits(allNames, NAME.interval).length) throw new Error("one-heartbeat facts: a Google heart-rate field now looks like an interval; review the ledger");
   if (hits(allNames, NAME.contact).length) throw new Error("one-heartbeat facts: a Google heart-rate field now names contact; review the ledger");
-  const listText = `HeartRate's fields are ${list(names.HeartRate)}; ObservationSampleTime's are ${list(names.ObservationSampleTime)}; HeartRateMetadata's are ${list(names.HeartRateMetadata)}`;
+  const env = [G.dataPoint, G.dataSource, G.device, G.application];
+  const envNames = env.flatMap((x) => x.properties);
+  if (hits(envNames, NAME.interval).length || hits(envNames, NAME.contact).length || hits(envNames, NAME.location).length) throw new Error("one-heartbeat facts: a Google DataPoint or DataSource field now names an interval, contact or location; review the ledger");
+  const envText = `the envelope DataPoint has ${list(G.dataPoint.properties)} besides one property per data type (${G.dataPoint.dataTypeProperties}, heartRate among them); DataSource has ${list(G.dataSource.properties)}; its Device has ${list(G.device.properties)}, where formFactor is the kind of device, not where its sensor sits; Application has ${list(G.application.properties)}`;
+  const listText = `HeartRate's fields are ${list(names.HeartRate)}; ObservationSampleTime's are ${list(names.ObservationSampleTime)}; HeartRateMetadata's are ${list(names.HeartRateMetadata)}; ${envText}`;
   const e = (q) => ev(q, url, label, readOn);
+  const de = (x) => ev(x.description, G.url, G.label, SESSION_SOURCES.readOn);
   const ledger = [
-    cell("interval", "gone", "A data point holds one rate at one time; no field holds the gap between beats.", [e(hr.description), e(bpmEvidence)], `${listText}; none is a beat-to-beat interval.`),
+    cell("interval", "gone", "A data point holds one rate at one time; no field holds the gap between beats.", [e(hr.description), e(bpmEvidence), de(G.dataPoint)], `${listText}; none is a beat-to-beat interval.`),
     cell("rate", "kept", `beatsPerMinute is required, from ${range[1]} to ${range[2]}, as an int64 string.`, [e(bpmEvidence)]),
     cell("time", "kept", "sampleTime.physicalTime is required.", [e(physical.description)]),
     cell("offset", "kept", "sampleTime.utcOffset is required.", [e(utc.description)]),
-    cell("contact", "gone", "No field records sensor contact.", [e(md.description)], `${listText}; none is sensor contact.`),
+    cell("contact", "gone", "No field of the data point or its source records sensor contact.", [e(md.description), de(G.dataSource), de(G.device)], `${listText}; none is sensor contact.`),
     cell("location", "optional", "metadata.sensorLocation is optional.", [e(loc.description)]),
   ];
   return {
@@ -808,6 +898,7 @@ function compileGoogle({ dataTypes, schemas, tableKey, sources, fetchedOn }) {
       fields: names,
       descriptions: { heartRate: hr.description, beatsPerMinute: bpmEvidence, physicalTime: physical.description, utcOffset: utc.description, sensorLocation: loc.description, metadata: md.description },
       sensorLocations: (loc.enum ?? []).map((x) => x.value),
+      envelope: { url: G.url, revision: G.revision, readOn: SESSION_SOURCES.readOn, ...Object.fromEntries(env.map((x) => [x.name, x.properties])) },
     },
   };
 }
@@ -822,7 +913,25 @@ function compileVendor(id, vendors, checked) {
   const seconds = resolutionSeconds(c.res);
   const res = { text: c.res, seconds, quote: need(c.src?.quote, `${id} quote`), url: need(c.src?.url, `${id} url`) };
   const unread = (prop) => cell(prop, "unread", `This site has not read ${v.name}'s heart-rate response schema, so this is not known here.`, []);
-  const ledger = [unread("interval"), cell("rate", "reduced", seconds ? `Heart rate comes as one value per ${seconds % 60 ? `${seconds} seconds` : `${seconds / 60} minutes`}.` : /^average\b/i.test(c.res) ? `Heart rate comes as an ${c.res.toLowerCase()}.` : `Heart rate comes at a coarser step: ${c.res}.`, [ev(res.quote, res.url, label, readOn)]), unread("time"), unread("offset"), unread("contact"), unread("location")];
+  const step = seconds && !(seconds % 60) ? `${seconds / 60}-minute` : null;
+  const evs = [ev(res.quote, res.url, label, readOn)];
+  let note;
+  // Each note says what its quote says, and throws if the quote no longer says it.
+  if (id === "oura") {
+    if (!step || !/provided at \d+-minute increments/.test(res.quote)) throw new Error("one-heartbeat facts: Oura's heart-rate sentence changed");
+    note = `Oura provides heart rate at ${step} increments.`;
+  } else if (id === "polar") {
+    if (!step || !/recording in \d+ minute intervals/.test(res.quote) || !/training sessions are not available/.test(res.quote)) throw new Error("one-heartbeat facts: Polar's heart-rate sentence changed");
+    note = `Polar records continuous heart-rate samples in ${step} intervals, and samples from training sessions are not included.`;
+  } else if (id === "whoop") {
+    if (!/average heart rate during a physiological cycle/.test(res.quote)) throw new Error("one-heartbeat facts: WHOOP's cycle sentence changed");
+    const w = v.cells?.workouts?.src;
+    if (w?.quote && /average heart rate/.test(w.quote)) {
+      evs.push(ev(w.quote, w.url, label, readOn));
+      note = "WHOOP gives an average heart rate per physiological cycle, and an average per workout.";
+    } else note = "WHOOP gives an average heart rate per physiological cycle.";
+  } else note = `Heart rate comes at a coarser step: ${c.res}.`;
+  const ledger = [unread("interval"), cell("rate", "reduced", note, evs), unread("time"), unread("offset"), unread("contact"), unread("location")];
   return {
     id,
     station: "cloud",
@@ -836,9 +945,12 @@ function compileVendor(id, vendors, checked) {
 }
 
 /**
- * The one webhook at the heartbeat's station: Polar's CONTINUOUS_HEART_RATE is
- * the only documented heart-rate notification in src/data/webhookPayloads.ts
- * (Oura's and WHOOP's documented examples are sleep events).
+ * The one webhook at the heartbeat's station: Polar's CONTINUOUS_HEART_RATE,
+ * the documented notification that announces new heart-rate data. Other
+ * documented payloads in src/data/webhookPayloads.ts carry heart rate
+ * themselves (Wahoo's workout_summary has an average); compileCounterExample
+ * finds that one for the copy. Oura's and WHOOP's documented examples are
+ * sleep events and are not shown.
  */
 const WEBHOOKS = [{ id: "polar-webhook", vendor: "polar", payload: "CONTINUOUS_HEART_RATE" }];
 
@@ -865,7 +977,7 @@ function compileWebhook({ id, vendor, payload }, { vendors, sources, fetchedOn }
     cell("interval", "gone", "The notification carries no heart-rate data at all.", e, `${noReading} or an interval.`),
     cell("rate", "gone", "The notification says something changed; the rate is behind a further request.", e, `${noReading}.`),
     cell("time", "gone", timeNote, e, `${noReading}, so none can hold a reading's time.${fromExample.length ? ` ${list(fromExample)} ${fromExample.length === 1 ? "is" : "are"} typed from the example itself.` : ""}`),
-    cell("offset", "gone", "No field holds the UTC offset of a reading.", e, `${noReading} and none is a UTC offset${timeFields.some((f) => /[+-]\d{2}:\d{2}"?$/.test(String(p.sample?.[f.name] ?? ""))) ? " of a reading (an event time in the example carries its own offset)" : ""}.`),
+    cell("offset", "gone", "No field holds a UTC offset or time zone of a reading.", e, `${noReading} and none is a UTC offset or time zone${timeFields.some((f) => /[+-]\d{2}:\d{2}"?$/.test(String(p.sample?.[f.name] ?? ""))) ? " of a reading (an event time in the example carries its own offset)" : ""}.`),
     cell("contact", "gone", "No field records sensor contact.", e, `${noReading} or sensor contact.`),
     cell("location", "gone", "No field records where a sensor sits.", e, `${noReading} or a sensor location.`),
   ];
@@ -881,28 +993,56 @@ function compileWebhook({ id, vendor, payload }, { vendors, sources, fetchedOn }
   };
 }
 
-function compileUnified({ records, timeFields, converter, readOn, schemaId }) {
+/** A documented webhook payload whose example carries heart rate itself (Wahoo's workout_summary). */
+function compileCounterExample({ vendors, sources, fetchedOn }) {
+  const v = need(vendors?.find((x) => x.id === "wahoo"), "webhook vendor wahoo");
+  const p = need(v.payloads.find((x) => x.id === "workout_summary"), "wahoo workout_summary payload");
+  const walk = (fs, path) => fs.flatMap((f) => [{ f, path: [...path, f.name] }, ...(f.properties ? walk(f.properties, [...path, f.name]) : [])]);
+  const hit = walk(p.fields, []).find(({ f }) => /heart_rate/i.test(f.name));
+  if (!hit || !p.example.includes(`"${hit.f.name}"`)) throw new Error("one-heartbeat facts: Wahoo's documented workout_summary example no longer carries a heart-rate field");
+  const src = need(sources?.[p.evidence.source], `webhook source ${p.evidence.source}`);
+  return {
+    vendor: v.name,
+    payload: p.id,
+    field: hit.f.name,
+    path: hit.path.join("."),
+    guide: v.guide,
+    source: { label: src.label, url: src.url, readOn: need(fetchedOn, "WEBHOOKS_FETCHED_ON"), quote: p.evidence.quote },
+  };
+}
+
+function compileUnified({ records, timeFields, converter, readOn, schemaId, schema }) {
   const r = need(records?.find((x) => x.id === "heartRate"), "unified heartRate record");
   const tf = need(timeFields?.[r.shape], `unified ${r.shape} time fields`);
   const on = need(readOn, "UNIFIED_READ_ON");
   const url = need(schemaId, "UNIFIED_SCHEMA_ID");
   const label = "aifitnessapi.com unified health-data schema v1";
-  const fields = [...tf, ...r.valueFields];
-  const names = fields.map((f) => f.name);
+  // The record's complete field list is the published JSON Schema's, not the mapping's.
+  if (need(schema, "unified JSON Schema").$id !== url) throw new Error("one-heartbeat facts: the unified JSON Schema's $id is not UNIFIED_SCHEMA_ID");
+  const def = need(schema.$defs?.HeartRate, "unified schema $defs.HeartRate");
+  const srcDef = need(schema.$defs?.Source, "unified schema $defs.Source");
+  const names = Object.keys(def.properties);
+  const sourceFields = Object.keys(srcDef.properties);
+  const mapped = [...tf, ...r.valueFields].map((x) => x.name);
+  const expected = ["type", "source", ...mapped];
+  if (names.slice().sort().join() !== expected.slice().sort().join()) throw new Error(`one-heartbeat facts: the schema's heartRate fields (${names.join(", ")}) are not type, source and the mapping's ${mapped.join(", ")}`);
+  const required = new Set(def.required ?? []);
+  const fields = names.map((n) => ({ name: n, description: def.properties[n].description ?? null, required: required.has(n), type: def.properties[n].type }));
   const f = (n) => need(fields.find((x) => x.name === n), `unified ${n}`);
   const t = f("time");
   const o = f("utcOffset");
   const b = f("beatsPerMinute");
   if (!t.required || !b.required) throw new Error("one-heartbeat facts: unified time or beatsPerMinute is no longer required");
   if (o.required || !(Array.isArray(o.type) && o.type.includes("null"))) throw new Error("one-heartbeat facts: unified utcOffset is no longer nullable");
-  if (hits(names, NAME.contact).length || hits(names, NAME.location).length || hits(names, NAME.interval).length) throw new Error("one-heartbeat facts: the unified heartRate record has a new field to review");
-  const listText = `The heartRate record's fields are ${list(names)}`;
+  const allNames = [...names, ...sourceFields];
+  if (hits(allNames, NAME.contact).length || hits(allNames, NAME.location).length || hits(allNames, NAME.interval).length) throw new Error("one-heartbeat facts: the unified heartRate record has a new field to review");
+  const listText = `The heartRate record's fields are ${list(names)}, and source has ${list(sourceFields)}`;
   const e = (q) => ev(q, url, label, on);
   const ledger = [
     cell("interval", "gone", "The row holds one rate at one time.", [e(r.description)], `${listText}; none is a beat-to-beat interval.`),
     cell("rate", "kept", "beatsPerMinute is required.", [e(b.description)]),
     cell("time", "kept", "time is required, in UTC.", [e(t.description)]),
-    cell("offset", "optional", "utcOffset is null when the source carries none.", [e(o.description)]),
+    cell("offset", "optional", "utcOffset is nullable: null when the source carries none.", [e(o.description)]),
     cell("contact", "gone", "No field records sensor contact.", [e(r.description)], `${listText}; none is sensor contact.`),
     cell("location", "gone", "No field records where the sensor sat.", [e(r.description)], `${listText}; none is a sensor location.`),
   ];
@@ -921,7 +1061,7 @@ function compileUnified({ records, timeFields, converter, readOn, schemaId }) {
       source: { label, url, readOn: on },
       ledger,
     },
-    unified: { spec, fields: names, descriptions: Object.fromEntries(fields.map((x) => [x.name, x.description])), readOn: on, schemaId: url },
+    unified: { spec, fields: names, sourceFields, descriptions: Object.fromEntries(fields.filter((x) => x.description).map((x) => [x.name, x.description])), readOn: on, schemaId: url },
   };
 }
 
@@ -953,6 +1093,7 @@ export function compileHeartbeatFacts(inputs) {
   };
   for (const w of WEBHOOKS) formats[w.id] = compileWebhook(w, wh);
   formats.unified = u.format;
+  const counter = compileCounterExample(wh);
 
   // The capsule and station 4 say "five-minute" and "1/1024 second": hold the data to it.
   for (const id of ["oura", "polar"]) {
@@ -983,6 +1124,7 @@ export function compileHeartbeatFacts(inputs) {
     }
   }
 
+  const dates = [...FORMAT_IDS.flatMap((f) => [formats[f].source.readOn, ...formats[f].ledger.flatMap((c) => c.evidence.map((e) => e.readOn))]), counter.source.readOn].sort();
   return {
     props: PROPS,
     states: STATES,
@@ -995,6 +1137,8 @@ export function compileHeartbeatFacts(inputs) {
     healthConnect: hc.healthConnect,
     googleHealth: gh.googleHealth,
     unified: u.unified,
+    webhookCounterExample: counter,
+    readRange: { oldest: dates[0], newest: dates.at(-1) },
     synthetic: SYNTHETIC,
   };
 }
