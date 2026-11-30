@@ -338,6 +338,11 @@ export default function HealthMcpServersPage() {
           <Link href="/ai/connect-wearable-data-to-ai-assistants" className={LINK}>
             connecting wearable data to AI assistants
           </Link>
+          . Which consumer assistants read health data without any MCP server, from ChatGPT to Google Health Coach, is
+          compared in{" "}
+          <Link href="/ai/which-ai-can-read-your-health-data" className={LINK}>
+            which AI can read your health data
+          </Link>
           . This site’s own MCP server is described{" "}
           <a href="#this-sites-server" className={LINK}>
             in its own section

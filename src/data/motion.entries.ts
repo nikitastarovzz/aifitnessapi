@@ -406,6 +406,10 @@ export const motionEntries: ClusterEntry[] =
       {
         "href": "/motion",
         "label": "All AI motion topics"
+      },
+      {
+        "href": "/motion/control-games-with-body-movement",
+        "label": "Pose estimation as a game controller"
       }
     ],
     "cta": {
@@ -1395,6 +1399,10 @@ export const motionEntries: ClusterEntry[] =
       {
         "href": "/motion",
         "label": "All AI motion topics"
+      },
+      {
+        "href": "/motion/gta-6-gym-exercises-real-life",
+        "label": "GTA 6 gym exercises in real life"
       }
     ],
     "cta": {

@@ -135,6 +135,7 @@ const FITBIT_PAGES: { href: string; label: string; blurb: string }[] = [
   { href: "/migrate/fitbit-web-api-to-google-health", label: "Migrate to the Google Health API", blurb: "The move step by step: audit, new console and OAuth, endpoint mapping, re-consent in cohorts." },
   { href: "/integrate/fitbit-api", label: "Integrate the Fitbit API", blurb: "How the legacy Fitbit Web API integration is built, and what its successor changes." },
   { href: "/alternatives/fitbit-api-alternatives", label: "Fitbit API alternatives", blurb: "The Google Health API against aggregators and single-device APIs, by use case." },
+  { href: "/ai/google-health-coach", label: "Google Health Coach", blurb: "The Gemini coach in the Google Health app, formerly the Fitbit app: what Google says it reads, and who gets it." },
   { href: "/pricing/fitbit-api-pricing", label: "Fitbit API pricing", blurb: "What the Fitbit integration costs, and what is and is not public about its successor." },
 ];
 
