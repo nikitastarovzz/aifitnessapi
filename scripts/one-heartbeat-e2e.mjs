@@ -1245,7 +1245,7 @@ async function cameraRace(run) {
         await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
         const on = await waitForState(page, (x) => x.camera === "on", 10_000);
         run.check(on.camera === "on", 'double click: data-camera="on" (the second click did not cancel or double-start)', JSON.stringify(on));
-        await page.waitForTimeout(500);
+        await page.waitForTimeout(900); // past the component's 600 ms double-click guard
         if (await btn.first().isDisabled()) await page.waitForFunction(() => !document.querySelector('button[data-action="camera"]').disabled, null, { timeout: 5000 }).catch(() => {});
         await btn.first().click();
         const off = await waitForState(page, (x) => x.camera === "off", 2000, 50);

@@ -197,9 +197,12 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
     return () => document.removeEventListener("visibilitychange", vis);
   }, [applyStrap]);
 
+  /** When the camera last came on (performance.now()), for the double-click guard. */
+  const cameraOnAt = useRef(-Infinity);
   const onCamera = useCallback(
     (e: CameraEvent) => {
       if (e.kind === "on") {
+        cameraOnAt.current = performance.now();
         beforeCamera.current = pulseRef.current.source === "camera" ? beforeCamera.current : pulseRef.current;
         announce(NO_SIGNAL);
       } else if (e.kind === "estimate") {
@@ -264,6 +267,9 @@ export default function OneHeartbeat({ facts }: { facts: HeartbeatFacts }) {
   }, [announce, camera, strap]);
 
   const toggleCamera = useCallback(() => {
+    // A double click must not turn the camera on and straight off again: the
+    // second click of a pair that lands just after the camera came on is ignored.
+    if (performance.now() - cameraOnAt.current < 600) return;
     if (camera.on) camera.stop();
     else if (!camera.starting) {
       if (strap.state !== "idle") void strap.disconnect();
