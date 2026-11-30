@@ -1,4 +1,4 @@
-import PoseModelChooser from "@/components/PoseModelChooser";
+import PoseModelChooser from "@/components/PoseModelChooserLazy";
 import { POSE_CHOOSER_PATH, resolvedPoseChooser } from "@/lib/poseModelChooser";
 import { formatDate } from "@/lib/posts";
 
