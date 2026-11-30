@@ -1,0 +1,157 @@
+[
+  {
+    "claim": "MediaPipe's code license is Apache-2.0, a royalty-free grant to reproduce, modify and distribute.",
+    "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE",
+    "quote": "each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work"
+  },
+  {
+    "claim": "The tfjs-models repository (MoveNet, PoseNet) is Apache-2.0, the same royalty-free grant.",
+    "url": "https://raw.githubusercontent.com/tensorflow/tfjs-models/master/LICENSE",
+    "quote": "each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work"
+  },
+  {
+    "claim": "MMPose (RTMPose) code is Apache-2.0, the same royalty-free grant.",
+    "url": "https://raw.githubusercontent.com/open-mmlab/mmpose/main/LICENSE",
+    "quote": "each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work"
+  },
+  {
+    "claim": "Ultralytics presents AGPL-3.0 as the license for students, researchers and enthusiasts.",
+    "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/README.md",
+    "quote": "open-source license is perfect for students, researchers, and enthusiasts"
+  },
+  {
+    "claim": "Ultralytics installs as a Python package.",
+    "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/README.md",
+    "quote": "pip install ultralytics"
+  },
+  {
+    "claim": "A LiteRT export of a YOLO26 model runs on Android and iOS phones, embedded Linux boards and web browsers.",
+    "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/integrations/litert.md",
+    "quote": "creates a single `.tflite` file for Android and iOS phones, embedded Linux boards, and web browsers"
+  },
+  {
+    "claim": "A Core ML export targets iPhone, iPad and Mac.",
+    "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/integrations/coreml.md",
+    "quote": "is Apple's framework for running [machine learning](https://www.ultralytics.com/glossary/machine-learning-ml) models on iPhone, iPad, Mac, Apple Watch, Apple TV, and Apple Vision Pro"
+  },
+  {
+    "claim": "An RKNN export deploys on Rockchip NPUs.",
+    "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/integrations/rockchip-rknn.md",
+    "quote": "FP16 and INT8 quantization, output files, tail.onnx, and deployment on Rockchip NPUs"
+  },
+  {
+    "claim": "OpenPose's grant is for noncommercial research, without the right to sublicense.",
+    "url": "https://raw.githubusercontent.com/CMU-Perceptual-Computing-Lab/openpose/master/LICENSE",
+    "quote": "a personal, non-exclusive, non-transferable license to use the Software for noncommercial research purposes, without the right to sublicense"
+  },
+  {
+    "claim": "OpenPose has a C++ API and a Python API.",
+    "url": "https://raw.githubusercontent.com/CMU-Perceptual-Computing-Lab/openpose/master/README.md",
+    "quote": "[**C++ API**](doc/04_cpp_api.md/) and [**Python API**](doc/03_python_api.md) for custom functionality."
+  },
+  {
+    "claim": "OpenPose reads images, video and webcams.",
+    "url": "https://raw.githubusercontent.com/CMU-Perceptual-Computing-Lab/openpose/master/README.md",
+    "quote": "**Input**: Image, video, webcam, Flir/Point Grey, IP camera"
+  },
+  {
+    "claim": "OpenPose describes itself as a real-time multi-person system detecting body, hand, face and foot keypoints.",
+    "url": "https://raw.githubusercontent.com/CMU-Perceptual-Computing-Lab/openpose/master/README.md",
+    "quote": "has represented the **first real-time multi-person system to jointly detect human body, hand, facial, and foot keypoints (in total 135 keypoints) on single images**"
+  },
+  {
+    "claim": "AlphaPose has whole-body models with face, hand and foot keypoints.",
+    "url": "https://raw.githubusercontent.com/MVIG-SJTU/AlphaPose/master/README.md",
+    "quote": "Stronger whole body(face,hand,foot) keypoints!"
+  },
+  {
+    "claim": "AlphaPose's inference script takes a video file.",
+    "url": "https://raw.githubusercontent.com/MVIG-SJTU/AlphaPose/master/README.md",
+    "quote": "./scripts/inference.sh ${CONFIG} ${CHECKPOINT} ${VIDEO_NAME}"
+  },
+  {
+    "claim": "AlphaPose's high-level API is a Python script.",
+    "url": "https://raw.githubusercontent.com/MVIG-SJTU/AlphaPose/master/README.md",
+    "quote": "For high level API, please refer to `./scripts/demo_api.py`."
+  },
+  {
+    "claim": "AlphaPose v0.2.0 (September 2018) ran at 20 fps on the COCO validation set; the line names no hardware.",
+    "url": "https://raw.githubusercontent.com/MVIG-SJTU/AlphaPose/master/README.md",
+    "quote": "It runs at **20 fps** on COCO validation set (4.6 people per image on average)"
+  },
+  {
+    "claim": "AlphaPose's grant is for noncommercial research, without the right to sublicense.",
+    "url": "https://raw.githubusercontent.com/MVIG-SJTU/AlphaPose/master/LICENSE",
+    "quote": "a personal, non-exclusive, non-transferable license to use the Software for noncommercial research purposes, without the right to sublicense"
+  },
+  {
+    "claim": "ML Kit is Google's machine learning SDK for mobile developers.",
+    "url": "https://developers.google.com/ml-kit?hl=en",
+    "quote": "ML Kit brings Google’s machine learning expertise to mobile developers in a powerful and easy-to-use package."
+  },
+  {
+    "claim": "ML Kit pose detection works on continuous video or a static image.",
+    "url": "https://developers.google.com/ml-kit/vision/pose-detection?hl=en",
+    "quote": "to detect the pose of a subject's body in real time from a continuous video or static image"
+  },
+  {
+    "claim": "MoveNet in TF.js accepts images and video, including browser video and image elements.",
+    "url": "https://raw.githubusercontent.com/tensorflow/tfjs-models/master/pose-detection/src/movenet/README.md",
+    "quote": "The `estimatePoses` method accepts both image and video in many formats, including: `tf.Tensor3D`, `ImageData`, `HTMLVideoElement`, `HTMLImageElement`, `HTMLCanvasElement`."
+  },
+  {
+    "claim": "PoseNet in TF.js accepts images and video, including browser video and image elements.",
+    "url": "https://raw.githubusercontent.com/tensorflow/tfjs-models/master/pose-detection/src/posenet/README.md",
+    "quote": "The `estimatePoses` method accepts both image and video in many formats, including: `tf.Tensor3D`, `ImageData`, `HTMLVideoElement`, `HTMLImageElement`, `HTMLCanvasElement`."
+  },
+  {
+    "claim": "PoseNet estimates a single pose or multiple poses.",
+    "url": "https://raw.githubusercontent.com/tensorflow/tfjs-models/master/pose-detection/src/posenet/README.md",
+    "quote": "PoseNet can be used to estimate either a single pose or multiple poses"
+  },
+  {
+    "claim": "RTMPose-s runs at 70+ FPS on a Snapdragon 865.",
+    "url": "https://raw.githubusercontent.com/open-mmlab/mmpose/main/projects/rtmpose/README.md",
+    "quote": "Our RTMPose-s achieves **72.2% AP** on COCO with **70+ FPS** on a Snapdragon 865 chip"
+  },
+  {
+    "claim": "RTMPose-m runs at 90+ FPS on an Intel i7-11700 CPU and 430+ FPS on a GTX 1660 Ti.",
+    "url": "https://raw.githubusercontent.com/open-mmlab/mmpose/main/projects/rtmpose/README.md",
+    "quote": "Our RTMPose-m achieves **75.8% AP** on COCO with **90+ FPS** on an Intel i7-11700 CPU and **430+ FPS** on an NVIDIA GTX 1660 Ti GPU"
+  },
+  {
+    "claim": "RTMPose deploys to CPU, GPU, NVIDIA Jetson and mobile devices.",
+    "url": "https://raw.githubusercontent.com/open-mmlab/mmpose/main/projects/rtmpose/README.md",
+    "quote": "our project supports various platforms like CPU, GPU, NVIDIA Jetson, and mobile devices"
+  },
+  {
+    "claim": "MMPose's demo scripts run pose estimation on images or videos.",
+    "url": "https://raw.githubusercontent.com/open-mmlab/mmpose/main/demo/docs/en/2d_human_pose_demo.md",
+    "quote": "We provide demo scripts to perform human pose estimation on images or videos."
+  },
+  {
+    "claim": "The demo is a Python script.",
+    "url": "https://raw.githubusercontent.com/open-mmlab/mmpose/main/demo/docs/en/2d_human_pose_demo.md",
+    "quote": "python demo/image_demo.py"
+  },
+  {
+    "claim": "The demo's detector-plus-pose example uses an RTMPose-m config.",
+    "url": "https://raw.githubusercontent.com/open-mmlab/mmpose/main/demo/docs/en/2d_human_pose_demo.md",
+    "quote": "configs/body_2d_keypoint/rtmpose/body8/rtmpose-m_8xb256-420e_body8-256x192.py"
+  },
+  {
+    "claim": "Apple names finding photos or videos by pose as a use of the 2D body pose request.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/vision/detecting-human-body-poses-in-images.json",
+    "quote": "a media-editing app could find photos or videos based on pose similarity"
+  },
+  {
+    "claim": "Vision's hand observation provides the hand points it recognizes.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/vision/humanhandposeobservation.json",
+    "quote": "An observation that provides the hand points the analysis recognizes."
+  },
+  {
+    "claim": "Apple's 3D body pose article is about images.",
+    "url": "https://developer.apple.com/tutorials/data/documentation/vision/identifying-3d-human-body-poses-in-images.json",
+    "quote": "Identifying 3D human body poses in images"
+  }
+]

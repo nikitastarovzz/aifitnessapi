@@ -19,6 +19,7 @@ import { vendorForPath } from "@/lib/accessReportSubmission.mjs";
 import AccessPreflight from "@/components/AccessPreflight";
 import { preflightFor } from "@/data/accessPreflight";
 import PoseModelFiles from "@/components/PoseModelFiles";
+import PoseModelChooserSection from "@/components/PoseModelChooserSection";
 import CameraAngleSection from "@/components/CameraAngleSection";
 import ContentLicences from "@/components/ContentLicences";
 import FoodDatabaseTest from "@/components/FoodDatabaseTest";
@@ -759,6 +760,13 @@ export default function ClusterPage({
             data/poseModelFiles.ts. Renders nothing off that one page, and is
             English-only: it is not part of the translatable body. */}
         {!tr && <PoseModelFiles path={path} />}
+
+        {/* "Which pose model fits?": constraints in, every model family the
+            /motion pages cover answered fits / doesn't fit / unknown, each
+            answer with its quoted source (data/poseModelChooser.ts). Renders
+            nothing off /motion/pose-estimation-models-compared, and English
+            only, outside the translatable body. */}
+        {!tr && <PoseModelChooserSection path={path} />}
 
         {/* The camera-angle simulator (geometry of a drawn figure, not a model
             benchmark) on the pose-accuracy guide. Renders nothing elsewhere;

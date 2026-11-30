@@ -158,6 +158,8 @@ id is fixed in code, so no event carries a reader's answers, inputs or stack.
 | `share-api-coverage-matrix-<target>` | `share-row` | `/tools/api-coverage-matrix`, under the filters | the same |
 | `share-aggregator-bill-<target>` | `share-row` | `/tools/aggregator-chooser`, under the bill calculator's inputs (added 2026-11-24) | the same; the address hash (`#users=…&sources=…&months=…&billing=…`) carries the inputs and is not part of the event |
 | `share-privacy-labels-<target>` | `share-row` | `/tools/store-submission-checklist`, in the privacy label helper (added 2026-11-24) | the same; the address hash (`#labels=…`) carries the ticks and is not part of the event |
+| `share-pose-model-chooser-<target>` | `share-row` | `/motion/pose-estimation-models-compared`, under the "Which pose model fits?" results (added 2026-11-30) | the same; the address hash (`#pose-model-chooser?platform=…&people=…&keypoints=…&scheme=…&license=…&realtime=…`) carries the picks and is not part of the event |
+| `pose-chooser-sdk-roundup` | `pose-model-chooser` | The "Or use an SDK that does rep counting and form feedback on top of a model" row at the end of the same chooser's results (added 2026-11-30) | a link to `/fitness-apis/ai-workout-tracking-apis` |
 
 `/my-stack` and `/answers-search` send no events of their own: the stack and
 the query stay in the browser. The `/my-stack` share card (drawn on a canvas
