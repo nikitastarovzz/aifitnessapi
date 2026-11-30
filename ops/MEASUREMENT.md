@@ -158,6 +158,8 @@ id is fixed in code, so no event carries a reader's answers, inputs or stack.
 | `share-api-coverage-matrix-<target>` | `share-row` | `/tools/api-coverage-matrix`, under the filters | the same |
 | `share-aggregator-bill-<target>` | `share-row` | `/tools/aggregator-chooser`, under the bill calculator's inputs (added 2026-11-24) | the same; the address hash (`#users=…&sources=…&months=…&billing=…`) carries the inputs and is not part of the event |
 | `share-privacy-labels-<target>` | `share-row` | `/tools/store-submission-checklist`, in the privacy label helper (added 2026-11-24) | the same; the address hash (`#labels=…`) carries the ticks and is not part of the event |
+| `share-pose-model-chooser-<target>` | `share-row` | `/motion/pose-estimation-models-compared`, under the "Which pose model fits?" results (added 2026-11-30) | the same; the address hash (`#pose-model-chooser?platform=…&people=…&keypoints=…&scheme=…&license=…&realtime=…`) carries the picks and is not part of the event |
+| `pose-chooser-sdk-roundup` | `pose-model-chooser` | The "Or use an SDK that does rep counting and form feedback on top of a model" row at the end of the same chooser's results (added 2026-11-30) | a link to `/fitness-apis/ai-workout-tracking-apis` |
 
 `/my-stack` and `/answers-search` send no events of their own: the stack and
 the query stay in the browser. The `/my-stack` share card (drawn on a canvas
@@ -215,6 +217,18 @@ so what a reader types or pastes stays in the tab.
 |---|---|---|---|
 | `open-exercises-json`, `open-exercises-csv`, `open-exercises-card` | `exercise-normalizer` | The "Normalize a gym-floor exercise name" section of `/tools/exercise-taxonomy-crosswalk` | a direct download of `/datasets/open-exercises-2026.json` or `.csv`, or opening its dataset card `.md` |
 
+Added 2026-11-30 (the keyless exercise API, `/api/v1/exercises`). Plain
+links and copy buttons with fixed ids; a copy click is counted, the copied
+command is not sent, and nothing new goes to analytics.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `exercise-api-list`, `exercise-api-item` | `developers-exercise-api` | The "A free exercise API" section of `/developers#exercises` | opening `/api/v1/exercises` (the whole list) or the example item `/api/v1/exercises/Plank` |
+| `exercise-api-copy-curl`, `exercise-api-copy-fetch` | `developers-exercise-api` | The copy buttons under the curl and fetch examples in that section | copying the example (the click is counted; the text is not sent) |
+| `exercise-api-card` | `developers-exercise-api` | "dataset card" in that section's license line | opening `/datasets/open-exercises-2026.md` |
+| `exercise-api-docs` | `exercise-normalizer`, `cluster-exercise-api` | "How to call it" under the normalizer on `/tools/exercise-taxonomy-crosswalk#normalize`, and "Fields, license and examples" in the "A keyless JSON copy of free-exercise-db" box (`components/OpenExercisesApiNote`) on the English `/fitness-apis/exercise-database-apis` and `/alternatives/exercisedb-alternatives` | a link to `/developers#exercises` |
+| `exercise-api-copy` | `exercise-normalizer`, `cluster-exercise-api` | The "Copy the curl command" button in the same two places | copying `curl https://aifitnessapi.com/api/v1/exercises/Plank` |
+
 Added 2026-11-24 (pose tools for the Pose Model Picker). Both are downloads
 of something made or published locally; the event carries only the fixed id,
 never the clip, its size or anything from the camera.
@@ -233,6 +247,23 @@ the libraries they picked.
 | `code-rosetta-copy` | `identifier-translator` | The "Copy the output" button of the code translator on `/tools/identifier-translator#code` (`components/tools/CodeRosetta`) | copying the translated Swift or Kotlin (the click is counted; the code is not sent) |
 | `ai-rules-<topic>-<flavor>`: `<topic>` is `healthkit`, `health-connect` or `pose-keypoints`, `<flavor>` is `cursor`, `claude` or `copilot` | `developers-ai-rules` | The rule-pack table on `/developers#ai-rules` (`components/AiRulesDownloads`) | a direct download of `/kit/ai-rules/<topic>.mdc`, `<topic>.md` or `<topic>.instructions.md` |
 | `ai-rules-copy-cursor`, `ai-rules-copy-claude`, `ai-rules-copy-copilot` | `developers-ai-rules` | The copy button under each tool's install commands on `/developers#ai-rules` | copying the `curl` commands that install all three packs for that tool |
+
+Added 2026-11-30 ("Get your own Garmin data", `components/GarminOwnData`).
+Fixed ids only; the chooser's state is the URL hash and is not part of the
+event, and the script runs on the reader's machine, so no email, password,
+token or Garmin data ever reaches the site or an event. `<source>` is
+`garmin-own-data-fix` on `/fix/garmin-api-personal-use`,
+`garmin-own-data-garminconnect` on `/libraries/garminconnect` and
+`garmin-own-data-garth` on `/libraries/garth`.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `garmin-route-choose-export`, `garmin-route-choose-sync`, `garmin-route-choose-program` | `<source>` | The three chooser links at the top of the section ("A one-off copy", "An ongoing personal sync", "An app for other people") | opening that route (`#garmin-route-export`, `#garmin-route-sync`, `#garmin-route-program`) |
+| `garmin-sync-copy` | `<source>` | "Copy the script" above the inline script in the sync route | copying `garmin-daily-sync.py` (the click is counted; the text is not sent) |
+| `garmin-sync-download` | `<source>` | "Download .py" beside it | a direct download of `/kit/garmin-daily-sync.py` |
+| `garmin-route-export-guide`, `garmin-route-export-datamanagement` | `<source>` | The export route | a link to Garmin's support article on exporting, or to Garmin Account Data Management |
+| `garmin-route-personal-api` | `garmin-own-data-garminconnect`, `garmin-own-data-garth` | The sync route on the two library pages | a link to `/fix/garmin-api-personal-use` (Garmin's official Personal API) |
+| `garmin-route-approval` | `<source>` | The program route | a link to `/fix/garmin-api-approval` |
 
 The "Switching libraries?" picker on `/libraries/react-native`, `/flutter` and
 `/capacitor-cordova` (`components/LibrarySwitchPicker`) sends nothing: its

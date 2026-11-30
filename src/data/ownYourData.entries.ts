@@ -247,10 +247,10 @@ If Samsung Health shares data with Health Connect on your phone, Health Connect'
     "h1": "How to get your own data out of Garmin Connect",
     "metaTitle": "Export Garmin Connect Data: Personal API and Libraries",
     metaDescription:
-      "Garmin's Personal API for your own data (JSON and FIT, pull only), the account export we could not verify, and where garth and garminconnect stand.",
+      "Garmin's Personal API for your own data (JSON and FIT, pull only), Garmin's account-wide export, and where garth and garminconnect stand.",
     "updated": CHECKED,
     answer:
-      "Garmin's developer site now offers a Personal tier: secure access to your own Garmin Connect data, where you log in to the Garmin Connect website to retrieve a personal API key and generate access tokens, with activity data as JSON and FIT, health and women's health data as JSON, pull only. Garmin's account-wide data export could not be verified for this page: Garmin's support and account pages could not be read from where it was written. Of the two Python libraries people search for, garth's README says it is deprecated and new logins will not work.",
+      "Garmin's developer site now offers a Personal tier: secure access to your own Garmin Connect data, where you log in to the Garmin Connect website to retrieve a personal API key and generate access tokens, with activity data as JSON and FIT, health and women's health data as JSON, pull only. Garmin's support FAQ describes an account-wide export from Garmin Account Data Management: a download link is emailed to you, and \"Links typically are sent in 48 hours but can take up to 30 days.\" Of the two Python libraries people search for, garth's README says it is deprecated and new logins will not work.",
     "body": `## Garmin's Personal API
 
 On its Connect Developer Program overview, Garmin describes a Personal option as "Secure access to your own Garmin Connect data for individuals who want to explore, analyze, and build personalized experiences using their own data." How it works, in Garmin's words: "Log in to the Garmin Connect website to retrieve your personal API key and generate access tokens for Garmin Connect API requests."
@@ -267,7 +267,16 @@ Delivery is listed as "Pull only": your script asks; Garmin does not push. The s
 
 ## The account data export
 
-Third-party guides describe an account-wide export requested from Garmin's account pages. This page cannot confirm its steps, contents or timing: Garmin's support article, its account pages and its privacy pages could not be read from where this page was written on ${CHECKED} (the support host refused the request, the account pages require sign-in, and the privacy pages render nothing without JavaScript). This site does not repeat steps it has not read from Garmin.
+Garmin's support FAQ on exporting data from Garmin Connect points to Garmin Account Data Management, where you choose "Request Data Export". Garmin says this "will provide an export of all your associated Garmin data", that "a download link will be emailed to you", and that "Links typically are sent in 48 hours but can take up to 30 days." Its privacy FAQ describes the same request as a copy of "all personal data, including your profile, fitness activities, order history and information from Garmin applications". In the export, "Your activities will show as FIT files", in a folder Garmin names DI-Connect-Fitness-Uploaded-Files. Garmin's support FAQ was read on 2026-11-30.
+
+The same FAQ lists smaller exports you can do yourself:
+
+- **One activity:** in its original format, "typically a .fit file", or as TCX, GPX or a Google Earth file, and its splits as CSV.
+- **The activity list:** a CSV that Garmin describes as "a summary of the activities".
+- **One day of wellness data:** "a day's worth of wellness FIT files" (steps, sleep, stress, HRV and more), "exported as original .fit files in a zip folder".
+- **Weight and blood pressure:** a separate report, and "Reports can only be exported in CSV format."
+
+To pull your data on a schedule instead, see [Garmin API for personal use](/fix/garmin-api-personal-use), which compares the export, the Personal API and the unofficial Python library route.
 
 ## Python libraries
 
@@ -307,6 +316,8 @@ For a per-day or per-activity CSV, whatever tool produced it, the [daily-summary
       src(GARMIN_DEV, "Personal option: description, how it works, included data and formats, delivery"),
       src(GARTH_README, "garth deprecation notice"),
       src(GARMINCONNECT_README, "garminconnect documents the web app's endpoints"),
+      { url: "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US", checked: "2026-11-30", note: "Garmin support FAQ: exporting data out of Garmin Connect, the account-wide export and its timing" },
+      { url: "https://support.garmin.com/capi/faq/details/?locale=en-US&faqId=q22kMdCbU23NUT2Wmspz16", checked: "2026-11-30", note: "Garmin support FAQ: requesting a copy of your personal data" },
     ],
   },
   {

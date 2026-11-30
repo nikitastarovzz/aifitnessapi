@@ -61,6 +61,7 @@
     "test:health-library-support": "node --test scripts/health-library-support.test.mjs",
     "test:matrices": "node --test scripts/evidence-matrix.test.mjs",
     "test:content-licences": "node --test scripts/content-licences.test.mjs",
+    "test:pose-model-chooser": "node --test scripts/pose-model-chooser.test.mjs",
     "test:corrections": "node --test scripts/correction-report.test.mjs",
     "test:atlas": "node --test scripts/atlas.test.mjs",
     "test:awesome": "node --test scripts/awesome.test.mjs",

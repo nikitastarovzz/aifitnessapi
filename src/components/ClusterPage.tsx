@@ -19,9 +19,12 @@ import { vendorForPath } from "@/lib/accessReportSubmission.mjs";
 import AccessPreflight from "@/components/AccessPreflight";
 import { preflightFor } from "@/data/accessPreflight";
 import PoseModelFiles from "@/components/PoseModelFiles";
+import PoseModelChooserSection from "@/components/PoseModelChooserSection";
 import CameraAngleSection from "@/components/CameraAngleSection";
 import ContentLicences from "@/components/ContentLicences";
+import OpenExercisesApiNote from "@/components/OpenExercisesApiNote";
 import FoodDatabaseTest from "@/components/FoodDatabaseTest";
+import GarminOwnData from "@/components/GarminOwnData";
 import ContentAge from "@/components/ContentAge";
 import ReferenceCallout from "@/components/ReferenceCallout";
 import SeeAlsoCallout from "@/components/SeeAlsoCallout";
@@ -760,6 +763,13 @@ export default function ClusterPage({
             English-only: it is not part of the translatable body. */}
         {!tr && <PoseModelFiles path={path} />}
 
+        {/* "Which pose model fits?": constraints in, every model family the
+            /motion pages cover answered fits / doesn't fit / unknown, each
+            answer with its quoted source (data/poseModelChooser.ts). Renders
+            nothing off /motion/pose-estimation-models-compared, and English
+            only, outside the translatable body. */}
+        {!tr && <PoseModelChooserSection path={path} />}
+
         {/* The camera-angle simulator (geometry of a drawn figure, not a model
             benchmark) on the pose-accuracy guide. Renders nothing elsewhere;
             English only and outside the translatable body. */}
@@ -772,11 +782,23 @@ export default function ClusterPage({
             src/lib/contentLicences.ts lists. */}
         {!tr && <ContentLicences path={path} />}
 
+        {/* A pointer to the keyless /api/v1/exercises copy of free-exercise-db,
+            on the two English exercise-database pages in
+            OPEN_EXERCISES_API_PAGES (lib/openExercisesPage). English only, and
+            outside the translatable body. */}
+        {!tr && <OpenExercisesApiNote path={path} />}
+
         {/* The food-database test: 50 generic foods in USDA FoodData Central and
             Open Food Facts, from data/foodDatabaseTest.ts, with the ODbL notice
             the Open Food Facts data needs. Renders nothing off
             /fitness-apis/nutrition-apis, and English only. */}
         {!tr && <FoodDatabaseTest path={path} />}
+
+        {/* "Get your own Garmin data": export, the unofficial-library script
+            (public/kit/garmin-daily-sync.py) and the official program, on
+            /fix/garmin-api-personal-use only (also on the garminconnect and
+            garth library pages). English only, outside the entry body. */}
+        {!tr && <GarminOwnData path={path} />}
 
         {entry.faqs.length > 0 && (
           <section className="mt-14">

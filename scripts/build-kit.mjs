@@ -11,6 +11,7 @@
  *
  *   node scripts/build-kit.mjs
  *   node scripts/build-kit.mjs --only rep-counter [--check]   (public/kit/rep-counter.html alone)
+ *   node scripts/build-kit.mjs --only garmin-sync [--check]   (public/kit/garmin-daily-sync.py alone)
  */
 import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -238,26 +239,61 @@ async function repCounterHtml({ check = false } = {}) {
   return html.split("\n").length;
 }
 
-// `--only rep-counter` (and `--check`) touch the rep counter alone, so it can
-// be regenerated without rewriting the other kit files and the zip.
+// ── Your own Garmin data to CSV, rendered from a template ─────────────────
+// A Python script for the reader's own machine, using only the garminconnect
+// calls its README.md and example.py document at the pinned release tag
+// (src/lib/garminSyncKit.mjs lists each with its line; the render refuses to
+// run unless every quote is a row of the page's evidence file). Not in the
+// zip: it is code, not a checklist. `--check` exits non-zero when stale.
+async function garminSyncPy({ check = false } = {}) {
+  const { KIT_FILE, TEMPLATE_FILE, EVIDENCE_FILE, kitValues, renderGarminSync } = await import("../src/lib/garminSyncKit.mjs");
+  const values = kitValues({ evidence: JSON.parse(readFileSync(EVIDENCE_FILE, "utf8")) });
+  const py = renderGarminSync(readFileSync(TEMPLATE_FILE, "utf8"), values);
+  if (check) {
+    let current = "";
+    try {
+      current = readFileSync(KIT_FILE, "utf8");
+    } catch {
+      /* missing reads as stale */
+    }
+    if (current !== py) {
+      console.error(`${KIT_FILE} is stale: run node scripts/build-kit.mjs --only garmin-sync`);
+      process.exit(1);
+    }
+    return py.split("\n").length;
+  }
+  writeFileSync(KIT_FILE, py);
+  return py.split("\n").length;
+}
+
+// `--only rep-counter` or `--only garmin-sync` (and `--check`) touch that one
+// file alone, so it can be regenerated without rewriting the other kit files
+// and the zip.
+const PARTIAL = {
+  "rep-counter": ["rep-counter.html", repCounterHtml],
+  "garmin-sync": ["garmin-daily-sync.py", garminSyncPy],
+};
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
-if (only && only !== "rep-counter") {
-  console.error(`unknown --only ${only}; the one partial target is rep-counter`);
+if (only && !PARTIAL[only]) {
+  console.error(`unknown --only ${only}; the partial targets are ${Object.keys(PARTIAL).join(", ")}`);
   process.exit(1);
 }
-if (only === "rep-counter") {
+if (only) {
   const check = process.argv.includes("--check");
-  const lines = await repCounterHtml({ check });
-  console.log(`kit: rep-counter.html (${lines} lines)${check ? " is current" : ""}`);
+  const [file, build] = PARTIAL[only];
+  const lines = await build({ check });
+  console.log(`kit: ${file} (${lines} lines)${check ? " is current" : ""}`);
 } else {
   const ble = bleCheatSheet();
   const watch = watchPreflight();
   const mirrored = mirrorDatasets();
   const zipped = rebuildZip();
   const rep = await repCounterHtml();
+  const garmin = await garminSyncPy();
   console.log(
     `kit: ble-fitness-uuid-cheat-sheet.md (${ble} rows), ` +
       `watch-app-preflight-checklist.md (${watch} items), ` +
-      `${mirrored} datasets mirrored, fitness-api-decision-kit.zip (${zipped} files), rep-counter.html (${rep} lines)`,
+      `${mirrored} datasets mirrored, fitness-api-decision-kit.zip (${zipped} files), rep-counter.html (${rep} lines), ` +
+      `garmin-daily-sync.py (${garmin} lines)`,
   );
 }

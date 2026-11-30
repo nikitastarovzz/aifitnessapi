@@ -413,6 +413,9 @@ if (fs.existsSync(matrixPath)) {
     "healthkit-type-identifiers-2026.csv",
     "fitness-api-decision-kit.zip",
     "rep-counter.html",
+    // The own-Garmin-data script (scripts/build-kit.mjs --only garmin-sync),
+    // held current and compiling by scripts/garmin-sync-kit.test.mjs.
+    "garmin-daily-sync.py",
     // The AI coding-assistant rule packs (scripts/build-ai-rules.mjs), held by AI-RULES-STALE below.
     "ai-rules",
   ];

@@ -10,6 +10,7 @@ import { HC_PERMISSIONS_PATH, permissionAnchor } from "@/data/hcPages";
 import { VENDOR_HUBS } from "@/data/vendorHubs";
 import { INTENTS, intentOf, menuLabel } from "@/lib/vendorMenu";
 import { vendorChangesPath, vendorFeedPath, vendorTimeline } from "@/lib/vendorChanges";
+import { OPEN_EXERCISES_API_COLLECTION, OPEN_EXERCISES_DATASET } from "@/lib/openExercisesPage";
 
 /**
  * The public read-only JSON API (/api/v1) — the published datasets, served
@@ -246,6 +247,9 @@ type Collection = {
   /** Descriptions for columns the dataset's own `fields` leaves undescribed. */
   fieldNotes?: Record<string, string>;
 };
+
+/** The page presenting the Open Exercises rows (its #normalize section). */
+const OPEN_EXERCISES_PAGE = "/tools/exercise-taxonomy-crosswalk";
 
 const hkGroupSlugs = new Set(releasedHkGroups().map((g) => g.slug));
 
@@ -781,6 +785,27 @@ const COLLECTIONS: Collection[] = [
     verified: (doc) => readOn(doc, "each scheme's own source file or documentation page"),
     itemSource: (r) => String(r.page),
   },
+  {
+    // The Open Exercises dataset (scripts/fetch-open-exercises.mjs): every
+    // free-exercise-db exercise at one pinned commit. The records are
+    // public domain (the Unlicense); the dataset's licenseNote, which every
+    // response carries, says so and which columns are this site's, and the
+    // collection response carries the Unlicense whole as sourceTerms. Images
+    // stay links to GitHub at that commit. 876 rows, the largest collection.
+    dataset: OPEN_EXERCISES_DATASET,
+    path: OPEN_EXERCISES_API_COLLECTION,
+    param: "id",
+    key: (r) => String(r.id),
+    plural: "Exercises",
+    singular: "Exercise",
+    tag: "Exercises",
+    title: "Open exercises (free-exercise-db)",
+    description:
+      "Every exercise in free-exercise-db, read at one pinned commit: name, category, equipment, level, mechanic, force, primary and secondary muscles, the instruction steps verbatim and image URLs on GitHub at that commit, plus the Health Connect types this site's exercise taxonomy crosswalk matched by name. The records are free-exercise-db's and public domain under its Unlicense; licenseNote says which columns are this site's, and the collection response carries the Unlicense verbatim in sourceTerms.",
+    page: OPEN_EXERCISES_PAGE,
+    verified: (doc) => readOn(doc, "free-exercise-db at its pinned commit"),
+    itemSource: () => absoluteUrl(`${OPEN_EXERCISES_PAGE}#normalize`),
+  },
 ];
 
 /** Same rule as the UID of each event in /changes/calendar.ics. */
@@ -936,7 +961,7 @@ export function apiIndex(tools: { name: string; description: string }[]): Record
     apiVersion: "v1",
     self: absoluteUrl(API_BASE),
     description:
-      "Read-only JSON over the datasets aifitnessapi.com publishes: every response is a static file built from the CC BY 4.0 downloads at /datasets, and carries its source page, license and verification date. No key, no writes, no user data.",
+      "Read-only JSON over the datasets aifitnessapi.com publishes: every response is a static file built from the CC BY 4.0 downloads at /datasets, and carries its source page, license and verification date; where a dataset's records are its source's (the public-domain free-exercise-db exercises, the Bluetooth SIG's facts), licenseNote says what the license covers. No key, no writes, no user data.",
     source: absoluteUrl("/datasets"),
     docs: absoluteUrl(DEVELOPERS_PATH),
     openapi: absoluteUrl(OPENAPI_PATH),
@@ -950,8 +975,8 @@ export function apiIndex(tools: { name: string; description: string }[]): Record
     rules: [
       "Answers come only from verified data: every value is copied from a published dataset row, and each row links the page carrying its sourced claim.",
       "null means the source does not state it or it could not be verified. It never means zero, and it is never a guess.",
-      "Collections are served whole; the largest is a few hundred rows, so there is no pagination.",
-      "Item ids are case-sensitive and come from the data itself (an identifier, a class name, a row's anchor on its page, a change's date and title, or two fields joined by a dot), so an id lasts as long as its row; an unknown id returns HTTP 404.",
+      `Collections are served whole, with no pagination; the largest has ${Math.max(...all.map((c) => c.rows.length))} rows.`,
+      "Item ids are case-sensitive and come from the data itself (an identifier, a class name, a source's own id, a row's anchor on its page, a change's date and title, or two fields joined by a dot), so an id lasts as long as its row; an unknown id returns HTTP 404.",
     ],
     mcp: {
       url: absoluteUrl(MCP_PATH),

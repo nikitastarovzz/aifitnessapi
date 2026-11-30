@@ -51,6 +51,14 @@ jobs:
         # libraries.ts moved without the list (VIRAL-20 item 11).
         run: node scripts/build-awesome.mjs
 
+      - name: Regenerate the deprecation scanner's rules
+        # build-deprecation-rules.mjs reads libraries.ts (the deprecated and
+        # archived packages it flags), and scripts/deprecation-scan.test.mjs
+        # fails CI when the Action ships rules other than the site's. Plain
+        # Node, no dependencies. Without this step a refresh that moved a
+        # package parked its pull request red (#81, #103).
+        run: node scripts/build-deprecation-rules.mjs
+
       - name: Commit if something meaningful changed
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -85,7 +93,7 @@ jobs:
             echo "Only counters / activity dates / check stamps moved:"
             printf '%s\n' "$changed"
             echo "Holding this back until the month's first run so it does not redeploy the site."
-            git checkout -- src/data/libraries.ts AWESOME.md
+            git checkout -- src/data/libraries.ts AWESOME.md src/data/deprecationRules.json actions/fitness-api-deprecation-check/dist ops/sources/evidence/tools-deprecation-scanner.json
             exit 0
           fi
           if [ -z "$meaningful" ]; then
@@ -97,7 +105,7 @@ jobs:
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/libraries.ts AWESOME.md
+          git add src/data/libraries.ts AWESOME.md src/data/deprecationRules.json actions/fitness-api-deprecation-check/dist ops/sources/evidence/tools-deprecation-scanner.json
           git commit -m "Refresh open-source library tracker"
 
           # Via a PR with auto-merge, not a direct push: main requires a pull

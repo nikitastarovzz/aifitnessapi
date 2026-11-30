@@ -6,6 +6,7 @@ import ClusterHero from "@/components/ClusterHero";
 import ToolNextStep from "@/components/ToolNextStep";
 import TaxonomyTable from "@/components/tools/TaxonomyTable";
 import ExerciseNameNormalizer from "@/components/tools/ExerciseNameNormalizer";
+import CopyButton from "@/components/CopyButton";
 import { ET_DATABASES, ET_EXERCISE_MATCHES, ET_FETCHED_ON, ET_RULE, ET_SOURCES } from "@/data/exerciseTaxonomy";
 import {
   TAXONOMY_DATASET,
@@ -26,8 +27,10 @@ import {
   MATCH_RULES,
   MATCH_RULES_H3,
   NORMALIZER_H2,
+  OPEN_EXERCISES_API_H3,
   OPEN_EXERCISES_DATASET,
   normalizerIntro,
+  openExercisesApiPointer,
 } from "@/lib/openExercisesPage";
 import { pageMirrorAlternates } from "@/lib/pageMirrors/alternates";
 import { toolGraph } from "@/lib/schema";
@@ -50,6 +53,7 @@ const linkCls = "font-medium text-brand-600 hover:text-brand-500";
 const H2 = "text-2xl font-bold tracking-tight text-[var(--fg)]";
 
 export default function ExerciseTaxonomyCrosswalkPage() {
+  const apiPointer = openExercisesApiPointer();
   const jsonLd = toolGraph({
     path: TAXONOMY_PATH,
     name: TAXONOMY_TITLE,
@@ -160,6 +164,23 @@ export default function ExerciseTaxonomyCrosswalkPage() {
             </a>
           </div>
           <ExerciseNameNormalizer dataUrl={`/datasets/${OPEN_EXERCISES_DATASET}.json`} typeLinks={normalizerTypeLinks()} />
+
+          <div data-exercise-api data-copy-scope className="mt-8 rounded-xl border border-[var(--border)] p-4">
+            <h3 className="text-lg font-semibold text-[var(--fg)]">{OPEN_EXERCISES_API_H3}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              {apiPointer.text}{" "}
+              <Link href="/developers#exercises" data-cta="exercise-api-docs" data-cta-source="exercise-normalizer" className={linkCls}>
+                How to call it
+              </Link>
+              .
+            </p>
+            <pre className="mt-3 overflow-x-auto rounded-lg border border-[var(--border)] p-3 text-xs">
+              <code>{apiPointer.example}</code>
+            </pre>
+            <span className="mt-2 inline-block" data-cta="exercise-api-copy" data-cta-source="exercise-normalizer">
+              <CopyButton label="Copy the curl command" />
+            </span>
+          </div>
 
           <h3 className="mt-8 text-lg font-semibold text-[var(--fg)]">{ABBREVIATIONS_H3}</h3>
           <div className="mt-3 overflow-x-auto">

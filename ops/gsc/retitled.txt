@@ -117,3 +117,5 @@
 /compare/edamam-vs-spoonacular
 # 2026-11-18: re-verified on Garmin's ANT program pages; metaDescription rewritten, title unchanged.
 /devices/ant-plus-vs-bluetooth
+# 2026-11-30: Bing showed it 44 times for "garmin api for personal use" / "garmin personal api (key)" with 0 clicks; title and metaDescription now carry those words. Same day: the own-data route chooser and starter script added.
+/fix/garmin-api-personal-use

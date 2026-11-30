@@ -74,6 +74,10 @@ export const integrateEntries: ClusterEntry[] =
       {
         "href": "/integrate",
         "label": "How to integrate a fitness or health API"
+      },
+      {
+        "href": "/ai/which-ai-can-read-your-health-data",
+        "label": "Which AI assistants can read Apple Health data"
       }
     ],
     "cta": {
@@ -286,6 +290,10 @@ export const integrateEntries: ClusterEntry[] =
       {
         "href": "/health-connect-api",
         "label": "Health Connect Jetpack API, method by method"
+      },
+      {
+        "href": "/ai/which-ai-can-read-your-health-data",
+        "label": "Which AI assistants can read Health Connect data"
       }
     ],
     "cta": {
@@ -438,6 +446,10 @@ export const integrateEntries: ClusterEntry[] =
       {
         "href": "/integrate",
         "label": "How to integrate a fitness or health API"
+      },
+      {
+        "href": "/ai/google-health-coach",
+        "label": "Google Health Coach in the former Fitbit app"
       }
     ],
     "cta": {
@@ -900,6 +912,10 @@ export const integrateEntries: ClusterEntry[] =
       {
         "href": "/integrate",
         "label": "How to integrate a fitness or health API"
+      },
+      {
+        "href": "/ai/which-ai-can-read-your-health-data",
+        "label": "Which AI assistants can read your wearable data"
       }
     ],
     "cta": {

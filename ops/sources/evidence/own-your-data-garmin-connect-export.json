@@ -23,5 +23,90 @@
     "claim": "garminconnect documents the web app's endpoints.",
     "url": "https://raw.githubusercontent.com/cyberjunky/python-garminconnect/master/README.md",
     "quote": "the endpoints the Garmin Connect web app uses"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the per-activity Export File is the device's original file, typically .fit.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "The file type will be in the original file format from the device, typically a .fit file."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity export to TCX.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export to TCX"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity export to GPX.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export to GPX"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity export to Google Earth.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export to Google Earth"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): per-activity splits to CSV.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export Splits to CSV"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the activity-list CSV is a summary of the activities.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "The file will contain a summary of the activities that can be viewed as a spreadsheet or potentially in certain 3rd party programs."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the account export covers all associated Garmin data.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "This will provide an export of all your associated Garmin data."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the account export button is Request Data Export.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Request Data Export"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): the link is emailed, typically within 48 hours, up to 30 days.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Your request will be submitted and a download link will be emailed to you. Links typically are sent in 48 hours but can take up to 30 days."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): activity files sit in the DI_CONNECT folder of the zip.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "DI-Connect-Fitness-Uploaded-Files"
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): activities show as FIT files in the export.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Your activities will show as FIT files."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): one day of wellness data exports as original .fit files in a zip.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Export a day's worth of wellness FIT files. This includes data such as steps, sleep, stress, HRV and more. The data will be exported as original .fit files in a zip folder."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): weight and blood pressure export as CSV.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Weight and blood pressure data over a longer time period can be exported in a separate report as a CSV file."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30 through the support site's FAQ JSON): reports export as CSV only.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Reports can only be exported in CSV format."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"Accessing your Personal Data from Garmin\", read 2026-11-30 through the support site's FAQ JSON): the export is a copy of all personal data, including profile, fitness activities, order history and information from Garmin applications.",
+    "url": "https://support.garmin.com/capi/faq/details/?locale=en-US&faqId=q22kMdCbU23NUT2Wmspz16",
+    "quote": "Request a copy of all personal data, including your profile, fitness activities, order history and information from Garmin applications."
+  },
+  {
+    "claim": "Own-data routes, export: files typically take about 48 hours to prepare, up to 30 days.",
+    "url": "https://support.garmin.com/capi/faq/details/?locale=en-US&faqId=q22kMdCbU23NUT2Wmspz16",
+    "quote": "Files typically take about 48 hours to prepare but, depending on the number of requests being processed and the amount of data associated with the account, could take up to 30 days."
+  },
+  {
+    "claim": "Own-data routes, export (Garmin support FAQ \"How Do I Export Data Out of Garmin Connect?\", read 2026-11-30): the account export runs from Garmin Account Data Management.",
+    "url": "https://support.garmin.com/capi/faq/details/?faqId=W1TvTPW8JZ6LfJSfK512Q8&locale=en-US",
+    "quote": "Garmin Account Data Management"
   }
 ]

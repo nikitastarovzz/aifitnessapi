@@ -4,7 +4,7 @@
  *
  * Types for https://aifitnessapi.com/api/v1, rendered from the OpenAPI
  * document the site builds (/api/v1/openapi.json, version 1.0.0).
- * 14 collections. Row fields the API derives from the data are typed
+ * 15 collections. Row fields the API derives from the data are typed
  * as their observed types | null (null means the source does not state it);
  * descriptions live in the OpenAPI document and on /developers.
  */
@@ -253,6 +253,68 @@ export type DatasetRef = {
 export type Excluded = {
   id: string;
   reason: string;
+};
+
+export interface Exercise {
+  id: string;
+  name: string | null;
+  category: string | null;
+  equipment: string | null;
+  level: string | null;
+  mechanic: string | null;
+  force: string | null;
+  primaryMuscles: string | null;
+  secondaryMuscles: string | null;
+  steps: number | null;
+  instructions: string | null;
+  imageCount: number | null;
+  images: string | null;
+  healthkitWorkoutType: unknown;
+  healthConnectExerciseType: string | null;
+  healthConnectSegmentType: string | null;
+  crosswalkBasis: string | null;
+  source: string | null;
+}
+
+export type ExerciseResponse = {
+  apiVersion: "v1";
+  self: string;
+  title: string;
+  source: string;
+  verified: Verified;
+  license: "CC-BY-4.0";
+  licenseUrl: string;
+  attribution: string;
+  citeAs: string;
+  dataset: DatasetRef;
+  licenseNote?: string;
+  collection: string;
+  key: "id";
+  id: string;
+  item: Exercise;
+};
+
+export type ExercisesCollection = {
+  apiVersion: "v1";
+  self: string;
+  title: string;
+  source: string;
+  verified: Verified;
+  license: "CC-BY-4.0";
+  licenseUrl: string;
+  attribution: string;
+  citeAs: string;
+  dataset: DatasetRef;
+  licenseNote?: string;
+  sourceTerms?: string;
+  description: string;
+  methodology: string;
+  key: "id";
+  itemUrl: string;
+  count: number;
+  excluded: Excluded[];
+  fields: Record<string, string | null>;
+  items: Exercise[];
 };
 
 export interface GlossaryTerm {
@@ -672,7 +734,7 @@ export interface McpServer {
   packageLatestVersion: string | null;
   packageLastPublished: string | null;
   packageLicense: string | null;
-  packageNotFound: string | null;
+  packageNotFound: unknown;
   repositoryUrl: string | null;
   websiteUrl: string | null;
   registryRecord: string | null;
@@ -941,6 +1003,7 @@ export interface Collections {
   "apis": { key: "id"; item: Api; detail: ApiDetail; collection: ApisCollection; response: ApiResponse };
   "bluetooth/gatt-fields": { key: "id"; item: BluetoothGattField; detail: BluetoothGattField; collection: BluetoothGattFieldsCollection; response: BluetoothGattFieldResponse };
   "changes": { key: "id"; item: Change; detail: Change; collection: ChangesCollection; response: ChangeResponse };
+  "exercises": { key: "id"; item: Exercise; detail: Exercise; collection: ExercisesCollection; response: ExerciseResponse };
   "glossary": { key: "slug"; item: GlossaryTerm; detail: GlossaryTerm; collection: GlossaryTermsCollection; response: GlossaryTermResponse };
   "google-health-api/data-types": { key: "dataType"; item: GoogleHealthDataType; detail: GoogleHealthDataType; collection: GoogleHealthDataTypesCollection; response: GoogleHealthDataTypeResponse };
   "health-connect/permissions": { key: "constant"; item: HealthConnectPermission; detail: HealthConnectPermission; collection: HealthConnectPermissionsCollection; response: HealthConnectPermissionResponse };
@@ -961,6 +1024,7 @@ export const COLLECTION_KEYS: { readonly [P in CollectionPath]: Collections[P]["
   "apis": "id",
   "bluetooth/gatt-fields": "id",
   "changes": "id",
+  "exercises": "id",
   "glossary": "slug",
   "google-health-api/data-types": "dataType",
   "health-connect/permissions": "constant",
