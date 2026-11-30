@@ -281,7 +281,7 @@ export const TOOL_PLANNERS: Tool[] = [
     path: "/tools/research-platform-chooser",
     name: "Research platform chooser",
     blurb:
-      "Fitabase, Labfront, Empatica and Ametris: tick what your study needs and see which platforms document it, each answer quoting the vendor's page.",
+      "Fitabase, Labfront, Empatica, Ametris and WeGuide: tick what your study needs and see which platforms document it, each answer quoting the vendor's page.",
   },
   {
     path: "/tools/aggregator-chooser",

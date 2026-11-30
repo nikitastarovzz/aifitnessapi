@@ -12,6 +12,11 @@ import { yes, unknown } from "../lib/evidenceMatrixCore.mjs";
  * its live page on 2026-11-05 — and the page prints each quote beside its
  * cell. "unknown" means the vendor pages read do not say; "no" appears only
  * where a quote says no.
+ *
+ * The WeGuide row (evidence rows 97-125) was added on 2026-11-30 from
+ * source-snapshot runs 46504666247 and 46504923905, after run 42082822142;
+ * checkedOn and checkRun must name a source-quotes run that re-found those
+ * rows too before the page's "re-found on" line covers them.
  */
 
 const U = unknown();
@@ -115,6 +120,32 @@ export const RESEARCH_PLATFORM_MATRIX: EvidenceMatrix = {
         free: U,
         pricing: yes("Calculated for each unique order", 90),
         fitbit: U,
+      },
+    },
+    {
+      id: "weguide",
+      name: "WeGuide",
+      hosts: ["weguide.health"],
+      cells: {
+        devices: yes(
+          "Garmin devices through the Garmin Health SDK; Apple HealthKit data, including ECG, and Health Connect data; WeGuide names Garmin devices, Apple Watches and all HealthKit supported devices",
+          103, 100, 105,
+        ),
+        consumer: yes("Participants sign into their Garmin account in the WeGuide app, and WeGuide says they sync the devices they already know and trust", 104, 106),
+        bbi: yes("Heart rate variability from Garmin's beat-to-beat interval data, every heartbeat captured as individual data points", 101, 102),
+        ecg: yes("Apple HealthKit data, including ECG", 100),
+        eda: U,
+        cgm: U,
+        raw: yes("Raw accelerometer and gyroscope data at 25 Hz on supported Garmin models, through the Garmin Health SDK; Garmin is its only route for raw sensor data", 99, 100),
+        fda: unknown("Registered with Australia's TGA as Class I medical device software (ARTG 355337), as WeGuide states it; the pages read state no FDA clearance", 112, 125),
+        api: unknown(
+          "An Integration Engine that WeGuide's team sets up, syncing with REDCap through the REDCap API, Castor and Medidata Rave; the pages read describe no export API researchers call themselves",
+          108, 109,
+        ),
+        csv: unknown("Data-file exports for a single participant or the whole cohort; the pages read do not name the format", 107),
+        free: U,
+        pricing: yes("Project-based, including hosting, support and all modules, on WeGuide's own REDCap comparison page", 115),
+        fitbit: unknown("WeGuide's REDCap comparison page lists a Fitbit Air integration; the pages read do not say how it collects Fitbit data", 116),
       },
     },
   ],

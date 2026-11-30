@@ -558,7 +558,7 @@ Browser tools on aifitnessapi.com built on the same data. They run on your devic
 - [Step lab](https://aifitnessapi.com/tools/step-lab) - Walk with your phone and watch a visible step detector count; move its threshold and interval to see why two apps disagree.
 - [Apple Health export explorer](https://aifitnessapi.com/tools/apple-health-explorer) - Open your iPhone Health export.zip in the browser: record types with counts and dates, sources, a daily chart and a CSV per type. Nothing is uploaded.
 - [Gym software API matrix](https://aifitnessapi.com/tools/gym-software-api-matrix) - Mindbody, Glofox, TeamUp, Mariana Tek, Wodify and more: auth, access, pricing, webhooks and coverage, filterable, each cell quoting its vendor source.
-- [Research platform chooser](https://aifitnessapi.com/tools/research-platform-chooser) - Fitabase, Labfront, Empatica and Ametris: tick what your study needs and see which platforms document it, each answer quoting the vendor's page.
+- [Research platform chooser](https://aifitnessapi.com/tools/research-platform-chooser) - Fitabase, Labfront, Empatica, Ametris and WeGuide: tick what your study needs and see which platforms document it, each answer quoting the vendor's page.
 - [Health data aggregator chooser](https://aifitnessapi.com/tools/aggregator-chooser) - Terra, ROOK, Junction, Spike, Thryve, Sahha, Open Wearables and Validic: tick sources, price, webhooks, BAA, data region or self-hosting; every cell quotes its source.
 
 ## Built with these APIs

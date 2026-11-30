@@ -132,7 +132,7 @@ export function gymCapsule(): string {
 }
 
 export const RESEARCH_PATH = "/tools/research-platform-chooser";
-export const RESEARCH_H1 = "Research wearable platform chooser: Fitabase, Labfront, Empatica, Ametris";
+export const RESEARCH_H1 = "Research wearable platform chooser: Fitabase, Labfront, Empatica, Ametris, WeGuide";
 export const RESEARCH_TITLE = "Fitabase vs Labfront vs Empatica: Platform Chooser";
 export const RESEARCH_DESCRIPTION =
   "Tick what your study needs (participants' own Fitbit or Garmin, beat-to-beat, ECG, EDA, CGM, raw motion, an API) and see which platforms document it.";
@@ -142,10 +142,12 @@ export function researchCapsule(): string {
   const m = RESEARCH_PLATFORM_MATRIX;
   const consumer = m.rows.filter((r) => r.cells.consumer.value === "yes").map((r) => r.name);
   const fda = m.rows.filter((r) => r.cells.fda.value === "yes").map((r) => r.name);
+  const list = (xs: string[]) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+  const count = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][m.rows.length] ?? String(m.rows.length);
   return (
-    `Pick by device first. ${consumer.join(" and ")} collect from consumer wearables participants can already own (Fitabase from Fitbit and Garmin, Labfront from Garmin, plus Movesense and Dexcom devices); ` +
-    `${fda.join(" and ")} supply their own research devices, with FDA 510(k)-cleared models. ` +
-    `Of the four, only Labfront's pages state a free plan (up to 5 participants), and Fitabase documents moving its Fitbit exports to the Google Health API for the Fitbit Web API turn-off. ` +
+    `Pick by device first. ${list(consumer)} collect from consumer wearables participants can already own (Fitabase from Fitbit and Garmin, Labfront from Garmin, plus Movesense and Dexcom devices, WeGuide from Garmin through the Garmin Health SDK, plus Apple HealthKit and Health Connect data); ` +
+    `${list(fda)} supply their own research devices, with FDA 510(k)-cleared models. ` +
+    `Of the ${count}, only Labfront's pages state a free plan (up to 5 participants), and Fitabase documents moving its Fitbit exports to the Google Health API for the Fitbit Web API turn-off. ` +
     `Every answer quotes the vendor's own page, each re-found in its live source on ${m.checkedOn}; anything the pages do not state is shown as not stated.`
   );
 }
