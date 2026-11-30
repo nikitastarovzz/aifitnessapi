@@ -27,8 +27,10 @@ import {
   MATCH_RULES,
   MATCH_RULES_H3,
   NORMALIZER_H2,
+  OPEN_EXERCISES_API_H3,
   OPEN_EXERCISES_DATASET,
   normalizerIntro,
+  openExercisesApiPointer,
 } from "@/lib/openExercisesPage";
 import { interactiveNote, link, table, type MirrorDoc } from "./core";
 
@@ -72,6 +74,14 @@ export function exerciseTaxonomyMirror(): MirrorDoc {
       `${link("Download the exercises (JSON)", `/datasets/${OPEN_EXERCISES_DATASET}.json`)} · ${link("Download the exercises (CSV)", `/datasets/${OPEN_EXERCISES_DATASET}.csv`)} · ${link("Dataset card and license", `/datasets/${OPEN_EXERCISES_DATASET}.md`)}`,
       "",
       interactiveNote(TAXONOMY_PATH, "matches a typed exercise name against the dataset"),
+      "",
+      `### ${OPEN_EXERCISES_API_H3}`,
+      "",
+      `${openExercisesApiPointer().text} ${link("How to call it", "/developers#exercises")}.`,
+      "",
+      "```sh",
+      openExercisesApiPointer().example,
+      "```",
       "",
       `### ${ABBREVIATIONS_H3}`,
       "",
