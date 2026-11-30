@@ -8,15 +8,15 @@ import { yes, unknown } from "../lib/evidenceMatrixCore.mjs";
  * Every cell cites rows of
  * ops/sources/evidence/fitness-apis-wearable-research-data-platforms.json by
  * index — the file /fitness-apis/wearable-research-data-platforms was written
- * from, every quote of which source-quotes.yml run 42082822142 found again in
- * its live page on 2026-11-05 — and the page prints each quote beside its
+ * from, every quote of which source-quotes.yml run 46509694675 found again in
+ * its live page on 2026-11-30 — and the page prints each quote beside its
  * cell. "unknown" means the vendor pages read do not say; "no" appears only
  * where a quote says no.
  *
  * The WeGuide row (evidence rows 97-125) was added on 2026-11-30 from
- * source-snapshot runs 46504666247 and 46504923905, after run 42082822142;
- * checkedOn and checkRun must name a source-quotes run that re-found those
- * rows too before the page's "re-found on" line covers them.
+ * source-snapshot runs 46504666247 and 46504923905; run 46509694675 (on
+ * pull request #130) re-found every row of the evidence file, WeGuide's
+ * included.
  */
 
 const U = unknown();
@@ -25,8 +25,8 @@ export const RESEARCH_PLATFORM_MATRIX: EvidenceMatrix = {
   id: "research-platform-chooser",
   evidenceFile: "fitness-apis-wearable-research-data-platforms",
   roundup: { href: "/fitness-apis/wearable-research-data-platforms", label: "Wearable research data platforms" },
-  checkedOn: "2026-11-05",
-  checkRun: "42082822142",
+  checkedOn: "2026-11-30",
+  checkRun: "46509694675",
   columns: [
     { id: "devices", label: "Devices", kind: "text" },
     { id: "consumer", label: "Participants' own consumer wearables", kind: "feature", need: "Works with participants' own Fitbit or Garmin" },

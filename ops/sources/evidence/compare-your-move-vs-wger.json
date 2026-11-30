@@ -92,7 +92,7 @@
   {
     "claim": "The docs cap the unique exercises a key can access with video per month; the limits table lists Trial at 100.",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "To prevent bulk scraping, the number of unique exercises you can access with video URLs per month is capped."
+    "quote": "To prevent bulk scraping, the number of unique exercises you can access with video URLs is capped"
   },
   {
     "claim": "Videos licensed only while subscribed",
