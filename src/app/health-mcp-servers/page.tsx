@@ -4,6 +4,7 @@ import Container from "@/components/Container";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContentAge from "@/components/ContentAge";
 import PageActions from "@/components/PageActions";
+import McpHashGuard from "@/components/McpHashGuard";
 import {
   MCP_HEALTH_SERVERS,
   MCP_REGISTRY_SCAN,
@@ -418,11 +419,36 @@ export default function HealthMcpServersPage() {
             </p>
           )}
 
+          {/* Deep links (#server-… from the datasets and other pages, #group-…, and the sections below the
+              groups) need the real height of every group above the target, which content-visibility
+              withholds. On a fresh load with any hash, this script switches it off before the groups are
+              parsed, so the browser's own jump lands; McpHashGuard covers client-side arrivals and in-page
+              hash changes. Without it a fresh load of #server-… stopped thousands of pixels short (checked
+              with Playwright at 412px, 2026-11-30). */}
+          <style>{`.mcp-cv-off section[id^="group-"]{content-visibility:visible}`}</style>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `if(location.hash.length>1)document.documentElement.classList.add("mcp-cv-off");`,
+            }}
+          />
+          <McpHashGuard />
           {SHOWN_GROUPS.map((g) => {
             const home = homeRows(g.key);
             const alsoIn = g.key === "several" || g.key === "general" ? [] : naming(g.key).filter((s) => s.group !== g.key);
             return (
-              <section key={g.key} id={`group-${g.key}`} className="mt-10 scroll-mt-24">
+              // content-visibility: the browser skips style, layout and paint for groups until they scroll
+              // near, which is most of this page's 7,000+ elements. The rows stay in the HTML, so search,
+              // find-in-page and #row anchors still reach them. Measured 2026-11-30 with mobile Lighthouse on a
+              // production build, four runs each: score 83-85 -> 92-97, total blocking time 442-496 ms ->
+              // 91-259 ms, style and layout 529-803 ms -> 193-216 ms, CLS 0 before and after. The placeholder
+              // height comes from the row count (about 130-140px a row plus a heading, measured at 412px and
+              // 1350px wide) so content barely moves when a group renders; "auto" then keeps the real height.
+              <section
+                key={g.key}
+                id={`group-${g.key}`}
+                className="mt-10 scroll-mt-24 [content-visibility:auto]"
+                style={{ containIntrinsicSize: `auto ${home.length > 0 ? 120 + 135 * home.length : 80}px` }}
+              >
                 <h3 className="text-xl font-bold tracking-tight text-[var(--fg)]">
                   {g.label} ({g.key === "several" || g.key === "general" ? home.length : naming(g.key).length})
                 </h3>
@@ -456,7 +482,7 @@ export default function HealthMcpServersPage() {
           })}
         </section>
 
-        <section id="this-sites-server" className="mt-14">
+        <section id="this-sites-server" className="mt-14 scroll-mt-24">
           <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)]">This site’s own MCP server</h2>
           <aside
             role="note"
