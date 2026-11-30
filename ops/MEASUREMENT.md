@@ -248,6 +248,23 @@ the libraries they picked.
 | `ai-rules-<topic>-<flavor>`: `<topic>` is `healthkit`, `health-connect` or `pose-keypoints`, `<flavor>` is `cursor`, `claude` or `copilot` | `developers-ai-rules` | The rule-pack table on `/developers#ai-rules` (`components/AiRulesDownloads`) | a direct download of `/kit/ai-rules/<topic>.mdc`, `<topic>.md` or `<topic>.instructions.md` |
 | `ai-rules-copy-cursor`, `ai-rules-copy-claude`, `ai-rules-copy-copilot` | `developers-ai-rules` | The copy button under each tool's install commands on `/developers#ai-rules` | copying the `curl` commands that install all three packs for that tool |
 
+Added 2026-11-30 ("Get your own Garmin data", `components/GarminOwnData`).
+Fixed ids only; the chooser's state is the URL hash and is not part of the
+event, and the script runs on the reader's machine, so no email, password,
+token or Garmin data ever reaches the site or an event. `<source>` is
+`garmin-own-data-fix` on `/fix/garmin-api-personal-use`,
+`garmin-own-data-garminconnect` on `/libraries/garminconnect` and
+`garmin-own-data-garth` on `/libraries/garth`.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `garmin-route-choose-export`, `garmin-route-choose-sync`, `garmin-route-choose-program` | `<source>` | The three chooser links at the top of the section ("A one-off copy", "An ongoing personal sync", "An app for other people") | opening that route (`#garmin-route-export`, `#garmin-route-sync`, `#garmin-route-program`) |
+| `garmin-sync-copy` | `<source>` | "Copy the script" above the inline script in the sync route | copying `garmin-daily-sync.py` (the click is counted; the text is not sent) |
+| `garmin-sync-download` | `<source>` | "Download .py" beside it | a direct download of `/kit/garmin-daily-sync.py` |
+| `garmin-route-export-guide`, `garmin-route-export-datamanagement` | `<source>` | The export route | a link to Garmin's support article on exporting, or to Garmin Account Data Management |
+| `garmin-route-personal-api` | `garmin-own-data-garminconnect`, `garmin-own-data-garth` | The sync route on the two library pages | a link to `/fix/garmin-api-personal-use` (Garmin's official Personal API) |
+| `garmin-route-approval` | `<source>` | The program route | a link to `/fix/garmin-api-approval` |
+
 The "Switching libraries?" picker on `/libraries/react-native`, `/flutter` and
 `/capacitor-cordova` (`components/LibrarySwitchPicker`) sends nothing: its
 links are plain navigation to this site's type pages and to GitHub.
