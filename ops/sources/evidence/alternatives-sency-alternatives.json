@@ -70,19 +70,19 @@
     "quote": "After that, you'll start paying a minimal monthly fee to continue building and testing, which includes access for up to 100 active users."
   },
   {
-    "claim": "Its packages page lists a free Starter plan for up to 100 monthly active users.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Up to 100 monthly active users"
+    "claim": "Sency's pricing page: up to 100 users is $99.99 a month, a fixed price.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "Up to 100 users | $99.99 | Fixed price"
   },
   {
-    "claim": "Its packages page lists a Growth plan from $499 a month.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Publish & Monetize From $499 / month"
+    "claim": "Sency's pricing page: the 101-500 band is $499 a month.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "101 - 500 | $499 | $0.99"
   },
   {
-    "claim": "Growth covers up to 3,800 monthly active users.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Up to 3,800 monthly active users"
+    "claim": "Sency's pricing page: bands run to 3,001-3,800 users at $3,000 a month.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "3,001 - 3,800 | $3,000 | $0.79"
   },
   {
     "claim": "Its FAQ says data is analyzed directly on the user's device, never sent to the cloud.",
@@ -95,9 +95,9 @@
     "quote": "Each unique user is counted once per month, regardless of the number of times they use the SDK."
   },
   {
-    "claim": "The iOS SMKit README says version 2.3.6 downloads models and required SDK assets from the server and includes no bundled fallback models.",
+    "claim": "The iOS SMKit README says version 2.7.3 downloads models and required SDK assets from the server and includes no bundled fallback models.",
     "url": "https://raw.githubusercontent.com/sency-ai/smkit-ios-demo/main/README.md",
-    "quote": "SMKit 2.3.6 downloads models and required SDK assets from the server. It does not include bundled fallback models."
+    "quote": "SMKit 2.7.3 downloads models and required SDK assets from the server. It does not include bundled fallback models."
   },
   {
     "claim": "A valid cache can be used offline later.",
@@ -105,9 +105,9 @@
     "quote": "a valid, previously downloaded cache can be used offline later"
   },
   {
-    "claim": "The Android demo README says the same of SMKit Android 1.9.6.",
+    "claim": "The Android demo README says the same of SMKit Android 1.9.9.",
     "url": "https://raw.githubusercontent.com/sency-ai/smkit-android-demo/main/README.md",
-    "quote": "SMKit 1.9.6 obtains configuration and required models from the server and validates them before use."
+    "quote": "SMKit 1.9.9 obtains configuration and required models from the server and validates them before use."
   },
   {
     "claim": "The LICENSE file is Sency's Terms of Use, last updated in September 2022.",
@@ -160,9 +160,9 @@
     "quote": "Price | Free | $25/mo | $50/mo | $100/mo | $200/mo |"
   },
   {
-    "claim": "Google's own Android sample downloads the model with a versioned URL.",
+    "claim": "Google's own Android sample downloads the model from Hugging Face and checks a pinned SHA-256.",
     "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/android/app/download_tasks.gradle.kts",
-    "quote": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+    "quote": "sha256 = \"4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad\","
   },
   {
     "claim": "QuickPose bundles MediaPipe libraries in its SDK modules.",
