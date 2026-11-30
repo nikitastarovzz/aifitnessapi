@@ -44,6 +44,7 @@ const XF = (i: number, key: string) => ref("compare-exercisedb-vs-free-exercise-
 const XW = (i: number, key: string) => ref("compare-exercisedb-vs-wger", i, key);
 const WA = (i: number, key: string) => ref("alternatives-wger-alternatives", i, key);
 const YN = (i: number, key: string) => ref("compare-your-move-vs-api-ninjas", i, key);
+const YI = (i: number, key: string) => ref("integrate-your-move-exercise-api", i, key);
 const NP = (i: number, key: string) => ref("pricing-nutrition-api-pricing", i, key);
 const NX = (i: number, key: string) => ref("pricing-nutritionix-api-pricing", i, key);
 const NE = (i: number, key: string) => ref("compare-nutritionix-vs-edamam", i, key);
@@ -122,16 +123,25 @@ export const CONTENT_LICENCES: { rows: LicenceRow[]; notes: LicenceNote[] } = {
         free: { value: "trial only", text: "A 7-day free trial on every paid plan", ev: [XP(47, "Every paid plan starts with a 7-day free trial")] },
         paid: { value: "price", text: "$19 a month (Starter)", ev: [XA(56, "$19 /mo")] },
         commercial: {
-          value: NOT_STATED,
+          value: "allowed with conditions",
           text:
-            "The API Terms give every subscription a Brand License for one website and one mobile app per brand; the general terms, last updated August 07, 2025, say \"personal, non-commercial use or internal business purpose only\"",
-          ev: [XP(66, "Every API subscription includes a Brand License"), XP(70, "personal, non-commercial use or internal business purpose only")],
+            "Allowed on every paid plan, including Starter, for the brands registered on your license, one website and one mobile app each (API Terms section 4, read November 30, 2026); not reselling, sublicensing or redistributing the videos or data",
+          ev: [
+            XP(79, "Commercial use is allowed on every paid plan, including Starter"),
+            XP(80, "for the Brands registered on your license"),
+            XP(66, "Each Brand covers one website and one mobile application"),
+            YI(84, "does not include reselling, sublicensing or redistributing"),
+          ],
         },
-        attribution: U(),
+        attribution: {
+          value: "not required",
+          text: "The license page, last updated 30 November 2026, says no credit is needed for videos served through a paid API plan",
+          ev: [YI(89, "No credit is needed for videos served through a paid API plan")],
+        },
         media: { value: "yes", text: "An HD video per exercise as HLS and MP4; Starter videos are watermarked", ev: [XA(45, "HD video (HLS + MP4)"), XP(55, "small Your Move watermark")] },
         copy: {
           value: "separate deal",
-          text: "Self-hosting the files is a separate license; Scale and Enterprise may cache videos on the user's device",
+          text: "Self-hosting the files is a separate license; Scale, Growth and Enterprise may cache videos on the user's device",
           ev: [XP(59, "separate self-hosting license"), XP(58, "cache videos on the user's device")],
         },
         licence: {
@@ -157,8 +167,9 @@ export const CONTENT_LICENCES: { rows: LicenceRow[]; notes: LicenceNote[] } = {
         },
         attribution: {
           value: "sources disagree",
-          text: "The web page asks for \"Exercise video by Your Move\" with a link; the GitHub copy calls a link appreciated but not required",
-          ev: [XA(72, "Exercise video by Your Move"), XA(73, "appreciated but not required")],
+          text:
+            "Your Move's API Terms (section 4, read November 30, 2026) and the GitHub copy call attribution appreciated but not required; the free-clips web page asks for \"Exercise video by Your Move\" with a link",
+          ev: [XA(78, "Attribution is appreciated but not required"), XA(73, "appreciated but not required"), XA(72, "Exercise video by Your Move")],
         },
         media: { value: "yes", text: "Royalty-free HD video, as MP4", ev: [XA(70, "royalty-free HD video"), XA(71, "MP4")] },
         copy: { value: "yes", text: "Downloadable MP4 files", ev: [XA(71, "free to download as MP4")] },

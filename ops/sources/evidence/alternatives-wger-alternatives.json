@@ -465,14 +465,14 @@
     "quote": "For growing platforms with higher volume needs. $79 /mo"
   },
   {
-    "claim": "Your Move: Enterprise at $299 a month.",
+    "claim": "Your Move: Enterprise at $349 a month (pricing page as of November 30, 2026); it was $299 on November 11, 2026.",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "For large platforms with custom needs. $299 /mo"
+    "quote": "For large platforms with many brands. $349 /mo"
   },
   {
-    "claim": "Your Move: video minutes per plan (10,000, 25,000, 50,000, 100,000).",
-    "url": "https://ymove.app/exercise-api/docs",
-    "quote": "Starter: 10,000 min/mo, Scale: 50,000 min/mo, Pro: 25,000 min/mo, Enterprise: 100,000 min/mo."
+    "claim": "Your Move: Growth at $149 a month (pricing page as of November 30, 2026).",
+    "url": "https://ymove.app/exercise-api/pricing",
+    "quote": "For white-label platforms with many clients. $149 /mo"
   },
   {
     "claim": "Your Move: Starter is watermarked, Pro and above clean (pricing page).",
@@ -485,9 +485,9 @@
     "quote": "Watermarking: Trial and Starter plans receive watermarked videos. Pro and Enterprise plans receive clean, unwatermarked videos."
   },
   {
-    "claim": "Your Move: offline cache on Scale and Enterprise.",
+    "claim": "Your Move: offline cache on Scale, Growth and Enterprise (pricing page as of November 30, 2026).",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "On Scale and Enterprise your app can also cache videos on the user's device for offline workouts."
+    "quote": "On Scale, Growth and Enterprise your app can also cache videos on the user's device for offline workouts."
   },
   {
     "claim": "Your Move: 7-day free trial on every paid plan.",
@@ -495,14 +495,14 @@
     "quote": "Every paid plan starts with a 7-day free trial."
   },
   {
-    "claim": "Your Move: monthly exercise cap of 250 on Starter and 350 on Pro, rolling 30 days; none on Scale, Enterprise and yearly plans.",
+    "claim": "Your Move: exercise video limit of 250 on Starter and 350 on Pro per rolling 30 days on monthly billing; 500 and 800 per rolling 365 days on yearly billing (pricing page as of November 30, 2026).",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "250 on Starter and 350 on Pro with monthly billing"
+    "quote": "On monthly billing that is 250 on Starter and 350 on Pro per rolling 30 days; on yearly billing, 500 on Starter and 800 on Pro per rolling 365 days."
   },
   {
-    "claim": "Your Move: Scale, Enterprise and yearly plans have no exercise video limit.",
+    "claim": "Your Move: Scale, Growth and Enterprise have no exercise video limit (pricing page as of November 30, 2026).",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "Scale, Enterprise and every yearly plan have no exercise video limit."
+    "quote": "Scale, Growth and Enterprise have no exercise video limit."
   },
   {
     "claim": "Your Move: over the cap the API keeps metadata but removes video URLs from exercises not accessed before.",
@@ -543,5 +543,15 @@
     "claim": "Your Move's comparison page frames ExerciseDB as GIF-based.",
     "url": "https://ymove.app/exercise-api/compare",
     "quote": "ExerciseDB and most alternatives ship animated GIFs."
+  },
+  {
+    "claim": "Your Move: API Terms section 4 allow commercial use on every paid plan, including Starter (read November 30, 2026).",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "Commercial use is allowed on every paid plan, including Starter."
+  },
+  {
+    "claim": "Your Move: commercial use covers the Brands registered on your license (API Terms section 4).",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "You may use API content, including Videos, in commercial products and services for the Brands registered on your license, such as paid or subscription apps, websites, coaching platforms, client programs and gym screens."
   }
 ]

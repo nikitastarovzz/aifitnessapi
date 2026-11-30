@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-25",
+  "generated": "2026-11-30",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
@@ -51,15 +51,15 @@
     },
     {
       "file": "fitness-api-docs-drift-2026.csv",
-      "bytes": 178917,
-      "rows": 1467,
-      "sha256": "40eb30e5e9d914ce0a08ef93c2f2125a7b76a58c1f042214961285c8b7f0ece9"
+      "bytes": 199779,
+      "rows": 1673,
+      "sha256": "25dca72aece4ea51383b636c800fb50f8513144d0312f2108fba1ed54c99ab18"
     },
     {
       "file": "fitness-api-docs-drift-2026.json",
-      "bytes": 517320,
-      "rows": 1467,
-      "sha256": "4e93c547237a7a1d4b59d1e31562e580b8732d02c0874a21e1c4d6c196b0a0c7"
+      "bytes": 585570,
+      "rows": 1673,
+      "sha256": "b5f39a10296f604e3c1afec078c64e5439b5df8b5ddc1e75cfd52e87f7c6f902"
     },
     {
       "file": "fitness-api-glossary-2026.csv",
