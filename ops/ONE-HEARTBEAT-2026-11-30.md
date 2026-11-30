@@ -252,3 +252,27 @@ auto-merge (squash) once `gates` is green → Vercel deploys → T10.
 - Motion rule added after reading `scripts/perf-audit.mjs`: transform and
   opacity only, and every animation pauses when the journey is off screen, the
   tab is hidden, or the reader has not interacted for 20 seconds.
+- 2026-11-30, built and tested. What ran, in order: unit tests after the core
+  (T1); gate run 1 green on the first assembled tree (T2); e2e pass 1, 17 of
+  18, the one failure a bug in the test (T3); visual review of light and dark
+  at 1280 and 390, which led to SVG state icons, one home for the vendor
+  quotes and a phone overflow fix (T4); e2e three times in a row, 18 of 18
+  each (T5); an independent adversarial review (T7), which found the strap
+  path contradicting its own packet, HealthKit wording beyond Apple's, three
+  derivations resting on incomplete field lists, a camera start race, a
+  page-wide Space capture, a privacy text that left things out and a gate
+  that matched quotes too loosely. All fixed; the gate now matches quotations
+  exactly on `<q>` elements in both directions. The e2e grew to 22 scenarios
+  and caught one more race (a double click turning the camera on and off).
+  Responsive audit: 1,261 page and viewport combinations, no problem. Perf
+  audit: the page idles at 0 ms per 5 s, 212 KB of JS (T6).
+- Evidence file: 35 rows. Apple, Android and Google rows re-read on
+  2026-11-30; the Oura, Polar, WHOOP and Wahoo rows are copied from the
+  existing evidence files and are read by `source-quotes.yml` on the pull
+  request, since those hosts are not reachable from the dev environment.
+- Not tested, and why: a real Bluetooth strap and a real phone camera cannot
+  be driven from an automated browser. Both paths run in the e2e against a
+  faked `navigator.bluetooth` and a fake camera fed a video pulsing at 72 bpm.
+  iOS Safari was not available; the camera's video element is kept in the DOM
+  for it, untested there.
+

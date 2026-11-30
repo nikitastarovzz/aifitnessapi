@@ -344,7 +344,7 @@ export function faqs(facts: HeartbeatFacts): { q: string; a: string }[] {
   return [
     {
       q: "Does a heart-rate API give you individual heartbeats?",
-      a: `Not in the Google Health API heart-rate type, the one cloud format this page reads field by field: a data point holds ${list(gh.fields.HeartRate)}. For Oura, Polar and WHOOP this page has read only the documented step, for example Oura's "${oura.quote}" The gap between beats is carried by a Bluetooth Heart Rate Measurement packet when bit ${g.rrBit} is set, where "${g.rrScale.evidence}", and Apple has a separate object for beats, ${hk.heartbeatSeries.name}: "${hk.heartbeatSeries.abstract}"`,
+      a: `Not in the Google Health API heart-rate type, the one cloud format this page reads field by field: a data point holds ${list(gh.fields.HeartRate)}. For Oura, Polar and WHOOP this page has read only the documented step, for example Oura's "${oura.quote}" The gap between beats is carried by a Bluetooth Heart Rate Measurement packet when bit ${g.rrBit} is set: "${g.rrScale.evidence}" Apple has a separate object for beats, ${hk.heartbeatSeries.name}: "${hk.heartbeatSeries.abstract}"`,
     },
     {
       q: "Why does a Bluetooth heart-rate packet have no timestamp?",
