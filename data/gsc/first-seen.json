@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-29",
+  "asOf": "2026-11-30",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -149,6 +149,7 @@
     "/bluetooth-fitness/sc-control-point": "2026-10-25",
     "/bluetooth-fitness/supported-heart-rate-range": "2026-10-26",
     "/bluetooth-fitness/supported-inclination-range": "2026-10-30",
+    "/bluetooth-fitness/supported-power-range": "2026-11-29",
     "/bluetooth-fitness/supported-resistance-level-range": "2026-10-21",
     "/bluetooth-fitness/supported-speed-range": "2026-11-17",
     "/bluetooth-fitness/temperature-measurement": "2026-11-04",
@@ -491,6 +492,7 @@
     "/healthkit-identifiers/body-fat-percentage": "2026-10-22",
     "/healthkit-identifiers/body-mass": "2026-10-22",
     "/healthkit-identifiers/body-mass-index": "2026-10-20",
+    "/healthkit-identifiers/body-temperature": "2026-11-30",
     "/healthkit-identifiers/cross-country-skiing-speed": "2026-11-04",
     "/healthkit-identifiers/cycling-cadence": "2026-11-17",
     "/healthkit-identifiers/cycling-functional-threshold-power": "2026-10-26",
