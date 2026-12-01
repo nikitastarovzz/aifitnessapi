@@ -142,12 +142,12 @@
   {
     "claim": "Terra credits per active authentication.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "200 Unified API credits per active authentication per month"
+    "quote": "200 credits each per month."
   },
   {
     "claim": "Terra included credits cover 500 active authentications.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "The included credits cover 500 active authentications a month, each with up to 400 events."
+    "quote": "The included credits cover 500 active authentications, with up to 200,000 events between them."
   },
   {
     "claim": "Terra overage tier.",
