@@ -1014,7 +1014,7 @@ export const pricingEntries: ClusterEntry[] =
       },
       {
         "q": "Which Sahha plan includes a HIPAA BAA?",
-        "a": "Pro and Enterprise. Sahha's pricing FAQ says the DPA is included on every plan and a BAA is included from Pro, and the plan table lists HIPAA (BAA) under Pro. Starter does not include one, as of October 22, 2026. Whether you need a BAA depends on your role under HIPAA."
+        "a": "Pro and Enterprise. Sahha's pricing FAQ says the DPA is included on every plan and a BAA is included from Pro, and the Pro plan card lists \"Signed BAA (if required)\". Starter does not include one, as of October 22, 2026. Whether you need a BAA depends on your role under HIPAA."
       },
       {
         "q": "Does Sahha need my own Garmin, Oura or WHOOP developer app?",

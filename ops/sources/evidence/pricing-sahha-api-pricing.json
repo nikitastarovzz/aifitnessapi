@@ -27,7 +27,7 @@
   {
     "claim": "Pro: 120 days retention.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "HIPAA (BAA) Custom tags Up to 5 projects / workspaces 120-day data retention"
+    "quote": "Up to 5 projects / workspaces 120-day data retention"
   },
   {
     "claim": "Enterprise: custom; volume pricing; custom retention.",
@@ -47,7 +47,7 @@
   {
     "claim": "Pro adds custom tags, up to 5 projects or workspaces.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "HIPAA (BAA) Custom tags Up to 5 projects / workspaces 120-day data retention"
+    "quote": "Custom tags Up to 5 projects / workspaces"
   },
   {
     "claim": "Pro has an elevated API rate limit.",
@@ -215,9 +215,9 @@
     "quote": "Every plan starts with a 30-day free trial."
   },
   {
-    "claim": "FAQ: the plan table lists HIPAA (BAA) under Pro.",
+    "claim": "FAQ: the Pro plan card lists \"Signed BAA (if required)\".",
     "url": "https://sahha.ai/pricing/",
-    "quote": "HIPAA (BAA) Custom tags Up to 5 projects / workspaces 120-day data retention"
+    "quote": "Signed BAA (if required)"
   },
   {
     "claim": "FAQ: add its OAuth credentials in the Sahha dashboard.",
