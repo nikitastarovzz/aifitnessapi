@@ -1,0 +1,197 @@
+[
+  {
+    "claim": "Any registered Polar Flow user can create an API client at admin.polaraccesslink.com.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "Any registered Polar Flow user can create API client to AccessLink by filling application details at https://admin.polaraccesslink.com"
+  },
+  {
+    "claim": "The license agreement says Polar offers the use and activation of its APIs free of charge at the moment.",
+    "url": "https://www.polar.com/en/legal/polar-api-agreement",
+    "quote": "At the moment Polar offers the use and activation of Polar API's free of charge."
+  },
+  {
+    "claim": "Polar reserves the right to charge fees.",
+    "url": "https://www.polar.com/en/legal/polar-api-agreement",
+    "quote": "Polar reserves the right to charge fees from time to time at its discretion."
+  },
+  {
+    "claim": "Access table / fees: Enterprise commercial terms are tailored.",
+    "url": "https://developer.garmin.com/gc-developer-program/overview/",
+    "quote": "Designed for companies operating at scale requiring capabilities beyond Starter Access. Available options and commercial terms are tailored based on business and technical requirements."
+  },
+  {
+    "claim": "Auth / FAQ: all APIs in the Developer Program use OAuth 2.0.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/program-faq/",
+    "quote": "All APIs in the Developer Program use OAUTH 2.0."
+  },
+  {
+    "claim": "The making-requests section says access tokens will not expire unless revoked by partners or users.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "Access tokens will not expire unless explicitly revoked by partners or users."
+  },
+  {
+    "claim": "Access table / delivery / rate limits: Starter is push only, with no historical data and limited user capacity.",
+    "url": "https://developer.garmin.com/gc-developer-program/overview/",
+    "quote": "Push only Historical Data Not included User Capacity Limited"
+  },
+  {
+    "claim": "Access table / five APIs / rate limits: Enterprise adds a Golf API, push or ping/pull, a month or more of history, unlimited user capacity and technical support.",
+    "url": "https://developer.garmin.com/gc-developer-program/overview/",
+    "quote": "Golf API JSON Delivery Push or Ping/Pull Historical Data 1 month + User Capacity Unlimited Technical Support Included"
+  },
+  {
+    "claim": "Gotchas: the Personal API is not intended for commercial applications serving multiple end users.",
+    "url": "https://developer.garmin.com/gc-developer-program/personal/personal-faq/",
+    "quote": "It is not intended for commercial applications serving multiple end users."
+  },
+  {
+    "claim": "You create the client and note its OAuth2 client ID and secret.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "After client is created, remember to write down OAuth2 client id and secret for later use"
+  },
+  {
+    "claim": "Polar says you must register the user before being able to access its data.",
+    "url": "https://www.polar.com/accesslink-api/swagger.yaml",
+    "quote": "Once partner has been authorized by user, partner must register the user before being able to access its data."
+  },
+  {
+    "claim": "Each user must accept all mandatory consents to access their data.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "each user needs to have all mandatory consents accepted in order to be able to access their data."
+  },
+  {
+    "claim": "Access / FAQ / steps: once approved you get the Garmin Developer Portal and can start right away.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/program-faq/",
+    "quote": "After you request access to the Garmin Connect Developer Program and your request has been approved, you will be granted access to the Garmin Developer Portal and can get started on your integration right away."
+  },
+  {
+    "claim": "Access table: Starter Access wording.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/program-faq/",
+    "quote": "Starter Access: Developers can gain immediate access and launch with Garmin, with access to core data and tools."
+  },
+  {
+    "claim": "Access table: Enterprise Access is for companies operating at scale, with expanded data access, reliability and enterprise-grade support.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/program-faq/",
+    "quote": "Enterprise Access: For companies operating at scale, this new model aligns with growth, offering expanded data access, reliability, and enterprise-grade support."
+  },
+  {
+    "claim": "Answer / access / FAQ / steps: a typical integration takes between 1 and 4 weeks.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/program-faq/",
+    "quote": "A typical integration takes between 1 and 4 weeks."
+  },
+  {
+    "claim": "Answer/body: AccessLink serves data recorded by Polar devices.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "AccessLink is the access channel to the training and daily activity data recorded by Polar devices."
+  },
+  {
+    "claim": "Continuous heart rate samples come in 5-minute intervals on supported devices, excluding training sessions.",
+    "url": "https://www.polar.com/accesslink-api/swagger.yaml",
+    "quote": "Samples are recording in 5 minute intervals. Heart rate samples from training sessions are not available through this resource."
+  },
+  {
+    "claim": "Elixir biosensing covers body temperature, skin temperature, skin contacts, ECG and SpO2.",
+    "url": "https://www.polar.com/accesslink-api/swagger.yaml",
+    "quote": "Biosensing data consists of body temperature data, sleep skin temperature data, skin contacts data, wrist ECG test report data and SpO2 test report data."
+  },
+  {
+    "claim": "Exercises: last 30 days, only after the user registered with your client.",
+    "url": "https://www.polar.com/accesslink-api/swagger.yaml",
+    "quote": "Only Exercises uploaded to Flow in the last 30 days are returned. Only exercises that have been uploaded to Flow after the user is registered with your client will be returned."
+  },
+  {
+    "claim": "Daily activity: last 28 days by default; from up to 365 days; at most 28 days between from and to.",
+    "url": "https://www.polar.com/accesslink-api/swagger.yaml",
+    "quote": "When no date range is given, activities from the last 28 days are returned. When `from` is given, activities for the specified date range are returned. From date cannot be older than 365 days from today and the maximum range between from and to is 28 days."
+  },
+  {
+    "claim": "Five APIs: you can use any or all APIs in a single application.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/program-faq/",
+    "quote": "Yes, you may utilize any or all APIs in a single application (Health, Activity, Women's Health, Training and Courses)."
+  },
+  {
+    "claim": "Five APIs: the Health API covers all-day metrics such as steps, heart rate, sleep and stress, for corporate wellness, population health and patient monitoring.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/health-api/",
+    "quote": "The Health API enables you to leverage valuable all-day health metrics such as steps, heart rate, sleep, and stress to create compelling applications in the markets of Corporate Wellness, Population Health, and Patient Monitoring."
+  },
+  {
+    "claim": "Five APIs: the Activity API covers detailed fitness data captured during an activity.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/activity-api/",
+    "quote": "The Activity API provides access to the detailed fitness data captured during an activity on the user's wearable device or cycling computer."
+  },
+  {
+    "claim": "Five APIs: the Activity API offers JSON summaries or FIT files.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/activity-api/",
+    "quote": "The Activity API offers access to JSON summaries or FIT files ."
+  },
+  {
+    "claim": "Five APIs: the Training API publishes workouts and training plans to the Garmin Connect calendar.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/training-api/",
+    "quote": "The Training API allows you to publish workouts and training plans to the Garmin Connect calendar."
+  },
+  {
+    "claim": "Five APIs / delivery: the asterisk reads Supported with Enterprise Access only.",
+    "url": "https://developer.garmin.com/gc-developer-program/enterprise/health-api/",
+    "quote": "Supported with Enterprise Access only"
+  },
+  {
+    "claim": "The rate limit scales with registered users and is updated daily.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "Dynamic rate limit scales partners rate limit values based on number of registered users. Rate limit values are updated daily."
+  },
+  {
+    "claim": "Short-term limit: 500 + users x 20 per 15 minutes.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "15min rate limit: 500 + number of users x 20"
+  },
+  {
+    "claim": "Long-term limit: 5,000 + users x 100 per 24 hours.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "24h rate limit: 5000 + number of users x 100"
+  },
+  {
+    "claim": "Requests over the limit get 429 and short-term violations count toward the long-term limit.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "Requests exceeding the limit will return 429 - Too Many Requests. Note that requests violating the short term limit will still count toward the long term limit."
+  },
+  {
+    "claim": "Answer/body/FAQ: Polar reserves the right to charge fees.",
+    "url": "https://www.polar.com/en/legal/polar-api-agreement",
+    "quote": "However, Polar reserves the right to charge fees from time to time at its discretion."
+  },
+  {
+    "claim": "Body: liability capped at 500 euros.",
+    "url": "https://www.polar.com/en/legal/polar-api-agreement",
+    "quote": "POLAR'S AGGREGATE TOTAL LIABILITY UNDER THIS AGREEMENT SHALL BE LIMITED TO FIVE HUNDRED EUROS (500 €)."
+  },
+  {
+    "claim": "Body/FAQ: no competing service.",
+    "url": "https://www.polar.com/en/legal/polar-api-agreement",
+    "quote": "You may not use, or permit others use the Licensed Materials in creating a service similar to or competing with Polar Ecosystem"
+  },
+  {
+    "claim": "Body/FAQ: load testing without approval may result in blacklisting.",
+    "url": "https://www.polar.com/en/legal/polar-api-agreement",
+    "quote": "Load testing without prior approval by Polar will be construed as interfering with the proper working of Polar Ecosystem and may result in blacklisting of Your application or service by Polar."
+  },
+  {
+    "claim": "A client application can only have one webhook registered.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "Note! Client application can only have one webhook registered."
+  },
+  {
+    "claim": "Polar signs every payload with HMAC SHA-256.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "Hash-based message authentication code (HMAC SHA-256) is used to sign every webhook payload Accesslink sends."
+  },
+  {
+    "claim": "A webhook failing for seven days is deactivated automatically.",
+    "url": "https://www.polar.com/accesslink-api/",
+    "quote": "Webhook will be automatically deactivated if push notifications have not been successful for a period of seven (7) days."
+  },
+  {
+    "claim": "Body/FAQ: changes take effect on posting.",
+    "url": "https://www.polar.com/en/legal/polar-api-agreement",
+    "quote": "Such changes shall become effective upon posting updated agreement terms on this site"
+  }
+]

@@ -54,6 +54,7 @@ export const RELEASED_COMPARE = new Set<string>([
   "your-move-vs-wger",
   "your-move-vs-api-ninjas",
   "your-move-vs-free-exercise-db",
+  "polar-vs-garmin",
 ]);
 
 export const allCompare: ClusterEntry[] = compareEntries;

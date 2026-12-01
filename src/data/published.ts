@@ -8,7 +8,7 @@
  * posts and translations: the commit that added the file; generated
  * sections: the commit that added the route, or the item to the data file if
  * that came later). Keyed by URL path without the leading slash.
- * 609 rows.
+ * 610 rows.
  *
  * This is datePublished; an entry's `updated` stamp is dateModified. A key
  * missing here means the page postdates the last regeneration — rerun the
@@ -161,6 +161,7 @@ export const PUBLISHED: Record<string, string> = {
   "compare/ml-kit-vs-mediapipe": "2026-10-27",
   "compare/nutritionix-vs-edamam": "2026-07-23",
   "compare/oura-vs-whoop": "2026-07-23",
+  "compare/polar-vs-garmin": "2026-12-01",
   "compare/quickpose-vs-sency": "2026-10-18",
   "compare/rook-vs-spike": "2026-08-12",
   "compare/strava-vs-garmin-connect": "2026-07-23",
