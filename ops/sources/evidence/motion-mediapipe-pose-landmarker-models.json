@@ -97,22 +97,22 @@
   {
     "claim": "Google's iOS sample script now downloads the lite model from Hugging Face.",
     "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/ios/RunScripts/download_models.sh",
-    "quote": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite/resolve/main/pose_landmarker_lite.task"
+    "quote": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite/resolve/105f65fd3484e46a25fe517a3722932d4392083c/pose_landmarker_lite.task"
   },
   {
     "claim": "Google's iOS sample script now downloads the full model from Hugging Face.",
     "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/ios/RunScripts/download_models.sh",
-    "quote": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full/resolve/main/pose_landmarker_full.task"
+    "quote": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full/resolve/e356612f3ba14ec42a14f14d0d7d0a14d450de59/pose_landmarker_full.task"
   },
   {
     "claim": "Google's iOS sample script now downloads the heavy model from Hugging Face.",
     "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/ios/RunScripts/download_models.sh",
-    "quote": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Heavy/resolve/main/pose_landmarker_heavy.task"
+    "quote": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Heavy/resolve/8a9deee6a176119dbaf22006b4a1db71fd889d82/pose_landmarker_heavy.task"
   },
   {
     "claim": "Google's Android sample now downloads from Hugging Face.",
     "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/android/app/download_tasks.gradle.kts",
-    "quote": "url = \"https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite/resolve/main/pose_landmarker_lite.task\""
+    "quote": "url = \"https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite/resolve/105f65fd3484e46a25fe517a3722932d4392083c/pose_landmarker_lite.task\""
   },
   {
     "claim": "The Android sample pins a SHA-256 for the lite file; it equals the hash in this page's model files table for the bucket's latest lite file.",
@@ -138,5 +138,20 @@
     "claim": "That commit is dated November 19, 2026.",
     "url": "https://github.com/google-ai-edge/mediapipe-samples/commits/main/examples/pose_landmarker/android/app/download_tasks.gradle.kts",
     "quote": "Commits on Nov 19, 2026"
+  },
+  {
+    "claim": "The iOS sample script also pins a SHA-256 for the lite file, the same value the Android script pins.",
+    "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/ios/RunScripts/download_models.sh",
+    "quote": "\"59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a\""
+  },
+  {
+    "claim": "The iOS sample script also pins a SHA-256 for the full file, the same value the Android script pins.",
+    "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/ios/RunScripts/download_models.sh",
+    "quote": "\"4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad\""
+  },
+  {
+    "claim": "The iOS sample script also pins a SHA-256 for the heavy file, the same value the Android script pins.",
+    "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/ios/RunScripts/download_models.sh",
+    "quote": "\"64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b\""
   }
 ]
