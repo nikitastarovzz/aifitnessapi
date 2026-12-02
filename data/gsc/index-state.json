@@ -1,73 +1,73 @@
 {
-  "generatedOn": "2026-12-01",
-  "asOf": "2026-11-30",
+  "generatedOn": "2026-12-02",
+  "asOf": "2026-12-01",
   "verdict": "closed",
-  "reason": "3 of 21 pages published 2026-11-09 to 2026-11-23 were shown in Google within 7 days",
-  "share": 0.1429,
-  "sample": 21,
+  "reason": "3 of 22 pages published 2026-11-10 to 2026-11-24 were shown in Google within 7 days",
+  "share": 0.1364,
+  "sample": 22,
   "shownWithin7": 3,
   "window": {
-    "from": "2026-11-09",
-    "to": "2026-11-23"
+    "from": "2026-11-10",
+    "to": "2026-11-24"
   },
   "baseline": {
-    "share": 0.4988,
-    "sample": 413
+    "share": 0.5012,
+    "sample": 411
   },
   "allowance": 1,
-  "publishedLast7": 0,
-  "budget": 1,
-  "newPagesToday": 1,
+  "publishedLast7": 1,
+  "budget": 0,
+  "newPagesToday": 0,
   "requestIndexing": [
     {
       "path": "/alternatives/mediapipe-alternatives",
       "published": "2026-10-18",
-      "ageDays": 43
+      "ageDays": 44
     },
     {
       "path": "/alternatives/quickpose-alternatives",
       "published": "2026-10-18",
-      "ageDays": 43
+      "ageDays": 44
     },
     {
       "path": "/alternatives/openpose-alternatives",
       "published": "2026-10-22",
-      "ageDays": 39
+      "ageDays": 40
     },
     {
       "path": "/alternatives/wger-alternatives",
       "published": "2026-10-22",
-      "ageDays": 39
+      "ageDays": 40
     },
     {
       "path": "/alternatives/dexcom-api-alternatives",
       "published": "2026-10-27",
-      "ageDays": 34
+      "ageDays": 35
     },
     {
       "path": "/alternatives/samsung-health-api-alternatives",
       "published": "2026-10-27",
-      "ageDays": 34
+      "ageDays": 35
     },
     {
       "path": "/alternatives/rook-alternatives",
       "published": "2026-11-02",
-      "ageDays": 28
+      "ageDays": 29
     },
     {
       "path": "/alternatives/sahha-alternatives",
       "published": "2026-11-02",
-      "ageDays": 28
+      "ageDays": 29
     },
     {
       "path": "/alternatives/polar-api-alternatives",
       "published": "2026-11-04",
-      "ageDays": 26
+      "ageDays": 27
     },
     {
       "path": "/alternatives/spike-api-alternatives",
       "published": "2026-11-04",
-      "ageDays": 26
+      "ageDays": 27
     }
   ],
   "listed": {
@@ -176,8 +176,8 @@
     "/workout-types": "2026-11-23"
   },
   "recovered": [],
-  "previousAsOf": "2026-11-29",
-  "neverSeenCount": 107,
+  "previousAsOf": "2026-11-30",
+  "neverSeenCount": 113,
   "cohorts": [
     {
       "date": "2026-07-08",
@@ -185,7 +185,7 @@
       "within7": 16,
       "within14": 19,
       "ever": 20,
-      "ageDays": 145
+      "ageDays": 146
     },
     {
       "date": "2026-07-09",
@@ -193,7 +193,7 @@
       "within7": 6,
       "within14": 12,
       "ever": 17,
-      "ageDays": 144
+      "ageDays": 145
     },
     {
       "date": "2026-07-10",
@@ -201,7 +201,7 @@
       "within7": 4,
       "within14": 7,
       "ever": 10,
-      "ageDays": 143
+      "ageDays": 144
     },
     {
       "date": "2026-07-13",
@@ -209,7 +209,7 @@
       "within7": 14,
       "within14": 18,
       "ever": 20,
-      "ageDays": 140
+      "ageDays": 141
     },
     {
       "date": "2026-07-14",
@@ -217,7 +217,7 @@
       "within7": 3,
       "within14": 6,
       "ever": 10,
-      "ageDays": 139
+      "ageDays": 140
     },
     {
       "date": "2026-07-20",
@@ -225,7 +225,7 @@
       "within7": 4,
       "within14": 5,
       "ever": 10,
-      "ageDays": 133
+      "ageDays": 134
     },
     {
       "date": "2026-07-23",
@@ -233,7 +233,7 @@
       "within7": 16,
       "within14": 18,
       "ever": 19,
-      "ageDays": 130
+      "ageDays": 131
     },
     {
       "date": "2026-07-24",
@@ -241,7 +241,7 @@
       "within7": 9,
       "within14": 9,
       "ever": 10,
-      "ageDays": 129
+      "ageDays": 130
     },
     {
       "date": "2026-07-25",
@@ -249,7 +249,7 @@
       "within7": 8,
       "within14": 9,
       "ever": 10,
-      "ageDays": 128
+      "ageDays": 129
     },
     {
       "date": "2026-07-27",
@@ -257,7 +257,7 @@
       "within7": 12,
       "within14": 20,
       "ever": 24,
-      "ageDays": 126
+      "ageDays": 127
     },
     {
       "date": "2026-07-30",
@@ -265,7 +265,7 @@
       "within7": 3,
       "within14": 6,
       "ever": 12,
-      "ageDays": 123
+      "ageDays": 124
     },
     {
       "date": "2026-08-02",
@@ -273,7 +273,7 @@
       "within7": 0,
       "within14": 2,
       "ever": 6,
-      "ageDays": 120
+      "ageDays": 121
     },
     {
       "date": "2026-08-11",
@@ -281,7 +281,7 @@
       "within7": 0,
       "within14": 0,
       "ever": 4,
-      "ageDays": 111
+      "ageDays": 112
     },
     {
       "date": "2026-08-12",
@@ -289,7 +289,7 @@
       "within7": 4,
       "within14": 4,
       "ever": 20,
-      "ageDays": 110
+      "ageDays": 111
     },
     {
       "date": "2026-08-15",
@@ -297,7 +297,7 @@
       "within7": 7,
       "within14": 8,
       "ever": 12,
-      "ageDays": 107
+      "ageDays": 108
     },
     {
       "date": "2026-08-22",
@@ -305,7 +305,7 @@
       "within7": 24,
       "within14": 29,
       "ever": 37,
-      "ageDays": 100
+      "ageDays": 101
     },
     {
       "date": "2026-09-01",
@@ -313,7 +313,7 @@
       "within7": 0,
       "within14": 0,
       "ever": 17,
-      "ageDays": 90
+      "ageDays": 91
     },
     {
       "date": "2026-09-04",
@@ -321,7 +321,7 @@
       "within7": 0,
       "within14": 0,
       "ever": 23,
-      "ageDays": 87
+      "ageDays": 88
     },
     {
       "date": "2026-10-02",
@@ -329,7 +329,7 @@
       "within7": 1,
       "within14": 2,
       "ever": 2,
-      "ageDays": 59
+      "ageDays": 60
     },
     {
       "date": "2026-10-03",
@@ -337,7 +337,7 @@
       "within7": 45,
       "within14": 53,
       "ever": 55,
-      "ageDays": 58
+      "ageDays": 59
     },
     {
       "date": "2026-10-04",
@@ -345,7 +345,7 @@
       "within7": 21,
       "within14": 21,
       "ever": 22,
-      "ageDays": 57
+      "ageDays": 58
     },
     {
       "date": "2026-10-12",
@@ -353,7 +353,7 @@
       "within7": 3,
       "within14": 3,
       "ever": 3,
-      "ageDays": 49
+      "ageDays": 50
     },
     {
       "date": "2026-10-17",
@@ -361,7 +361,7 @@
       "within7": 50,
       "within14": 53,
       "ever": 56,
-      "ageDays": 44
+      "ageDays": 45
     },
     {
       "date": "2026-10-18",
@@ -369,7 +369,7 @@
       "within7": 46,
       "within14": 48,
       "ever": 48,
-      "ageDays": 43
+      "ageDays": 44
     },
     {
       "date": "2026-10-22",
@@ -377,7 +377,7 @@
       "within7": 2,
       "within14": 2,
       "ever": 2,
-      "ageDays": 39
+      "ageDays": 40
     },
     {
       "date": "2026-10-27",
@@ -385,7 +385,7 @@
       "within7": 1,
       "within14": 1,
       "ever": 10,
-      "ageDays": 34
+      "ageDays": 35
     },
     {
       "date": "2026-11-02",
@@ -393,7 +393,7 @@
       "within7": 0,
       "within14": 0,
       "ever": 0,
-      "ageDays": 28
+      "ageDays": 29
     },
     {
       "date": "2026-11-04",
@@ -401,7 +401,7 @@
       "within7": 1,
       "within14": 1,
       "ever": 1,
-      "ageDays": 26
+      "ageDays": 27
     },
     {
       "date": "2026-11-05",
@@ -409,7 +409,7 @@
       "within7": 1,
       "within14": 2,
       "ever": 2,
-      "ageDays": 25
+      "ageDays": 26
     },
     {
       "date": "2026-11-09",
@@ -417,7 +417,7 @@
       "within7": 0,
       "within14": 0,
       "ever": 0,
-      "ageDays": 21
+      "ageDays": 22
     },
     {
       "date": "2026-11-11",
@@ -425,7 +425,7 @@
       "within7": 1,
       "within14": 1,
       "ever": 2,
-      "ageDays": 19
+      "ageDays": 20
     },
     {
       "date": "2026-11-14",
@@ -433,7 +433,7 @@
       "within7": 0,
       "within14": 0,
       "ever": 0,
-      "ageDays": 16
+      "ageDays": 17
     },
     {
       "date": "2026-11-18",
@@ -441,7 +441,7 @@
       "within7": 1,
       "within14": 1,
       "ever": 1,
-      "ageDays": 12
+      "ageDays": 13
     },
     {
       "date": "2026-11-21",
@@ -449,7 +449,7 @@
       "within7": 1,
       "within14": 1,
       "ever": 1,
-      "ageDays": 9
+      "ageDays": 10
     },
     {
       "date": "2026-11-24",
@@ -457,7 +457,15 @@
       "within7": 0,
       "within14": 0,
       "ever": 0,
-      "ageDays": 6
+      "ageDays": 7
+    },
+    {
+      "date": "2026-12-01",
+      "pages": 1,
+      "within7": 0,
+      "within14": 0,
+      "ever": 0,
+      "ageDays": 0
     }
   ]
 }
