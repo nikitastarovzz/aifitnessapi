@@ -39,15 +39,15 @@
     },
     {
       "file": "fitness-api-changes-2026.csv",
-      "bytes": 19291,
-      "rows": 30,
-      "sha256": "d133a3615b4f294aea8e9904dc973ed6c2c6c0eaea8255fc4bdd308620500d0f"
+      "bytes": 18330,
+      "rows": 29,
+      "sha256": "1f799cb243e374184bbbda1fb6037110de4ecf49697fa6b56ddda1e9bd7225f2"
     },
     {
       "file": "fitness-api-changes-2026.json",
-      "bytes": 25733,
-      "rows": 30,
-      "sha256": "03060820cae412137ed944e3726097b2e60d5270938eb6d9b2efaf6f465dc2bf"
+      "bytes": 24615,
+      "rows": 29,
+      "sha256": "d4b01081b6d1533dd8dcbd26fb5a4a9cd19cd838f3cdf11c9ee228585ada64c1"
     },
     {
       "file": "fitness-api-docs-drift-2026.csv",
