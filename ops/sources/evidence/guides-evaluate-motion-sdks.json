@@ -31,13 +31,8 @@
   },
   {
     "claim": "Sency prices per monthly active user.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Up to 100 monthly active users"
-  },
-  {
-    "claim": "Sency's main pricing page describes the first 100 users as a paid tier after a trial.",
     "url": "https://www.sency.ai/pricing",
-    "quote": "After that, you'll start paying a minimal monthly fee to continue building and testing, which includes access for up to 100 active users."
+    "quote": "Active users based pricing"
   },
   {
     "claim": "Our SDK READMEs say optional edge processing.",
@@ -57,7 +52,7 @@
   {
     "claim": "Sency's SDKs download their models from its server at configuration.",
     "url": "https://raw.githubusercontent.com/sency-ai/smkit-ios-demo/main/README.md",
-    "quote": "SMKit 2.3.6 downloads models and required SDK assets from the server."
+    "quote": "SMKit 2.7.3 downloads models and required SDK assets from the server."
   },
   {
     "claim": "Sency's platform table marks JavaScript NA.",
