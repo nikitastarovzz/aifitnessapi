@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -575,6 +575,7 @@
     "/healthkit-identifiers/walking-heart-rate-average": "2026-10-22",
     "/healthkit-identifiers/walking-speed": "2026-10-20",
     "/healthkit-identifiers/walking-step-length": "2026-10-22",
+    "/healthkit-identifiers/water-temperature": "2026-12-02",
     "/healthkit-metadata-keys": "2026-10-05",
     "/healthkit-queries": "2026-10-08",
     "/healthkit-queries/healthkit-async-query-descriptors": "2026-10-11",
