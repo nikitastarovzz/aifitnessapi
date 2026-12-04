@@ -389,7 +389,16 @@ test("the facts are plain JSON and small enough to pass as a prop", () => {
   const s = JSON.stringify(facts);
   assert.match(facts.readRange.oldest, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(facts.readRange.oldest <= facts.readRange.newest);
-  assert.equal(facts.readRange.newest, "2026-11-30");
+  // The range spans the dates the page's sources were actually read: it moves
+  // whenever a source is re-read (the Bluetooth SIG refresh moved it from
+  // 2026-11-30 to 2026-12-03 and parked #138 red on a pinned literal), so the
+  // test recomputes it from the facts instead of pinning a date.
+  const readOns = [
+    ...facts.formatIds.flatMap((f) => [facts.formats[f].source.readOn, ...facts.formats[f].ledger.flatMap((c) => c.evidence.map((e) => e.readOn))]),
+    facts.webhookCounterExample.source.readOn,
+  ].sort();
+  assert.equal(facts.readRange.oldest, readOns[0]);
+  assert.equal(facts.readRange.newest, readOns.at(-1));
   assert.deepEqual(
     { vendor: facts.webhookCounterExample.vendor, payload: facts.webhookCounterExample.payload, field: facts.webhookCounterExample.field },
     { vendor: "Wahoo", payload: "workout_summary", field: "heart_rate_avg" },
