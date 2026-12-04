@@ -1,0 +1,147 @@
+[
+  {
+    "claim": "The finder puts a record's runtimeArguments before the package: they are arguments for the runtime command such as docker or npx.",
+    "url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "quote": "A list of arguments to be passed to the package's runtime command (such as docker or npx)."
+  },
+  {
+    "claim": "The finder puts a record's packageArguments after the package identifier: they are arguments for the package's own binary.",
+    "url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "quote": "A list of arguments to be passed to the package's binary."
+  },
+  {
+    "claim": "A value the record sets for an argument or environment variable is used as given, not left for the reader to change.",
+    "url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "quote": "If a value is set, it should not be configurable by end users."
+  },
+  {
+    "claim": "{variable} references in a value the record sets are replaced by placeholders for the reader's own values.",
+    "url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "quote": "Identifiers wrapped in `{curly_braces}` will be replaced with the corresponding properties from the input `variables` map."
+  },
+  {
+    "claim": "A variable, header or URL placeholder the record marks secret is a value such as a password or token, shown as a placeholder or an environment reference, never a value.",
+    "url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "quote": "Indicates whether the input is a secret value (e.g., password, token). If true, clients should handle the value securely."
+  },
+  {
+    "claim": "npm packages run with npx, PyPI packages with uvx.",
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/registry/main/docs/modelcontextprotocol-io/package-types.mdx",
+    "quote": "There is no per-invocation runner equivalent to `npx` (npm), `uvx` (PyPI), or `dnx` (NuGet, .NET 10 SDK Preview 6+)"
+  },
+  {
+    "claim": "The command is the runner, the package identifier at its version, then the record's packageArguments.",
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/registry/main/docs/reference/server-json/generic-server-json.md",
+    "quote": "This will essentially instruct the MCP client to execute `dnx Knapcode.SampleMcpServer@0.4.0-beta -- mcp start` instead of the default `dnx Knapcode.SampleMcpServer@0.4.0-beta` (when no `packageArguments` are provided)."
+  },
+  {
+    "claim": "A package served over HTTP lists its local URL, whose {--flag} placeholders refer to its arguments.",
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/registry/main/docs/reference/server-json/generic-server-json.md",
+    "quote": "The `{--port}` variable in the URL references the `--port` argument `name` from packageArguments."
+  },
+  {
+    "claim": "VS Code's own registry installer runs an OCI image with docker run -i --rm.",
+    "url": "https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/platform/mcp/common/mcpManagementService.ts",
+    "quote": "args.push('run'); args.push('-i'); args.push('--rm');"
+  },
+  {
+    "claim": "VS Code's installer passes each environment variable into the container with -e NAME.",
+    "url": "https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/platform/mcp/common/mcpManagementService.ts",
+    "quote": "args.push('-e'); args.push(name);"
+  },
+  {
+    "claim": "VS Code's installer maps npm to npx, OCI to docker and PyPI to uvx.",
+    "url": "https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/platform/mcp/common/mcpManagementService.ts",
+    "quote": "case RegistryType.NODE: return 'npx'; case RegistryType.DOCKER: return 'docker'; case RegistryType.PYTHON: return 'uvx';"
+  },
+  {
+    "claim": "VS Code's installer appends the version to the identifier as identifier@version.",
+    "url": "https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/platform/mcp/common/mcpManagementService.ts",
+    "quote": "args.push(serverPackage.version ? `${serverPackage.identifier}@${serverPackage.version}` : serverPackage.identifier);"
+  },
+  {
+    "claim": "Claude Desktop starts local servers from claude_desktop_config.json.",
+    "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers",
+    "quote": "This configuration is done through a JSON file that tells Claude Desktop which servers to run and how to connect to them."
+  },
+  {
+    "claim": "npx gets -y, which confirms the package installation.",
+    "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers",
+    "quote": "Automatically confirms the installation of the server package"
+  },
+  {
+    "claim": "Claude adds a remote server as a custom connector through its interface.",
+    "url": "https://modelcontextprotocol.io/docs/develop/connect-remote-servers",
+    "quote": "The process of connecting Claude to a remote MCP server involves adding a Custom Connector through the Claude interface"
+  },
+  {
+    "claim": "Claude connects to a custom connector from Anthropic's cloud, not from the reader's machine.",
+    "url": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
+    "quote": "When you add a custom connector, Claude connects to your remote MCP server from Anthropic's cloud infrastructure, rather than from your local device."
+  },
+  {
+    "claim": "A custom connector needs a server on the standard HTTPS port (443).",
+    "url": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
+    "quote": "Your server must also be reachable on the standard HTTPS port (443)."
+  },
+  {
+    "claim": "Local servers in claude_desktop_config.json are a separate mechanism from custom connectors.",
+    "url": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
+    "quote": "Local MCP servers configured in Claude Desktop via claude_desktop_config.json are a separate mechanism and do use your local network."
+  },
+  {
+    "claim": "Custom connectors are added under Customize > Connectors, with request headers for a fixed credential.",
+    "url": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
+    "quote": "Under Request headers , add fixed credentials such as API keys that Claude sends on every request"
+  },
+  {
+    "claim": "Cursor reads .cursor/mcp.json in a project.",
+    "url": "https://cursor.com/docs/context/mcp",
+    "quote": "Create .cursor/mcp.json in your project for project-specific tools."
+  },
+  {
+    "claim": "Cursor reads ~/.cursor/mcp.json for every project.",
+    "url": "https://cursor.com/docs/context/mcp",
+    "quote": "Create ~/.cursor/mcp.json in your home directory for tools in every project"
+  },
+  {
+    "claim": "Cursor resolves ${env:NAME} in env and headers values.",
+    "url": "https://cursor.com/docs/context/mcp",
+    "quote": "Grok Build resolves variables in these fields: command , args , env , url , and headers ."
+  },
+  {
+    "claim": "Cursor's stdio entries take type \"stdio\".",
+    "url": "https://cursor.com/docs/context/mcp",
+    "quote": "| type | Yes | Server connection type | \"stdio\" |"
+  },
+  {
+    "claim": "The VS Code tab writes the portable .mcp.json, not .vscode/mcp.json, for new Copilot configurations.",
+    "url": "https://code.visualstudio.com/docs/copilot/reference/mcp-configuration",
+    "quote": "For new Copilot configurations, use these native destinations, not .vscode/mcp.json or profile mcp.json ."
+  },
+  {
+    "claim": "VS Code's Local harness, whose servers format .vscode/mcp.json uses, is deprecated and removed in February 2027.",
+    "url": "https://code.visualstudio.com/docs/copilot/reference/mcp-configuration",
+    "quote": "The Local harness is deprecated and will be removed in February 2027."
+  },
+  {
+    "claim": "VS Code's portable file is .mcp.json at the workspace root or the Copilot user mcp-config.json, with a top-level mcpServers object.",
+    "url": "https://code.visualstudio.com/docs/copilot/reference/mcp-configuration",
+    "quote": "Use a top-level mcpServers object in workspace-root .mcp.json or Copilot user mcp-config.json ."
+  },
+  {
+    "claim": "VS Code's type is stdio for a command, http for Streamable HTTP and sse for SSE.",
+    "url": "https://code.visualstudio.com/docs/copilot/reference/mcp-configuration",
+    "quote": "stdio for a command, http for Streamable HTTP, or sse for a legacy SSE endpoint."
+  },
+  {
+    "claim": "VS Code reads a secret from the environment as ${NAME}.",
+    "url": "https://code.visualstudio.com/docs/copilot/reference/mcp-configuration",
+    "quote": "Use ${NAME} to reference a value, or ${NAME:-default} for a non-secret default."
+  },
+  {
+    "claim": "The VS Code entries carry \"tools\": [\"*\"], which makes the server's tools available without bypassing tool approvals.",
+    "url": "https://code.visualstudio.com/docs/copilot/reference/mcp-configuration",
+    "quote": "[\"*\"] makes all server tools available; use specific names to limit the selection. This doesn't bypass tool approvals."
+  }
+]

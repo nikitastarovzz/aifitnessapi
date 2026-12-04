@@ -281,6 +281,16 @@ event carries a fact id, a quote, a project or a score.
 | `awesome-built-with-submit` | `awesome` | The "Submit your project" button in the "Built with these APIs" section of `/awesome` | opening a new GitHub issue from the `built-with.md` template in the site's repository |
 | `share-challenge-<target>` | `share-row` | The result of `/challenge`, under the score card | copying, or opening a compose page for, the "Beat my score" address (`/challenge?ex=<exercise>&beat=<score>`); the score is in the shared address, never in the event |
 
+Added 2026-12-04 (the MCP server finder on `/health-mcp-servers#finder`,
+`components/McpServerFinder`). Fixed ids only: the filters live in the
+address hash and are not part of the event, and no event names the server,
+the config or the search text.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `mcp-finder-copy-command` | `health-mcp-finder` | "Copy" beside the command a package's registry record implies, under "Add to your client" on a finder result | copying that command (the click is counted; the text is not sent) |
+| `mcp-finder-copy-claude`, `mcp-finder-copy-cursor`, `mcp-finder-copy-vscode` | `health-mcp-finder` | "Copy config" on the Claude Desktop, Cursor or VS Code tab of the same panel | copying that client's JSON config (the click is counted; the config is not sent) |
+
 ## UTM on links to the funder
 
 Every placement link to kinestex.com is built by `funderHref(placement, path)`

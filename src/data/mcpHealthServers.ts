@@ -30,6 +30,26 @@ export type McpPackageFacts = {
   deprecated?: string | null;
 };
 
+/** A runtime or package argument as the entry declares it (server.schema.json Argument). */
+export type McpArgument = {
+  type: "positional" | "named";
+  /** The flag, leading dashes included; null for a positional argument. */
+  name: string | null;
+  /** The value the entry sets; may contain {variable} placeholders. Never a value the entry marks secret. */
+  value: string | null;
+  /** For a positional argument without a value: the label of the value the user supplies. */
+  valueHint: string | null;
+  isRequired: boolean;
+  isSecret: boolean;
+  /** The default the entry states, when the argument is not secret. */
+  default: string | null;
+  /** True when the entry sets no value but describes one for the user to supply; false for a bare flag or a set value. */
+  expectsValue: boolean;
+  /** {variable} names the value refers to, and the subset marked isSecret. */
+  variables: string[];
+  secretVariables: string[];
+};
+
 export type McpPackage = {
   registryType: string;
   registryBaseUrl: string | null;
@@ -38,11 +58,21 @@ export type McpPackage = {
   version: string | null;
   /** stdio, streamable-http or sse, as the entry states it. */
   transport: string | null;
+  /** For a package served over HTTP: the local URL the entry lists, which may carry {placeholders}. */
+  transportUrl: string | null;
   runtimeHint: string | null;
   /** Environment variable names the entry declares (never values). */
   environmentVariables: string[];
   /** The subset the entry marks isSecret. */
   secretEnvironmentVariables: string[];
+  /** The subset the entry marks isRequired. */
+  requiredEnvironmentVariables: string[];
+  /** Values the entry sets for variables it does not mark secret. */
+  environmentValues: { name: string; value: string }[];
+  /** Arguments for the runtime command (docker, npx, uvx), in the entry's order. */
+  runtimeArguments: McpArgument[];
+  /** Arguments for the package's own binary, in the entry's order. */
+  packageArguments: McpArgument[];
   facts: McpPackageFacts | null;
 };
 
@@ -54,6 +84,10 @@ export type McpRemote = {
   headers: string[];
   /** The subset the entry marks isSecret. */
   secretHeaders: string[];
+  /** The subset the entry marks isRequired. */
+  requiredHeaders: string[];
+  /** Header values the entry sets: templates such as "Bearer {token}", or a non-secret value. */
+  headerValues: { name: string; value: string }[];
   /** {name} placeholders the URL carries (never values). */
   urlVariables: string[];
   /** The subset the entry marks isSecret — a secret that travels inside the URL. */
@@ -106,21 +140,21 @@ export type McpHealthServer = {
 };
 
 /** The date the registry was read for this file (UTC). */
-export const MCP_SERVERS_FETCHED_ON = "2026-12-03";
+export const MCP_SERVERS_FETCHED_ON = "2026-12-04";
 
 /** The generator's floor for the in-scope count; it refuses to write fewer. */
 export const MCP_SERVERS_EXPECTED_MIN = 158;
 
 /** What the run read and kept. */
 export const MCP_REGISTRY_SCAN = {
-  "pages": 809,
-  "entries": 80828,
-  "uniqueNames": 80828,
+  "pages": 824,
+  "entries": 82307,
+  "uniqueNames": 82307,
   "duplicateNames": 0,
-  "matched": 328,
+  "matched": 336,
   "excluded": 11,
   "contextDropped": 25,
-  "inScope": 317,
+  "inScope": 325,
   "npmLookups": 63,
   "pypiLookups": 43
 };
@@ -820,6 +854,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://strava.run.mcp.com.ai/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -864,6 +900,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.garmlink.ai/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -916,6 +954,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://app.iam360.ai/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -974,6 +1014,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.iamcoach.ai",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1018,6 +1060,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.povver.ai/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1062,6 +1106,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://rippd.ai/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1106,6 +1152,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.sleepgenic.ai/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1159,6 +1207,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "Authorization"
         ],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {smithery_api_key}"
+          }
+        ],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1205,6 +1260,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "Authorization"
         ],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {smithery_api_key}"
+          }
+        ],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1251,6 +1313,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "Authorization"
         ],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {smithery_api_key}"
+          }
+        ],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1298,6 +1367,15 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         ],
         "secretHeaders": [
           "Authorization"
+        ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {smithery_api_key}"
+          }
         ],
         "urlVariables": [],
         "secretUrlVariables": []
@@ -1354,6 +1432,15 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {smithery_api_key}"
+          }
+        ],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1398,6 +1485,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://wellnessproject.ai/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1431,6 +1520,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "ai-whichagent-fitness",
+    "name": "ai.whichagent/fitness",
+    "namespace": "ai.whichagent",
+    "title": "WhichAgent Fitness",
+    "description": "Five tools for independent Orange County fitness search; book returns an official handoff only.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-03",
+    "updatedOn": "2026-12-03",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://whichagent.ai/api/categories/fitness/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://whichagent.ai/cli/whichagent-fitness",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.whichagent%2Ffitness/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "fitness",
+        "field": "name",
+        "text": "fitness",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "app-athletediary-athlete-diary",
     "name": "app.athletediary/athlete-diary",
     "namespace": "app.athletediary",
@@ -1449,6 +1584,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://athletediary.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1493,6 +1630,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://builtbody.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1544,6 +1683,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://my.caloroo.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1588,6 +1729,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.derny.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1632,6 +1775,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@durely/garmin-insights-mcp",
         "version": "0.5.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [
           "GARMIN_PERSONAL_API_KEY",
@@ -1641,6 +1785,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@durely/garmin-insights-mcp",
@@ -1658,12 +1806,48 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/durely/garmin-insights-mcp:0.5.2",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_MCP_TIMEZONE",
           "GARMIN_API_KEY_EXPIRES"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [
+          "GARMIN_MCP_TIMEZONE"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [
+          {
+            "type": "named",
+            "name": "--mount",
+            "value": "type=bind,src={key_file},dst=/run/secrets/garmin_api_key,readonly",
+            "valueHint": null,
+            "isRequired": true,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [
+              "key_file"
+            ],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "--mount",
+            "value": "type=volume,src={volume},dst=/data",
+            "valueHint": null,
+            "isRequired": true,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [
+              "volume"
+            ],
+            "secretVariables": []
+          }
+        ],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -1708,6 +1892,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.evertrain.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1752,6 +1938,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.incubator.blynkai.app/v1/health/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1796,6 +1984,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://framezone.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1840,6 +2030,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.gainsbook.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1855,6 +2047,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "term": "workout",
         "field": "description",
         "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "app-gymfile-mcp",
+    "name": "app.gymfile/mcp",
+    "namespace": "app.gymfile",
+    "title": "Gymfile",
+    "description": "Read your Gymfile workout log and suggest routine changes that you approve in the app.",
+    "version": "1.0.1",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-03",
+    "updatedOn": "2026-12-03",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.gymfile.app/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://gymfile.app/en/help/ai-assistants/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/app.gymfile%2Fmcp/versions/1.0.1",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workout",
         "context": null
       }
     ],
@@ -1884,6 +2122,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://os.health-os.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -1936,6 +2176,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://healthapi.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2002,6 +2244,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://my.heza.app/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2046,6 +2290,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.hypro.app/api/mcp/hypro",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2090,6 +2336,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.kin-fit.app",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2105,6 +2353,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "term": "fitness",
         "field": "description",
         "text": "fitness",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "app-kitraining-app-kitraining",
+    "name": "app.kitraining.app/kitraining",
+    "namespace": "app.kitraining.app",
+    "title": "KiTraining",
+    "description": "Your training plan, workouts and progress from KiTraining: runs, rides, strength and health trends.",
+    "version": "1.3.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-03",
+    "updatedOn": "2026-12-03",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://app.kitraining.app/mcp/kitraining/v1",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://kitraining.app/conector-claude/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/app.kitraining.app%2Fkitraining/versions/1.3.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
         "context": null
       }
     ],
@@ -2134,6 +2428,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://app.liftchat.app/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2178,6 +2474,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://zyxvnnfddbsermoppyqb.supabase.co/functions/v1/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2226,6 +2524,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2285,6 +2585,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.movemate.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2329,6 +2631,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://onlinefitness.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2380,6 +2684,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.pumpx.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2424,6 +2730,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://wod-api-production.up.railway.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2475,6 +2783,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.roarer.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2519,6 +2829,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://somvia.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2578,6 +2890,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://tectonicplates.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2622,6 +2936,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://thegetfit.app/mcp-server",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2666,9 +2982,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@thenextrace/tnr",
         "version": "0.28.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@thenextrace/tnr",
@@ -2687,6 +3008,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.thenextrace.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2731,6 +3054,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://thresholdlink.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2775,6 +3100,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.trainrec.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2819,6 +3146,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://trainultra.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2863,6 +3192,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.tryoverload.app",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2907,6 +3238,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://wemoveat.app/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -2951,6 +3284,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ymove-exercise-mcp",
         "version": "1.1.3",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "YMOVE_API_KEY"
@@ -2958,6 +3292,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "YMOVE_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "YMOVE_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/ymove-exercise-mcp",
@@ -2980,6 +3320,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "X-API-Key"
         ],
+        "requiredHeaders": [
+          "X-API-Key"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3028,6 +3372,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3072,6 +3420,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.trainerconnect.com.br/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3116,6 +3466,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.healthmcp.cc/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3160,6 +3512,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.hyperhuman.cc/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3204,6 +3558,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://suunto.mcp.visin.ch/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3256,6 +3612,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://workouter.co/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3290,57 +3648,6 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
-    "slug": "coach-freddy-freddy",
-    "name": "coach.freddy/freddy",
-    "namespace": "coach.freddy",
-    "title": "freddy",
-    "description": "Connect your wearables, rings and training apps, then ask your AI about your own health data.",
-    "version": "1.0.0",
-    "versionRule": "registry isLatest",
-    "status": "active",
-    "statusMessage": null,
-    "publishedOn": "2026-06-13",
-    "updatedOn": "2026-06-13",
-    "packages": [],
-    "remotes": [
-      {
-        "type": "streamable-http",
-        "url": "https://freddy.coach/mcp",
-        "headers": [],
-        "secretHeaders": [],
-        "urlVariables": [],
-        "secretUrlVariables": []
-      }
-    ],
-    "repositoryUrl": null,
-    "repositorySource": null,
-    "repositorySubfolder": null,
-    "websiteUrl": "https://freddy.coach",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/coach.freddy%2Ffreddy/versions/1.0.0",
-    "matches": [
-      {
-        "source": "general",
-        "term": "wearable",
-        "field": "description",
-        "text": "wearables",
-        "context": null
-      },
-      {
-        "source": "general",
-        "term": "health data",
-        "field": "description",
-        "text": "health data",
-        "context": null
-      }
-    ],
-    "sources": [
-      "general"
-    ],
-    "group": "general",
-    "publisherIsVendor": false,
-    "publisherEvidence": null
-  },
-  {
     "slug": "com-aim-journal-aim",
     "name": "com.aim-journal/aim",
     "namespace": "com.aim-journal",
@@ -3359,6 +3666,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://aim-journal.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3403,6 +3712,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://aiplusvitals.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3463,6 +3774,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://app.usecoachai.com/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3531,6 +3844,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.deekfit.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3575,6 +3890,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.evestri.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3619,6 +3936,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.exerciseimages.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3663,6 +3982,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.fitailabs.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3707,6 +4028,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://fitzapapps.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3751,6 +4074,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://garminmcp.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -3759,6 +4084,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://garminmcp.com/u/{user_id}/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [
           "user_id"
         ],
@@ -3807,6 +4134,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://getgymie.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3851,6 +4180,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://getliftcompass.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3895,6 +4226,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.getsimma.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3939,6 +4272,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.goblingains.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -3983,6 +4318,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.gonextset.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4027,6 +4364,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://coach.gymnavigator.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4071,6 +4410,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://gymsnj.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4102,28 +4443,46 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "com.healthaccessmcp",
     "title": "Health Access MCP",
     "description": "Apple Health and Apple Watch workouts for your AI, from local files. Plans go back to the Watch.",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-01",
-    "updatedOn": "2026-12-01",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [
       {
         "registryType": "npm",
         "registryBaseUrl": null,
         "identifier": "healthaccess-mcp",
-        "version": "1.1.1",
+        "version": "1.1.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "named",
+            "name": "--dir",
+            "value": null,
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": true,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/healthaccess-mcp",
           "found": true,
-          "latestVersion": "1.1.1",
-          "lastPublished": "2026-12-01",
+          "latestVersion": "1.1.2",
+          "lastPublished": "2026-12-04",
           "license": "MIT",
           "licenseEvidence": "package.json license",
           "deprecated": null
@@ -4131,11 +4490,11 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       }
     ],
     "remotes": [],
-    "repositoryUrl": null,
-    "repositorySource": null,
+    "repositoryUrl": "https://github.com/leonhardprinz/healthaccess-mcp",
+    "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://healthaccessmcp.com",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.healthaccessmcp%2Fhealthaccess-mcp/versions/1.1.1",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.healthaccessmcp%2Fhealthaccess-mcp/versions/1.1.2",
     "matches": [
       {
         "source": "apple-health",
@@ -4161,6 +4520,62 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "com-hellogymmy-gymmy",
+    "name": "com.hellogymmy/gymmy",
+    "namespace": "com.hellogymmy",
+    "title": "Gymmy",
+    "description": "Find gyms and fitness classes in France and Europe: schedules, prices, trial links, class booking.",
+    "version": "1.1.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-03",
+    "updatedOn": "2026-12-03",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://hellogymmy.com/api/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      },
+      {
+        "type": "streamable-http",
+        "url": "https://hellogymmy.com/api/mcp/member",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": "https://github.com/zdeadex/gymmy-mcp",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://hellogymmy.com",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.hellogymmy%2Fgymmy/versions/1.1.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "fitness",
+        "field": "description",
+        "text": "fitness",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "com-justgains-mcp-server",
     "name": "com.justgains/mcp-server",
     "namespace": "com.justgains",
@@ -4179,6 +4594,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://justgains.com/connect/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4223,6 +4640,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://joti.kompetic.com/api/ai/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4254,12 +4673,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "com.kovejournal",
     "title": "Kove Journal",
     "description": "Private health journal for your AI assistant: food looked up, calories added up, workouts, sleep.",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-20",
-    "updatedOn": "2026-11-20",
+    "publishedOn": "2026-12-03",
+    "updatedOn": "2026-12-03",
     "packages": [],
     "remotes": [
       {
@@ -4267,6 +4686,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://app.kovejournal.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4275,7 +4696,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://kovejournal.com/connect/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.kovejournal%2Fkove/versions/1.0.2",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.kovejournal%2Fkove/versions/1.0.3",
     "matches": [
       {
         "source": "general",
@@ -4311,6 +4732,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.kracey.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4355,6 +4778,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.nexus.kushalsm.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4399,6 +4824,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.leanraceplan.com/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -4407,6 +4834,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.leanraceplan.com/api/mcp/{token}",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [
           "token"
         ],
@@ -4463,6 +4892,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.lifttrackapp.com/",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4507,6 +4938,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://connect.marrowhealthapp.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4559,6 +4992,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://missingmcp.com/garmin/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4618,6 +5053,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://missingmcp.com/whoop/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4670,6 +5107,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.myoamigo.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4714,6 +5153,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.olyport.com/cdc-places/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4758,6 +5199,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://pacelabintervals.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4789,12 +5232,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "com.pack4back",
     "title": "Nutrition by Pack4Back",
     "description": "Log meals, water, and weight to Garmin Connect from Claude or ChatGPT.",
-    "version": "0.7.23",
+    "version": "0.7.25",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-02",
-    "updatedOn": "2026-12-02",
+    "publishedOn": "2026-12-03",
+    "updatedOn": "2026-12-03",
     "packages": [],
     "remotes": [
       {
@@ -4802,6 +5245,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://nutrition.pack4back.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4810,7 +5255,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://nutrition.pack4back.com/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.pack4back%2Fnutrition/versions/0.7.23",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.pack4back%2Fnutrition/versions/0.7.25",
     "matches": [
       {
         "source": "garmin",
@@ -4846,6 +5291,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.parameterfit.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4890,6 +5337,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.playthislife.com/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4934,6 +5383,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.hearth.protoductai.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -4978,6 +5429,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://pulsvy.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5045,6 +5498,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.repsworkout.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5089,6 +5544,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.rhylthyme.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5133,6 +5590,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.rirlift.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5177,6 +5636,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://sellbehavioralhealthdatatoai.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5221,6 +5682,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://sellhomehealthdatatoai.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5265,6 +5728,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://shapecalendar.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5351,6 +5816,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://sport-mcp.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5395,6 +5862,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.supersetapp.com/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5446,6 +5915,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://trace-training.com/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5490,6 +5961,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.tredict.com/api/mcp/v2",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -5498,6 +5971,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.tredict.com/api/mcp/v2",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5542,6 +6017,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://tri-train.com/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5586,6 +6063,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://weight-forecast.com/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5630,6 +6109,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://app.wellnizz.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5674,6 +6155,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://wodcat.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -5682,6 +6165,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://wodcat.com/mcp/sse",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5733,6 +6218,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://workoutlogpro.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5777,6 +6264,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://coachaize.innov-ai-tive.de/functions/v1/mcp-server",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5821,6 +6310,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://anatome.dev/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5865,6 +6356,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/classpass/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -5877,6 +6370,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5921,6 +6418,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/coachingportal/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -5933,6 +6432,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -5977,6 +6480,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/cronometer/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -5989,6 +6494,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6033,6 +6542,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/fitbudd/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6045,6 +6556,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6096,6 +6611,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/fitsw/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6108,6 +6625,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6152,6 +6673,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/garmin/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6164,6 +6687,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6216,6 +6743,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/kahunas/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6228,6 +6757,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6279,6 +6812,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/mariana-tek/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6291,6 +6826,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6335,6 +6874,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/mindbody/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6347,6 +6888,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6391,6 +6936,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/momence/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6403,6 +6950,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6447,6 +6998,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/myfitnesspal/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6459,6 +7012,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6503,6 +7060,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/strava/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6515,6 +7074,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6559,6 +7122,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/trainingpeaks/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6571,6 +7136,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6615,6 +7184,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/wellnessliving/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6627,6 +7198,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6671,6 +7246,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cotlet.dev/mcp/v1/whoop/connect",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -6683,6 +7260,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6735,6 +7316,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mtfit-mcp.mtfit-mcp.workers.dev/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6750,6 +7333,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "term": "workout",
         "field": "description",
         "text": "Workout",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "fit-mako-makofit",
+    "name": "fit.mako/makofit",
+    "namespace": "fit.mako",
+    "title": "MakoFit",
+    "description": "Gym diary for iPhone and Apple Watch: read workouts, manage routines, schedule and live workout.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-03",
+    "updatedOn": "2026-12-03",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://mako.fit/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://mako.fit/help/connect-an-ai-assistant/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/fit.mako%2Fmakofit/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
         "context": null
       }
     ],
@@ -6779,6 +7408,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.outpace.fit/api/mcp/open",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6823,6 +7454,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://splyt.fit/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6867,6 +7500,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.swole.fit/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6911,6 +7546,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://nihheurtdimdezbhrdba.supabase.co/functions/v1/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6955,6 +7592,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.embark.fitness",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -6999,6 +7638,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.runningworkout.fr/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7055,6 +7696,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7123,6 +7766,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://telo.health/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7167,6 +7812,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.icusync.icu/garmin",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7226,6 +7873,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.icusync.icu/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7277,6 +7926,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://bodywise.io/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7321,6 +7972,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "bodylog",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "BODYLOG_DB",
@@ -7330,6 +7982,23 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         ],
         "secretEnvironmentVariables": [
           "FDC_API_KEY"
+        ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
         ],
         "facts": {
           "registry": "pypi",
@@ -7384,9 +8053,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/aderaaij/loopback-training-server:0.1.36",
         "version": null,
         "transport": "streamable-http",
+        "transportUrl": "http://localhost:8001/mcp",
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -7399,6 +8073,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         ],
         "secretHeaders": [
           "Authorization"
+        ],
+        "requiredHeaders": [],
+        "headerValues": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {token}"
+          }
         ],
         "urlVariables": [
           "host"
@@ -7454,6 +8135,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.joy2move.net/api/exercises/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7498,6 +8181,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://my.aidlab.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7549,6 +8234,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://withings-mcp.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7583,6 +8270,59 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "io-github-alexdissi-lithe",
+    "name": "io.github.alexdissi/lithe",
+    "namespace": "io.github.alexdissi",
+    "title": "Lithe",
+    "description": "Your sleep, recovery, HRV, resting heart rate, activity and workouts from your watch, for any AI.",
+    "version": "1.0.1",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://api.lithe.health/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://lithe.health/en/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alexdissi%2Flithe/versions/1.0.1",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "HRV",
+        "field": "description",
+        "text": "HRV",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "io-github-almostjacked-fitness-tools",
     "name": "io.github.almostjacked/fitness-tools",
     "namespace": "io.github.almostjacked",
@@ -7601,9 +8341,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@almostjacked/fitness-tools-mcp",
         "version": "0.3.4",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@almostjacked/fitness-tools-mcp",
@@ -7622,6 +8367,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://fitness-tools-mcp.ajwallacemusic.workers.dev/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -7666,6 +8413,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@almostjacked/health-mcp",
         "version": "0.1.3",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "SUPABASE_URL",
@@ -7674,6 +8422,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "SUPABASE_SECRET_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "SUPABASE_URL",
+          "SUPABASE_SECRET_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@almostjacked/health-mcp",
@@ -7727,6 +8482,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/andronaft/health-os:0.4.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "DATABASE_URL",
@@ -7736,6 +8492,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "DATABASE_URL",
           "READONLY_DATABASE_URL"
         ],
+        "requiredEnvironmentVariables": [
+          "DATABASE_URL"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -7780,6 +8542,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "meddata-mcp",
         "version": "0.2.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "MEDDATA_API_KEY"
@@ -7787,6 +8550,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "MEDDATA_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "MEDDATA_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/meddata-mcp/",
@@ -7840,6 +8609,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "my-oura-mcp",
         "version": "0.4.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "OURA_CLIENT_ID",
@@ -7854,6 +8624,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "OURA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/my-oura-mcp/",
@@ -7871,6 +8645,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "docker.io/iican/oura-mcp:0.4.2",
         "version": null,
         "transport": "streamable-http",
+        "transportUrl": "http://localhost:8000/mcp",
         "runtimeHint": null,
         "environmentVariables": [
           "OURA_MCP_TOKEN",
@@ -7884,6 +8659,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "OURA_MCP_TOKEN",
           "OURA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "OURA_MCP_TOKEN"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -7936,11 +8717,16 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-local-mcp",
         "version": "0.1.9",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_MCP_DATA_DIR"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/garmin-local-mcp/",
@@ -7994,9 +8780,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "strava-training-mcp",
         "version": "0.3.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/strava-training-mcp/",
@@ -8050,6 +8841,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://dofek.fit/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -8094,6 +8887,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "whoop-mcp",
         "version": "0.8.5",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "WHOOP_CLIENT_ID",
@@ -8106,6 +8900,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "WHOOP_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "WHOOP_CLIENT_ID",
+          "WHOOP_CLIENT_SECRET"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/whoop-mcp/",
@@ -8159,6 +8960,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://houseexhale.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -8203,6 +9006,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.cronometer-mcp.dev/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -8247,6 +9052,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ownmetrics-mcp",
         "version": "0.3.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
@@ -8254,6 +9060,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/ownmetrics-mcp/",
@@ -8307,6 +9117,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "google-health-fitbit-mcp",
         "version": "1.0.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GOOGLE_HEALTH_CLIENT_ID",
@@ -8321,6 +9132,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GOOGLE_HEALTH_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/google-health-fitbit-mcp",
@@ -8382,6 +9197,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://solvinghealth.com/api/data-mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -8426,6 +9243,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@briangaoo/whoop-mcp",
         "version": "1.3.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "WHOOP_IOS_BEARER_TOKEN",
@@ -8438,6 +9256,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "WHOOP_IOS_BEARER_TOKEN",
           "WHOOP_COGNITO_REFRESH_TOKEN"
         ],
+        "requiredEnvironmentVariables": [
+          "WHOOP_IOS_BEARER_TOKEN",
+          "WHOOP_COGNITO_REFRESH_TOKEN",
+          "WHOOP_EMAIL"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@briangaoo/whoop-mcp",
@@ -8499,6 +9325,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "sisrun-mcp",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "SISRUN_EMAIL",
@@ -8507,6 +9334,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "SISRUN_PASSWORD"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/sisrun-mcp/",
@@ -8560,9 +9391,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-mcp-app",
         "version": "0.12.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/garmin-mcp-app",
@@ -8624,6 +9460,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "hevy-mcp",
         "version": "3.2.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "HEVY_API_KEY"
@@ -8631,6 +9468,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "HEVY_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "HEVY_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/hevy-mcp",
@@ -8684,9 +9527,27 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@reneturcios/exercisedb",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@reneturcios/exercisedb",
@@ -8704,9 +9565,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/cloudcorprecords/exercisedb:0.1.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "docker",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [
+          {
+            "type": "named",
+            "name": "--rm",
+            "value": null,
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "-i",
+            "value": null,
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": null
       }
     ],
@@ -8751,9 +9655,27 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@reneturcios/healthfolder",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@reneturcios/healthfolder",
@@ -8771,9 +9693,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/cloudcorprecords/healthfolder:0.1.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "docker",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [
+          {
+            "type": "named",
+            "name": "--rm",
+            "value": null,
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "-i",
+            "value": null,
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": null
       }
     ],
@@ -8818,9 +9783,27 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@reneturcios/supprecord",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@reneturcios/supprecord",
@@ -8838,9 +9821,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/cloudcorprecords/supprecord:0.1.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "docker",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [
+          {
+            "type": "named",
+            "name": "--rm",
+            "value": null,
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "-i",
+            "value": null,
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": null
       }
     ],
@@ -8885,6 +9911,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-mcp",
         "version": "1.6.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_API_KEY"
@@ -8892,6 +9919,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/garmin-mcp",
@@ -8945,6 +9978,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcpus.coros.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -8953,6 +9988,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcpeu.coros.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -8961,6 +9998,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcpcn.coros.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -9024,6 +10063,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -9068,6 +10109,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "cronometer-mcp",
         "version": "2.4.3",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "CRONOMETER_USERNAME",
@@ -9077,6 +10119,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "CRONOMETER_PASSWORD"
         ],
+        "requiredEnvironmentVariables": [
+          "CRONOMETER_USERNAME",
+          "CRONOMETER_PASSWORD"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/cronometer-mcp/",
@@ -9130,6 +10179,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "musclesworked-mcp",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "MUSCLESWORKED_API_KEY"
@@ -9137,6 +10187,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "MUSCLESWORKED_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "MUSCLESWORKED_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/musclesworked-mcp",
@@ -9190,9 +10246,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "fitness-ai-mcp",
         "version": "1.0.11",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "python",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/fitness-ai-mcp/",
@@ -9246,9 +10307,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "sleep-tracker-ai-mcp",
         "version": "1.0.9",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "python",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/sleep-tracker-ai-mcp/",
@@ -9302,9 +10368,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "workout-planner-ai-mcp",
         "version": "1.0.10",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "python",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/workout-planner-ai-mcp/",
@@ -9358,6 +10429,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "whoop-postgres-mcp",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "WHOOP_CLIENT_ID",
@@ -9370,6 +10442,15 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "WHOOP_CLIENT_SECRET",
           "WHOOP_DB_URL"
         ],
+        "requiredEnvironmentVariables": [
+          "WHOOP_CLIENT_ID",
+          "WHOOP_CLIENT_SECRET",
+          "WHOOP_REDIRECT_URI",
+          "WHOOP_DB_URL"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/whoop-postgres-mcp/",
@@ -9466,6 +10547,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@cyanheads/cdc-health-mcp-server",
         "version": "0.12.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [
           "CDC_APP_TOKEN",
@@ -9473,6 +10555,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "MCP_LOG_LEVEL"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@cyanheads/cdc-health-mcp-server",
@@ -9490,6 +10576,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@cyanheads/cdc-health-mcp-server",
         "version": "0.12.1",
         "transport": "streamable-http",
+        "transportUrl": "http://localhost:3010/mcp",
         "runtimeHint": "npx",
         "environmentVariables": [
           "MCP_TRANSPORT_TYPE",
@@ -9502,6 +10589,15 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "MCP_LOG_LEVEL"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [
+          {
+            "name": "MCP_TRANSPORT_TYPE",
+            "value": "http"
+          }
+        ],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@cyanheads/cdc-health-mcp-server",
@@ -9520,6 +10616,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://cdc.caseyjhand.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -9564,6 +10662,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "apple-health-mcp-unofficial",
         "version": "0.5.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "APPLE_HEALTH_EXPORT_PATH",
@@ -9572,6 +10671,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "APPLE_HEALTH_WATCH_PATH"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/apple-health-mcp-unofficial",
@@ -9625,6 +10728,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "fitbit-mcp-unofficial",
         "version": "0.4.5",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "FITBIT_CLIENT_ID",
@@ -9639,6 +10743,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "FITBIT_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/fitbit-mcp-unofficial",
@@ -9692,6 +10800,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-mcp-unofficial",
         "version": "0.5.3",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_TOKEN_PATH",
@@ -9702,6 +10811,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "GARMIN_NO_CACHE"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/garmin-mcp-unofficial",
@@ -9755,6 +10868,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "google-health-mcp-unofficial",
         "version": "0.5.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GOOGLE_HEALTH_CLIENT_ID",
@@ -9769,6 +10883,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GOOGLE_HEALTH_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/google-health-mcp-unofficial",
@@ -9822,6 +10940,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "oura-mcp-unofficial",
         "version": "0.4.6",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "OURA_CLIENT_ID",
@@ -9836,6 +10955,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "OURA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/oura-mcp-unofficial",
@@ -9889,6 +11012,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "polar-mcp-unofficial",
         "version": "0.3.6",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "POLAR_CLIENT_ID",
@@ -9903,6 +11027,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "POLAR_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/polar-mcp-unofficial",
@@ -9959,6 +11087,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "samsung-health-mcp-unofficial",
         "version": "0.5.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "SAMSUNG_HEALTH_EXPORT_PATH",
@@ -9967,6 +11096,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "SAMSUNG_HEALTH_WATCH_PATH"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/samsung-health-mcp-unofficial",
@@ -10020,6 +11153,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "strava-mcp-unofficial",
         "version": "0.4.6",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "STRAVA_CLIENT_ID",
@@ -10034,6 +11168,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "STRAVA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/strava-mcp-unofficial",
@@ -10087,9 +11225,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "wellness-cgm-mcp",
         "version": "0.4.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/wellness-cgm-mcp",
@@ -10143,6 +11286,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "whoop-mcp-unofficial",
         "version": "0.5.3",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "WHOOP_CLIENT_ID",
@@ -10157,6 +11301,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "WHOOP_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/whoop-mcp-unofficial",
@@ -10210,6 +11358,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "withings-mcp-unofficial",
         "version": "0.4.7",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "WITHINGS_CLIENT_ID",
@@ -10224,6 +11373,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "WITHINGS_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/withings-mcp-unofficial",
@@ -10277,9 +11430,27 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "healthsql",
         "version": "0.1.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": true,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/healthsql/",
@@ -10297,9 +11468,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "https://github.com/declankra/healthsql/releases/download/v0.1.2/healthsql.mcpb",
         "version": "0.1.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -10344,6 +11520,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://bmphumanengineering.com/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -10388,6 +11566,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "igpsport-mcp",
         "version": "0.7.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "IGPSPORT_USERNAME",
@@ -10400,6 +11579,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "IGPSPORT_USERNAME",
           "IGPSPORT_PASSWORD"
         ],
+        "requiredEnvironmentVariables": [
+          "IGPSPORT_USERNAME",
+          "IGPSPORT_PASSWORD"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/igpsport-mcp/",
@@ -10453,9 +11639,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "connectiq-mcp-server",
         "version": "1.2.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/connectiq-mcp-server",
@@ -10509,9 +11700,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@diecoscai/hevy-mcp",
         "version": "0.5.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@diecoscai/hevy-mcp",
@@ -10569,6 +11765,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -10613,6 +11813,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-connect-personal-api-mcp",
         "version": "1.0.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
@@ -10620,6 +11821,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/garmin-connect-personal-api-mcp",
@@ -10681,6 +11886,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://garmin.ficdev.xyz/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -10740,9 +11947,27 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "runspector",
         "version": "0.10.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/runspector/",
@@ -10811,6 +12036,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@ekelly95/cronometer-mcp",
         "version": "1.0.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "CRONOMETER_USERNAME",
@@ -10824,6 +12050,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "CRONOMETER_PASSWORD",
           "CRONOMETER_TOTP_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@ekelly95/cronometer-mcp",
@@ -10877,6 +12107,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-mcp-server",
         "version": "0.8.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_DATA_DIR",
@@ -10884,6 +12115,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "GARMIN_ENABLE_DESTRUCTIVE"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/garmin-mcp-server",
@@ -10952,6 +12187,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-dynamic-mcp",
         "version": "0.2.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "GARMIN_API_KEY"
@@ -10959,6 +12195,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_API_KEY"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/garmin-dynamic-mcp/",
@@ -11012,9 +12252,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "vaultbeat-mcp",
         "version": "0.4.5",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/vaultbeat-mcp/",
@@ -11077,28 +12322,58 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.Fino-wind",
     "title": null,
     "description": "Your AI agent reads your Apple Health data: sleep, HRV, cycle, workouts. Decrypted on your machine",
-    "version": "0.9.3",
+    "version": "0.9.4",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-10-13",
-    "updatedOn": "2026-10-13",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [
       {
         "registryType": "pypi",
         "registryBaseUrl": null,
         "identifier": "vaultbeat-apple-health",
-        "version": "0.9.3",
+        "version": "0.9.4",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "serve",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "--transport",
+            "value": "stdio",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/vaultbeat-apple-health/",
           "found": true,
-          "latestVersion": "0.9.3",
-          "lastPublished": "2026-10-13",
+          "latestVersion": "0.9.4",
+          "lastPublished": "2026-12-04",
           "license": null,
           "licenseEvidence": null,
           "deprecated": null
@@ -11110,7 +12385,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": null,
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Fino-wind%2Fvaultbeat-apple-health/versions/0.9.3",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Fino-wind%2Fvaultbeat-apple-health/versions/0.9.4",
     "matches": [
       {
         "source": "apple-health",
@@ -11168,6 +12443,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://garmin-mcp-nuqd.onrender.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -11220,6 +12497,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "workoutx-mcp",
         "version": "2.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "WORKOUTX_API_KEY"
@@ -11227,6 +12505,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "WORKOUTX_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "WORKOUTX_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/workoutx-mcp",
@@ -11249,6 +12533,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "X-WorkoutX-Key"
         ],
+        "requiredHeaders": [
+          "X-WorkoutX-Key"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -11293,6 +12581,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "futureweb-intervals-mcp",
         "version": "1.0.0b2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "API_KEY",
@@ -11304,6 +12593,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "API_KEY",
+          "ATHLETE_ID"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/futureweb-intervals-mcp/",
@@ -11321,6 +12617,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/futureweb/intervals-mcp-server:1.0.0b2",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "docker",
         "environmentVariables": [
           "API_KEY",
@@ -11332,6 +12629,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "API_KEY",
+          "ATHLETE_ID"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -11384,9 +12688,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "kenya-health-mcp",
         "version": "0.1.16",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/kenya-health-mcp/",
@@ -11440,9 +12749,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "wimsta-mcp",
         "version": "1.1.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/wimsta-mcp",
@@ -11461,6 +12775,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://wimsta.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -11505,6 +12821,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.healthgateway.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -11549,6 +12867,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://goodturn-mcp.pages.dev/planmyworkout/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -11593,6 +12913,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://goodturn-mcp.pages.dev/syncmycycle/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -11637,6 +12959,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "suunto-mcp",
         "version": "1.4.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [
           "SUUNTO_CLIENT_ID",
@@ -11647,6 +12970,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "SUUNTO_CLIENT_SECRET",
           "SUUNTO_SUBSCRIPTION_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "SUUNTO_CLIENT_ID",
+          "SUUNTO_CLIENT_SECRET",
+          "SUUNTO_SUBSCRIPTION_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/suunto-mcp",
@@ -11708,6 +13039,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@hannta/garmin-connect-personal-api-mcp",
         "version": "1.1.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
@@ -11715,6 +13047,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@hannta/garmin-connect-personal-api-mcp",
@@ -11776,11 +13112,16 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-connect-api",
         "version": "0.3.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "GARMINTOKENS"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/garmin-connect-api/",
@@ -11849,6 +13190,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.healthmcp.cc/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -11893,6 +13236,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "https://github.com/idoo/connect-iq-mcp/releases/download/v0.1.1/connect-iq-mcp-0.1.1.mcpb",
         "version": "0.1.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "CIQ_MCP_ALLOW_WRITES",
@@ -11905,6 +13249,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "CIQ_MCP_PORTAL_COOKIES"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -11949,6 +13297,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/imgrund/hybridlog:0.1.19",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "docker",
         "environmentVariables": [
           "DATABASE_URL",
@@ -11957,6 +13306,62 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "DATABASE_URL",
           "APP_KEY"
+        ],
+        "requiredEnvironmentVariables": [
+          "DATABASE_URL",
+          "APP_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "php",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "positional",
+            "name": null,
+            "value": "artisan",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp:start",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "positional",
+            "name": null,
+            "value": "garmin",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
         ],
         "facts": null
       }
@@ -11967,6 +13372,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://{hybridlog_host}/mcp/garmin",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [
           "hybridlog_host"
         ],
@@ -12013,6 +13420,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://getgymlog.web.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12057,9 +13466,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@dotworkout/mcp",
         "version": "0.8.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@dotworkout/mcp",
@@ -12078,6 +13492,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.javierferrersb.dev/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12122,6 +13538,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "health4ai",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "DATABASE_URL",
@@ -12130,6 +13547,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "DATABASE_URL"
         ],
+        "requiredEnvironmentVariables": [
+          "DATABASE_URL",
+          "HEALTHKIT_USER_ID"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/health4ai/",
@@ -12191,9 +13615,27 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "mifit",
         "version": "0.4.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/mifit/",
@@ -12211,9 +13653,51 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "mifit",
         "version": "0.4.0",
         "transport": "streamable-http",
+        "transportUrl": "http://127.0.0.1:{--port}/mcp",
         "runtimeHint": "uvx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "--transport",
+            "value": "http",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "--port",
+            "value": null,
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": "8766",
+            "expectsValue": true,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/mifit/",
@@ -12274,11 +13758,54 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "fitatu-api",
         "version": "0.6.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "FITATU_SESSION"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [
+          {
+            "type": "named",
+            "name": "--python",
+            "value": ">=3.11",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "--with",
+            "value": "fitatu-api[mcp]",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/fitatu-api/",
@@ -12332,6 +13859,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://app.rawwatts.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12376,6 +13905,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "oura-ring-mcp-server",
         "version": "0.2.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "OURA_CLIENT_ID",
@@ -12390,6 +13920,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "OURA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "OURA_CLIENT_ID",
+          "OURA_CLIENT_SECRET"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/oura-ring-mcp-server",
@@ -12443,6 +13980,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://przilla.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12487,6 +14026,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/kondratjev/zepp-mcp-go:0.2.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "ZEPP_APPTOKEN",
@@ -12498,6 +14038,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "ZEPP_APPTOKEN",
           "ZEPP_CONFIG_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "ZEPP_APPTOKEN"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -12542,6 +14088,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "health-analyzer-mcp",
         "version": "1.1.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "HEALTH_ANALYZER_TOKEN",
@@ -12550,6 +14097,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "HEALTH_ANALYZER_TOKEN"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/health-analyzer-mcp",
@@ -12615,6 +14166,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -12623,6 +14176,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://struggl.singandclap.com/v1/connector/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12667,6 +14222,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.leotraining.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12746,6 +14303,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://lgda-music.fly.dev/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12790,6 +14349,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/ljcl/strava-mcp:3.0.0",
         "version": null,
         "transport": "streamable-http",
+        "transportUrl": "http://localhost:3000/mcp",
         "runtimeHint": "docker",
         "environmentVariables": [
           "STRAVA_CLIENT_ID",
@@ -12808,6 +14368,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "STRAVA_REFRESH_TOKEN",
           "MCP_AUTH_TOKEN"
         ],
+        "requiredEnvironmentVariables": [
+          "STRAVA_CLIENT_ID",
+          "STRAVA_CLIENT_SECRET",
+          "PUBLIC_URL"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -12852,6 +14420,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.hybriqx.com/mcp/",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12896,6 +14466,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://fitness-starter.vercel.app/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -12927,19 +14499,20 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.Mason-Levyy",
     "title": "Garmin Personal MCP",
     "description": "Garmin Connect on Garmin's official Personal API: sleep, HRV, body battery, activities.",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-03",
-    "updatedOn": "2026-11-03",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [
       {
         "registryType": "pypi",
         "registryBaseUrl": null,
         "identifier": "garmin-personal-mcp",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "GARMIN_PERSONAL_API_KEY",
@@ -12948,12 +14521,16 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/garmin-personal-mcp/",
           "found": true,
-          "latestVersion": "0.3.0",
-          "lastPublished": "2026-11-03",
+          "latestVersion": "0.4.0",
+          "lastPublished": "2026-12-04",
           "license": "MIT",
           "licenseEvidence": "PyPI license_expression",
           "deprecated": null
@@ -12962,16 +14539,24 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       {
         "registryType": "oci",
         "registryBaseUrl": null,
-        "identifier": "ghcr.io/mason-levyy/garmin-personal-mcp:0.3.0",
+        "identifier": "ghcr.io/mason-levyy/garmin-personal-mcp:0.4.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
-          "GARMIN_PERSONAL_API_KEY"
+          "GARMIN_PERSONAL_API_KEY",
+          "TZ"
         ],
         "secretEnvironmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_PERSONAL_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -12980,7 +14565,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://github.com/Mason-Levyy/garmin-personal-mcp#readme",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Mason-Levyy%2Fgarmin-personal-mcp/versions/0.3.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Mason-Levyy%2Fgarmin-personal-mcp/versions/0.4.0",
     "matches": [
       {
         "source": "garmin",
@@ -13024,6 +14609,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "mfp-mcp",
         "version": "0.5.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "MFP_COOKIE",
@@ -13032,6 +14618,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "MFP_COOKIE"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/mfp-mcp/",
@@ -13085,9 +14675,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "caddie-mcp",
         "version": "1.0.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/caddie-mcp/",
@@ -13141,6 +14736,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.mcp.ai/p_garmin",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -13193,6 +14790,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.mcp.ai/p_mfit",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -13237,6 +14836,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.mcp.ai/p_whoop",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -13289,9 +14890,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "strava-mcp-bridge",
         "version": "0.1.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/strava-mcp-bridge",
@@ -13345,6 +14951,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "oura-ring-mcp",
         "version": "0.1.4",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "OURA_ACCESS_TOKEN",
@@ -13355,6 +14962,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "OURA_ACCESS_TOKEN",
           "OURA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/oura-ring-mcp",
@@ -13408,9 +15019,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@mrfentmen/la-fitness-class-guide-mcp",
         "version": "1.0.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@mrfentmen/la-fitness-class-guide-mcp",
@@ -13464,9 +15080,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@mrfentmen/suunto-mcp",
         "version": "1.0.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@mrfentmen/suunto-mcp",
@@ -13528,9 +15149,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@mrfentmen/wger-mcp",
         "version": "1.0.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@mrfentmen/wger-mcp",
@@ -13584,6 +15210,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "hevy2whoop",
         "version": "1.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "HEVY_API_KEY",
@@ -13591,6 +15218,25 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         ],
         "secretEnvironmentVariables": [
           "HEVY_API_KEY"
+        ],
+        "requiredEnvironmentVariables": [
+          "HEVY_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
         ],
         "facts": {
           "registry": "npm",
@@ -13653,6 +15299,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.musette.cc",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -13697,6 +15345,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "macrofactor-mcp",
         "version": "0.1.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "MACROFACTOR_DB_PATH",
@@ -13704,6 +15353,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "GARMINTOKENS"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/macrofactor-mcp/",
@@ -13761,6 +15414,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [
           "host"
         ],
@@ -13807,6 +15464,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@neiltron/apple-health-mcp",
         "version": "1.4.5",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [
           "HEALTH_DATA_DIR",
@@ -13814,6 +15472,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "CACHE_SIZE"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [
+          "HEALTH_DATA_DIR"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@neiltron/apple-health-mcp",
@@ -13875,6 +15539,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "https://github.com/nftechie/transition-mcp/releases/download/v1.0.0/transition-mcp-darwin-arm64",
         "version": "1.0.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "TRANSITION_API_KEY",
@@ -13883,6 +15548,17 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "TRANSITION_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "TRANSITION_API_KEY"
+        ],
+        "environmentValues": [
+          {
+            "name": "TRANSITION_API_URL",
+            "value": "https://api.transition.fun"
+          }
+        ],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -13927,9 +15603,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@oryanomer/whoop-mcp",
         "version": "1.0.3",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@oryanomer/whoop-mcp",
@@ -13998,6 +15679,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "oura-ring-python-mcp",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "OURA_CLIENT_ID",
@@ -14008,6 +15690,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "OURA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "OURA_CLIENT_ID",
+          "OURA_CLIENT_SECRET"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/oura-ring-python-mcp/",
@@ -14025,6 +15714,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/osjayaprakash/oura-ring-python-mcp:0.1.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "OURA_CLIENT_ID",
@@ -14034,6 +15724,28 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "OURA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "OURA_CLIENT_ID",
+          "OURA_CLIENT_SECRET"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [
+          {
+            "type": "named",
+            "name": "-v",
+            "value": "{token_dir}:/tokens",
+            "valueHint": null,
+            "isRequired": true,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [
+              "token_dir"
+            ],
+            "secretVariables": []
+          }
+        ],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -14060,6 +15772,66 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "io-github-ouracli-oura",
+    "name": "io.github.ouracli/oura",
+    "namespace": "io.github.ouracli",
+    "title": "Oura Ring (oura CLI)",
+    "description": "Read Oura Ring data: sleep, readiness, activity, heart rate, stress, SpO2 and workouts.",
+    "version": "0.4.6",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
+    "packages": [
+      {
+        "registryType": "mcpb",
+        "registryBaseUrl": null,
+        "identifier": "https://github.com/ouracli/oura/releases/download/v0.4.6/oura_0.4.6.mcpb",
+        "version": "0.4.6",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": null,
+        "environmentVariables": [],
+        "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": null
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": "https://github.com/ouracli/oura",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://ouracli.com/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ouracli%2Foura/versions/0.4.6",
+    "matches": [
+      {
+        "source": "oura",
+        "term": "Oura",
+        "field": "name",
+        "text": "oura",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "oura",
+      "general"
+    ],
+    "group": "oura",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "io-github-owenscheuer-paceva-garmin",
     "name": "io.github.OwenScheuer/paceva-garmin",
     "namespace": "io.github.OwenScheuer",
@@ -14078,6 +15850,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "paceva-garmin-mcp",
         "version": "0.2.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
@@ -14085,6 +15858,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/paceva-garmin-mcp",
@@ -14103,6 +15880,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://paceva.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -14155,9 +15934,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@kaiord/mcp",
         "version": "10.5.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@kaiord/mcp",
@@ -14176,6 +15960,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://kaiord.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -14228,9 +16014,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "fitbit-mcp",
         "version": "0.6.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/fitbit-mcp/",
@@ -14284,9 +16075,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "google-health-mcp",
         "version": "1.13.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/google-health-mcp/",
@@ -14340,9 +16136,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "withings-mcp",
         "version": "0.11.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/withings-mcp/",
@@ -14396,6 +16197,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "health-export-mcp",
         "version": "1.15.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "HEALTH_DATA_DIR",
@@ -14406,6 +16208,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "PAIRING_SECRET",
           "HEALTH_EXPORT_PASSPHRASE"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/health-export-mcp",
@@ -14423,6 +16229,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "https://github.com/PhilipAD/health-export-mcp/releases/download/v1.15.0/health-export.mcpb",
         "version": "1.15.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "HEALTH_DATA_DIR",
@@ -14433,6 +16240,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "PAIRING_SECRET",
           "HEALTH_EXPORT_PASSPHRASE"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -14485,6 +16296,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@pipeworx/mcp-wger",
         "version": "1.1.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "PIPEWORX_API_KEY"
@@ -14492,6 +16304,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "PIPEWORX_API_KEY"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@pipeworx/mcp-wger",
@@ -14510,6 +16326,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://gateway.pipeworx.io/wger/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -14554,6 +16372,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/pranciskus/garmin-workouts-mcp:0.1.2",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "docker",
         "environmentVariables": [
           "GARMIN_EMAIL",
@@ -14563,6 +16382,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "GARMIN_EMAIL",
           "GARMIN_PASSWORD"
         ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_EMAIL",
+          "GARMIN_PASSWORD"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -14615,6 +16441,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "mcp-oura",
         "version": "0.4.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "OURA_SANDBOX",
@@ -14628,6 +16455,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "OURA_CLIENT_SECRET",
           "OURA_PAT"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/mcp-oura/",
@@ -14681,6 +16512,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "strava-mcp-server",
         "version": "1.0.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "STRAVA_CLIENT_ID",
@@ -14691,6 +16523,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "STRAVA_CLIENT_SECRET",
           "STRAVA_ACCESS_TOKEN"
         ],
+        "requiredEnvironmentVariables": [
+          "STRAVA_CLIENT_ID",
+          "STRAVA_CLIENT_SECRET",
+          "STRAVA_ACCESS_TOKEN"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/strava-mcp-server",
@@ -14744,11 +16584,16 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "whoop-mcp-server",
         "version": "0.0.5",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "WHOOP_MCP_DEMO"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/whoop-mcp-server/",
@@ -14810,11 +16655,16 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "whoop-mcp-server",
         "version": "0.0.12",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "WHOOP_MCP_DEMO"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/whoop-mcp-server/",
@@ -14919,9 +16769,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@royreznik/oura-ring-mcp",
         "version": "1.0.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@royreznik/oura-ring-mcp",
@@ -14983,6 +16838,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.proapp.uk",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -15035,6 +16892,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "cronometer-api-mcp",
         "version": "0.3.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "CRONOMETER_USERNAME",
@@ -15046,6 +16904,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "CRONOMETER_PASSWORD",
           "CRONOMETER_TOTP_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "CRONOMETER_USERNAME",
+          "CRONOMETER_PASSWORD"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/cronometer-api-mcp/",
@@ -15099,6 +16964,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/rwestergren/hevy-mcp:0.1.6",
         "version": null,
         "transport": "streamable-http",
+        "transportUrl": "http://localhost:8080/mcp",
         "runtimeHint": "docker",
         "environmentVariables": [
           "HEVY_API_KEY"
@@ -15106,6 +16972,37 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "HEVY_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "HEVY_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [
+          {
+            "type": "named",
+            "name": "-p",
+            "value": "8080:8080",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "-e",
+            "value": "HEVY_API_KEY={HEVY_API_KEY}",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -15157,6 +17054,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/sasha-sup/garmin-mcp:0.1.1",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_API_KEY",
@@ -15165,6 +17063,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       },
       {
@@ -15173,6 +17077,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "https://github.com/sasha-sup/garmin-mcp/releases/download/v0.1.1/garmin-mcp.mcpb",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_API_KEY",
@@ -15181,6 +17086,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -15237,6 +17148,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -15281,6 +17196,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "whoop-ai-mcp",
         "version": "0.5.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "WHOOP_CLIENT_ID",
@@ -15290,6 +17206,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "WHOOP_CLIENT_ID",
           "WHOOP_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "WHOOP_CLIENT_ID",
+          "WHOOP_CLIENT_SECRET"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/whoop-ai-mcp",
@@ -15400,6 +17323,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://atena-mcp.onrender.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -15444,6 +17369,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://healthpartner.shrynshjn.com/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -15488,6 +17415,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.simplemuscle.ai/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -15532,9 +17461,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-connect-workouts-mcp",
         "version": "1.1.3",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/garmin-connect-workouts-mcp",
@@ -15596,6 +17530,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "garmin-coach-mcp",
         "version": "1.4.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [
           "GARMIN_EMAIL",
@@ -15605,6 +17540,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PASSWORD"
         ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_EMAIL",
+          "GARMIN_PASSWORD"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/garmin-coach-mcp/",
@@ -15658,6 +17600,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/soma-intelligence/open-health-sync:0.2.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "OHS_MCP_URL",
@@ -15665,6 +17608,26 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         ],
         "secretEnvironmentVariables": [
           "OHS_MCP_KEY"
+        ],
+        "requiredEnvironmentVariables": [
+          "OHS_MCP_URL",
+          "OHS_MCP_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
         ],
         "facts": null
       }
@@ -15717,6 +17680,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@souravpn/whoop-mcp",
         "version": "1.0.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "WHOOP_CLIENT_ID",
@@ -15725,6 +17689,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "WHOOP_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "WHOOP_CLIENT_ID",
+          "WHOOP_CLIENT_SECRET"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@souravpn/whoop-mcp",
@@ -15786,6 +17757,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "docker.io/stumason/polar-flow-server:1.6.3",
         "version": null,
         "transport": "streamable-http",
+        "transportUrl": "http://localhost:8000/mcp",
         "runtimeHint": null,
         "environmentVariables": [
           "DATABASE_URL",
@@ -15797,6 +17769,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "DATABASE_URL",
           "POLAR_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "DATABASE_URL",
+          "POLAR_CLIENT_ID",
+          "POLAR_CLIENT_SECRET"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -15853,28 +17833,46 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.syncky",
     "title": "Syncky Health",
     "description": "Syncky Health: two-way Apple Health MCP for self-hosted agents, end-to-end encrypted, no account",
-    "version": "0.3.3",
+    "version": "0.3.5",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-02",
-    "updatedOn": "2026-12-02",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [
       {
         "registryType": "npm",
         "registryBaseUrl": "https://registry.npmjs.org",
         "identifier": "@syncky/agent",
-        "version": "0.3.3",
+        "version": "0.3.5",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "npx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "mcp",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@syncky/agent",
           "found": true,
-          "latestVersion": "0.3.3",
-          "lastPublished": "2026-12-02",
+          "latestVersion": "0.3.5",
+          "lastPublished": "2026-12-04",
           "license": "Apache-2.0",
           "licenseEvidence": "package.json license",
           "deprecated": null
@@ -15883,12 +17881,17 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       {
         "registryType": "mcpb",
         "registryBaseUrl": null,
-        "identifier": "https://github.com/syncky/syncky-open/releases/download/v0.3.3/syncky-health.mcpb",
+        "identifier": "https://github.com/syncky/syncky-open/releases/download/v0.3.5/syncky-health.mcpb",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -15897,7 +17900,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://syncky.app/agents",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.syncky%2Fsyncky-health/versions/0.3.3",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.syncky%2Fsyncky-health/versions/0.3.5",
     "matches": [
       {
         "source": "apple-health",
@@ -15933,12 +17936,17 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@thebriangao/totem",
         "version": "2.0.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "TOTEM_TOKEN_FILE",
           "WHOOP_TIMEZONE"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@thebriangao/totem",
@@ -16000,9 +18008,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "quantified-self-mcp",
         "version": "0.9.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/quantified-self-mcp/",
@@ -16080,6 +18093,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://garmin.geekist.co/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -16132,6 +18147,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "https://github.com/tomkp/garmin-mcp/releases/download/v0.3.4/garmin-mcp.mcpb",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_PERSONAL_API_KEY",
@@ -16141,6 +18157,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PERSONAL_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_PERSONAL_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -16193,6 +18215,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.powrhealth.app/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -16255,6 +18279,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -16299,9 +18325,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "openathlete-mcp",
         "version": "0.1.1",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": "uvx",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/openathlete-mcp/",
@@ -16353,6 +18384,66 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "io-github-withingscli-wcli",
+    "name": "io.github.withingscli/wcli",
+    "namespace": "io.github.withingscli",
+    "title": "Withings (wcli)",
+    "description": "Read Withings health data: weight, body composition, blood pressure, sleep, activity and ECG.",
+    "version": "0.3.2",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
+    "packages": [
+      {
+        "registryType": "mcpb",
+        "registryBaseUrl": null,
+        "identifier": "https://github.com/withingscli/withings/releases/download/v0.3.2/wcli_0.3.2.mcpb",
+        "version": "0.3.2",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": null,
+        "environmentVariables": [],
+        "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": null
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": "https://github.com/withingscli/withings",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://withingscli.com/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.withingscli%2Fwcli/versions/0.3.2",
+    "matches": [
+      {
+        "source": "withings",
+        "term": "Withings",
+        "field": "title",
+        "text": "Withings",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "health data",
+        "field": "description",
+        "text": "health data",
+        "context": null
+      }
+    ],
+    "sources": [
+      "withings",
+      "general"
+    ],
+    "group": "withings",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "io-github-wmarceau-fitness-influencer",
     "name": "io.github.wmarceau/fitness-influencer",
     "namespace": "io.github.wmarceau",
@@ -16371,12 +18462,17 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "fitness-influencer-mcp",
         "version": "1.3.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "XAI_API_KEY",
           "GOOGLE_CREDENTIALS_PATH"
         ],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/fitness-influencer-mcp/",
@@ -16437,9 +18533,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "mcp-server-whoop",
         "version": "0.2.2",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/mcp-server-whoop",
@@ -16501,6 +18602,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@yasuakiomokawa/oura-mcp",
         "version": "0.2.13",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "OURA_CLIENT_ID",
@@ -16510,6 +18612,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "OURA_CLIENT_SECRET"
         ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@yasuakiomokawa/oura-mcp",
@@ -16571,6 +18677,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/yuridivonis/whoop-mcp-server:1.5.1",
         "version": null,
         "transport": "streamable-http",
+        "transportUrl": "http://localhost:3000/mcp",
         "runtimeHint": "docker",
         "environmentVariables": [
           "WHOOP_CLIENT_ID",
@@ -16586,6 +18693,41 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "MCP_AUTH_PASSWORD",
           "ENCRYPTION_SECRET"
         ],
+        "requiredEnvironmentVariables": [
+          "WHOOP_CLIENT_ID",
+          "WHOOP_CLIENT_SECRET",
+          "WHOOP_REDIRECT_URI",
+          "MCP_AUTH_PASSWORD",
+          "PUBLIC_URL"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [
+          {
+            "type": "named",
+            "name": "-p",
+            "value": "3000:3000",
+            "valueHint": null,
+            "isRequired": true,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          },
+          {
+            "type": "named",
+            "name": "-v",
+            "value": "whoop-data:/data",
+            "valueHint": null,
+            "isRequired": true,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
+        ],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -16681,6 +18823,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "trainbud",
         "version": "0.9.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_EMAIL",
@@ -16690,6 +18833,26 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PASSWORD",
           "ANTHROPIC_API_KEY"
+        ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_EMAIL",
+          "GARMIN_PASSWORD"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [
+          {
+            "type": "positional",
+            "name": null,
+            "value": "start",
+            "valueHint": null,
+            "isRequired": false,
+            "isSecret": false,
+            "default": null,
+            "expectsValue": false,
+            "variables": [],
+            "secretVariables": []
+          }
         ],
         "facts": {
           "registry": "npm",
@@ -16708,6 +18871,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "ghcr.io/zsadigzade/trainbud:0.9.0",
         "version": null,
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "GARMIN_EMAIL",
@@ -16716,6 +18880,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "GARMIN_PASSWORD"
         ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_EMAIL",
+          "GARMIN_PASSWORD"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": null
       }
     ],
@@ -16760,6 +18931,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://admin.ollynk.io/mcp/business/{business_id}",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [
           "business_id"
         ],
@@ -16806,6 +18979,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.toolforest.io/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -16845,12 +19020,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.usefulapi",
     "title": "Fitbit MCP by usefulapi",
     "description": "Read Fitbit profile, activity, sleep, heart rate and device data.",
-    "version": "1.40.4",
+    "version": "1.41.1",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-18",
-    "updatedOn": "2026-11-18",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [],
     "remotes": [
       {
@@ -16858,6 +19033,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://fitbit.usefulapi.io/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -16866,7 +19043,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": "servers/fitbit",
     "websiteUrl": "https://usefulapi.io/fitbit/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Ffitbit/versions/1.40.4",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Ffitbit/versions/1.41.1",
     "matches": [
       {
         "source": "fitbit",
@@ -16889,12 +19066,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.usefulapi",
     "title": "Oura MCP by usefulapi",
     "description": "Read sleep, readiness, activity, stress, heart rate and workouts from the Oura Ring.",
-    "version": "1.40.4",
+    "version": "1.41.1",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-18",
-    "updatedOn": "2026-11-18",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [],
     "remotes": [
       {
@@ -16902,6 +19079,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://oura.usefulapi.io/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -16910,7 +19089,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": "servers/oura",
     "websiteUrl": "https://usefulapi.io/oura/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Foura/versions/1.40.4",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Foura/versions/1.41.1",
     "matches": [
       {
         "source": "oura",
@@ -16941,12 +19120,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.usefulapi",
     "title": "SugarWOD MCP by usefulapi",
     "description": "Read athletes, workouts, scores and movements; change an athlete's name or email in SugarWOD.",
-    "version": "1.8.0",
+    "version": "1.9.1",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-21",
-    "updatedOn": "2026-11-21",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [],
     "remotes": [
       {
@@ -16954,6 +19133,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://sugarwod.usefulapi.io/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -16962,7 +19143,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": "servers/sugarwod",
     "websiteUrl": "https://usefulapi.io/sugarwod/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Fsugarwod/versions/1.8.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Fsugarwod/versions/1.9.1",
     "matches": [
       {
         "source": "general",
@@ -16985,12 +19166,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.usefulapi",
     "title": "Vital MCP by usefulapi",
     "description": "Read wearables and lab health data — sleep, activity, workouts, timeseries, lab tests and orders.",
-    "version": "1.40.4",
+    "version": "1.41.1",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-18",
-    "updatedOn": "2026-11-18",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [],
     "remotes": [
       {
@@ -16998,6 +19179,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://vital.usefulapi.io/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17006,7 +19189,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": "servers/vital",
     "websiteUrl": "https://usefulapi.io/vital/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Fvital/versions/1.40.4",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Fvital/versions/1.41.1",
     "matches": [
       {
         "source": "junction",
@@ -17054,12 +19237,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.usefulapi",
     "title": "WHOOP MCP by usefulapi",
     "description": "Read WHOOP recovery, sleep, cycles, workouts and body measurements.",
-    "version": "1.40.4",
+    "version": "1.41.1",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-18",
-    "updatedOn": "2026-11-18",
+    "publishedOn": "2026-12-04",
+    "updatedOn": "2026-12-04",
     "packages": [],
     "remotes": [
       {
@@ -17067,6 +19250,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://whoop.usefulapi.io/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17075,7 +19260,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": "servers/whoop",
     "websiteUrl": "https://usefulapi.io/whoop/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Fwhoop/versions/1.40.4",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.usefulapi%2Fwhoop/versions/1.41.1",
     "matches": [
       {
         "source": "whoop",
@@ -17123,6 +19308,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17167,6 +19356,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.mouve.it/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17225,6 +19416,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://twyn.life/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17269,6 +19462,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp-oura.smirnov.link/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17313,6 +19508,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.heart-of.me",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17364,6 +19561,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.passport.me/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17408,6 +19607,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://pulsai.me/mcp/{endpoint_code}",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [
           "endpoint_code"
         ],
@@ -17462,6 +19663,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://www.upfit.mobile/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17506,6 +19709,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "@sladd-no/mcp",
         "version": "0.1.0",
         "transport": "stdio",
+        "transportUrl": null,
         "runtimeHint": null,
         "environmentVariables": [
           "SLADD_API_KEY",
@@ -17514,6 +19718,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretEnvironmentVariables": [
           "SLADD_API_KEY"
         ],
+        "requiredEnvironmentVariables": [
+          "SLADD_API_KEY"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@sladd-no/mcp",
@@ -17536,6 +19746,10 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "secretHeaders": [
           "Authorization"
         ],
+        "requiredHeaders": [
+          "Authorization"
+        ],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17580,6 +19794,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://liftbrain.online/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       },
@@ -17588,6 +19804,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://liftbrain.online/library",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17632,6 +19850,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://ghurt.org/v1/mcp?key={api_key}",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [
           "api_key"
         ],
@@ -17704,6 +19924,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://health.memoryapi.org/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17748,6 +19970,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.openathlete.org/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17816,6 +20040,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://gym.plus/api/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17860,6 +20086,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.ukfitness.pro/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17904,6 +20132,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://ironlog.ru/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17919,6 +20149,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "term": "fitness",
         "field": "name",
         "text": "fitness",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "run-stas-stas",
+    "name": "run.stas/stas",
+    "namespace": "run.stas",
+    "title": "STAS Training Assistant for ChatGPT, Claude and Gemini",
+    "description": "Connect ChatGPT, Claude or Gemini to your workouts via Intervals.icu: review, plan, log strength.",
+    "version": "1.0.5",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-03",
+    "updatedOn": "2026-12-03",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://stas.run/api/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://stas.run",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/run.stas%2Fstas/versions/1.0.5",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
         "context": null
       }
     ],
@@ -17948,6 +20224,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.fuelos.site/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -17992,6 +20270,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.kit.jointeffort.software/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -18036,6 +20316,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://api.intervals.perfectdimension.studio/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -18087,9 +20369,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "identifier": "marrow-mcp",
         "version": "0.4.1",
         "transport": "streamable-http",
+        "transportUrl": "http://localhost:8800/mcp",
         "runtimeHint": "python",
         "environmentVariables": [],
         "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
         "facts": {
           "registry": "pypi",
           "url": "https://pypi.org/project/marrow-mcp/",
@@ -18151,6 +20438,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.pacing.tools/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -18219,6 +20508,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://stats.training/mcp/{mcp_key}",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [
           "mcp_key"
         ],
@@ -18283,6 +20574,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://mcp.trackside.training/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -18327,6 +20620,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://ydyrdehcbyrfbnjqgdoi.functions.supabase.co/slate-mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
@@ -18371,6 +20666,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "url": "https://perpvue.xyz/mcp",
         "headers": [],
         "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
         "urlVariables": [],
         "secretUrlVariables": []
       }
