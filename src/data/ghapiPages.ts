@@ -129,10 +129,12 @@ export const SOURCE_LABEL: Record<GhapiSourceKey, string> = {
   rateLimits: "Google's rate-limits page",
   appVerification: "Google's app-verification page",
   webhooks: "Google's webhooks guide",
+  notifications: "Google's notifications guide",
   errors: "Google's v4 error catalog",
   troubleshooting: "Google's troubleshooting guide",
   releaseNotes: "Google's release notes",
   endpoints: "Google's endpoints guide",
+  aggregateData: "Google's aggregate-data guide",
 };
 
 export function source(key: GhapiSourceKey): GhapiSource {

@@ -169,7 +169,7 @@ export const GHAPI_RATE_VENDOR: RateLimitVendor = {
     src: { url: sourceUrl("rateLimits"), quote: pageText("rateLimits", "Rate limits are evaluated across daily, minutely, and per-user intervals"), ev: EV },
   },
   mitigations: [
-    { text: "Back off and retry on 429", src: { url: sourceUrl("rateLimits"), quote: pageText("rateLimits", "backoff sending requests"), ev: EV } },
+    { text: "Back off and retry on 429", src: { url: sourceUrl("rateLimits"), quote: pageText("rateLimits", "exponential backoff and random jitter"), ev: EV } },
     { text: `Webhooks for ${GHAPI_WEBHOOK_TYPES.length} data types`, src: { url: sourceUrl("dataTypes"), quote: webhookKey.description, ev: EV } },
   ],
 };

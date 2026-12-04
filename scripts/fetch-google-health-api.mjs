@@ -18,9 +18,9 @@
  *      badges, compatible devices, available operations, scopes, the v4beta
  *      tag), the Scopes page, the Fitbit migration API specifications (scope
  *      and data-type mapping tables, calculations, endpoint mappings), About,
- *      the migration overview, rate limits, app verification, webhooks, the
- *      v4 error catalog, troubleshooting, the release notes and the endpoints
- *      guide. Prose sections are copied verbatim as blocks, and only the
+ *      the migration overview, rate limits, app verification, webhooks and
+ *      notifications, the v4 error catalog, troubleshooting, the release
+ *      notes, the endpoints guide and the aggregate-data guide. Prose sections are copied verbatim as blocks, and only the
  *      sections the pages render: each is named below, and a named section
  *      that disappears fails the run rather than leaving a page quietly
  *      shorter.
@@ -45,8 +45,9 @@
  *       names the method "rollUp": matched case-insensitively, recorded as
  *       such. The table's "update" has no method of that name; it is paired
  *       with patch only because Google's own endpoint-mapping table maps
- *       "CREATE & UPDATE Logs" to the patch method, and both texts travel
- *       with the pairing (and a flag says so).
+ *       "UPDATE Logs" to the patch method ("CREATE & UPDATE Logs" until
+ *       its 2026 rewrite split the row), and both texts travel with the
+ *       pairing (and a flag says so).
  *   required — true only where Google's field description opens with
  *       "Required."; the label word is kept, and the description is verbatim.
  *   dates — the About timeline and the release-note headings print dates
@@ -120,19 +121,27 @@ const SOURCES = [
   { key: "about", file: "about.html", url: `${DOCS}/about`, kind: "html", title: "About the Google Health API",
     sections: ["what-you-get", "what-about-fitbit", "device-support", "feedback", "roadmap", "q4_2026"] },
   { key: "migration", file: "migration.html", url: `${DOCS}/migration`, kind: "html", title: "Fitbit Web API migration overview",
-    sections: ["why-migrate", "support_both_login_methods", "ensure-data-continuity", "handle-http-412", "backfill-historical-data", "communication_and_timing", "value-first_communication", "when_to_notify_users"] },
+    sections: ["why-migrate", "support_both_login_methods", "ensure-data-continuity", "handle-http-400", "backfill-historical-data", "communication_and_timing", "value-first_communication", "when_to_notify_users"] },
   { key: "rateLimits", file: "rate-limits.html", url: `${DOCS}/rate-limits`, kind: "html", title: "Quotas and rate limits",
-    sections: ["handle_rate_limit_errors", "default_limits_and_impact_analysis", "request_a_quota_increase"] },
+    sections: ["handle-rate-limit-errors", "default_limits_and_impact_analysis", "request_a_quota_increase"] },
   { key: "appVerification", file: "app-verification.html", url: `${DOCS}/app-verification`, kind: "html", title: "App verification",
     sections: ["oauth_app_verification", "in-app_disclosure_requirements", "security_assessment_casa", "escalations"] },
   { key: "webhooks", file: "webhooks.html", url: `${DOCS}/webhooks`, kind: "html", title: "Webhook subscriptions",
-    sections: ["supported-data-types", "notifications_scopes", "service-accounts", "cpe_roles", "manage_subscribers", "create_a_subscriber", "list_subscribers", "update_a_subscriber", "delete_a_subscriber", "endpoint_verification", "key_rotation", "user_subscriptions", "automatic_subscriptions", "manual_subscriptions", "notifications", "notification-format", "user-id-mapping", "time-intervals", "dataTypeTokens", "aggregation-of-updates", "respond_to_a_notification", "best-practices", "signature_verification", "how_to_verify_the_signature", "subscriber_status_and_recovery", "common_errors"] },
+    sections: ["supported-data-types", "notifications_scopes", "service-accounts", "cpe_roles", "manage_subscribers", "create_a_subscriber", "list_subscribers", "update_a_subscriber", "delete_a_subscriber", "endpoint_verification", "key_rotation", "user_subscriptions", "automatic_subscriptions", "manual_subscriptions", "status-and-recovery", "common_errors"] },
+  // Split out of the webhooks page in November 2026 (both pages "Last updated
+  // 2026-12-01"): the payload, token vocabulary, batching, responding and
+  // signature sections now live here.
+  { key: "notifications", file: "notifications.html", url: `${DOCS}/notifications`, kind: "html", title: "Notifications",
+    sections: ["notification-format", "user-id-mapping", "time-intervals", "dataTypeTokens", "aggregation-of-updates", "respond-to-notification", "best-practices", "signature_verification", "how_to_verify_the_signature"] },
   { key: "errors", file: "errors.html", url: `${DOCS}/reference/rest/v4/errors`, kind: "html", title: "Google Health API v4 error catalog", sections: ["error-codes"] },
   { key: "troubleshooting", file: "troubleshooting.html", url: `${DOCS}/troubleshooting`, kind: "html", title: "Troubleshooting",
     sections: ["4xx-client-errors", "400-bad-request", "401_unauthorized", "403_forbidden", "404-not-found", "412-precondition-failed", "retrieve_a_fitbit_user_id", "revoke-consent", "device-sync-delays"] },
   { key: "releaseNotes", file: "release-notes.html", url: `${DOCS}/release-notes`, kind: "html", title: "Release notes", sections: [] },
   { key: "endpoints", file: "endpoints.html", url: `${DOCS}/endpoints`, kind: "html", title: "Endpoints",
-    sections: ["rest_api_conventions", "headers", "get-user-id", "get-intraday", "get-reconciled-view", "filter-data", "filter-by-data-source", "filter-and-aggregate-by-data-source", "supported_data_source_families", "aggregate", "aggregate-by-day", "rollup-alignment", "rollup-window-storage-resolution", "update", "when-to-use-datapoint-name", "delete", "find-device-information", "query-historical-data", "phased-data-sync-hot-versus-cold-load", "query-chunking-for-aggregation", "leverage-pre-aggregated-roll-ups", "resilient-error-handling-smart-retries"] },
+    sections: ["rest_api_conventions", "headers", "get-user-id", "get-intraday", "get-reconciled-view", "filter-data", "filter-by-data-source", "filter-and-aggregate-by-data-source", "supported_data_source_families", "aggregate", "aggregate-by-day", "update", "when-to-use-datapoint-name", "delete", "find-device-information", "query-historical-data", "phased-data-sync-hot-versus-cold-load", "query-chunking-for-aggregation", "leverage-pre-aggregated-roll-ups", "resilient-error-handling-smart-retries"] },
+  // The two rollup sections moved here from the endpoints page in November 2026.
+  { key: "aggregateData", file: "aggregate-data.html", url: `${DOCS}/aggregate-data`, kind: "html", title: "Aggregate data",
+    sections: ["rollup-window-storage-resolution", "rollup-alignment"] },
 ];
 
 mkdirSync(CACHE, { recursive: true });
@@ -684,7 +693,13 @@ for (const tr of find(mainTable, (n) => n.tag === "tr")) {
     .split(/,\s*/)
     .map((s) => s.trim())
     .filter(Boolean);
-  const scopes = find(scopeCell, (n) => n.tag === "code").map((c) => text(c).replace(/`/g, ""));
+  // A scope cell can state a condition ("`.mindfulness.readonly` — all fields
+  // except `heartRateSummary`", then the two scopes that unlock every field,
+  // first seen 2026-12-04): scope code spans start with a dot; any other code
+  // span must be a field of the type's schema, checked below once it resolves.
+  const codes = find(scopeCell, (n) => n.tag === "code").map((c) => text(c).replace(/`/g, ""));
+  const scopes = [...new Set(codes.filter((c) => c.startsWith(".")))];
+  const scopeFieldCodes = [...new Set(codes.filter((c) => !c.startsWith(".")))];
   const ref = nameLink?.attrs.href ?? null;
   tableRows.push({
     name,
@@ -700,6 +715,8 @@ for (const tr of find(mainTable, (n) => n.tag === "tr")) {
     devices,
     operations,
     scopes,
+    scopeFieldCodes,
+    scopeCellText: text(scopeCell),
   });
 }
 
@@ -811,7 +828,7 @@ const webhookTypes = [];
 }
 const webhookTokens = [];
 {
-  const sec = facts.webhooks.sections?.find((s) => s.id === "dataTypeTokens");
+  const sec = facts.notifications.sections?.find((s) => s.id === "dataTypeTokens");
   const t = sec?.blocks.find((b) => b.kind === "table");
   for (const r of t?.rows ?? []) {
     if (r.length !== 2) continue;
@@ -819,7 +836,7 @@ const webhookTokens = [];
     const m = r[1].match(/^`([a-z0-9-]+)`(.*)$/);
     webhookTokens.push({ token, dataType: m ? m[1] : r[1], systemEvent: m ? /system event/.test(m[2]) : false, text: r[1] });
   }
-  if (!webhookTokens.length) problems.push("webhooks page: the token vocabulary table did not parse");
+  if (!webhookTokens.length) problems.push("notifications page: the token vocabulary table did not parse");
 }
 
 const releaseNotes = [];
@@ -895,6 +912,9 @@ for (const row of tableRows) {
   const opsText = row.operations.join(", ");
   const schemas = dp?.source === "v4beta" ? discBeta.schemas : disc.schemas;
   const schema = dp?.ref ? schemaOf(schemas, dp.ref, dp.source) : null;
+  for (const f of row.scopeFieldCodes) {
+    if (!schema || !SCHEMAS[schema.id]?.fields.some((x) => x.name === f)) problems.push(`${id}: the scopes cell names \`${f}\`, which is neither a scope nor a field of the type's schema`);
+  }
   if (dp && !schema) problems.push(`${id}: DataPoint.${dp.property} refers to ${dp.ref}, which has no schema`);
   if (!v4 || v4 === "ambiguous") {
     const rollAny = rollupFor(disc.schemas.RollupDataPoint?.properties ?? {}, id) ?? rollupFor(disc.schemas.DailyRollupDataPoint?.properties ?? {}, id);
@@ -988,7 +1008,7 @@ for (const row of tableRows) {
     tf({ kind: "webhook-support-differs", summary: `The data-types table ${row.webhook ? "marks" : "does not mark"} ${id} with webhook support; the webhooks page ${onWebhooksPage ? "lists" : "does not list"} it.`, evidence: [{ source: "dataTypes", text: row.name }] });
   }
   if (row.webhook !== Boolean(token)) {
-    tf({ kind: "webhook-support-differs", summary: `The data-types table ${row.webhook ? "marks" : "does not mark"} ${id} with webhook support; the webhooks page's token vocabulary ${token ? `has ${token.token}` : "has no token for it"}.`, evidence: [{ source: "dataTypes", text: row.name }, { source: "webhooks", text: token ? token.token : "Vocabulary of webhook data type tokens" }] });
+    tf({ kind: "webhook-support-differs", summary: `The data-types table ${row.webhook ? "marks" : "does not mark"} ${id} with webhook support; the notifications page's token vocabulary ${token ? `has ${token.token}` : "has no token for it"}.`, evidence: [{ source: "dataTypes", text: row.name }, { source: "notifications", text: token ? token.token : "Vocabulary of webhook data type tokens" }] });
   }
 
   // The Fitbit Web API predecessor, from Google's mapping table.
@@ -1008,6 +1028,7 @@ for (const row of tableRows) {
     referenceUrl: row.referenceHref ? new URL(row.referenceHref, "https://developers.google.com").href : null,
     operations,
     scopes,
+    scopeCondition: row.scopeFieldCodes.length ? row.scopeCellText : null,
     compatibleDevices: row.devices,
     guides: row.guides,
     dataPointProperty: dp?.property ?? null,
@@ -1144,7 +1165,8 @@ const requestSchemas = [...new Set(dpMethods.map((m) => m.request).filter(Boolea
 const MENTION_SOURCES = [
   ["dataTypes", ["query_constraints", "data-quality-and-validity-filtering"]],
   ["apiSpecifications", ["oxygen-saturation-filtering", "activity-thresholds", "sedentary-sleep", "body-mass-index", "basal-metabolic-rate"]],
-  ["endpoints", ["rollup-window-storage-resolution", "query-historical-data"]],
+  ["endpoints", ["query-historical-data"]],
+  ["aggregateData", ["rollup-window-storage-resolution"]],
 ];
 const mentions = {};
 for (const [key, ids] of MENTION_SOURCES) {
@@ -1388,6 +1410,9 @@ export type GhapiDataType = {
   referenceUrl: string | null;
   operations: GhapiOperation[];
   scopes: GhapiScopeRef[];
+  /** The table's scopes cell, verbatim, where it makes a field depend on a
+   *  scope (it names a field as well as scopes); null where it lists scopes only. */
+  scopeCondition: string | null;
   compatibleDevices: { name: string; url: string | null }[];
   guides: { title: string; url: string }[];
   dataPointProperty: string | null;

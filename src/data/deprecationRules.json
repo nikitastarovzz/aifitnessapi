@@ -1,11 +1,11 @@
 {
   "generatedBy": "scripts/build-deprecation-rules.mjs",
   "site": "https://aifitnessapi.com",
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "inputs": {
     "graveyard": "2026-11-16",
     "fitbitWebApi": "2026-11-05",
-    "googleHealthApi": "2026-10-31",
+    "googleHealthApi": "2026-12-04",
     "libraries": "2026-12-01",
     "signatures": "2026-11-14"
   },
@@ -595,7 +595,7 @@
       "specificity": 24,
       "replacement": [
         {
-          "label": "Google Health API Exercise (exercise): patch",
+          "label": "Google Health API Exercise (exercise)",
           "href": "/google-health-api/exercise"
         }
       ],
@@ -1535,7 +1535,7 @@
       "specificity": 26,
       "replacement": [
         {
-          "label": "Google Health API Body Fat (body-fat): patch",
+          "label": "Google Health API Body Fat (body-fat)",
           "href": "/google-health-api/body-fat"
         }
       ],
@@ -1614,7 +1614,7 @@
       "specificity": 29,
       "replacement": [
         {
-          "label": "Google Health API Weight (weight): patch",
+          "label": "Google Health API Weight (weight)",
           "href": "/google-health-api/weight"
         }
       ],
@@ -3487,6 +3487,10 @@
       "specificity": 23,
       "replacement": [
         {
+          "label": "Google Health API Nutrition Log (nutrition-log)",
+          "href": "/google-health-api/nutrition-log"
+        },
+        {
           "label": "Google Health API Nutrition Log (nutrition-log): patch",
           "href": "/google-health-api/nutrition-log"
         }
@@ -4269,7 +4273,7 @@
       "specificity": 21,
       "replacement": [
         {
-          "label": "Google Health API Sleep (sleep): patch",
+          "label": "Google Health API Sleep (sleep)",
           "href": "/google-health-api/sleep"
         }
       ],

@@ -46,6 +46,15 @@
  *
  * Usage: node scripts/build-fitbit-web-api.mjs [snapshot-log.txt ...]
  *   (default: every .txt in .cache/fitbit-web-api)
+ *
+ *        node scripts/build-fitbit-web-api.mjs --rekind
+ *   reads no snapshot: it reclassifies `kind` in the existing src/data/fitbitWebApi.ts
+ *   against the current GHAPI_ENDPOINT_MAPPING with kindOf(), for when Google
+ *   renames or splits a row of that table. Fitbit's text, the rows and the
+ *   evidence file are left as they are (`kind` is not evidence). It changes an
+ *   endpoint's kind only where its old kind is no longer a row of Google's
+ *   table, and fails if any other endpoint would move, or if a row it carries
+ *   is no longer in Google's data-type table.
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -65,9 +74,10 @@ function fail(msg) {
   process.exit(1);
 }
 
+const REKIND = process.argv.includes("--rekind");
 const args = process.argv.slice(2).filter((a) => a.endsWith(".txt"));
-const files = args.length ? args : existsSync(CACHE) ? readdirSync(CACHE).filter((f) => f.endsWith(".txt")).map((f) => join(CACHE, f)) : [];
-if (!files.length) fail(`no snapshot logs (pass paths, or save job logs to ${CACHE}/*.txt)`);
+const files = REKIND ? [] : args.length ? args : existsSync(CACHE) ? readdirSync(CACHE).filter((f) => f.endsWith(".txt")).map((f) => join(CACHE, f)) : [];
+if (!files.length && !REKIND) fail(`no snapshot logs (pass paths, or save job logs to ${CACHE}/*.txt)`);
 
 /** url -> { fetched, text } from the "===== SNAPSHOT … ===== END" blocks. */
 const pages = new Map();
@@ -143,45 +153,61 @@ const MIN_QUOTE = 12;
 const quotable = (q) => typeof q === "string" && norm(q).length >= MIN_QUOTE;
 const clip = (s) => (s.length > 240 ? s.slice(0, 240).replace(/\s\S*$/, "") : s);
 
-// ── Index: categories ────────────────────────────────────────────────────
-const index = pages.get(BASE) ?? fail(`index ${BASE} not in the snapshots`);
-const catLinks = index.links.filter((l) => l.startsWith(BASE) && /^[a-z0-9-]+\/$/.test(l.slice(BASE.length)));
-const SKIP = new Set(["developer-guide", "troubleshooting-guide", "help", "explore"]);
-const categories = [];
-for (const url of catLinks) {
-  const slug = slugOf(url);
-  if (SKIP.has(slug)) continue;
-  const p = pages.get(url);
-  if (!p) fail(`category page ${url} not in the snapshots`);
-  const h = headingOf(p.text) ?? fail(`${url}: no title`);
-  categories.push({ slug, title: h.title, url, fetchedOn: p.fetched });
-}
-if (categories.length < EXPECTED_MIN_CATEGORIES) fail(`${categories.length} categories, expected at least ${EXPECTED_MIN_CATEGORIES}`);
+let categories = [];
+let endpoints = [];
+if (REKIND) {
+  // The module as last generated: its JSON literals, read as text.
+  const mod = readFileSync(OUT, "utf8");
+  const literal = (name) => {
+    const m = new RegExp(`export const ${name}: [^=]+= `).exec(mod) ?? fail(`${name} not in ${OUT}`);
+    const open = m.index + m[0].length;
+    return JSON.parse(mod.slice(open, mod.indexOf("\n];", open) + 2));
+  };
+  categories = literal("FITBIT_CATEGORIES");
+  endpoints = literal("FITBIT_ENDPOINTS");
+  if (categories.length < EXPECTED_MIN_CATEGORIES) fail(`${OUT}: ${categories.length} categories, expected at least ${EXPECTED_MIN_CATEGORIES}`);
+  if (endpoints.length < EXPECTED_MIN_ENDPOINTS) fail(`${OUT}: ${endpoints.length} endpoints, expected at least ${EXPECTED_MIN_ENDPOINTS}`);
+} else {
+  // ── Index: categories ────────────────────────────────────────────────────
+  const index = pages.get(BASE) ?? fail(`index ${BASE} not in the snapshots`);
+  const catLinks = index.links.filter((l) => l.startsWith(BASE) && /^[a-z0-9-]+\/$/.test(l.slice(BASE.length)));
+  const SKIP = new Set(["developer-guide", "troubleshooting-guide", "help", "explore"]);
 
-// ── Endpoint pages ───────────────────────────────────────────────────────
-const endpoints = [];
-for (const [url, p] of pages) {
-  if (!url.startsWith(BASE)) continue;
-  const rest = slugOf(url);
-  if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(rest)) continue;
-  const [category] = rest.split("/");
-  const cat = categories.find((c) => c.slug === category);
-  if (!cat) continue;
-  const t = p.text;
-  const h = headingOf(t) ?? fail(`${url}: no title`);
-  const title = h.title;
-  const notice = noticeOf(t, h);
-  const description = openingParagraph(t, h) ?? fail(`${url}: no opening paragraph after "${title}"`);
-  const scope = /^Scopes?: (.+)$/m.exec(t)?.[1].trim() ?? null;
-  const reqStart = t.indexOf("## Request");
-  const req = reqStart === -1 ? "" : t.slice(reqStart).split(/\n(?:URI Arguments|Query Parameters|Request Headers|Body Parameters|POST Parameters|Form Parameters|Examples|## (?!Request))/)[0];
-  const method = /\b(GET|POST|DELETE|PUT|PATCH)\b/.exec(req)?.[1] ?? null;
-  const paths = [...req.matchAll(/(\/(?:\d(?:\.\d)?|oauth2)\/[^\s|]*)/g)].map((m) => m[1]);
-  if (!paths.length) fail(`${url}: no request path`);
-  endpoints.push({ id: rest, category, categoryTitle: cat.title, title, notice, description, url, fetchedOn: p.fetched, method, paths, scope });
+  for (const url of catLinks) {
+    const slug = slugOf(url);
+    if (SKIP.has(slug)) continue;
+    const p = pages.get(url);
+    if (!p) fail(`category page ${url} not in the snapshots`);
+    const h = headingOf(p.text) ?? fail(`${url}: no title`);
+    categories.push({ slug, title: h.title, url, fetchedOn: p.fetched });
+  }
+  if (categories.length < EXPECTED_MIN_CATEGORIES) fail(`${categories.length} categories, expected at least ${EXPECTED_MIN_CATEGORIES}`);
+
+  // ── Endpoint pages ───────────────────────────────────────────────────────
+
+  for (const [url, p] of pages) {
+    if (!url.startsWith(BASE)) continue;
+    const rest = slugOf(url);
+    if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(rest)) continue;
+    const [category] = rest.split("/");
+    const cat = categories.find((c) => c.slug === category);
+    if (!cat) continue;
+    const t = p.text;
+    const h = headingOf(t) ?? fail(`${url}: no title`);
+    const title = h.title;
+    const notice = noticeOf(t, h);
+    const description = openingParagraph(t, h) ?? fail(`${url}: no opening paragraph after "${title}"`);
+    const scope = /^Scopes?: (.+)$/m.exec(t)?.[1].trim() ?? null;
+    const reqStart = t.indexOf("## Request");
+    const req = reqStart === -1 ? "" : t.slice(reqStart).split(/\n(?:URI Arguments|Query Parameters|Request Headers|Body Parameters|POST Parameters|Form Parameters|Examples|## (?!Request))/)[0];
+    const method = /\b(GET|POST|DELETE|PUT|PATCH)\b/.exec(req)?.[1] ?? null;
+    const paths = [...req.matchAll(/(\/(?:\d(?:\.\d)?|oauth2)\/[^\s|]*)/g)].map((m) => m[1]);
+    if (!paths.length) fail(`${url}: no request path`);
+    endpoints.push({ id: rest, category, categoryTitle: cat.title, title, notice, description, url, fetchedOn: p.fetched, method, paths, scope });
+  }
+  endpoints.sort((a, b) => a.id.localeCompare(b.id));
+  if (endpoints.length < EXPECTED_MIN_ENDPOINTS) fail(`${endpoints.length} endpoint pages, expected at least ${EXPECTED_MIN_ENDPOINTS}`);
 }
-endpoints.sort((a, b) => a.id.localeCompare(b.id));
-if (endpoints.length < EXPECTED_MIN_ENDPOINTS) fail(`${endpoints.length} endpoint pages, expected at least ${EXPECTED_MIN_ENDPOINTS}`);
 
 // ── Google's tables (read as text, like scripts/qa.mjs does) ─────────────
 const gSrc = readFileSync(GHAPI, "utf8");
@@ -201,7 +227,10 @@ const KIND = {
   intraday: "GET (Intraday) where you are requesting granular data",
   series: "GET (Time Series) by Date or Interval",
   logList: "GET (Log List)",
-  write: "CREATE & UPDATE Logs",
+  // Google's table had one "CREATE & UPDATE Logs" row (→ patch) until it was
+  // split into these two, read 2026-12-04.
+  create: "CREATE Logs",
+  update: "UPDATE Logs",
   remove: "DELETE Logs",
   getProfile: "GET Profile",
   updateProfile: "UPDATE Profile",
@@ -231,7 +260,8 @@ function kindOf(e, mapped) {
   const t = e.title;
   if (/\bIntraday\b/.test(t)) return KIND.intraday;
   if (/\bLog List\b|\bAlerts List\b/.test(t)) return KIND.logList;
-  if (/^(Create|Update)\b.*\bLog$/.test(t)) return KIND.write;
+  if (/^Create\b.*\bLog$/.test(t)) return KIND.create;
+  if (/^Update\b.*\bLog$/.test(t)) return KIND.update;
   if (/^Delete\b.*\bLog$/.test(t)) return KIND.remove;
   if (/\bTime Series\b|\bby (Interval|Date Range)\b/.test(t)) return KIND.series;
   if (/^Get\b.*(\bby Date|\bLog|Daily Activity Summary)$/.test(t)) return KIND.single;
@@ -340,6 +370,26 @@ const NAME_MATCHES = {
 };
 for (const id of Object.values(NAME_MATCHES)) if (!G_METHODS.some((m) => m.id === id)) fail(`${id} not in the discovery methods`);
 
+if (REKIND) {
+  const moved = [];
+  for (const e of endpoints) {
+    for (const row of e.rows) {
+      const g = G_ROWS.find((x) => x.fitbitDataType === row.google);
+      if (!g || g.googleDataType !== row.googleDataType) fail(`--rekind: ${e.id} carries "${row.google}" → ${row.googleDataType}, which Google's data-type table no longer maps that way; regenerate from snapshots`);
+    }
+    const kind = kindOf(e, e.rows.length > 0);
+    if (kind === e.kind) continue;
+    if (e.kind === null || G_KINDS.some((r) => r.fitbitEndpointType === e.kind)) {
+      fail(`--rekind: ${e.id} is ${JSON.stringify(e.kind)}, still valid, but kindOf() now says ${JSON.stringify(kind)}; regenerate from snapshots`);
+    }
+    moved.push(`${e.id}: "${e.kind}" → ${JSON.stringify(kind)}`);
+    e.kind = kind;
+  }
+  writeFileSync(OUT, moduleText());
+  console.log(`build-fitbit-web-api --rekind: ${moved.length} endpoint(s) reclassified → ${OUT}${moved.length ? `\n  ${moved.join("\n  ")}` : ""}`);
+  process.exit(0);
+}
+
 // ── Evidence ─────────────────────────────────────────────────────────────
 const evidence = [];
 /** The text line of `t` containing `needle`, cleaned to quotable running text. */
@@ -402,8 +452,10 @@ for (const [i, x] of evidence.entries()) {
 if (bad.length) fail(`${bad.length} evidence quote(s) that scripts/check-source-quotes.mjs would reject:\n  ${bad.join("\n  ")}`);
 const kept = evidence;
 
-const fetchedOn = [...new Set(endpoints.map((e) => e.fetchedOn))].sort();
-const head = `// GENERATED by scripts/build-fitbit-web-api.mjs from source-snapshot text of
+/** The generated module, from `categories` and `endpoints`. */
+function moduleText() {
+  const fetchedOn = [...new Set(endpoints.map((e) => e.fetchedOn))].sort();
+  const head = `// GENERATED by scripts/build-fitbit-web-api.mjs from source-snapshot text of
 // Fitbit's Web API reference (${BASE}), read ${fetchedOn.join(", ")}.
 // Do not edit by hand: re-snapshot the pages, save the job logs to
 // ${CACHE}/, and rerun. Fitbit's text is verbatim; \`kind\`, \`rows\` and
@@ -438,12 +490,15 @@ export type FitbitEndpoint = {
   nameMatch: string | null;
 };
 `;
-const body =
-  head +
-  `\nexport const FITBIT_REFERENCE_URL = ${JSON.stringify(BASE)};\n` +
-  `export const FITBIT_FETCHED_ON = ${JSON.stringify(fetchedOn[fetchedOn.length - 1])};\n\n` +
-  `export const FITBIT_CATEGORIES: FitbitCategory[] = ${JSON.stringify(categories, null, 2)};\n\n` +
-  `export const FITBIT_ENDPOINTS: FitbitEndpoint[] = ${JSON.stringify(endpoints, null, 2)};\n`;
+  return (
+    head +
+    `\nexport const FITBIT_REFERENCE_URL = ${JSON.stringify(BASE)};\n` +
+    `export const FITBIT_FETCHED_ON = ${JSON.stringify(fetchedOn[fetchedOn.length - 1])};\n\n` +
+    `export const FITBIT_CATEGORIES: FitbitCategory[] = ${JSON.stringify(categories, null, 2)};\n\n` +
+    `export const FITBIT_ENDPOINTS: FitbitEndpoint[] = ${JSON.stringify(endpoints, null, 2)};\n`
+  );
+}
+const body = moduleText();
 writeFileSync(OUT, body);
 writeFileSync(EVIDENCE, JSON.stringify(kept, null, 2) + "\n");
 const mapped = endpoints.filter((e) => e.rows.length || e.kind).length;

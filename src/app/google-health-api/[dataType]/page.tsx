@@ -374,6 +374,16 @@ export default async function GhapiTypePage({ params }: { params: Promise<Params
               </tbody>
             </table>
           </div>
+          {t.scopeCondition && (
+            <div className="mt-3 text-sm text-[var(--muted)]">
+              Google’s table states which fields each scope unlocks:
+              {t.scopeCondition.split("\n").map((line) => (
+                <p key={line} className="mt-1">
+                  <Inline text={line} />
+                </p>
+              ))}
+            </div>
+          )}
         </section>
 
         {t.schema && (

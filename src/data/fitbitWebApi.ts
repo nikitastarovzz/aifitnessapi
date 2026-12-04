@@ -402,7 +402,7 @@ export const FITBIT_ENDPOINTS: FitbitEndpoint[] = [
         "termEvidence": "activityId or activityName must be provided."
       }
     ],
-    "kind": "CREATE & UPDATE Logs",
+    "kind": "CREATE Logs",
     "nameMatch": null
   },
   {
@@ -1049,7 +1049,7 @@ export const FITBIT_ENDPOINTS: FitbitEndpoint[] = [
         "termEvidence": "Creates a body fat log entry."
       }
     ],
-    "kind": "CREATE & UPDATE Logs",
+    "kind": "CREATE Logs",
     "nameMatch": null
   },
   {
@@ -1092,7 +1092,7 @@ export const FITBIT_ENDPOINTS: FitbitEndpoint[] = [
         "termEvidence": "Creates a weight log entry"
       }
     ],
-    "kind": "CREATE & UPDATE Logs",
+    "kind": "CREATE Logs",
     "nameMatch": null
   },
   {
@@ -2045,7 +2045,7 @@ export const FITBIT_ENDPOINTS: FitbitEndpoint[] = [
         "termEvidence": "ID of the food to be logged. Either foodId or foodName must be"
       }
     ],
-    "kind": "CREATE & UPDATE Logs",
+    "kind": "CREATE Logs",
     "nameMatch": null
   },
   {
@@ -2476,7 +2476,7 @@ export const FITBIT_ENDPOINTS: FitbitEndpoint[] = [
         "termEvidence": "food-log-id required The ID of the food log to edit."
       }
     ],
-    "kind": "CREATE & UPDATE Logs",
+    "kind": "UPDATE Logs",
     "nameMatch": null
   },
   {
@@ -2555,7 +2555,7 @@ export const FITBIT_ENDPOINTS: FitbitEndpoint[] = [
         "termEvidence": "Creates a log entry for a sleep event and returns a response in the format"
       }
     ],
-    "kind": "CREATE & UPDATE Logs",
+    "kind": "CREATE Logs",
     "nameMatch": null
   },
   {
