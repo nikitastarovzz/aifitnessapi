@@ -7,8 +7,9 @@ import ClusterHero from "@/components/ClusterHero";
 import KinestexNote from "@/components/KinestexNote";
 import MoreTools from "@/components/tools/MoreTools";
 import KeypointPlayground from "@/components/tools/KeypointPlayground";
+import KeypointConverter from "@/components/tools/KeypointConverter";
 import { POSE_CROSSWALK, POSE_KEYPOINTS_FETCHED_ON, POSE_SCHEMES } from "@/data/poseKeypoints";
-import { CROSSWALK_RULE, POSE_BASE, schemePath, sideMismatches } from "@/data/poseKeypointPages";
+import { CROSSWALK_RULE, POSE_BASE, schemePath, sideMismatches, sourceById } from "@/data/poseKeypointPages";
 import { mappingBetween, totalPairs, type KRow, type KScheme } from "@/lib/keypointMapping.mjs";
 import { absoluteUrl, site } from "@/lib/site";
 import { toolGraph, publishedDate } from "@/lib/schema";
@@ -34,7 +35,7 @@ const UPDATED = "2026-10-31";
 // Stays within 45 characters: the layout appends the site suffix.
 const TITLE = "Pose Keypoint Playground: Map Between Models";
 const DESCRIPTION =
-  "Click a joint and see its index in BlazePose 33, COCO 17, OpenPose, ML Kit and Apple Vision, then copy a TypeScript or Python index map. Name matches only.";
+  "See a joint's index in BlazePose 33, COCO 17, Halpe26, OpenPose, ML Kit and Apple Vision, and convert pasted keypoints between them. Name matches only.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -59,6 +60,13 @@ const SCHEMES: KScheme[] = POSE_SCHEMES.map((s) => ({
 }));
 const XW: KRow[] = POSE_CROSSWALK;
 const SCHEME_HREF = Object.fromEntries(POSE_SCHEMES.map((s) => [s.slug, schemePath(s)]));
+// What the converter's generated code cites for each scheme's order.
+const CONVERT_META = Object.fromEntries(
+  POSE_SCHEMES.map((s) => {
+    const src = sourceById(s.sourceId);
+    return [s.slug, { name: s.name, nameSource: s.nameSource, url: src.page, read: src.fetchedOn }];
+  }),
+);
 const T = totalPairs(SCHEMES, XW);
 const SCHEME_PAIRS = (SCHEMES.length * (SCHEMES.length - 1)) / 2;
 const EMPTY = SCHEMES.flatMap((a, i) =>
@@ -111,7 +119,13 @@ export default function KeypointPlaygroundPage() {
           scheme&rdquo;. Then copy a TypeScript or Python dict that maps one scheme&rsquo;s indices to
           another&rsquo;s. Two points are paired only when their names match once lowercased with separators
           removed, which gives {T.unordered} pairs across {T.schemePairsWithAny} of the {SCHEME_PAIRS} scheme
-          pairs; everything else is listed as unmapped, not guessed.
+          pairs; everything else is listed as unmapped, not guessed. The{" "}
+          <a href="#convert" className={linkCls}>
+            converter
+          </a>{" "}
+          below uses the same pairs to reorder keypoint data you paste from one scheme into another, leaving every
+          target joint without a name match empty, and hands you the same conversion as a Python or JavaScript
+          function.
         </p>
 
         <section data-tool="keypoint-playground" aria-label="Pose keypoint playground">
@@ -124,6 +138,17 @@ export default function KeypointPlaygroundPage() {
             canonical={absoluteUrl(PATH)}
           />
         </section>
+
+        <div data-tool="keypoint-converter">
+          <KeypointConverter
+            schemes={SCHEMES}
+            crosswalk={XW}
+            meta={CONVERT_META}
+            rule={CROSSWALK_RULE}
+            canonical={absoluteUrl(PATH)}
+            schemeHref={SCHEME_HREF}
+          />
+        </div>
 
         <div className="max-w-3xl">
           <section className="mt-14">
@@ -243,7 +268,10 @@ export default function KeypointPlaygroundPage() {
                 The page is static. The {SCHEMES.length} schemes and the {XW.length}-row crosswalk are built into
                 it at deploy time, and every lookup and snippet is computed in your browser by the same module
                 this site&rsquo;s tests check against the dataset: that every pair emitted is a crosswalk row and
-                that mapping A to B and back returns every point it started from. Nothing is sent anywhere.
+                that mapping A to B and back returns every point it started from. The converter runs in your browser
+                too, and the tests run its generated Python and JavaScript against it on the same inputs. Nothing you
+                paste is sent, stored or put in the address, which holds only the two scheme names; the copy and
+                download buttons are counted as clicks, by which button, never by what they copied.
               </p>
               <p>
                 The body is a drawing. Dots are placed from the words in each point&rsquo;s name and are not

@@ -29,6 +29,7 @@
     "test:webhook-payloads": "node --test scripts/webhook-payloads.test.mjs",
     "test:oauth": "node --test scripts/oauth-playground.test.mjs",
     "test:keypoints": "node --test scripts/keypoint-mapping.test.mjs",
+    "test:keypoint-convert": "node --test scripts/keypoint-convert.test.mjs",
     "test:hr-lab": "node --test scripts/hr-measurement.test.mjs",
     "test:ble": "node --test scripts/gatt-decode.test.mjs",
     "test:daily": "node --test scripts/daily-puzzle.test.mjs",

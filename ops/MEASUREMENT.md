@@ -281,6 +281,19 @@ event carries a fact id, a quote, a project or a score.
 | `awesome-built-with-submit` | `awesome` | The "Submit your project" button in the "Built with these APIs" section of `/awesome` | opening a new GitHub issue from the `built-with.md` template in the site's repository |
 | `share-challenge-<target>` | `share-row` | The result of `/challenge`, under the score card | copying, or opening a compose page for, the "Beat my score" address (`/challenge?ex=<exercise>&beat=<score>`); the score is in the shared address, never in the event |
 
+Added 2026-12-04 (the keypoint data converter, `components/tools/KeypointConverter`,
+for the Pose Model Picker). Fixed ids only: the pasted keypoints never leave
+the browser, and the address hash (`#convert?from=<scheme>&to=<scheme>`)
+carries the two scheme slugs and is not part of the event.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `keypoint-convert-copy-output` | `keypoint-converter` | "Copy the result" above the converted data in the converter on `/tools/keypoint-playground#convert` | copying the converted keypoints (the click is counted; the data is not sent) |
+| `keypoint-convert-copy-py`, `keypoint-convert-copy-js`, `keypoint-convert-copy-json` | `keypoint-converter` | "Copy Python", "Copy JavaScript" or "Copy mapping JSON" under "… as code" in the same converter (the id follows the format tab) | copying the generated function or the index map |
+| `keypoint-convert-download-py`, `keypoint-convert-download-js`, `keypoint-convert-download-json` | `keypoint-converter` | "Download <source>-to-<target>.py / .mjs / .json" beside it | saving the same text as a file made in the browser (a `blob:` URL); nothing is uploaded |
+| `keypoint-convert-copy-link` | `keypoint-converter` | "Copy link to this pair" beside it | copying `/tools/keypoint-playground#convert?from=…&to=…` |
+| `keypoint-convert-pointer` | `pose-keypoints-hub`, `pose-keypoints-scheme` | The "Convert … data" pointer under the intro of `/pose-keypoints` and of every `/pose-keypoints/<scheme>` page (`components/KeypointConvertPointer`) | a link to the converter, preset with that scheme as source on the scheme pages |
+
 ## UTM on links to the funder
 
 Every placement link to kinestex.com is built by `funderHref(placement, path)`
