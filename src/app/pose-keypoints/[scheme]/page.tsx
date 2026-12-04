@@ -5,6 +5,7 @@ import Container from "@/components/Container";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContentAge from "@/components/ContentAge";
 import PageActions from "@/components/PageActions";
+import KeypointConvertPointer from "@/components/KeypointConvertPointer";
 import { POSE_SCHEMES } from "@/data/poseKeypoints";
 import { robotsFor } from "@/data/noindex";
 import {
@@ -133,6 +134,7 @@ export default async function PoseSchemePage({ params }: { params: Promise<Param
         </p>
 
         <PageActions path={path} url={url} title={h1} updated={POSE_FETCHED} markdown={false} />
+        <KeypointConvertPointer scheme={s.slug} />
 
         <section id="used-by" className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)]">Models that output it</h2>
