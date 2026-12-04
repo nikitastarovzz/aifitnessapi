@@ -81,6 +81,11 @@ about you, here is where we read it, tell us if it is wrong.
   with no recipient and say so; the owner may know someone. Never guess an
   address, never use a personal address, never look one up in a contact
   database.
+- **Never delete or edit a draft that already exists**, yours from an
+  earlier week or anyone's. Deleting needs the owner's approval in the
+  session, and a turn that waits on that prompt blocks the next Monday's
+  run (it did, from 2026-11-30). When a draft is superseded or was sent,
+  name it in the report (vendor, week) and let the owner remove it.
 - **Create the draft with the Gmail connector's draft tool. Never call a
   send, reply or forward tool.** If the connector is not attached to this
   session, write the drafts into `ops/social/week-<today>.md` under

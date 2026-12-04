@@ -48,7 +48,7 @@ export const UNIFIED_SCHEMA_VERSION = "1.0.0";
 export const UNIFIED_SCHEMA_ID = "https://aifitnessapi.com/schema/v1/unified-health-data.schema.json";
 export const UNIFIED_SCHEMA_FILES = {"schema":"/schema/v1/unified-health-data.schema.json","types":"/schema/v1/unified-health-data.d.ts","mappings":"/schema/v1/mappings.json"};
 /** The newest read date among the inputs. */
-export const UNIFIED_READ_ON = "2026-11-05";
+export const UNIFIED_READ_ON = "2026-12-04";
 export const UNIFIED_SOURCES = {
   "healthkit": {
     "name": "Apple HealthKit",
@@ -63,7 +63,7 @@ export const UNIFIED_SOURCES = {
   "google-health-api": {
     "name": "Google Health API",
     "dataset": "src/data/googleHealthApi.ts",
-    "readOn": "2026-10-31"
+    "readOn": "2026-12-04"
   },
   "wear-os": {
     "name": "Wear OS Health Services",
@@ -79,51 +79,51 @@ export const UNIFIED_SOURCES = {
 export const UNIFIED_PAGE_READS: { url: string; readOn: string }[] = [
   {
     "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HeartRateRecord.Sample",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/SleepSessionRecord.Stage",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkcategoryvaluesleepanalysis.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkcategoryvaluesleepanalysis/asleep.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkunit/percent().json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hksample/startdate.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hksample/enddate.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkquantitysample/quantity.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkcategorysample/value.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkout/workoutactivitytype.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkout/totalenergyburned.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   },
   {
     "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkout/totaldistance.json",
-    "readOn": "2026-11-05"
+    "readOn": "2026-12-04"
   }
 ];
 export const UNIFIED_TIME_FIELDS = {

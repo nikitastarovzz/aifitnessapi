@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
@@ -111,15 +111,15 @@
     },
     {
       "file": "google-health-api-data-types-2026.csv",
-      "bytes": 41299,
-      "rows": 44,
-      "sha256": "b2d65a74df079e523c59fe87a2b6fc696923eee178097eb3d9815679be6a645b"
+      "bytes": 43231,
+      "rows": 50,
+      "sha256": "190d7b677e75cb10835bd32997151f5326c0c2d201e8900381737336563f1ef8"
     },
     {
       "file": "google-health-api-data-types-2026.json",
-      "bytes": 70003,
-      "rows": 44,
-      "sha256": "9ce1d1c69adb8523664510709aa7a6773ba8cbc18a0b16fb52650c243f35b1e0"
+      "bytes": 75457,
+      "rows": 50,
+      "sha256": "7f325b85866bd6fb7bfcc9822eda120a9b97bd49d5c5bb3404376ac3d4772324"
     },
     {
       "file": "health-connect-permissions-2026.csv",

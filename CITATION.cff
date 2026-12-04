@@ -107,7 +107,7 @@ references:
       - name: "AIFitnessAPI"
     license: CC-BY-4.0
     url: "https://aifitnessapi.com/datasets/google-health-api-data-types-2026.json"
-    notes: "44 rows; card at https://aifitnessapi.com/datasets/google-health-api-data-types-2026.md"
+    notes: "50 rows; card at https://aifitnessapi.com/datasets/google-health-api-data-types-2026.md"
   - type: dataset
     title: "Health and Fitness MCP Servers 2026"
     version: "2026.1"

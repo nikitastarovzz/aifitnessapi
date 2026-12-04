@@ -54,7 +54,7 @@ const CAP = quote("appVerification", null, "limited to 100 users");
 const PLAY = quote("appVerification", null, "might be listed on the Google Play store");
 const CASA = quote("appVerification", "security_assessment_casa", "annual");
 const TWO_PARTS = quote("appVerification", null, "The verification process has two parts");
-const RATE_429 = quote("rateLimits", "handle_rate_limit_errors", "429 Too Many Requests", true);
+const RATE_429 = quote("rateLimits", "handle-rate-limit-errors", "429 Too Many Requests", true);
 const QUOTA = quote("rateLimits", "request_a_quota_increase", "Google Cloud Console");
 const RETRIES = quote("endpoints", "resilient-error-handling-smart-retries", "exponential backoff", true);
 const exhausted = GHAPI_ERRORS.find((e) => e.httpStatus === 429);
@@ -181,7 +181,7 @@ export default function GhapiAccessPage() {
             </a>
             , last updated {rl.lastUpdated}, read {rl.fetchedOn}.
           </p>
-          <GoogleSection page="rateLimits" id="handle_rate_limit_errors" heading="Handling a 429" />
+          <GoogleSection page="rateLimits" id="handle-rate-limit-errors" heading="Handling a 429 and transient errors" />
           <GoogleSection page="rateLimits" id="request_a_quota_increase" heading="Asking for more quota" />
           <GoogleSection page="endpoints" id="query-historical-data" heading="Querying history within the limits" childIds={["phased-data-sync-hot-versus-cold-load", "query-chunking-for-aggregation", "resilient-error-handling-smart-retries"]} />
           {exhausted && (

@@ -94,9 +94,9 @@ const GET_IDENTITY = quote("migration", "ensure-data-continuity", "to get the Fi
 const RANGE_14 = quote("dataTypes", "query_constraints", "14 days", true);
 const RANGE_90 = quote("dataTypes", "query_constraints", "90 days", true);
 const DUAL = quote("migration", "support_both_login_methods", "Never allow a single user");
-const LINKING = quote("migration", "handle-http-412", "must sign in to the Google Health mobile app");
+const LINKING = quote("migration", "handle-http-400", "must sign in to the Google Health mobile app");
 const BASE_URL = quote("apiSpecifications", "endpoints", "base HTTP URL");
-const RATE_429 = quote("rateLimits", "handle_rate_limit_errors", "429 Too Many Requests");
+const RATE_429 = quote("rateLimits", "handle-rate-limit-errors", "429 Too Many Requests");
 
 const turnOff = GHAPI_TIMELINE.find((t) => /turn-off/i.test(t.label)) ?? GHAPI_TIMELINE[GHAPI_TIMELINE.length - 1];
 const endOfSupport = GHAPI_TIMELINE.find((t) => /end of support/i.test(t.label)) ?? GHAPI_TIMELINE[0];
@@ -275,7 +275,7 @@ export default function GoogleHealthApiHub() {
                 ],
               },
               { k: "No dual-linking", qs: [{ q: DUAL, src: sectionUrl("migration", "support_both_login_methods"), by: "Migration guide" }] },
-              { k: "Accounts must be linked first", qs: [{ q: LINKING, src: sectionUrl("migration", "handle-http-412"), by: "Migration guide" }] },
+              { k: "Accounts must be linked first", qs: [{ q: LINKING, src: sectionUrl("migration", "handle-http-400"), by: "Migration guide" }] },
               { k: "A new base URL", qs: [{ q: BASE_URL, src: sectionUrl("apiSpecifications", "endpoints"), by: "API specifications" }] },
             ].map((c) => (
               <div key={c.k} className="rounded-2xl border border-[var(--border)] p-5">

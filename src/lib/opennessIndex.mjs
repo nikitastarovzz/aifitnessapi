@@ -346,7 +346,7 @@ export const CURATED = {
     disconnect: {
       status: "documented",
       note: "batchDelete deletes a user's data points.",
-      src: { url: "https://developers.google.com/health/endpoints", quote: "Use the `batchDelete` method to delete an array of a user's Fitbit app data.", ev: EV.ghapi },
+      src: { url: "https://developers.google.com/health/endpoints", quote: "Use the `batchDelete` method with `{\"names\": [...]}` to delete an array of a user's data points.", ev: EV.ghapi },
     },
   },
   oura: {

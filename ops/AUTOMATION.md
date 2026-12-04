@@ -35,7 +35,7 @@ Three findings shaped the loops:
 |---|---|---|---|---|
 | 1 | **Daily search loop**: up to three changes from the search data, at most one of them a new page | scheduled task, daily 03:11 UTC | ops/DAILY-CONTENT.md | one self-merging pull request |
 | 2 | **Index governor**: measures whether Google is showing new pages, sets loop 1's new-page allowance, lists URLs for the owner to request indexing | first step of loop 1 | `scripts/index-governor.mjs` (header), ops/DAILY-CONTENT.md §1 | `ops/INDEX.md`, `data/gsc/index-state.json`, `data/gsc/first-seen.json` in loop 1's pull request |
-| 3 | **Vendor watch**: trackers on GitHub's runners, a daily source-drift feed, and a daily session that corrects what moved and re-verifies the stalest page | trackers on their own schedules (below); `source-quotes.yml` daily 06:17 UTC; scheduled task daily 07:43 UTC | ops/VENDOR-WATCH.md | one self-merging pull request, plus the trackers' own |
+| 3 | **Vendor watch**: trackers on GitHub's runners, a daily source-drift feed, and a daily session that corrects what moved and re-verifies the stalest page | trackers on their own schedules (below); `source-quotes.yml` daily 06:17 UTC; scheduled task daily 17:23 UTC (moved from 07:43 on 2026-11-15) | ops/VENDOR-WATCH.md | one self-merging pull request, plus the trackers' own |
 | 4 | **Weekly distribution**: packages and datasets publish on change; a Monday session picks the week's posts and drafts vendor notes | `publish-packages.yml` and `dataset-mirror.yml` on push; scheduled task Mondays 05:26 UTC | ops/WEEKLY-DISTRIBUTION.md | an `ops/`-only pull request; Gmail drafts |
 
 ### Where the scheduled sessions live
@@ -92,6 +92,63 @@ Left off, each for a reason that is the owner's to settle:
 - `search-snapshot.yml` stays scheduled and keeps skipping for want of
   `GSC_SERVICE_ACCOUNT_JSON`. Loop 1 does the weekly pull from the cloud
   environment instead, so the secret is no longer needed for that.
+
+## Status check, 2026-12-04
+
+Read from the sessions' own records, the run history and Search Console.
+
+- **Runs.** No scheduled firing was missed and none ended in an error from
+  2026-11-17 to 2026-12-04: the search loop every day, the vendor watch
+  every day, the distribution run on all three Mondays. Both daily loops
+  have merged a pull request by themselves every day since 2026-11-20.
+- **An unapproved change of rule.** ops/VENDOR-WATCH.md §5.1 says not to
+  enable auto-merge until the `source-quotes` check is green. That check
+  reads every evidence file and is red on every pull request, so on
+  2026-11-20 the vendor-watch session began reading it per file (no failing
+  row in the files the pull request changes) and has merged on that reading
+  since, saying so in each report. No person approved it. It is the owner's
+  to ratify (then §5.1 and the workflow should say so) or to reverse; it is
+  recorded here so that it is not mistaken for the rule.
+- **Trackers.** SDK releases, libraries, MCP servers and Bluetooth GATT run
+  and ship through the vendor watch. `google-health-api.yml` failed on every
+  run from 2026-11-18 to 2026-12-03 because Google rewrote its rate-limits
+  page; fixed 2026-12-04. GitHub starts the scheduled workflows anywhere
+  from 8 to 20 hours after their cron time, so the 17:23 UTC session
+  sometimes reads the previous day's feed.
+- **Distribution.** On 2026-11-30 the owner told that session to go ahead
+  and send; it sent three vendor notes and then stopped on a permission
+  prompt (deleting the three superseded drafts). A turn that waits on a
+  prompt holds the next Monday's run behind it. Drafts are never deleted by
+  a run from now on (ops/WEEKLY-DISTRIBUTION.md §3).
+- **Governor.** Closed today as it was on 2026-11-14: 2 of 17 pages
+  published Nov 12 to Nov 26 were shown within a week. The search loop has
+  added one new page in that time, the weekly probe of 2026-12-01.
+- **Against the goal.** Google, 28 days to 2026-12-01: 36,622 impressions
+  and 298 clicks (0.81%), against 25,837 and 308 (1.19%) for the 28 days to
+  2026-11-11 as Search Console reports them now. The added impressions began
+  on 2026-11-25 on a handful of /integrate pages, at position 7 to 8, with
+  almost no named queries and no clicks, so they are not yet evidence of
+  more readers.
+- **Left for the vendor watch from the Google refresh of 2026-12-04**
+  (hand-written text that still states what Google's pages said before;
+  re-read each at source, the generated module is not the source):
+  `src/data/webhookPayloads.ts`, Google entry (acknowledge with 204
+  "immediately", "up to 7 days", "maximum of 99 messages per batch", source
+  URL /health/webhooks, `topLevel: "object"`: Google now says any status
+  below 400, 24 hours, a JSON array of 1 to 99, and most of it on
+  /health/notifications); the future-tense Fitbit turn-off quotes in
+  `src/data/graveyard.ts`, `src/app/fitbit-api-shutdown/page.tsx`,
+  `src/lib/migrationWizard.ts` and `src/lib/shipIt.ts` (Google's About page
+  is now in the past tense); "lists 44 data types" in
+  `src/data/migrate.entries.ts` (50 now); and `src/data/workoutTypes.ts`,
+  whose generator expects exactly 182 Google exercise types (375 now) and
+  will fail on its next run until that count is re-read and updated.
+- **Still the owner's.** `NPM_TOKEN` and the dataset mirror are not set, so
+  nothing is published; no post is logged as a launch; `uptime.yml` and
+  `external-links.yml` are still off. Stale `bot/` and `auto/` branches from
+  closed pull requests can be deleted.
+- **Freshness.** 237 of 513 dated pages are past 90 days (173 of 496 on
+  2026-11-14): one re-verification a day is slower than the pages age.
 
 ## Rules every run shares
 
