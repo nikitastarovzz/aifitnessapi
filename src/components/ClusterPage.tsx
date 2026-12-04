@@ -35,6 +35,9 @@ import PostLinks from "@/components/PostLinks";
 import Feedback from "@/components/Feedback";
 import VendorHubMenu from "@/components/VendorHubMenu";
 import KeyFacts from "@/components/KeyFacts";
+import VendorGlance from "@/components/VendorGlance";
+import { glanceFor } from "@/lib/vendorGlanceData";
+import { glanceHeading } from "@/lib/vendorGlance.mjs";
 import CiteBox from "@/components/CiteBox";
 import { keyFacts } from "@/lib/keyFacts";
 import { formatDate } from "@/lib/posts";
@@ -422,6 +425,8 @@ export default function ClusterPage({
   const accessVendor = tr ? null : vendorForPath(path);
   const preflight = tr ? undefined : preflightFor(path);
   const tool = toolKey ? TOOLS[toolKey] : undefined;
+  // The vendor "at a glance" panel: the 13 guides the coverage dataset covers.
+  const glance = tr ? undefined : glanceFor(path);
   // /questions/<cluster> is generated for every populated cluster, and a spoke
   // rendering here means its cluster is populated. Counted exactly as that
   // page counts, so the number in the link is the number on the page.
@@ -511,7 +516,9 @@ export default function ClusterPage({
         />
       )}
 
-      <PageToc headings={toc} />
+      {/* The vendor panel sits two screens down on a phone: it leads the
+          contents list so the floating "Contents" button reaches it. */}
+      <PageToc headings={glance ? [{ depth: 2, text: glanceHeading(glance), id: "vendor-glance" }, ...toc] : toc} />
 
       <article className="mx-auto max-w-2xl">
         <Breadcrumbs
@@ -680,6 +687,10 @@ export default function ClusterPage({
             they hang from the capsule as one bordered card rather than a
             second box a margin away. */}
         <KeyFacts facts={facts} locale={tr ? "pt-BR" : undefined} attached />
+
+        {/* The vendor "at a glance" panel (ops/VENDOR-GLANCE-2026-12-04.md):
+            the 13 guides the coverage dataset covers, English only. */}
+        {!tr && glance && <VendorGlance glance={glance} />}
 
         {/* Mechanism diagram, on architecture spokes only. Renders nothing for
             a slug with no hand-authored drawing. */}

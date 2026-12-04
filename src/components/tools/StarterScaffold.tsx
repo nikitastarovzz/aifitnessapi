@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SCAFFOLD_STACKS, SCAFFOLD_VENDORS, generateScaffold } from "@/lib/starterScaffold.mjs";
+import { parseVendorParam } from "@/lib/vendorParam.mjs";
 import { zipFiles } from "@/lib/zipWriter.mjs";
 
 /**
@@ -11,6 +12,18 @@ import { zipFiles } from "@/lib/zipWriter.mjs";
  * every stack and vendor. Nothing is uploaded and nothing is stored.
  */
 
+/**
+ * A pick by hand outranks `?vendor=`: drop that one parameter from the
+ * address (other parameters and the hash stay), so a reload or a copied link
+ * does not snap back to the linked vendor. Never adds anything.
+ */
+function dropVendorParam() {
+  const u = new URL(window.location.href);
+  if (!u.searchParams.has("vendor")) return;
+  u.searchParams.delete("vendor");
+  window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+}
+
 const chip =
   "inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-colors has-[:checked]:border-brand-400 has-[:checked]:bg-brand-500/10";
 
@@ -19,6 +32,19 @@ export default function StarterScaffold() {
   const [vendors, setVendors] = useState<string[]>(["oura", "whoop"]);
   const [project, setProject] = useState("fitness-integration");
   const [open, setOpen] = useState<string | null>(null);
+
+  // `?vendor=<id>` (the vendor guides' "at a glance" panel links here with
+  // it): read after mount so the server HTML and the first client render
+  // match, then that one vendor is the whole pick, as if the reader had
+  // unticked the defaults and ticked it. Once only. Unknown, blank or
+  // differently cased ids change nothing.
+  const paramRead = useRef(false);
+  useEffect(() => {
+    if (paramRead.current) return;
+    paramRead.current = true;
+    const id = parseVendorParam(window.location.search, SCAFFOLD_VENDORS.map((v) => v.id));
+    if (id) setVendors([id]);
+  }, []);
 
   const result = useMemo(() => {
     if (!vendors.length) return null;
@@ -33,6 +59,7 @@ export default function StarterScaffold() {
 
   function toggle(id: string) {
     setVendors((v) => (v.includes(id) ? v.filter((x) => x !== id) : [...v, id]));
+    dropVendorParam();
   }
 
   function download() {

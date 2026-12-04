@@ -402,7 +402,7 @@ export const RATE_LIMIT_VENDORS =[
             "label": "per 5 minutes",
             "max": 25,
             "window": 300,
-            "scope": "app",
+            "scope": "unstated",
             "src": {
               "url": "https://cloud-api.wahooligan.com/",
               "quote": "Requests every 5 Min: 25 200",
@@ -413,7 +413,7 @@ export const RATE_LIMIT_VENDORS =[
             "label": "per hour",
             "max": 100,
             "window": 3600,
-            "scope": "app",
+            "scope": "unstated",
             "src": {
               "url": "https://cloud-api.wahooligan.com/",
               "quote": "Requests per Hour: 100 1000",
@@ -424,7 +424,7 @@ export const RATE_LIMIT_VENDORS =[
             "label": "per day",
             "max": 250,
             "window": 86400,
-            "scope": "app",
+            "scope": "unstated",
             "src": {
               "url": "https://cloud-api.wahooligan.com/",
               "quote": "Requests per Day: 250 5000",
@@ -441,7 +441,7 @@ export const RATE_LIMIT_VENDORS =[
             "label": "per 5 minutes",
             "max": 200,
             "window": 300,
-            "scope": "app",
+            "scope": "unstated",
             "src": {
               "url": "https://cloud-api.wahooligan.com/",
               "quote": "Requests every 5 Min: 25 200",
@@ -452,7 +452,7 @@ export const RATE_LIMIT_VENDORS =[
             "label": "per hour",
             "max": 1000,
             "window": 3600,
-            "scope": "app",
+            "scope": "unstated",
             "src": {
               "url": "https://cloud-api.wahooligan.com/",
               "quote": "Requests per Hour: 100 1000",
@@ -463,7 +463,7 @@ export const RATE_LIMIT_VENDORS =[
             "label": "per day",
             "max": 5000,
             "window": 86400,
-            "scope": "app",
+            "scope": "unstated",
             "src": {
               "url": "https://cloud-api.wahooligan.com/",
               "quote": "Requests per Day: 250 5000",

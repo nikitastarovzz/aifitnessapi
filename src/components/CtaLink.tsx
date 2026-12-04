@@ -21,7 +21,10 @@ export type CtaSource =
   // elements the delegated listener counts (see ops/MEASUREMENT.md).
   | "tool-next-step"
   | "money-newsletter"
-  | "money-kit";
+  | "money-kit"
+  // The tool links of the vendor "at a glance" panel (components/VendorGlance),
+  // ops/VENDOR-GLANCE-2026-12-04.md.
+  | "vendor-glance";
 
 type Props = {
   href: string;

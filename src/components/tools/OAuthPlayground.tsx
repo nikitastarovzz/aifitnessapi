@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { OAuthVendor, OAuthSource } from "@/data/oauthVendors";
 import { buildAuthorizeUrl, generateState, pkceDefault, pkcePair, refreshCurl, tokenCurl } from "@/lib/oauthPlayground";
+import { parseVendorParam } from "@/lib/vendorParam.mjs";
 
 /**
  * The interactive half of /tools/oauth-playground.
@@ -16,6 +17,18 @@ import { buildAuthorizeUrl, generateState, pkceDefault, pkcePair, refreshCurl, t
  */
 
 type Props = { vendors: OAuthVendor[]; sources: Record<string, OAuthSource> };
+
+/**
+ * A pick by hand outranks `?vendor=`: drop that one parameter from the
+ * address (other parameters and the hash stay), so a reload or a copied link
+ * does not snap back to the linked vendor. Never adds anything.
+ */
+function dropVendorParam() {
+  const u = new URL(window.location.href);
+  if (!u.searchParams.has("vendor")) return;
+  u.searchParams.delete("vendor");
+  window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+}
 
 const field =
   "mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-[13px] text-[var(--fg)] placeholder:font-sans placeholder:text-[var(--muted)]";
@@ -61,6 +74,23 @@ export default function OAuthPlayground({ vendors, sources }: Props) {
   const [method, setMethod] = useState<"S256" | "plain">("S256");
   const [pair, setPair] = useState<{ verifier: string; challenge: string } | null>(null);
   const [authorizeUrl, setAuthorizeUrl] = useState("");
+
+  // `?vendor=<id>` (the vendor guides' "at a glance" panel links here with
+  // it): read after mount so the server HTML and the first client render
+  // match, then picked exactly as a click on the vendor would. Once only (a
+  // later prop change must not re-apply it over a pick by hand). Unknown,
+  // blank or differently cased ids change nothing.
+  const paramRead = useRef(false);
+  useEffect(() => {
+    if (paramRead.current) return;
+    paramRead.current = true;
+    const id = parseVendorParam(window.location.search, vendors.map((v) => v.id));
+    if (id) setVendorId(id);
+  }, [vendors]);
+  function pickVendor(id: string) {
+    setVendorId(id);
+    dropVendorParam();
+  }
 
   // Reset per vendor: its own state length, its PKCE default.
   useEffect(() => {
@@ -117,7 +147,7 @@ export default function OAuthPlayground({ vendors, sources }: Props) {
               type="button"
               role="radio"
               aria-checked={v.id === vendorId}
-              onClick={() => setVendorId(v.id)}
+              onClick={() => pickVendor(v.id)}
               className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
                 v.id === vendorId
                   ? "border-brand-500 bg-brand-600 text-white"
