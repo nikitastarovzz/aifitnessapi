@@ -35,7 +35,7 @@ export type SdkRepo = {
 };
 
 /** The date CI last reached the GitHub API. */
-export const SDK_CHECKED_ON = "2026-11-30";
+export const SDK_CHECKED_ON = "2026-12-04";
 
 export const SDK_REPOS: SdkRepo[] = [
   {
@@ -91,44 +91,44 @@ export const SDK_REPOS: SdkRepo[] = [
     "why": "The React Native wrapper for Android Health Connect, supporting both the old and new RN architectures.",
     "covers": "Android Health Connect",
     "url": "https://github.com/matinzd/react-native-health-connect",
-    "stars": 425,
+    "stars": 426,
     "archived": false,
-    "pushedAt": "2026-08-26",
+    "pushedAt": "2026-12-04",
     "releases": [
       {
-        "tag": "v4.1.3",
-        "name": "Release 4.1.3",
-        "publishedAt": "2026-08-06",
+        "tag": "v5.0.0",
+        "name": "Release 5.0.0",
+        "publishedAt": "2026-12-03",
         "prerelease": false,
-        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.3"
+        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v5.0.0"
       },
       {
-        "tag": "v4.1.2",
-        "name": "Release 4.1.2",
-        "publishedAt": "2026-08-02",
+        "tag": "v4.1.7",
+        "name": "Release 4.1.7",
+        "publishedAt": "2026-12-03",
         "prerelease": false,
-        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.2"
+        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.7"
       },
       {
-        "tag": "v4.1.1",
-        "name": "Release 4.1.1",
-        "publishedAt": "2026-08-01",
+        "tag": "v4.1.6",
+        "name": "Release 4.1.6",
+        "publishedAt": "2026-12-03",
         "prerelease": false,
-        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.1"
+        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.6"
       },
       {
-        "tag": "v4.1.0",
-        "name": "Release 4.1.0",
-        "publishedAt": "2026-08-01",
+        "tag": "v4.1.5",
+        "name": "Release 4.1.5",
+        "publishedAt": "2026-12-03",
         "prerelease": false,
-        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.0"
+        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.5"
       },
       {
-        "tag": "v4.0.0",
-        "name": "Release 4.0.0",
-        "publishedAt": "2026-08-01",
+        "tag": "v4.1.4",
+        "name": "Release 4.1.4",
+        "publishedAt": "2026-12-03",
         "prerelease": false,
-        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.0.0"
+        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.4"
       }
     ]
   },
@@ -138,9 +138,9 @@ export const SDK_REPOS: SdkRepo[] = [
     "why": "Google's own sample projects for Health Connect, Health Services and Wear OS. Changes here usually precede changes in the guidance.",
     "covers": "Android Health Connect, Health Services",
     "url": "https://github.com/android/health-samples",
-    "stars": 350,
+    "stars": 349,
     "archived": false,
-    "pushedAt": "2026-11-30",
+    "pushedAt": "2026-12-03",
     "releases": []
   }
 ];
