@@ -8,6 +8,7 @@ import ClusterHero from "@/components/ClusterHero";
 import HubFreshness from "@/components/HubFreshness";
 import EntryBadge from "@/components/EntryBadge";
 import HubJsonLd from "@/components/HubJsonLd";
+import RejectionDecoderSection from "@/components/RejectionDecoderSection";
 import { absoluteUrl } from "@/lib/site";
 import { orgRef, faqPageJsonLd, publishedDate } from "@/lib/schema";
 import { heroSeed } from "@/lib/cluster";
@@ -179,6 +180,22 @@ export default function CompliancePillar() {
           </p>
         </div>
 
+        {/* 2026-12-04: compliance clicks went from 4 to 12 in four weeks, many
+            on the App Store and Google Play rule pages. A developer who already
+            has a rejection gets a pointer to the decoder further down. */}
+        <p className="mt-5 text-[var(--muted)]">
+          Already rejected by App Review or Google Play?{" "}
+          <a
+            href="#rejection-decoder"
+            data-cta="rejection-decoder-open"
+            data-cta-source="compliance-hub-top"
+            className="text-brand-600 underline hover:text-brand-500"
+          >
+            Decode the rejection message
+          </a>{" "}
+          to see each guideline or policy it cites, in the store’s own words.
+        </p>
+
         {GROUPS.map((group) => {
           const items = group.slugs.map((s) => getCompliance(s)).filter((e) => e !== undefined);
           if (items.length === 0) return null;
@@ -203,6 +220,8 @@ export default function CompliancePillar() {
             </section>
           );
         })}
+
+        <RejectionDecoderSection />
 
         <section className="mt-14">
           <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)]">Frequently asked questions</h2>

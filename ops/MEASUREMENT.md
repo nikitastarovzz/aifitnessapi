@@ -294,6 +294,25 @@ carries the two scheme slugs and is not part of the event.
 | `keypoint-convert-copy-link` | `keypoint-converter` | "Copy link to this pair" beside it | copying `/tools/keypoint-playground#convert?from=…&to=…` |
 | `keypoint-convert-pointer` | `pose-keypoints-hub`, `pose-keypoints-scheme` | The "Convert … data" pointer under the intro of `/pose-keypoints` and of every `/pose-keypoints/<scheme>` page (`components/KeypointConvertPointer`) | a link to the converter, preset with that scheme as source on the scheme pages |
 
+Added 2026-12-04 (the store rejection decoder on `/compliance#rejection-decoder`,
+`components/RejectionDecoder`). Fixed ids only: the pasted message never
+leaves the browser, and the recognized guideline ids live in the address hash
+(`#decode=5.1.1(i),gp-data-safety`), which `page` does not carry, so no event
+holds the message, an app name or a guideline.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `rejection-decode` | `compliance-hub` | The "Decode" button under the message box | running the parser on the pasted text in the browser |
+| `rejection-example-apple`, `rejection-example-google` | `compliance-hub` | "Try an App Review example" and "Try a Google Play example" | filling the box with a generic example message |
+| `rejection-recognized` | `compliance-hub` | A guideline number or policy title in the "What the decoder recognizes" list | opening that reference's card (`#decode=<id>`), without a message |
+| `rejection-share` | `compliance-hub` | "Copy share link" under the result | copying `/compliance#decode=<recognized ids>` |
+| `rejection-official` | `compliance-hub` | "Read it on Apple's guidelines page" or "Read the policy on Google's page" on a card | a link to the guideline's anchor on Apple's App Review Guidelines, or to the Google Play policy page |
+| `rejection-checklist-item` | `compliance-hub` | The checklist item named under each quoted rule on a card | a link to that item on `/tools/store-submission-checklist` |
+| `rejection-page` | `compliance-hub` | The page title at the foot of a card | a link to the site's compliance page on that guideline or policy |
+| `rejection-guidelines-apple`, `rejection-guidelines-google` | `compliance-hub` | The "not recognized" note and the nothing-found note | a link to Apple's App Review Guidelines or Google Play's Developer Program Policies |
+| `rejection-appeal-apple`, `rejection-appeal-google` | `compliance-hub` | "Apple's appeal form" and "Google's appeal form" in "What to send back" | a link to Apple's appeal form (behind Apple sign-in) or Google's appeal troubleshooter |
+| `rejection-decoder-open` | `compliance-hub-top`, `compliance-spoke`, `store-checklist` | The line near the top of `/compliance`, the line on each App Store and Google Play rule page in `/compliance` (`components/RejectionDecoderLink`, opening the decoder on that page's guideline where the page has one), and the line under the checklist on `/tools/store-submission-checklist` | opening the decoder |
+
 ## UTM on links to the funder
 
 Every placement link to kinestex.com is built by `funderHref(placement, path)`

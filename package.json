@@ -52,6 +52,7 @@
     "test:wearable-quiz": "node --test scripts/wearable-quiz.test.mjs",
     "test:answer-search": "node --test scripts/answer-search.test.mjs",
     "test:planners": "node --test scripts/planner-tools.test.mjs",
+    "test:rejection-decoder": "node --test scripts/rejection-decoder.test.mjs",
     "test:rate-limits": "node --test scripts/rate-limit-calc.test.mjs",
     "test:coverage": "node --test scripts/api-coverage.test.mjs",
     "test:openness": "node --test scripts/openness-index.test.mjs",
