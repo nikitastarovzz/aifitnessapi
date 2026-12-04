@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ContentAge from "@/components/ContentAge";
 import PageActions from "@/components/PageActions";
 import McpHashGuard from "@/components/McpHashGuard";
+import McpServerFinder from "@/components/McpServerFinder";
 import {
   MCP_HEALTH_SERVERS,
   MCP_REGISTRY_SCAN,
@@ -19,6 +20,7 @@ import {
   type McpPackage,
 } from "@/data/mcpHealthServers";
 import { siteMcpServer } from "@/lib/siteMcpServer";
+import { packServers, projectServers } from "@/lib/mcpServerFinder";
 import { absoluteUrl } from "@/lib/site";
 import { CAPSULE, FaqSection, JsonLd, LINK, TH, articleGraph, count, faqGraph, listOf, site, type Faq } from "../error-codes/_shared";
 
@@ -72,6 +74,10 @@ const AMBIGUOUS_TERMS = MCP_SERVER_TERMS.filter((t) => t.needsContext).flatMap((
 const GENERAL_TERMS = MCP_SERVER_TERMS.filter((t) => t.source === "general").flatMap((t) => t.terms.map((x) => x.label));
 const SITE = siteMcpServer();
 const SITE_CHECK = MCP_SITE_SERVER_CHECK;
+
+/** The finder's copy of the rows: only the fields its filters and configs read, with short keys. */
+const FINDER_SERVERS = packServers(projectServers(SERVERS));
+const FINDER_SOURCES = MCP_SERVER_GROUPS.filter((g) => g.key !== "several" && naming(g.key).length > 0).map((g) => ({ key: g.key, label: g.label }));
 
 /** Groups that have something to show, in the generator's order. */
 const SHOWN_GROUPS = MCP_SERVER_GROUPS.filter((g) => homeRows(g.key).length > 0 || (g.key !== "several" && g.key !== "general" && naming(g.key).length > 0));
@@ -142,8 +148,8 @@ function Transport({ s }: { s: McpHealthServer }) {
   }
   return (
     <ul className="space-y-1 text-xs">
-      {s.packages.map((p) => (
-        <li key={`${p.registryType}:${p.identifier}`}>
+      {s.packages.map((p, i) => (
+        <li key={`${p.registryType}:${p.identifier}:${i}`}>
           <span className="text-[var(--fg)]">{p.registryType}</span> <code className="break-all font-mono text-[11px]">{p.identifier}</code>
           {p.version ? ` ${p.version}` : ""}
           {p.transport ? ` · ${p.transport}` : ""}
@@ -154,8 +160,8 @@ function Transport({ s }: { s: McpHealthServer }) {
           )}
         </li>
       ))}
-      {s.remotes.map((r) => (
-        <li key={`${r.type}:${r.url}`}>
+      {s.remotes.map((r, i) => (
+        <li key={`${r.type}:${r.url}:${i}`}>
           <span className="text-[var(--fg)]">remote</span> {r.type} <code className="break-all font-mono text-[11px]">{r.url}</code>
           {r.secretHeaders.length > 0 && (
             <span className="block">
@@ -260,8 +266,8 @@ function ServerTable({ rows }: { rows: McpHealthServer[] }) {
               <td className="w-56 py-3 pr-4 text-xs text-[var(--muted)]">
                 {s.packages.length > 0 && (
                   <ul className="space-y-1">
-                    {s.packages.map((p) => (
-                      <PackageFacts key={`${p.registryType}:${p.identifier}`} p={p} />
+                    {s.packages.map((p, i) => (
+                      <PackageFacts key={`${p.registryType}:${p.identifier}:${i}`} p={p} />
                     ))}
                   </ul>
                 )}
@@ -387,6 +393,96 @@ export default function HealthMcpServersPage() {
           </div>
         </section>
 
+        <section id="finder" className="mt-12 scroll-mt-24">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)]">Find a server and add it to your client</h2>
+          <div className="mt-3 space-y-3 leading-relaxed text-[var(--muted)]">
+            <p>
+              Filter the {SERVERS.length} servers by the data source they name, who published them, how they run and
+              their registry status, or search their names and descriptions. The filters are kept in the address, so a
+              filtered list can be shared. Each result links to its row in the tables below.
+            </p>
+            <p>
+              Under “Add to your client”, each server gets a config for Claude Desktop, Cursor and VS Code built only
+              from its registry record: the package and version with the arguments and environment variables the record
+              declares, or the remote URL and the headers it declares. A value you supply appears as a placeholder in
+              angle brackets. Where the record does not say how to run a server, the finder says so instead of guessing.
+            </p>
+            <p className="rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm text-[var(--fg)]">
+              These are community and third-party servers as listed in the official MCP Registry. {site.name} has not
+              reviewed, run, tested or endorsed any of them. A server’s own README, at the repository or website its
+              entry lists, is the authority on how to install it, what it reads and what it can change.
+            </p>
+          </div>
+          <McpServerFinder servers={FINDER_SERVERS} sources={FINDER_SOURCES} />
+          <details className="mt-4 rounded-xl border border-[var(--border)] px-4 py-3 text-sm leading-relaxed text-[var(--muted)]">
+            <summary className="flex min-h-[32px] cursor-pointer items-center font-semibold text-[var(--fg)]">
+              Where the config formats come from
+            </summary>
+            <div className="mt-2 space-y-2">
+              <p>
+                Each client’s documentation was read on December 4, 2026. The command for a package follows{" "}
+                <a href="https://github.com/microsoft/vscode/blob/main/src/vs/platform/mcp/common/mcpManagementService.ts" rel="nofollow" className={LINK}>
+                  VS Code’s own registry installer
+                </a>
+                : <code className="font-mono text-xs">npx</code> for npm, <code className="font-mono text-xs">uvx</code> for
+                PyPI and <code className="font-mono text-xs">docker run -i --rm</code> for an OCI image, with{" "}
+                <code className="font-mono text-xs">-e</code> for each variable, then the identifier at its version and the
+                record’s{" "}
+                <a href="https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/generic-server-json.md" rel="nofollow" className={LINK}>
+                  runtime and package arguments
+                </a>
+                . The registry’s{" "}
+                <a href="https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx" rel="nofollow" className={LINK}>
+                  package-types page
+                </a>{" "}
+                names the same runners for npm and PyPI. <code className="font-mono text-xs">npx</code> also gets{" "}
+                <code className="font-mono text-xs">-y</code>, which the MCP documentation describes as automatically
+                confirming the installation of the server package.
+              </p>
+              <p>
+                Claude Desktop: <code className="font-mono text-xs">claude_desktop_config.json</code> with{" "}
+                <code className="font-mono text-xs">mcpServers</code>, per{" "}
+                <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers" rel="nofollow" className={LINK}>
+                  Connect to local MCP servers
+                </a>
+                . A remote server is added as a custom connector instead, and{" "}
+                <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" rel="nofollow" className={LINK}>
+                  Anthropic’s connector article
+                </a>{" "}
+                says Claude reaches it from Anthropic’s cloud on the standard HTTPS port (443), so a URL on your own machine
+                does not work there.
+              </p>
+              <p>
+                Cursor: <code className="font-mono text-xs">.cursor/mcp.json</code> or{" "}
+                <code className="font-mono text-xs">~/.cursor/mcp.json</code> with{" "}
+                <code className="font-mono text-xs">mcpServers</code>, type <code className="font-mono text-xs">stdio</code>{" "}
+                for a command, <code className="font-mono text-xs">url</code> and <code className="font-mono text-xs">headers</code>{" "}
+                for a remote, and <code className="font-mono text-xs">{"${env:NAME}"}</code> for a value from your environment.
+                Cursor’s{" "}
+                <a href="https://cursor.com/docs/context/mcp" rel="nofollow" className={LINK}>
+                  MCP documentation address
+                </a>{" "}
+                redirected to docs.grok.com, under the name Grok Build, when it was read; that page still documents these
+                files.
+              </p>
+              <p>
+                VS Code: the portable <code className="font-mono text-xs">.mcp.json</code> at the workspace root or{" "}
+                <code className="font-mono text-xs">~/.copilot/mcp-config.json</code>, with{" "}
+                <code className="font-mono text-xs">mcpServers</code>, type <code className="font-mono text-xs">stdio</code>,{" "}
+                <code className="font-mono text-xs">http</code> or <code className="font-mono text-xs">sse</code>,{" "}
+                <code className="font-mono text-xs">{"${NAME}"}</code> references and{" "}
+                <code className="font-mono text-xs">{'"tools": ["*"]'}</code>.{" "}
+                <a href="https://code.visualstudio.com/docs/copilot/reference/mcp-configuration" rel="nofollow" className={LINK}>
+                  VS Code’s MCP configuration reference
+                </a>{" "}
+                says new Copilot configurations use these files rather than{" "}
+                <code className="font-mono text-xs">.vscode/mcp.json</code>, whose format belongs to the Local harness it
+                says is deprecated and will be removed in February 2027.
+              </p>
+            </div>
+          </details>
+        </section>
+
         <section id="servers" className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)]">Servers by data source</h2>
           <p className="mt-3 leading-relaxed text-[var(--muted)]">
@@ -428,7 +524,7 @@ export default function HealthMcpServersPage() {
           <style>{`.mcp-cv-off section[id^="group-"]{content-visibility:visible}`}</style>
           <script
             dangerouslySetInnerHTML={{
-              __html: `if(location.hash.length>1)document.documentElement.classList.add("mcp-cv-off");`,
+              __html: `if(location.hash.length>1&&!location.hash.startsWith("#finder"))document.documentElement.classList.add("mcp-cv-off");`,
             }}
           />
           <McpHashGuard />

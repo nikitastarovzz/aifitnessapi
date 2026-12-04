@@ -1,0 +1,17 @@
+[
+  {
+    "claim": "COCO's data format defines v=0 as \"not labeled (in which case x=y=0)\", so the converter writes an annotation's empty joints as 0, 0, 0.",
+    "url": "https://raw.githubusercontent.com/cocodataset/cocodataset.github.io/master/dataset/format-data.htm",
+    "quote": "Each keypoint has a 0-indexed location x,y and a visibility flag v defined as v=0: not labeled (in which case x=y=0), v=1: labeled but not visible, and v=2: labeled and visible."
+  },
+  {
+    "claim": "COCO's data format defines num_keypoints as \"the number of labeled keypoints (v>0)\", so the converter recounts an annotation's num_keypoints after reordering.",
+    "url": "https://raw.githubusercontent.com/cocodataset/cocodataset.github.io/master/dataset/format-data.htm",
+    "quote": "\"num_keypoints\" indicates the number of labeled keypoints (v>0) for a given object"
+  },
+  {
+    "claim": "COCO annotation keypoints are a flat array of 3 values per keypoint (x, y, v), which is the [x, y, v, ...] shape the converter reads.",
+    "url": "https://raw.githubusercontent.com/cocodataset/cocodataset.github.io/master/dataset/format-data.htm",
+    "quote": "First, \"keypoints\" is a length 3k array where k is the total number of keypoints defined for the category."
+  }
+]

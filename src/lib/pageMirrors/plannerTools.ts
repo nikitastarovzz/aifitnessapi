@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { PLANNER_SOURCES, STORE_ITEMS } from "@/data/plannerSources.mjs";
 import { STORES, STORE_LABELS } from "@/lib/plannerLogic.mjs";
 import { APPLE_URL, GOOGLE_URL, PRIVACY_HEADING, PRIVACY_ITEMS, PRIVACY_MAP_HEADING } from "@/data/privacyLabels.mjs";
+import { CHECKLIST_DECODER_NOTE as NOTE } from "@/lib/rejectionDecoderLinks";
 import { interactiveNote, link, table, type MirrorDoc } from "./core";
 
 /**
@@ -48,6 +49,8 @@ export const storeChecklistMirror = () => {
   // The privacy label helper renders under the checklist: its prose and the
   // full type map (the answers themselves depend on what the reader ticks).
   const typeName = (t: { category: string; type: string }) => (t.category === t.type ? t.type : `${t.category} › ${t.type}`);
+  // The pointer to the store rejection decoder sits between the two tools.
+  items.push(`${NOTE.lead} ${NOTE.before} ${link(NOTE.linkText, NOTE.href)} ${NOTE.after}`, "");
   items.push(
     `## ${PRIVACY_HEADING}`,
     "",
