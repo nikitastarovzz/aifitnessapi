@@ -36,6 +36,7 @@ import VendorHubMenu from "@/components/VendorHubMenu";
 import KeyFacts from "@/components/KeyFacts";
 import VendorGlance from "@/components/VendorGlance";
 import { glanceFor } from "@/lib/vendorGlanceData";
+import { glanceHeading } from "@/lib/vendorGlance.mjs";
 import CiteBox from "@/components/CiteBox";
 import { keyFacts } from "@/lib/keyFacts";
 import { formatDate } from "@/lib/posts";
@@ -514,7 +515,9 @@ export default function ClusterPage({
         />
       )}
 
-      <PageToc headings={toc} />
+      {/* The vendor panel sits two screens down on a phone: it leads the
+          contents list so the floating "Contents" button reaches it. */}
+      <PageToc headings={glance ? [{ depth: 2, text: glanceHeading(glance), id: "vendor-glance" }, ...toc] : toc} />
 
       <article className="mx-auto max-w-2xl">
         <Breadcrumbs

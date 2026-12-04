@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   GOOGLE_HEALTH_KEYSET_URL,
   WEBHOOK_VENDORS,
@@ -27,6 +27,18 @@ import { parseVendorParam } from "@/lib/vendorParam.mjs";
  */
 
 type Vendor = (typeof WEBHOOK_VENDORS)[number];
+
+/**
+ * A pick by hand outranks `?vendor=`: drop that one parameter from the
+ * address (other parameters and the hash stay), so a reload or a copied link
+ * does not snap back to the linked vendor. Never adds anything.
+ */
+function dropVendorParam() {
+  const u = new URL(window.location.href);
+  if (!u.searchParams.has("vendor")) return;
+  u.searchParams.delete("vendor");
+  window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+}
 type Result = Awaited<ReturnType<typeof verifyWebhook>>;
 
 const field =
@@ -80,12 +92,19 @@ export default function WebhookVerifier() {
   // `?vendor=<id>` (the vendor guides' "at a glance" panel links here with
   // it): read after mount so the server HTML and the first client render
   // match, then picked exactly as a click on the vendor would, so the reset
-  // below runs for it. Unknown, blank or differently cased ids change
-  // nothing; the URL is never written.
+  // below runs for it. Once only. Unknown, blank or differently cased ids
+  // change nothing.
+  const paramRead = useRef(false);
   useEffect(() => {
+    if (paramRead.current) return;
+    paramRead.current = true;
     const id = parseVendorParam(window.location.search, WEBHOOK_VENDORS.map((v) => v.id));
     if (id) setVendorId(id);
   }, []);
+  function pickVendor(id: string) {
+    setVendorId(id);
+    dropVendorParam();
+  }
 
   // A new vendor starts clean: a Polar secret is not a WHOOP secret.
   useEffect(() => {
@@ -124,7 +143,7 @@ export default function WebhookVerifier() {
               role="radio"
               aria-checked={v.id === vendor.id}
               data-vendor={v.id}
-              onClick={() => setVendorId(v.id)}
+              onClick={() => pickVendor(v.id)}
               className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
                 v.id === vendor.id
                   ? "border-brand-500 bg-brand-500/10 font-semibold text-[var(--fg)]"

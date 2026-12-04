@@ -60,7 +60,6 @@ function inputs() {
     openness: {
       checks: oi.OPENNESS_CHECKS,
       vendors: opennessDerived,
-      notScored: oi.OPENNESS_NOT_SCORED,
       statusLabels: oi.STATUS_LABEL,
       path: oi.OPENNESS_PATH,
       vendorAnchor: oi.vendorAnchor,
@@ -174,10 +173,7 @@ test("every yes/no cell, delivery, history, resolution and rate row carries a qu
     }
     for (const h of g.history) assert.ok(quoted(h.src), `${g.id} history`);
     for (const r of g.resolution ?? []) assert.ok(quoted(r.src), `${g.id} resolution`);
-    if (g.rate.kind === "limits") {
-      for (const r of g.rate.rows) assert.ok(quoted(r.src), `${g.id} rate ${r.label}`);
-      if (g.rate.scopeNote) assert.ok(quoted(g.rate.scopeNote.src), `${g.id} scope note`);
-    }
+    if (g.rate.kind === "limits") for (const r of g.rate.rows) assert.ok(quoted(r.src), `${g.id} rate ${r.label}`);
     if (g.rate.kind === "unlimited") assert.ok(quoted(g.rate.src), `${g.id} unlimited`);
     if (g.rate.kind === "not-documented" && g.rate.src) assert.ok(quoted(g.rate.src), `${g.id} not documented`);
     for (const s of vg.glanceSources(g)) assert.ok(quoted(s), `${g.id} source`);
@@ -216,10 +212,36 @@ test("rate rows read as /tools/rate-limit-calculator prints them (coverageView.t
     );
   for (const g of glances) {
     const v = rl.RATE_LIMIT_VENDORS.find((x) => x.id === g.id);
-    if (g.rate.kind === "limits") assert.deepEqual(g.rate.rows.map(({ qualifier: _q, ...row }) => row), limitRows(v), g.id); // qualifier is the panel's own, tested below
+    // qualifier and scopeLabel are the panel's own, tested below and in the next test.
+    if (g.rate.kind === "limits") assert.deepEqual(g.rate.rows.map(({ qualifier: _q, scopeLabel: _s, ...row }) => row), limitRows(v), g.id);
   }
   const oura = compiled.glances["/integrate/oura-api"].rate;
   assert.ok(oura.rows.some((r) => r.allowed === "5,000 requests per 5 minutes"), "Oura's 5,000 per 5 minutes");
+});
+
+test("the panel's rate block speaks for the vendor, not the calculator", () => {
+  assert.deepEqual(vg.PANEL_SCOPE, { app: "per app", user: "per user", unstated: "the pages read do not say whether per app or per user" });
+  for (const g of glances) {
+    if (g.rate.kind !== "limits") continue;
+    const v = rl.RATE_LIMIT_VENDORS.find((x) => x.id === g.id);
+    // No scope note: those sentences describe what the calculator assumes.
+    assert.ok(!("scopeNote" in g.rate), g.id);
+    assert.deepEqual(g.rate.rows.map((r) => r.scopeLabel), v.tiers.flatMap((t) => t.limits.map((l) => vg.PANEL_SCOPE[l.scope])), g.id);
+    for (const r of g.rate.rows) assert.doesNotMatch(r.scopeLabel, /applied|whole app/, g.id);
+    assert.equal(g.rate.moreTiers, v.tiers.length - 1, g.id);
+    assert.equal(g.rate.tiersHref, `/tools/rate-limit-calculator#limits-${g.id}`, g.id);
+    // A scope note's quote reaches the Sources block only when a limit row quotes the same sentence.
+    const noteQuote = v.scopeNote?.src.quote;
+    if (noteQuote && !g.rate.rows.some((r) => r.src.quote === noteQuote))
+      assert.ok(!vg.glanceSources(g).some((s) => s.quote === noteQuote), `${g.id} scope note quote leaked`);
+  }
+  const more = Object.fromEntries(glances.filter((g) => g.rate.kind === "limits").map((g) => [g.id, g.rate.moreTiers]));
+  assert.deepEqual(more, { oura: 0, whoop: 0, polar: 0, withings: 0, strava: 1, coros: 0, wahoo: 1, dexcom: 0, terra: 0 });
+  // Wahoo publishes no scope for its limits; Oura and COROS neither.
+  for (const id of ["wahoo", "oura", "coros"]) {
+    const g = glances.find((x) => x.id === id);
+    for (const r of g.rate.rows) assert.equal(r.scopeLabel, vg.PANEL_SCOPE.unstated, `${id} ${r.label}`);
+  }
 });
 
 test("access is present exactly for openness vendors among the 13, with the derived statuses", () => {
@@ -227,7 +249,8 @@ test("access is present exactly for openness vendors among the 13, with the deri
   for (const g of glances) {
     if (!scored.has(g.id)) {
       assert.equal(g.access, null, g.id);
-      assert.equal(g.checked.openness, null);
+      assert.equal(g.checked.opennessCompiled, null);
+      assert.equal(g.accessNote, vg.ACCESS_NOT_SCORED);
       continue;
     }
     const derived = opennessDerived.find((v) => v.id === g.id);
@@ -236,28 +259,109 @@ test("access is present exactly for openness vendors among the 13, with the deri
     assert.deepEqual(g.access.map((c) => c.status), oi.OPENNESS_CHECKS.map((c) => derived.cells[c.id].status), g.id);
     for (const c of g.access) assert.equal(c.statusLabel, oi.STATUS_LABEL[c.status]);
     assert.equal(g.accessNote, null);
-    assert.equal(g.checked.openness, OPENNESS_UPDATED);
+    assert.equal(g.checked.opennessCompiled, OPENNESS_UPDATED);
     const s = vg.glanceSummary(g);
     assert.equal(s.accessDocumented, derived.documented, g.id);
     assert.equal(s.accessApplicable, derived.applicable, g.id);
   }
-  // Only Samsung is outside the index, and OPENNESS_NOT_SCORED names it.
+  // Only Samsung is outside the index. Its note is the constant, never an
+  // OPENNESS_NOT_SCORED reason (that list's "no developer account" contradicts
+  // Samsung's own partnership requirement).
   assert.deepEqual(glances.filter((g) => !g.access).map((g) => g.id), ["samsung"]);
-  const samsung = compiled.glances["/integrate/samsung-health-api"];
-  assert.equal(samsung.accessNote, oi.OPENNESS_NOT_SCORED.find((n) => n.name.includes("Samsung Health Data SDK")).reason);
+  assert.equal(vg.ACCESS_NOT_SCORED, "Not scored in the openness index.");
+  for (const n of oi.OPENNESS_NOT_SCORED) for (const g of glances) assert.notEqual(g.accessNote, n.reason, g.id);
 });
 
-test("tool links: offered exactly where the tool's dataset holds the vendor, and they round-trip", () => {
+test("sourcesLine names read dates as read and the openness date as compiled", () => {
+  const line = (path) => vg.sourcesLine(compiled.glances[path]);
+  const oura = compiled.glances["/integrate/oura-api"].checked;
+  assert.equal(line("/integrate/oura-api"), `Sources read: coverage ${oura.coverage}, limits ${oura.rate}. Developer basics compiled ${OPENNESS_UPDATED}.`);
+  const sam = compiled.glances["/integrate/samsung-health-api"].checked;
+  assert.equal(line("/integrate/samsung-health-api"), `Sources read: coverage ${sam.coverage}, limits ${sam.rate}.`);
+  const bare = { ...compiled.glances["/integrate/samsung-health-api"], checked: { coverage: "2026-01-02", rate: null, opennessCompiled: null } };
+  assert.equal(vg.sourcesLine(bare), "Sources read: coverage 2026-01-02.");
+  for (const g of glances) {
+    assert.doesNotMatch(vg.sourcesLine(g), /undefined|null|NaN|unknown/, g.id);
+    assert.ok(!vg.sourcesLine(g).includes(`read: coverage ${OPENNESS_UPDATED}, basics`), g.id);
+  }
+});
+
+test("vendorGlanceData.ts wires the real date maps and datasets to the right inputs", () => {
+  // The build module imports with `@/`, so plain node cannot run it; read its
+  // source instead and hold each input to the export that must feed it.
+  const src = readFileSync(at("src/lib/vendorGlanceData.ts"), "utf8");
+  const block = (name, next) => {
+    const m = src.match(new RegExp(`\\n    ${name}: \\{([\\s\\S]*?)\\n    ${next}: `));
+    assert.ok(m, `no ${name} block before ${next}`);
+    return m[1];
+  };
+  const coverage = block("coverage", "rate");
+  const rateBlock = src.match(/\n    rate: \{([^}]*)\}/)?.[1];
+  const openness = block("openness", "tools");
+  assert.ok(rateBlock, "no rate block");
+  assert.match(coverage, /\bchecked: COVERAGE_CHECKED,/);
+  assert.match(coverage, /\bvendors: COVERAGE_VENDORS,/);
+  assert.match(rateBlock, /\bchecked: RATE_CHECKED\b/);
+  assert.match(rateBlock, /\bvendors: RATE_LIMIT_VENDORS\b/);
+  assert.match(rateBlock, /\bnotDocumented: NOT_DOCUMENTED\b/);
+  assert.match(openness, /\bupdated: OPENNESS_UPDATED,/);
+  assert.match(openness, /\bvendors: opennessVendors\(\),/);
+  assert.doesNotMatch(src, /checked: RATE_CHECKED[\s\S]*coverage: \{/);
+  // Each name comes from the module that defines it.
+  assert.match(src, /import \{ COVERAGE_CHECKED, RATE_CHECKED \} from "@\/lib\/coverageView";/);
+  assert.match(src, /import \{ OPENNESS_UPDATED, opennessVendors \} from "@\/lib\/openness";/);
+  assert.match(src, /webhookPayloads: WEBHOOK_DOCS,/);
+  assert.match(src, /import \{ WEBHOOK_VENDORS as WEBHOOK_DOCS \} from "@\/data\/webhookPayloads";/);
+  assert.match(src, /verifier: VERIFIER_VENDORS/);
+  assert.match(src, /import \{ WEBHOOK_VENDORS as VERIFIER_VENDORS \} from "@\/lib\/webhookVerifier\.mjs";/);
+  // And the maps differ in a way a swap would show: OPENNESS_UPDATED is no guide's date for most vendors.
+  assert.ok(glances.some((g) => g.checked.coverage !== OPENNESS_UPDATED));
+});
+
+// Tool ids per vendor, in panel order.
+const EXPECTED_TOOLS = {
+  oura: ["oauth", "webhook-verifier", "scaffold", "webhook-payloads", "coverage", "rate-limits", "openness"],
+  whoop: ["oauth", "webhook-verifier", "scaffold", "webhook-payloads", "coverage", "rate-limits", "openness"],
+  garmin: ["coverage", "openness"],
+  polar: ["oauth", "webhook-verifier", "scaffold", "webhook-payloads", "coverage", "rate-limits", "openness"],
+  withings: ["oauth", "webhook-verifier", "webhook-payloads", "coverage", "rate-limits", "openness"],
+  strava: ["oauth", "webhook-verifier", "scaffold", "webhook-payloads", "coverage", "rate-limits", "openness"],
+  suunto: ["oauth", "coverage", "openness"],
+  coros: ["coverage", "rate-limits", "openness"],
+  wahoo: ["oauth", "webhook-verifier", "scaffold", "webhook-payloads", "coverage", "rate-limits", "openness"],
+  dexcom: ["oauth", "coverage", "rate-limits", "openness"],
+  concept2: ["coverage", "openness"],
+  terra: ["webhook-verifier", "webhook-payloads", "coverage", "rate-limits", "openness"],
+  samsung: ["coverage"],
+};
+
+test("tool links equal the pinned table, and each clause holds for each vendor offered", () => {
+  assert.deepEqual(Object.fromEntries(glances.map((g) => [g.id, g.tools.map((t) => t.id)])), EXPECTED_TOOLS);
   const ids13 = vc.COVERAGE_VENDORS.map((v) => v.id);
+  // Computed independently from each dataset, with the condition that makes its clause true.
   const datasetIds = {
+    oauth: oa.OAUTH_VENDORS.filter((v) => v.authorizeUrl && v.tokenUrl).map((v) => v.id),
+    "webhook-verifier": wv.WEBHOOK_VENDORS.map((v) => v.id),
+    scaffold: ss.SCAFFOLD_VENDORS.filter((v) => v.authorizeUrl && v.tokenUrl && v.webhook?.kind).map((v) => v.id),
+    "webhook-payloads": wp.WEBHOOK_VENDORS.filter((v) => v.payloads.length >= 1).map((v) => v.id),
+    coverage: ids13,
+    "rate-limits": rl.RATE_LIMIT_VENDORS.filter((v) => v.tiers.length >= 1 && v.tiers.every((t) => t.limits.length >= 1)).map((v) => v.id),
+    openness: opennessDerived.filter((v) => Object.keys(v.cells).length === 8).map((v) => v.id),
+  };
+  const allowed = {
     oauth: oa.OAUTH_VENDORS.map((v) => v.id),
     "webhook-verifier": wv.WEBHOOK_VENDORS.map((v) => v.id),
     scaffold: ss.SCAFFOLD_VENDORS.map((v) => v.id),
-    "webhook-payloads": wp.WEBHOOK_VENDORS.map((v) => v.id),
-    coverage: ids13,
-    "rate-limits": rl.RATE_LIMIT_VENDORS.map((v) => v.id),
-    openness: oi.OPENNESS_VENDORS.map((v) => v.id),
   };
+  // Suunto has an entry in the payload library but no documented payload.
+  assert.deepEqual(wp.WEBHOOK_VENDORS.find((v) => v.id === "suunto").payloads, []);
+  assert.ok(!EXPECTED_TOOLS.suunto.includes("webhook-payloads"));
+  // Concept2 is "not rate limited": no tiers, so nothing to calculate and no link.
+  assert.equal(rl.RATE_LIMIT_VENDORS.find((v) => v.id === "concept2").tiers.length, 0);
+  // The OAuth clause names no scopes: Dexcom and Suunto list none.
+  assert.deepEqual(oa.OAUTH_VENDORS.filter((v) => ids13.includes(v.id) && v.scopes.length === 0).map((v) => v.id).sort(), ["dexcom", "suunto"]);
+  assert.doesNotMatch(vg.TOOL_DOES.oauth, /scope/);
+  assert.match(vg.TOOL_DOES.coverage, /\brow\b/);
   const names = inputs().tools.names;
   for (const id of vg.TOOL_IDS) {
     const offered = glances.filter((g) => g.tools.some((t) => t.id === id)).map((g) => g.id).sort();
@@ -274,7 +378,7 @@ test("tool links: offered exactly where the tool's dataset holds the vendor, and
       assert.equal(t.does, vg.TOOL_DOES[t.id]);
       assert.equal(t.label, vg.TOOL_LABEL[t.id]);
       assert.ok(t.label.length <= 28, `${t.id} label fits a phone button`);
-      if (u.searchParams.has("vendor")) assert.equal(vg.parseVendorParam(u.search, datasetIds[t.id]), g.id, `${g.id} ${t.id}`);
+      if (u.searchParams.has("vendor")) assert.equal(vg.parseVendorParam(u.search, allowed[t.id]), g.id, `${g.id} ${t.id}`);
     }
     const href = (id) => g.tools.find((t) => t.id === id)?.href;
     assert.equal(href("coverage"), `/tools/api-coverage-matrix${vc.coverageStateToSearch({ vendors: [g.id] })}`);
@@ -283,11 +387,10 @@ test("tool links: offered exactly where the tool's dataset holds the vendor, and
     if (href("openness")) assert.equal(href("openness"), `/openness-index#${oi.vendorAnchor(g.id)}`);
   }
   assert.equal(names["/webhooks"], pt.PAGE_H1["/webhooks"]);
-  // The calculator's anchors: `limits-<id>` for vendors with tiers, `none` for Concept2's "not rate limited".
+  // The calculator's anchor: `limits-<id>`, rendered for vendors with tiers.
   const page = readFileSync(at("src/app/tools/rate-limit-calculator/page.tsx"), "utf8");
-  assert.ok(page.includes("id={`limits-${v.id}`}") && page.includes('id="none"'), "rate-limit calculator anchors moved");
+  assert.ok(page.includes("id={`limits-${v.id}`}") && page.includes("ALL_RATE_VENDORS.filter((v) => v.tiers.length)"), "rate-limit calculator anchors moved");
   assert.equal(compiled.glances["/integrate/oura-api"].tools.find((t) => t.id === "rate-limits").href, "/tools/rate-limit-calculator#limits-oura");
-  assert.equal(compiled.glances["/integrate/concept2-api"].tools.find((t) => t.id === "rate-limits").href, "/tools/rate-limit-calculator#none");
 });
 
 test("every id shared with a tool dataset names the same guide", () => {
@@ -312,13 +415,15 @@ test("summarySentence reads as plain English for all 13", () => {
     assert.equal(sum.documented + sum.saysNo + sum.unknown, 13);
     assert.equal(sum.total, 13);
     assert.ok(s.startsWith(`In the pages this site read, ${sum.documented} of 13`));
+    // Never a per-metric delivery claim: several vendors push only some data (COROS via its MCP, WHOOP, Suunto, Wahoo).
+    assert.doesNotMatch(s, /data arrives|every metric|all data/, g.id);
   }
   const s = (path) => vg.summarySentence(compiled.glances[path]);
-  assert.equal(s("/integrate/strava-api"), "In the pages this site read, 1 of 13 tracked metrics is documented, data arrives by webhook or pull, and 6 of 8 developer basics are documented.");
-  assert.equal(s("/integrate/garmin-api"), "In the pages this site read, 9 of 13 tracked metrics are documented, data arrives by push or pull, and 1 of 8 developer basics is documented.");
-  assert.equal(s("/integrate/polar-api"), "In the pages this site read, 7 of 13 tracked metrics are documented, data arrives by webhook or pull, and 5 of the 7 developer basics that apply are documented.");
-  assert.equal(s("/integrate/samsung-health-api"), "In the pages this site read, 9 of 13 tracked metrics are documented and data is read on the device.");
-  assert.equal(s("/integrate/dexcom-api"), "In the pages this site read, 1 of 13 tracked metrics is documented, data arrives by pull, and 4 of 8 developer basics are documented.");
+  assert.equal(s("/integrate/strava-api"), "In the pages this site read, 1 of 13 tracked metrics is documented, the documented delivery methods are webhook and pull, and 6 of 8 developer basics are documented.");
+  assert.equal(s("/integrate/garmin-api"), "In the pages this site read, 9 of 13 tracked metrics are documented, the documented delivery methods are push and pull, and 1 of 8 developer basics is documented.");
+  assert.equal(s("/integrate/polar-api"), "In the pages this site read, 7 of 13 tracked metrics are documented, the documented delivery methods are webhook and pull, and 5 of the 7 developer basics that apply are documented.");
+  assert.equal(s("/integrate/samsung-health-api"), "In the pages this site read, 9 of 13 tracked metrics are documented and the documented delivery method is reading on the device.");
+  assert.equal(s("/integrate/dexcom-api"), "In the pages this site read, 1 of 13 tracked metrics is documented, the documented delivery method is pull, and 4 of 8 developer basics are documented.");
   // Synthetic: no delivery at all.
   const bare = { ...compiled.glances["/integrate/samsung-health-api"], delivery: [] };
   assert.equal(vg.summarySentence(bare), "In the pages this site read, 9 of 13 tracked metrics are documented and no delivery method is documented in the pages read.");
@@ -363,6 +468,7 @@ test("compile throws on a doctored input", () => {
   throwsWith((i) => (i.coverage.vendors[0].history[0].src.quote = ""), /oura: history 0/);
   throwsWith((i) => (i.rate.vendors[0].tiers[0].limits[0].src.quote = ""), /whoop: rate limit/);
   throwsWith((i) => (i.rate.vendors.find((v) => v.id === "concept2").unlimited.src.url = ""), /concept2: unlimited/);
+  throwsWith((i) => (i.rate.vendors[0].tiers[0].limits[0].scope = "team"), /whoop: rate limit .* has scope team/);
   throwsWith((i) => delete i.tools.names["/tools/oauth-playground"], /tool oauth: no name/);
   throwsWith((i) => delete i.tools.names["/webhooks"], /tool webhook-payloads: no name/);
   throwsWith((i) => (i.tools.oauth = [...i.tools.oauth, { id: "oura-ring", guide: "/integrate/oura-api" }]), /oura-ring names \/integrate\/oura-api/);
@@ -377,4 +483,24 @@ test("rowQualifier names what a limit applies to only when the label says so", (
   const strava = glances.find((g) => g.id === "strava");
   assert.deepEqual(strava.rate.rows.filter((r) => r.tier === strava.rate.rows[0].tier).map((r) => r.qualifier), ["non-upload", "non-upload", "overall", "overall"]);
   for (const g of glances) if (g.id !== "strava" && g.rate.kind === "limits") for (const r of g.rate.rows) assert.equal(r.qualifier, null, `${g.id} ${r.label}`);
+});
+
+test("cellNote leaves out a note that only repeats its label, and nothing else", () => {
+  const m = (label, note, state = "yes", res = null) => ({ label, note, state, res });
+  assert.equal(vg.cellNote(m("Heart rate", "Heart rate")), null);
+  assert.equal(vg.cellNote(m("Blood oxygen (SpO2)", "Blood oxygen")), null);
+  assert.equal(vg.cellNote(m("Respiration", "Respiration")), null);
+  assert.equal(vg.cellNote(m("Workouts", "Exercise")), "Exercise");
+  assert.equal(vg.cellNote(m("Heart rate", "Daily heart rate (via the COROS MCP)")), "Daily heart rate (via the COROS MCP)");
+  assert.equal(vg.cellNote(m("Sleep", null, "unknown")), null);
+  assert.equal(vg.cellRes(m("Heart rate", "Heart rate", "yes", "5-minute increments")), "5-minute increments");
+  assert.equal(vg.cellRes(m("Steps", "Daily summary of steps", "yes", "Daily summary")), null);
+  // Every qualifier the review named survives on the real data.
+  const cell = (path, id) => compiled.glances[path].metrics.find((x) => x.id === id);
+  assert.match(vg.cellNote(cell("/integrate/coros-api", "hrv")), /via the COROS MCP/);
+  assert.match(vg.cellNote(cell("/integrate/oura-api", "spo2")), /Gen 3 ring only/);
+  assert.match(vg.cellNote(cell("/integrate/polar-api", "heart-rate")), /excluding training sessions/);
+  assert.match(vg.cellNote(cell("/integrate/suunto-api", "sleep")), /yet/);
+  // A yes/no cell with no printed note must be one whose note repeats the label.
+  for (const g of glances) for (const x of g.metrics) if (x.state !== "unknown" && vg.cellNote(x) === null) assert.ok(!x.note || x.label.toLowerCase().replace(/[^a-z0-9]+/g, "").includes(x.note.toLowerCase().replace(/[^a-z0-9]+/g, "")), `${g.id} ${x.id}`);
 });

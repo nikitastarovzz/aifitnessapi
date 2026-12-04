@@ -24,7 +24,7 @@ import {
   pushes,
 } from "@/lib/vendorCoverage.mjs";
 import { NOT_DOCUMENTED, RATE_LIMIT_VENDORS, windowLabel } from "@/lib/rateLimitCalc.mjs";
-import { OPENNESS_CHECKS, OPENNESS_NOT_SCORED, OPENNESS_PATH, STATUS_LABEL, vendorAnchor } from "@/lib/opennessIndex.mjs";
+import { OPENNESS_CHECKS, OPENNESS_PATH, STATUS_LABEL, vendorAnchor } from "@/lib/opennessIndex.mjs";
 import { OPENNESS_UPDATED, opennessVendors } from "@/lib/openness";
 import { COVERAGE_CHECKED, RATE_CHECKED } from "@/lib/coverageView";
 import { ALL_TOOLS } from "@/lib/toolRegistry";
@@ -49,7 +49,6 @@ function compile(): VendorGlances {
     openness: {
       checks: OPENNESS_CHECKS,
       vendors: opennessVendors(),
-      notScored: OPENNESS_NOT_SCORED,
       statusLabels: STATUS_LABEL,
       path: OPENNESS_PATH,
       vendorAnchor,

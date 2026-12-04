@@ -1,13 +1,17 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { STATUS_LABEL } from "@/lib/opennessIndex.mjs";
 import {
   STATE_LABEL,
   glanceHeading,
   glanceSummary,
+  cellNote,
+  cellRes,
   glanceSources,
-  stateSentence,
+  sourcesLine,
   summarySentence,
   type GlanceCheck,
+  type GlanceMetric,
   type GlanceRate,
   type MetricState,
   type VendorGlance as Glance,
@@ -22,12 +26,21 @@ import {
  *
  * DOM contract the VENDOR-GLANCE qa gate and scripts/vendor-glance-e2e.mjs
  * read (plan section 5):
- *   section[data-vendor-glance=<id>] with one <h2> "<name> at a glance"
- *   li[data-glance-metric=<metric id>][data-state=yes|no|unknown], 13, in order
- *   [data-glance-block=delivery|history|rate|access|tools|sources]
- *   li[data-glance-check=<check id>][data-status]
- *   a[data-glance-tool=<tool id>]
+ *   section[data-vendor-glance=<id>] with one <h2 id="vendor-glance"> "<name> at a glance"
+ *   li[data-glance-metric=<metric id>][data-state=yes|no|unknown], 13, in
+ *     order; its text is the label, a visually hidden ": <state>." (so it
+ *     contains stateSentence), then for yes/no the note
+ *     (span[data-glance-note]) and the resolution (span[data-glance-res])
+ *   [data-glance-block=resolution|delivery|history|rate|access|tools|sources]
+ *   a[data-glance-more-tiers] when a rate has more tiers and an href for them
+ *   li[data-glance-check=<check id>][data-status]; span[data-glance-check-note]
+ *     on "absent" checks; p[data-glance-key=access]
+ *   a[data-glance-tool=<tool id>], accessible name "<label>: <does>"
  *   every quoted sentence is a <q> inside an <a rel="noopener"> to its source
+ *   p[data-glance-sources-line] holding sourcesLine(glance) only
+ *
+ * Every next/link here has prefetch={false}, like the Footer: the tool
+ * routes are heavy and a phone reader rarely opens one.
  *
  * Colors: text is --fg or --muted on --surface/--bg; state color is carried by
  * the icon only, and each icon also differs in shape, so a state reads
@@ -107,9 +120,11 @@ const CHECK_MARK: Record<GlanceCheck["status"], MetricState | "na"> = {
   "not-documented": "unknown",
   "n/a": "na",
 };
+const CHECK_ORDER: GlanceCheck["status"][] = ["documented", "absent", "not-documented", "n/a"];
 
 const h3 = "text-xs font-semibold uppercase tracking-wider text-[var(--muted)]";
 const tile = "rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 sm:py-2.5";
+const small = "text-xs leading-snug text-[var(--muted)]";
 
 function Fact({ id, title, children }: { id: "delivery" | "history" | "rate"; title: string; children: ReactNode }) {
   return (
@@ -124,67 +139,107 @@ function RateBody({ rate }: { rate: GlanceRate }) {
   if (rate.kind === "unlimited") return <p>{rate.text}</p>;
   if (rate.kind === "not-documented") return <p>{rate.reason}</p>;
   if (rate.kind === "none") return <p>No request limit is tracked for this vendor.</p>;
-  const tiers = [...new Set(rate.rows.map((r) => r.tier))];
-  const first = rate.rows.filter((r) => r.tier === tiers[0]);
-  const more = tiers.length - 1;
+  const firstTier = rate.rows[0]?.tier;
+  const first = rate.rows.filter((r) => r.tier === firstTier);
+  const more = rate.moreTiers;
+  const tiersWord = `${more} more ${more === 1 ? "tier" : "tiers"}`;
   // The rows shown share their tier; when they share a scope too, it is said
   // once with the tier instead of under every row.
-  const oneScope = first.every((r) => r.scope === first[0].scope);
+  const oneScope = first.every((r) => r.scopeLabel === first[0].scopeLabel);
   return (
     <>
-      <p className="text-xs text-[var(--muted)]">
-        {tiers[0]}
-        {oneScope && <> · {first[0].scope}</>}
+      <p className={small}>
+        {firstTier}
+        {oneScope && <> · {first[0].scopeLabel}</>}
       </p>
       <ul className="space-y-0.5">
         {first.map((r) => (
           <li key={`${r.tier}-${r.label}`}>
             <span className="font-medium">{r.allowed}</span>
             {r.qualifier && <span className="text-xs text-[var(--muted)]"> · {r.qualifier}</span>}
-            {!oneScope && <span className="block text-xs text-[var(--muted)]">{r.scope}</span>}
+            {!oneScope && <span className={`block ${small}`}>{r.scopeLabel}</span>}
           </li>
         ))}
       </ul>
-      {more > 0 && (
-        <p className="text-xs text-[var(--muted)]">
-          {more} more {more === 1 ? "tier" : "tiers"} in the sources below
-        </p>
-      )}
-      {rate.scopeNote && <p className="text-xs text-[var(--muted)]">{rate.scopeNote.text}</p>}
+      {more > 0 &&
+        (rate.tiersHref ? (
+          <p className={small}>
+            <Link
+              href={rate.tiersHref}
+              prefetch={false}
+              data-glance-more-tiers
+              className="underline decoration-[var(--border)] underline-offset-2 hover:text-[var(--fg)]"
+            >
+              {tiersWord} on the rate-limit calculator
+            </Link>
+          </p>
+        ) : (
+          <p className={small}>{tiersWord} in the sources below</p>
+        ))}
     </>
   );
 }
 
+function MetricCell({ m }: { m: GlanceMetric }) {
+  const known = m.state !== "unknown";
+  // What to print is the core's rule (cellNote, cellRes), so the qa gate holds
+  // the page to the same one: a note that only repeats the label is left out.
+  const note = cellNote(m);
+  const res = cellRes(m);
+  return (
+    <li
+      data-glance-metric={m.id}
+      data-state={m.state}
+      className="flex items-start gap-1.5 text-[13px] leading-snug sm:text-sm"
+    >
+      <Mark state={m.state} className="mt-px" />
+      {/* Read once, in order: label, ": <state>." (hidden), note, resolution. */}
+      <span className="min-w-0">
+        <span className={known ? "font-medium text-[var(--fg)]" : "text-[var(--muted)]"}>{m.label}</span>
+        <span className="sr-only">: {STATE_LABEL[m.state]}. </span>
+        {note && (
+          <span data-glance-note className={`block ${small}`}>
+            {note}
+            {res && (
+              <span data-glance-res>
+                {" · "}
+                {res}
+              </span>
+            )}
+          </span>
+        )}
+        {!note && res && (
+          <span data-glance-res className={`block ${small}`}>
+            {res}
+          </span>
+        )}
+      </span>
+    </li>
+  );
+}
+
 export default function VendorGlance({ glance }: { glance: Glance }) {
-  const headingId = "glance";
+  const headingId = "vendor-glance";
   const sources = glanceSources(glance);
-  const openness = glance.tools.find((t) => t.id === "openness");
   const sum = glanceSummary(glance);
-  // Thin vendors (three or fewer documented metrics, glanceSummary(glance).documented <= 3):
-  // each documented cell also shows its note, so the one or two things the
-  // pages do document read as what they are ("Activities (with athletes,
-  // routes and gear)"). Fuller vendors show the resolution only.
-  const thin = sum.documented <= 3;
   const basics =
     sum.accessDocumented === null || sum.accessApplicable === null
       ? null
       : sum.accessApplicable === 8
         ? `${sum.accessDocumented} of 8 documented`
         : `${sum.accessDocumented} of the ${sum.accessApplicable} that apply documented`;
-  const checked = [
-    `coverage ${glance.checked.coverage}`,
-    glance.checked.rate ? `limits ${glance.checked.rate}` : null,
-    glance.checked.openness ? `basics ${glance.checked.openness}` : null,
-  ].filter(Boolean);
+  // The four statuses' own words: STATUS_LABEL, which each check's statusLabel is.
+  const statusWords = STATUS_LABEL;
+  const inDetails = (glance.access ?? []).filter((c) => c.status !== "absent");
 
   return (
     <section
       data-vendor-glance={glance.id}
       aria-labelledby={headingId}
-      className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-4 sm:p-6"
+      className="mt-6 scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-4 sm:p-6"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h2 id={headingId} className="text-lg font-bold leading-tight tracking-tight text-[var(--fg)] sm:text-xl">
+        <h2 id={headingId} className="scroll-mt-24 text-lg font-bold leading-tight tracking-tight text-[var(--fg)] sm:text-xl">
           {glanceHeading(glance)}
         </h2>
         <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-xs font-medium text-[var(--fg)]">
@@ -194,22 +249,9 @@ export default function VendorGlance({ glance }: { glance: Glance }) {
       <p className="mt-1.5 text-sm leading-snug text-[var(--muted)]">{summarySentence(glance)}</p>
 
       <h3 className={`mt-3.5 ${h3}`}>Data</h3>
-      <ul className="mt-1.5 grid grid-cols-1 gap-x-3 gap-y-1 min-[340px]:grid-cols-2 sm:grid-cols-3">
+      <ul className="mt-1.5 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2">
         {glance.metrics.map((m) => (
-          <li
-            key={m.id}
-            data-glance-metric={m.id}
-            data-state={m.state}
-            className="flex items-start gap-1.5 text-[13px] leading-snug text-[var(--fg)] sm:text-sm"
-          >
-            <Mark state={m.state} className="mt-px" />
-            <span className="min-w-0">
-              <span className={m.state === "yes" ? "" : "text-[var(--muted)]"}>{m.label}</span>
-              {m.state === "yes" && thin && m.note && <span className="block text-xs text-[var(--muted)]">{m.note}</span>}
-              {m.state === "yes" && m.res && <span className="block text-xs text-[var(--muted)]">{m.res}</span>}
-              <span className="sr-only"> {stateSentence(m)}</span>
-            </span>
-          </li>
+          <MetricCell key={m.id} m={m} />
         ))}
       </ul>
       <p className="mt-2 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-[var(--muted)] sm:text-xs" aria-hidden="true">
@@ -220,12 +262,20 @@ export default function VendorGlance({ glance }: { glance: Glance }) {
           </span>
         ))}
       </p>
+      {glance.resolution && glance.resolution.length > 0 && (
+        <div data-glance-block="resolution" className="mt-2 text-[13px] leading-snug text-[var(--fg)] sm:text-sm">
+          <p className={`${h3} text-[11px]`}>Resolution</p>
+          {glance.resolution.map((r, i) => (
+            <p key={i}>{r.note}</p>
+          ))}
+        </div>
+      )}
 
       <div className="mt-3.5 grid gap-2 sm:grid-cols-3">
         <Fact id="delivery" title="Delivery">
           <p className="font-medium">{glance.delivery.map((d) => d.label).join(" · ")}</p>
           {glance.delivery.map((d) => (
-            <p key={d.mode} className="text-xs text-[var(--muted)]">
+            <p key={d.mode} className={small}>
               {d.note}
             </p>
           ))}
@@ -236,11 +286,6 @@ export default function VendorGlance({ glance }: { glance: Glance }) {
           ) : (
             <p>No page read states how far back the API goes.</p>
           )}
-          {glance.resolution?.map((r, i) => (
-            <p key={`res-${i}`} className="text-xs text-[var(--muted)]">
-              {r.note}
-            </p>
-          ))}
         </Fact>
         <Fact id="rate" title="Rate limit">
           <RateBody rate={glance.rate} />
@@ -249,15 +294,7 @@ export default function VendorGlance({ glance }: { glance: Glance }) {
 
       <div data-glance-block="access" className="mt-3.5">
         <div className="flex flex-wrap items-baseline gap-x-2">
-          <h3 className={h3}>
-            {openness ? (
-              <Link href={openness.href} className="underline decoration-[var(--border)] underline-offset-2 hover:text-[var(--fg)]">
-                Developer basics
-              </Link>
-            ) : (
-              "Developer basics"
-            )}
-          </h3>
+          <h3 className={h3}>Developer basics</h3>
           {basics && <span className="text-xs text-[var(--muted)]">{basics}</span>}
         </div>
         {glance.access ? (
@@ -268,32 +305,50 @@ export default function VendorGlance({ glance }: { glance: Glance }) {
                   key={c.id}
                   data-glance-check={c.id}
                   data-status={c.status}
-                  className="flex items-start gap-1.5 text-[13px] leading-snug text-[var(--fg)] sm:text-sm"
+                  className={`flex items-start gap-1.5 text-[13px] leading-snug text-[var(--fg)] sm:text-sm ${
+                    c.status === "absent" ? "col-span-full" : ""
+                  }`}
                 >
                   <Mark state={CHECK_MARK[c.status]} className="mt-px" />
                   <span className="min-w-0">
                     {c.label}
-                    <span className="sr-only">: {c.statusLabel}.</span>
+                    <span className="sr-only">: {c.statusLabel}. </span>
+                    {c.status === "absent" && (
+                      <span data-glance-check-note className={`block ${small}`}>
+                        {c.note}
+                        {c.caveat && <> {c.caveat.text}</>}
+                      </span>
+                    )}
                   </span>
                 </li>
               ))}
             </ul>
-            <details className="text-sm">
-              <summary className="cursor-pointer py-3 font-medium text-[var(--fg)] hover:text-brand-700 dark:hover:text-brand-400">
-                What each one says
-              </summary>
-              <ul className="mb-1 space-y-1.5 border-l border-[var(--border)] pl-3 text-[13px] leading-snug text-[var(--fg)] sm:text-sm">
-                {glance.access.map((c) => (
-                  <li key={c.id}>
-                    <span className="font-medium">{c.label}:</span> {c.statusLabel}.{c.note && <> {c.note}</>}
-                    {c.caveat && <span className="block text-xs text-[var(--muted)]">{c.caveat.text}</span>}
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <p data-glance-key="access" aria-hidden="true" className="mt-1.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-[var(--muted)] sm:text-xs">
+              {CHECK_ORDER.map((st) => (
+                <span key={st} className="inline-flex items-center gap-1">
+                  <Mark state={CHECK_MARK[st]} className="h-3.5 w-3.5" />
+                  {statusWords[st]}
+                </span>
+              ))}
+            </p>
+            {inDetails.length > 0 && (
+              <details className="text-sm">
+                <summary className="cursor-pointer py-3 font-medium text-[var(--fg)] hover:text-brand-700 dark:hover:text-brand-400">
+                  What each one says
+                </summary>
+                <ul className="mb-1 space-y-1.5 border-l border-[var(--border)] pl-3 text-[13px] leading-snug text-[var(--fg)] sm:text-sm">
+                  {inDetails.map((c) => (
+                    <li key={c.id}>
+                      <span className="font-medium">{c.label}:</span> {c.statusLabel}.{c.note && <> {c.note}</>}
+                      {c.caveat && <span className={`block ${small}`}>{c.caveat.text}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </>
         ) : (
-          <p className="mt-1.5 text-sm leading-snug text-[var(--fg)]">{glance.accessNote ?? "Not scored in the openness index."}</p>
+          <p className="mt-1.5 text-sm leading-snug text-[var(--fg)]">{glance.accessNote}</p>
         )}
       </div>
 
@@ -305,16 +360,17 @@ export default function VendorGlance({ glance }: { glance: Glance }) {
               <Link
                 key={t.id}
                 href={t.href}
+                prefetch={false}
                 data-glance-tool={t.id}
                 data-cta={`glance-${t.id}-${glance.id}`}
                 data-cta-source="vendor-glance"
-                aria-label={`${t.name}: ${t.does}`}
+                aria-label={`${t.label}: ${t.does}`}
                 title={t.name}
                 className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 transition-colors hover:border-brand-400"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13px] font-medium leading-snug text-[var(--fg)] sm:text-sm">{t.label}</span>
-                  <span className="hidden text-xs leading-snug text-[var(--muted)] sm:block">{t.does}</span>
+                  <span className={`hidden ${small} sm:block`}>{t.does}</span>
                 </span>
                 <span aria-hidden="true" className="hidden shrink-0 text-[var(--muted)] sm:inline">
                   →
@@ -331,16 +387,31 @@ export default function VendorGlance({ glance }: { glance: Glance }) {
         </summary>
         <ol className="mt-1 space-y-2 border-l border-[var(--border)] pl-3">
           {sources.map((s) => (
-            <li key={`${s.url}|${s.quote}`} className="leading-snug">
-              <a href={s.url} rel="noopener" className="text-[var(--fg)] underline decoration-[var(--border)] underline-offset-2 hover:decoration-brand-500">
+            <li key={`${s.url}|${s.quote}`} className="leading-snug text-[var(--fg)]">
+              <a
+                href={s.url}
+                rel="noopener"
+                className="underline decoration-[var(--border)] underline-offset-2 hover:text-brand-700 dark:hover:text-brand-400"
+              >
                 <q lang="en">{s.quote}</q>
               </a>
-              {s.ev && <span className="block text-xs text-[var(--muted)]">{s.ev}</span>}
+              <span className={`block ${small}`}>{hostOf(s.url)}</span>
             </li>
           ))}
         </ol>
       </details>
-      <p className="mt-1 text-xs text-[var(--muted)]">Sources read: {checked.join(", ")}</p>
+      <p data-glance-sources-line className="mt-3 text-xs text-[var(--muted)]">
+        {sourcesLine(glance)}
+      </p>
     </section>
   );
+}
+
+/** "developers.strava.com" from a source URL, without a leading "www.". */
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
 }

@@ -44,17 +44,35 @@ const ANALYTICS_HOSTS = new Set(["va.vercel-scripts.com", "vitals.vercel-insight
 /** Pages that must never carry the panel (plan section 2). */
 const ABSENT_PATHS = ["/integrate/healthkit", "/integrate/mindbody-api", "/fitness-apis/wearable-data-apis", "/tools/api-coverage-matrix"];
 /**
- * The weight scenario: a guide with a panel against a sibling guide without one.
- * The pair has to differ in the panel only. Oura's guide also carries the
- * access-report and preflight blocks, which are client components and cost one
- * more chunk (about 7 KB) with or without the panel: measured on 2026-12-04,
- * the live site before this change had the same gap. Samsung Health's guide
- * has the panel and none of those blocks, and ships byte for byte what
- * Mindbody's does.
+ * The weight scenario: a guide with the panel against a guide without one
+ * that differ in nothing else that loads script. What does load script
+ * differently between guides, found from the build of 2026-12-04 15:36:
+ *
+ *   - Every /integrate guide's HTML references the same 14 chunks (Oura,
+ *     Samsung Health and Mindbody compared file by file, flight data
+ *     included). The access-report and preflight blocks are server output:
+ *     Samsung's guide has both, Mindbody's neither, and they load the same
+ *     files.
+ *   - The one extra file on Oura's guide is static/chunks/1g6pszz5qd0dd.js
+ *     (18,748 bytes, 6,383 gzipped): of all the pages compared, only the
+ *     Portuguese edition /pt-br/integrate/oura-api references it. Oura's guide
+ *     has a language switch (a next/link, data-lang-switch="pt-BR") to that
+ *     edition, and its prefetch decodes the edition's flight data, which loads
+ *     the chunk. The chunk is a route bundle of client modules (an embed-code
+ *     copier, the bookmark button, ContentAge, ShareRow), not one component.
+ *     Garmin, Strava and Terra have editions too; Samsung, Concept2 and
+ *     Mindbody do not. This was read from the build output, not watched in a
+ *     browser: no production server could be started for it.
+ *
+ * So the pair is Concept2 (panel) and Mindbody (none): neither has a
+ * Portuguese edition, an access-report block or a preflight block. The
+ * scenario asserts that precondition from the pages themselves, then holds
+ * the two to the SAME set of script URLs; byte totals are printed only.
  */
-const WEIGHT_PAIR = ["/integrate/samsung-health-api", "/integrate/mindbody-api"];
-const WEIGHT_MAX_DIFF = 3 * 1024;
+const WEIGHT_PAIR = ["/integrate/concept2-api", "/integrate/mindbody-api"];
 const PANEL_MAX_PX = 2600;
+/** React's hydration complaints, in development wording and as production's minified error codes. */
+const HYDRATION = /hydrat|Minified React error|#418|#423|#425/i;
 
 // ── Arguments ─────────────────────────────────────────────────────────────
 function parseArgs(argv) {
@@ -210,6 +228,12 @@ export function idByName(list, text) {
   return list.find((v) => v.name === t)?.id ?? null;
 }
 
+/** WCAG 2.5.3 Label in Name: the accessible name begins with the visible text, case, punctuation and spacing aside. */
+export function labelInName(name, shown) {
+  const norm = (x) => String(x ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return norm(shown) !== "" && norm(name).startsWith(norm(shown));
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const pick3 = (xs) => [xs[0], xs[Math.floor(xs.length / 2)], xs.at(-1)];
 
@@ -245,6 +269,11 @@ function selftest() {
   t("hosts: Vercel analytics allowed", allowedHost("https://va.vercel-scripts.com/v1/script.js", "http://127.0.0.1:3000"));
   t("hosts: a third party refused", !allowedHost("https://www.google-analytics.com/g/collect", "http://127.0.0.1:3000"));
   t("names: exact name → id; near miss → null", idByName([{ id: "polar", name: "Polar AccessLink" }], " Polar  AccessLink ") === "polar" && idByName([{ id: "polar", name: "Polar AccessLink" }], "Polar") === null);
+  t("label in name: \"OAuth playground: build…\" starts with \"OAuth playground\"", labelInName("OAuth playground: build the URL", "OAuth playground"));
+  t("label in name: desktop text with its second line still matches", labelInName("OAuth playground: build the URL", "OAuth playground\nbuild the URL"));
+  t("label in name: a name that puts the clause first fails", !labelInName("build the URL — OAuth playground", "OAuth playground"));
+  t("label in name: empty visible text fails", !labelInName("x", " "));
+  t("hydration: dev wording, minified #418 and #423 match; an ordinary error does not", HYDRATION.test("Warning: Text content did not match. Hydration failed") && HYDRATION.test("Uncaught Error: Minified React error #418; visit https://react.dev/errors/418") && HYDRATION.test("Error #423") && !HYDRATION.test("Failed to load resource: 404"));
   t("pick3: first, middle, last", pick3([1, 2, 3, 4, 5]).join() === "1,3,5" && pick3([1, 2, 3, 4]).join() === "1,3,4");
   const ok = results.every(Boolean);
   console.log(`\nselftest: ${results.filter(Boolean).length}/${results.length} ${ok ? "passed" : "FAILED"}`);
@@ -563,34 +592,87 @@ async function landed(page, exp) {
   return { ok: false, detail: `unknown expectation ${exp.kind}` };
 }
 
+const TOOL_PAGE = { oauth: "/tools/oauth-playground", "webhook-verifier": "/tools/webhook-verifier", scaffold: "/tools/starter-scaffold" };
+
+/** Pick a vendor other than `current` by hand, as a reader would: a click on its control. */
+async function pickOther(page, toolId, current) {
+  if (toolId === "scaffold") {
+    const box = page.locator("fieldset", { has: page.locator("legend", { hasText: /^Vendors$/ }) }).locator('input[type="checkbox"]:not(:checked)').first();
+    if (!(await box.count())) throw new Missing(`no unchecked vendor box on ${new URL(page.url()).pathname}`);
+    await box.click();
+    return;
+  }
+  const radio = page.locator('[role="radiogroup"][aria-label="Vendor"] [role="radio"][aria-checked="false"]').first();
+  if (!(await radio.count())) throw new Missing(`no unselected vendor radio on ${new URL(page.url()).pathname}`);
+  await radio.click();
+  void current;
+}
+
 /** 4. Every tool link of every vendor lands on the tool, opened on that vendor. */
 async function tools(run) {
   const { glances, toolVendors } = DATA;
   const { ctx, errors, messages } = await newContext(run);
   try {
+    // Each tool's own default, read with no parameter.
+    const defaults = {};
+    for (const [toolId, toolPath] of Object.entries(TOOL_PAGE)) {
+      const page = await ctx.newPage();
+      const res = await page.goto(BASE + toolPath, { waitUntil: "load" });
+      await page.waitForLoadState("networkidle").catch(() => {});
+      await page.waitForTimeout(500);
+      defaults[toolId] = await chosen(page, toolId);
+      await page.close();
+      run.check(res?.status() === 200 && defaults[toolId].length > 0, `${toolPath}: default selection read`, `status ${res?.status()}, chosen ${JSON.stringify(defaults[toolId])}`, JSON.stringify(defaults[toolId]));
+    }
+
     for (const g of glances) {
-      for (const t of g.tools) {
+      const links = [...g.tools.map((t) => ({ t, sel: `${rootOf(g)} a[data-glance-tool="${t.id}"]` }))];
+      if (g.rate.kind === "limits" && g.rate.moreTiers > 0 && g.rate.tiersHref) {
+        links.push({ t: { id: "rate-limits", label: "more tiers", does: "", href: g.rate.tiersHref, more: true }, sel: `${rootOf(g)} a[data-glance-more-tiers]` });
+      }
+      for (const { t, sel } of links) {
+        const tag = t.more ? `${g.id} → more tiers` : `${g.id} → ${t.id}`;
         const exp = { ...toolExpectation(t, g.id), toolId: t.id };
         const page = await openGuide(ctx, g);
         await page.waitForLoadState("networkidle").catch(() => {});
-        const link = page.locator(`${rootOf(g)} a[data-glance-tool="${t.id}"]`);
-        if (!(await link.count())) throw new Missing(`selector not found on ${g.path}: ${rootOf(g)} a[data-glance-tool="${t.id}"]`);
+        const link = page.locator(sel);
+        if (!(await link.count())) throw new Missing(`selector not found on ${g.path}: ${sel}`);
         await link.scrollIntoViewIfNeeded();
+        if (!t.more) {
+          // WCAG 2.5.3 Label in Name: the accessible name begins with the words the link shows.
+          const n = await link.evaluate((a) => ({ label: a.getAttribute("aria-label") ?? "", shown: a.innerText ?? "" }));
+          run.check(n.label === `${t.label}: ${t.does}`, `${tag}: aria-label is "<label>: <does>"`, `got ${JSON.stringify(n.label)}`);
+          run.check(labelInName(n.label, n.shown), `${tag}: accessible name starts with the visible text`, `shown ${JSON.stringify(n.shown)}, name ${JSON.stringify(n.label)}`);
+        }
         const [res] = await Promise.all([page.waitForNavigation({ waitUntil: "load" }).catch(() => null), link.click()]);
         // A client-side navigation (next/link) has no document response; the address is the evidence then.
         const url = new URL(page.url());
         const status = res ? res.status() : (await fetch(BASE + exp.path + exp.search)).status;
-        run.check(status === 200 && url.pathname === exp.path && url.search === exp.search, `${g.id} → ${t.id}: lands on ${t.href} (200)`, `status ${status}, at ${url.pathname}${url.search}${url.hash}`);
+        run.check(status === 200 && url.pathname === exp.path && url.search === exp.search, `${tag}: lands on ${t.href} (200)`, `status ${status}, at ${url.pathname}${url.search}${url.hash}`);
         await page.waitForLoadState("networkidle").catch(() => {});
         const r = await landed(page, exp);
-        run.check(r.ok, `${g.id} → ${t.id}: opened on ${g.id}`, r.detail, r.detail);
+        run.check(r.ok, `${tag}: opened on ${g.id}`, r.detail, r.detail);
+        if (exp.kind === "anchor") {
+          const text = await page.evaluate((id) => document.getElementById(id)?.textContent ?? "", exp.hash);
+          run.check(text.includes(g.name), `${tag}: #${exp.hash} is ${g.name}'s`, `its text does not name ${g.name}: ${JSON.stringify(text.slice(0, 80))}`);
+        }
+        if (exp.kind === "radio" || exp.kind === "checkbox") {
+          // A pick by hand outranks the link: the parameter leaves the address, and a reload is the plain tool.
+          await pickOther(page, t.id, g.id);
+          const after = await until(() => Promise.resolve(new URL(page.url()).searchParams.has("vendor")), (v) => v === false, 3000);
+          run.check(after === false, `${tag}: a pick by hand drops ?vendor= from the address`, `still at ${page.url()}`);
+          await page.reload({ waitUntil: "load" });
+          await page.waitForLoadState("networkidle").catch(() => {});
+          await page.waitForTimeout(500);
+          const v = await chosen(page, t.id);
+          run.check(JSON.stringify(v) === JSON.stringify(defaults[t.id]), `${tag}: after the pick, a reload shows the tool's default`, `chosen ${JSON.stringify(v)}, default ${JSON.stringify(defaults[t.id])}`);
+        }
         await page.close();
-        finishErrors(run, errors, `${g.id} → ${t.id}: no console errors`);
+        finishErrors(run, errors, `${tag}: no console errors`);
       }
     }
     // ?vendor= that is unknown or differently cased leaves each tool on its default.
-    for (const toolId of ["oauth", "webhook-verifier", "scaffold"]) {
-      const toolPath = toolExpectation({ id: toolId, href: { oauth: "/tools/oauth-playground", "webhook-verifier": "/tools/webhook-verifier", scaffold: "/tools/starter-scaffold" }[toolId] }, "").path;
+    for (const [toolId, toolPath] of Object.entries(TOOL_PAGE)) {
       const read = async (search) => {
         const page = await ctx.newPage();
         const res = await page.goto(BASE + toolPath + search, { waitUntil: "load" });
@@ -600,19 +682,18 @@ async function tools(run) {
         await page.close();
         return { status: res?.status(), v };
       };
-      const def = await read("");
-      run.check(def.status === 200 && def.v.length > 0, `${toolPath}: default selection read`, `status ${def.status}, chosen ${JSON.stringify(def.v)}`, JSON.stringify(def.v));
+      const def = defaults[toolId];
       // A non-default id, upper-cased, so a case-insensitive parse would visibly move it.
-      const other = toolVendors[toolId].map((v) => v.id).find((id) => !def.v.includes(id)) ?? toolVendors[toolId][1].id;
+      const other = toolVendors[toolId].map((v) => v.id).find((id) => !def.includes(id)) ?? toolVendors[toolId][1].id;
       for (const search of ["?vendor=nonsense", `?vendor=${other.toUpperCase()}`]) {
         const r = await read(search);
-        run.check(r.status === 200 && JSON.stringify(r.v) === JSON.stringify(def.v), `${toolPath}${search}: stays on the default`, `chosen ${JSON.stringify(r.v)}, default ${JSON.stringify(def.v)}`);
+        run.check(r.status === 200 && JSON.stringify(r.v) === JSON.stringify(def), `${toolPath}${search}: stays on the default`, `chosen ${JSON.stringify(r.v)}, default ${JSON.stringify(def)}`);
       }
       finishErrors(run, errors, `${toolPath}: no console errors with a bad ?vendor=`);
     }
-    // No hydration warning on the three tools opened with a ?vendor=.
-    const hyd = messages.filter((m) => /hydrat/i.test(m.text) && /\/tools\/(oauth-playground|webhook-verifier|starter-scaffold)\?vendor=/.test(m.url));
-    run.check(hyd.length === 0, "no hydration warning on the three tools with ?vendor=", hyd.slice(0, 3).map((m) => `${m.url}: ${m.text.slice(0, 120)}`).join(" | "));
+    // No hydration complaint on the three tools opened with a ?vendor= (development or production wording).
+    const hyd = messages.filter((m) => HYDRATION.test(m.text) && /\/tools\/(oauth-playground|webhook-verifier|starter-scaffold)\?vendor=/.test(m.url));
+    run.check(hyd.length === 0, "no hydration warning or minified React hydration error on the three tools with ?vendor=", hyd.slice(0, 3).map((m) => `${m.url}: ${m.text.slice(0, 120)}`).join(" | "));
   } finally {
     await ctx.close();
   }
@@ -762,7 +843,7 @@ async function a11y(run) {
     for (const g of glances) {
       const page = await openGuide(ctx, g);
       await page.waitForLoadState("networkidle").catch(() => {});
-      const sentences = Object.fromEntries(g.metrics.map((m) => [m.id, vg.stateSentence(m)]));
+      const sentences = Object.fromEntries(g.metrics.map((m) => [m.id, { sentence: vg.stateSentence(m), label: m.label }]));
       const r = await page.evaluate(
         ({ sel, sentences }) => {
           const ws = (s) => (s ?? "").replace(/\s+/g, " ").trim();
@@ -785,18 +866,38 @@ async function a11y(run) {
           const levels = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(visible).map((h) => [Number(h.tagName[1]), ws(h.textContent).slice(0, 40)]);
           const skips = [];
           for (let i = 1; i < levels.length; i++) if (levels[i][0] > levels[i - 1][0] + 1) skips.push(`h${levels[i - 1][0]} "${levels[i - 1][1]}" → h${levels[i][0]} "${levels[i][1]}"`);
-          const cells = [...root.querySelectorAll("li[data-glance-metric]")].map((li) => ({ id: li.getAttribute("data-glance-metric"), text: ws(li.textContent) }));
-          const badCells = cells.filter((c) => !c.text.includes(sentences[c.id] ?? "\u0000")).map((c) => `${c.id}: "${c.text.slice(0, 60)}"`);
+          const count = (t, x) => (x ? t.split(x).length - 1 : -1);
+          const cells = [...root.querySelectorAll("li[data-glance-metric]")].map((li) => {
+            // The label is counted outside the note: a note may name the metric in its own words.
+            const bare = li.cloneNode(true);
+            bare.querySelectorAll("[data-glance-note],[data-glance-res]").forEach((e) => e.remove());
+            return { id: li.getAttribute("data-glance-metric"), text: ws(li.textContent), bare: ws(bare.textContent) };
+          });
+          const badCells = cells
+            .filter((c) => count(c.text, sentences[c.id]?.sentence) !== 1 || count(c.bare, sentences[c.id]?.label) !== 1)
+            .map((c) => `${c.id}: sentence ×${count(c.text, sentences[c.id]?.sentence)}, label ×${count(c.bare, sentences[c.id]?.label)} in "${c.text.slice(0, 70)}"`);
+          const absent = [...root.querySelectorAll('li[data-glance-check][data-status="absent"]')].map((li) => {
+            const note = li.querySelector("[data-glance-check-note]");
+            const shown = !!note && !note.closest("details:not([open])") && note.checkVisibility({ visibilityProperty: true }) && ws(note.textContent).length > 0;
+            return { id: li.getAttribute("data-glance-check"), shown };
+          });
+          const hasAccess = root.querySelectorAll("li[data-glance-check]").length > 0;
+          const key = root.querySelector('p[data-glance-key="access"]');
           const unnamed = [...root.querySelectorAll("a")].filter((a) => !name(a)).map((a) => a.outerHTML.slice(0, 80));
           const svgs = [...root.querySelectorAll("svg")];
           const loud = svgs.filter((s) => s.getAttribute("aria-hidden") !== "true" && !s.closest("[aria-hidden='true']")).map((s) => s.outerHTML.slice(0, 60));
-          return { h1s, skips, cells: cells.length, badCells, unnamed, svgs: svgs.length, loud };
+          return { h1s, skips, cells: cells.length, badCells, unnamed, svgs: svgs.length, loud, absent, hasAccess, key: !!key };
         },
         { sel: rootOf(g), sentences },
       );
       run.check(r.h1s === 1, `${g.id}: exactly one h1`, `${r.h1s} h1 elements`);
       run.check(r.skips.length === 0, `${g.id}: headings never skip a level`, r.skips.join(" | "));
-      run.check(r.cells === 13 && r.badCells.length === 0, `${g.id}: every metric cell's text carries its state sentence`, `${r.cells} cells; ${r.badCells.slice(0, 3).join(" | ")}`);
+      run.check(r.cells === 13 && r.badCells.length === 0, `${g.id}: every metric cell's text holds its state sentence once and its label once`, `${r.cells} cells; ${r.badCells.slice(0, 3).join(" | ")}`);
+      const hidden = r.absent.filter((x) => !x.shown).map((x) => x.id);
+      const wantAbsent = (g.access ?? []).filter((c) => c.status === "absent").length;
+      run.check(r.absent.length === wantAbsent && hidden.length === 0, `${g.id}: each of ${wantAbsent} "absent" checks shows its note`, `${r.absent.length} absent checks rendered; note hidden or missing on ${hidden.join(", ") || "none"}`);
+      if (g.access) run.check(r.key, `${g.id}: the developer-basics status key is there`, 'no p[data-glance-key="access"]');
+      else run.check(!r.hasAccess, `${g.id}: no developer-basics checks for a vendor outside the index`, "renders li[data-glance-check]");
       run.check(r.unnamed.length === 0, `${g.id}: every link in the panel has an accessible name`, r.unnamed.slice(0, 3).join(" | "));
       run.check(r.loud.length === 0, `${g.id}: every svg in the panel is aria-hidden`, `${r.loud.length} of ${r.svgs}: ${r.loud.slice(0, 2).join(" | ")}`);
 
@@ -890,34 +991,46 @@ async function scriptBytes(p) {
     await cdp.send("Network.enable");
     await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
     const scripts = new Map();
+    const urls = new Set();
     let total = 0;
-    let count = 0;
     cdp.on("Network.responseReceived", (e) => {
       if (e.type === "Script") scripts.set(e.requestId, e.response.url);
     });
     cdp.on("Network.loadingFinished", (e) => {
       if (scripts.has(e.requestId)) {
         total += e.encodedDataLength;
-        count++;
+        const u = new URL(scripts.get(e.requestId));
+        urls.add(u.origin === new URL(BASE).origin ? u.pathname : u.href);
       }
     });
     const res = await page.goto(BASE + p, { waitUntil: "load" });
     await page.waitForLoadState("networkidle").catch(() => {});
-    await page.waitForTimeout(500);
-    return { status: res?.status(), total, count };
+    await page.waitForTimeout(1000);
+    const has = await page.evaluate(() => ({
+      panel: !!document.querySelector("section[data-vendor-glance]"),
+      langSwitch: !!document.querySelector("[data-lang-switch]"),
+      accessReports: !!document.querySelector("[data-access-reports]"),
+      preflight: !!document.querySelector("[data-access-preflight]"),
+    }));
+    return { status: res?.status(), total, urls, has };
   } finally {
     await ctx.close();
   }
 }
 
-/** 9. A guide with the panel ships no more JS than a sibling guide without one. */
+/** 9. A guide with the panel loads exactly the script files of a guide without one. */
 async function weight(run) {
   const [a, b] = await Promise.all(WEIGHT_PAIR.map(scriptBytes));
-  console.log(`\n  script bytes transferred (cache disabled)\n  ${WEIGHT_PAIR[0].padEnd(28)} ${String(a.total).padStart(8)} B in ${a.count} scripts\n  ${WEIGHT_PAIR[1].padEnd(28)} ${String(b.total).padStart(8)} B in ${b.count} scripts\n`);
+  console.log(`\n  script transferred (cache disabled; information only)\n  ${WEIGHT_PAIR[0].padEnd(28)} ${String(a.total).padStart(8)} B in ${a.urls.size} files\n  ${WEIGHT_PAIR[1].padEnd(28)} ${String(b.total).padStart(8)} B in ${b.urls.size} files\n`);
   run.check(a.status === 200 && b.status === 200, "both pages answer 200", `${a.status}, ${b.status}`);
-  run.check(a.count > 0 && b.count > 0, "scripts were measured on both", `${a.count} and ${b.count} script responses`);
-  const diff = a.total - b.total;
-  run.check(diff < WEIGHT_MAX_DIFF, `${WEIGHT_PAIR[0]} ships < 3 KB more script than ${WEIGHT_PAIR[1]}`, `${diff} B more`, `${diff} B difference`);
+  // The precondition: the pair differs in the panel and in nothing known to load script.
+  run.check(a.has.panel && !b.has.panel, `${WEIGHT_PAIR[0]} has the panel and ${WEIGHT_PAIR[1]} does not`, JSON.stringify({ a: a.has.panel, b: b.has.panel }));
+  for (const k of ["langSwitch", "accessReports", "preflight"])
+    run.check(a.has[k] === b.has[k], `precondition: both pages ${a.has[k] ? "have" : "lack"} ${k}`, `${WEIGHT_PAIR[0]} ${a.has[k]}, ${WEIGHT_PAIR[1]} ${b.has[k]}: the pair no longer differs in the panel only; choose another`);
+  run.check(a.urls.size > 0 && b.urls.size > 0, "scripts were measured on both", `${a.urls.size} and ${b.urls.size} script files`);
+  const onlyA = [...a.urls].filter((u) => !b.urls.has(u));
+  const onlyB = [...b.urls].filter((u) => !a.urls.has(u));
+  run.check(onlyA.length === 0 && onlyB.length === 0, `${WEIGHT_PAIR[0]} loads exactly the script files ${WEIGHT_PAIR[1]} loads`, `only on the panel guide: ${onlyA.join(", ") || "none"}; only on the other: ${onlyB.join(", ") || "none"}`, `${a.urls.size} files each`);
 }
 
 /** 10. A tool click navigates cleanly; panel interaction calls no third party. */
@@ -955,7 +1068,94 @@ async function cta(run) {
   }
 }
 
-const SCENARIOS = { ssr, nojs, absent, tools, responsive, themes, a11y, quotes, weight, cta };
+/** 11. The panel's links do not prefetch: scrolling them into view requests none of their routes. */
+async function prefetch(run) {
+  const { glances } = DATA;
+  const { ctx, errors } = await newContext(run, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  try {
+    for (const g of pick3(glances)) {
+      const page = await openGuide(ctx, g);
+      await page.waitForLoadState("networkidle").catch(() => {});
+      await page.waitForTimeout(500);
+      // A route the page also links outside the panel may be prefetched by that
+      // other link; those paths cannot be told apart, so they are left out and named.
+      const { outside, panel } = await page.evaluate((sel) => {
+        const root = document.querySelector(sel);
+        const pathOf = (a) => {
+          try {
+            const u = new URL(a.getAttribute("href"), location.href);
+            return u.origin === location.origin ? u.pathname : null;
+          } catch {
+            return null;
+          }
+        };
+        const all = [...document.querySelectorAll("a[href]")];
+        return {
+          outside: [...new Set(all.filter((a) => !root.contains(a)).map(pathOf).filter(Boolean))],
+          panel: [...new Set([...root.querySelectorAll("a[data-glance-tool], a[data-glance-more-tiers]")].map(pathOf).filter(Boolean))],
+        };
+      }, rootOf(g));
+      const watched = panel.filter((p) => !outside.includes(p));
+      const shared = panel.filter((p) => outside.includes(p));
+      if (shared.length) run.note(`${g.id}: ${shared.join(", ")} also linked outside the panel, so not attributable here`);
+      const seen = [];
+      const onReq = (req) => {
+        const u = new URL(req.url());
+        if (watched.includes(u.pathname)) seen.push(`${req.resourceType()} ${u.pathname}${u.search}`);
+      };
+      page.on("request", onReq);
+      await page.locator(rootOf(g)).scrollIntoViewIfNeeded();
+      await page.$eval(`${rootOf(g)} [data-glance-block="tools"]`, (e) => e.scrollIntoView({ block: "center" }));
+      await page.waitForTimeout(3000);
+      page.off("request", onReq);
+      run.check(watched.length > 0, `${g.id}: some panel link routes are only in the panel`, `every panel route (${panel.join(", ")}) is linked elsewhere too, so nothing could be observed`, watched.join(", "));
+      run.check(seen.length === 0, `${g.id}: no request for a panel link's route within 3 s of it entering the viewport`, seen.slice(0, 4).join(", "));
+      await page.close();
+    }
+    finishErrors(run, errors);
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** 12. On a phone the floating Contents list leads with the panel, and choosing it lands there. */
+async function toc(run) {
+  const { vg, glances } = DATA;
+  const { ctx, errors } = await newContext(run, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  try {
+    for (const g of pick3(glances)) {
+      const page = await openGuide(ctx, g);
+      await page.waitForLoadState("networkidle").catch(() => {});
+      // PageToc shows its button once the reader is past three quarters of the first screen.
+      await page.evaluate(() => window.scrollTo(0, Math.round(innerHeight * 1.5)));
+      const btnSel = 'button[aria-controls="page-contents-sheet"]';
+      const btn = await need(page, btnSel, { state: "visible" });
+      await page.waitForTimeout(300);
+      await btn.click();
+      const firstSel = "#page-contents-sheet ul li a";
+      await need(page, firstSel, { state: "visible" });
+      const first = await page.$eval(firstSel, (a) => ({ text: (a.textContent ?? "").replace(/\s+/g, " ").trim(), href: a.getAttribute("href") }));
+      run.check(first.text === vg.glanceHeading(g) && first.href === "#vendor-glance", `${g.id}: Contents lists "${vg.glanceHeading(g)}" first`, `first entry ${JSON.stringify(first)}`);
+      await page.locator(firstSel).first().click();
+      const inView = await until(
+        () => page.$eval(`${rootOf(g)} h2#vendor-glance`, (h) => {
+          const b = h.getBoundingClientRect();
+          // Whole within the viewport, sub-pixel scroll positions allowed for.
+          return b.top >= -2 && b.bottom <= innerHeight + 2;
+        }).catch(() => false),
+        (v) => v === true,
+        3000,
+      );
+      run.check(inView, `${g.id}: choosing it brings the panel's h2 into view`, "h2#vendor-glance not in the viewport");
+      await page.close();
+    }
+    finishErrors(run, errors);
+  } finally {
+    await ctx.close();
+  }
+}
+
+const SCENARIOS = { ssr, nojs, absent, tools, responsive, themes, a11y, quotes, weight, cta, prefetch, toc };
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
