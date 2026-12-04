@@ -282,6 +282,48 @@ event carries a fact id, a quote, a project or a score.
 | `awesome-built-with-submit` | `awesome` | The "Submit your project" button in the "Built with these APIs" section of `/awesome` | opening a new GitHub issue from the `built-with.md` template in the site's repository |
 | `share-challenge-<target>` | `share-row` | The result of `/challenge`, under the score card | copying, or opening a compose page for, the "Beat my score" address (`/challenge?ex=<exercise>&beat=<score>`); the score is in the shared address, never in the event |
 
+Added 2026-12-04 (the keypoint data converter, `components/tools/KeypointConverter`,
+for the Pose Model Picker). Fixed ids only: the pasted keypoints never leave
+the browser, and the address hash (`#convert?from=<scheme>&to=<scheme>`)
+carries the two scheme slugs and is not part of the event.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `keypoint-convert-copy-output` | `keypoint-converter` | "Copy the result" above the converted data in the converter on `/tools/keypoint-playground#convert` | copying the converted keypoints (the click is counted; the data is not sent) |
+| `keypoint-convert-copy-py`, `keypoint-convert-copy-js`, `keypoint-convert-copy-json` | `keypoint-converter` | "Copy Python", "Copy JavaScript" or "Copy mapping JSON" under "… as code" in the same converter (the id follows the format tab) | copying the generated function or the index map |
+| `keypoint-convert-download-py`, `keypoint-convert-download-js`, `keypoint-convert-download-json` | `keypoint-converter` | "Download <source>-to-<target>.py / .mjs / .json" beside it | saving the same text as a file made in the browser (a `blob:` URL); nothing is uploaded |
+| `keypoint-convert-copy-link` | `keypoint-converter` | "Copy link to this pair" beside it | copying `/tools/keypoint-playground#convert?from=…&to=…` |
+| `keypoint-convert-pointer` | `pose-keypoints-hub`, `pose-keypoints-scheme` | The "Convert … data" pointer under the intro of `/pose-keypoints` and of every `/pose-keypoints/<scheme>` page (`components/KeypointConvertPointer`) | a link to the converter, preset with that scheme as source on the scheme pages |
+
+Added 2026-12-04 (the store rejection decoder on `/compliance#rejection-decoder`,
+`components/RejectionDecoder`). Fixed ids only: the pasted message never
+leaves the browser, and the recognized guideline ids live in the address hash
+(`#decode=5.1.1(i),gp-data-safety`), which `page` does not carry, so no event
+holds the message, an app name or a guideline.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `rejection-decode` | `compliance-hub` | The "Decode" button under the message box | running the parser on the pasted text in the browser |
+| `rejection-example-apple`, `rejection-example-google` | `compliance-hub` | "Try an App Review example" and "Try a Google Play example" | filling the box with a generic example message |
+| `rejection-recognized` | `compliance-hub` | A guideline number or policy title in the "What the decoder recognizes" list | opening that reference's card (`#decode=<id>`), without a message |
+| `rejection-share` | `compliance-hub` | "Copy share link" under the result | copying `/compliance#decode=<recognized ids>` |
+| `rejection-official` | `compliance-hub` | "Read it on Apple's guidelines page" or "Read the policy on Google's page" on a card | a link to the guideline's anchor on Apple's App Review Guidelines, or to the Google Play policy page |
+| `rejection-checklist-item` | `compliance-hub` | The checklist item named under each quoted rule on a card | a link to that item on `/tools/store-submission-checklist` |
+| `rejection-page` | `compliance-hub` | The page title at the foot of a card | a link to the site's compliance page on that guideline or policy |
+| `rejection-guidelines-apple`, `rejection-guidelines-google` | `compliance-hub` | The "not recognized" note and the nothing-found note | a link to Apple's App Review Guidelines or Google Play's Developer Program Policies |
+| `rejection-appeal-apple`, `rejection-appeal-google` | `compliance-hub` | "Apple's appeal form" and "Google's appeal form" in "What to send back" | a link to Apple's appeal form (behind Apple sign-in) or Google's appeal troubleshooter |
+| `rejection-decoder-open` | `compliance-hub-top`, `compliance-spoke`, `store-checklist` | The line near the top of `/compliance`, the line on each App Store and Google Play rule page in `/compliance` (`components/RejectionDecoderLink`, opening the decoder on that page's guideline where the page has one), and the line under the checklist on `/tools/store-submission-checklist` | opening the decoder |
+
+Added 2026-12-04 (the MCP server finder on `/health-mcp-servers#finder`,
+`components/McpServerFinder`). Fixed ids only: the filters live in the
+address hash and are not part of the event, and no event names the server,
+the config or the search text.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `mcp-finder-copy-command` | `health-mcp-finder` | "Copy" beside the command a package's registry record implies, under "Add to your client" on a finder result | copying that command (the click is counted; the text is not sent) |
+| `mcp-finder-copy-claude`, `mcp-finder-copy-cursor`, `mcp-finder-copy-vscode` | `health-mcp-finder` | "Copy config" on the Claude Desktop, Cursor or VS Code tab of the same panel | copying that client's JSON config (the click is counted; the config is not sent) |
+
 ## UTM on links to the funder
 
 Every placement link to kinestex.com is built by `funderHref(placement, path)`

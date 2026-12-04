@@ -69,7 +69,9 @@ export default function KeypointPlayground({ schemes, crosswalk, fetchedOn, rule
   useEffect(() => {
     if (!ready) return;
     const next = `${pathname}?from=${from}&to=${to}&joint=${encodeURIComponent(joint)}`;
-    if (window.location.pathname + window.location.search !== next) router.replace(next, { scroll: false });
+    // Keep the hash: the converter below keeps its own state there (#convert?from=&to=).
+    if (window.location.pathname + window.location.search !== next)
+      router.replace(next + window.location.hash, { scroll: false });
   }, [ready, from, to, joint, pathname, router]);
 
   const fromScheme = schemes.find((s) => s.slug === from)!;

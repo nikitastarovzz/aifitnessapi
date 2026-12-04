@@ -79,7 +79,7 @@ export const TOOL_LOOKUPS: Tool[] = [
     path: "/tools/keypoint-playground",
     name: "Pose keypoint playground",
     blurb:
-      "Click a joint and see its index in BlazePose, COCO, OpenPose, ML Kit and Apple Vision, then copy an index map built from matching names only.",
+      "Click a joint and see its index in BlazePose, COCO, OpenPose, ML Kit and Apple Vision, or paste keypoints and convert them between schemes, matching names only.",
   },
   {
     path: "/tools/exercise-form-rules",

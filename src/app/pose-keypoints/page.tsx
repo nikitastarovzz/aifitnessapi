@@ -4,6 +4,7 @@ import Container from "@/components/Container";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContentAge from "@/components/ContentAge";
 import PageActions from "@/components/PageActions";
+import KeypointConvertPointer from "@/components/KeypointConvertPointer";
 import { POSE_CROSSWALK, POSE_SCHEMES, POSE_SOURCES } from "@/data/poseKeypoints";
 import {
   CROSSWALK_RULE,
@@ -144,6 +145,7 @@ export default function PoseKeypointsHub() {
           </Link>
           .
         </p>
+        <KeypointConvertPointer />
 
         <section id="schemes" className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)]">The {T.schemes} schemes</h2>

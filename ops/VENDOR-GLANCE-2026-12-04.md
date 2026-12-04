@@ -146,3 +146,31 @@ adds `?vendor=<id>` to each (unknown ids dropped, never guessed).
 ## Status
 
 - 2026-12-04: plan written; build starting.
+- 2026-12-04, built and tested. In order: unit tests after the core (T1);
+  gates green on the first assembled tree (T2); e2e pass 1 on the production
+  build, 8 of 10, which found a real intermittent bug in an existing tool
+  (the coverage matrix could overwrite a deep link's filter before reading it;
+  fixed there and in the rate-limit calculator) and a wrong weight baseline
+  (T3); visual review on a phone, which cut the panel from about 2,100 px to
+  about 1,450 px by folding the developer-basics notes and shortening the tool
+  buttons (T4); e2e three times in a row, 10 of 10 (T5); an independent
+  adversarial review (T7).
+- What the review found, all fixed: ticks that said more than their rows
+  (notes were dropped on vendors with more than three documented metrics, so
+  COROS's MCP-only metrics sat above Partner API delivery and limits); a
+  Samsung line that contradicted its own guide; calculator wording on the
+  rate tile and Wahoo's limit scope stated where no source states it; tool
+  descriptions false for Suunto and Concept2; a compile date printed as a
+  read date; tool links whose accessible names did not contain their labels;
+  seven links that would prefetch heavy pages; a gate that matched values by
+  neighbouring text; and a false reason for the weight baseline (mine). With
+  every note shown the panel is about 1,280 to 1,680 px at 390 wide.
+- The gate now matches each value as an element of its own and checks in
+  source that the three tools read `?vendor=`. The e2e has 12 scenarios.
+- Changed from section 2: Suunto has no webhook-payloads link and Concept2
+  no calculator link; the panel is in the page's Contents menu; `?vendor=`
+  is removed from the address after a pick by hand.
+- Not tested, and why: real phones (emulated viewports only); whether the
+  panel changes click-through from search, which only Search Console can
+  show, weeks later.
+

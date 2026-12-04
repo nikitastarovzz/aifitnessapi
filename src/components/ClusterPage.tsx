@@ -25,6 +25,7 @@ import ContentLicences from "@/components/ContentLicences";
 import OpenExercisesApiNote from "@/components/OpenExercisesApiNote";
 import FoodDatabaseTest from "@/components/FoodDatabaseTest";
 import GarminOwnData from "@/components/GarminOwnData";
+import RejectionDecoderLink from "@/components/RejectionDecoderLink";
 import ContentAge from "@/components/ContentAge";
 import ReferenceCallout from "@/components/ReferenceCallout";
 import SeeAlsoCallout from "@/components/SeeAlsoCallout";
@@ -810,6 +811,12 @@ export default function ClusterPage({
             /fix/garmin-api-personal-use only (also on the garminconnect and
             garth library pages). English only, outside the entry body. */}
         {!tr && <GarminOwnData path={path} />}
+
+        {/* A pointer to the store rejection decoder on /compliance, opened on
+            this page's guideline or policies, on the App Store and Google Play
+            rule pages only (lib/rejectionDecoderLinks). English only, outside
+            the entry body. */}
+        {!tr && <RejectionDecoderLink path={path} />}
 
         {entry.faqs.length > 0 && (
           <section className="mt-14">

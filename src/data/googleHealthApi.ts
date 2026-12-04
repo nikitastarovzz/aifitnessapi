@@ -8,21 +8,23 @@
  *   NODE_USE_ENV_PROXY=1 node scripts/fetch-google-health-api.mjs
  *
  * Sources:
- *   https://health.googleapis.com/$discovery/rest?version=v4 (revision 20261030) — fetched 2026-10-31
- *   https://health.googleapis.com/$discovery/rest?version=v4beta (revision 20261030) — fetched 2026-10-31
- *   https://developers.google.com/health/data-types (Last updated 2026-10-06) — fetched 2026-10-31
- *   https://developers.google.com/health/scopes (Last updated 2026-10-09) — fetched 2026-10-31
- *   https://developers.google.com/health/migration/api-specifications (Last updated 2026-09-22) — fetched 2026-10-31
- *   https://developers.google.com/health/about (Last updated 2026-10-23) — fetched 2026-10-31
- *   https://developers.google.com/health/migration (Last updated 2026-09-28) — fetched 2026-10-31
- *   https://developers.google.com/health/rate-limits (Last updated 2026-05-18) — fetched 2026-10-31
- *   https://developers.google.com/health/app-verification (Last updated 2026-09-25) — fetched 2026-10-31
- *   https://developers.google.com/health/webhooks (Last updated 2026-10-20) — fetched 2026-10-31
- *   https://developers.google.com/health/reference/rest/v4/errors (Last updated 2026-10-01) — fetched 2026-10-31
- *   https://developers.google.com/health/troubleshooting (Last updated 2026-09-28) — fetched 2026-10-31
- *   https://developers.google.com/health/release-notes (Last updated 2026-10-14) — fetched 2026-10-31
- *   https://developers.google.com/health/endpoints (Last updated 2026-10-05) — fetched 2026-10-31
- * Fetched: 2026-10-31
+ *   https://health.googleapis.com/$discovery/rest?version=v4 (revision 20261203) — fetched 2026-12-04
+ *   https://health.googleapis.com/$discovery/rest?version=v4beta (revision 20261203) — fetched 2026-12-04
+ *   https://developers.google.com/health/data-types (Last updated 2026-11-06) — fetched 2026-12-04
+ *   https://developers.google.com/health/scopes (Last updated 2026-11-10) — fetched 2026-12-04
+ *   https://developers.google.com/health/migration/api-specifications (Last updated 2026-10-29) — fetched 2026-12-04
+ *   https://developers.google.com/health/about (Last updated 2026-11-26) — fetched 2026-12-04
+ *   https://developers.google.com/health/migration (Last updated 2026-10-28) — fetched 2026-12-04
+ *   https://developers.google.com/health/rate-limits (Last updated 2026-11-16) — fetched 2026-12-04
+ *   https://developers.google.com/health/app-verification (Last updated 2026-11-04) — fetched 2026-12-04
+ *   https://developers.google.com/health/webhooks (Last updated 2026-12-01) — fetched 2026-12-04
+ *   https://developers.google.com/health/notifications (Last updated 2026-12-01) — fetched 2026-12-04
+ *   https://developers.google.com/health/reference/rest/v4/errors (Last updated 2026-10-01) — fetched 2026-12-04
+ *   https://developers.google.com/health/troubleshooting (Last updated 2026-11-09) — fetched 2026-12-04
+ *   https://developers.google.com/health/release-notes (Last updated 2026-12-03) — fetched 2026-12-04
+ *   https://developers.google.com/health/endpoints (Last updated 2026-10-05) — fetched 2026-12-04
+ *   https://developers.google.com/health/aggregate-data (Last updated 2026-12-01) — fetched 2026-12-04
+ * Fetched: 2026-12-04
  *
  * Copied verbatim: names, ids, filter parameters, record types, storage
  * resolutions, badges, devices, operations, scope strings and consent text,
@@ -47,7 +49,7 @@
  *     texts that disagree; never corrected here.
  */
 
-export type GhapiSourceKey = "discoveryV4" | "discoveryV4beta" | "dataTypes" | "scopes" | "apiSpecifications" | "about" | "migration" | "rateLimits" | "appVerification" | "webhooks" | "errors" | "troubleshooting" | "releaseNotes" | "endpoints";
+export type GhapiSourceKey = "discoveryV4" | "discoveryV4beta" | "dataTypes" | "scopes" | "apiSpecifications" | "about" | "migration" | "rateLimits" | "appVerification" | "webhooks" | "notifications" | "errors" | "troubleshooting" | "releaseNotes" | "endpoints" | "aggregateData";
 
 export type GhapiSource = {
   key: GhapiSourceKey;
@@ -160,6 +162,9 @@ export type GhapiDataType = {
   referenceUrl: string | null;
   operations: GhapiOperation[];
   scopes: GhapiScopeRef[];
+  /** The table's scopes cell, verbatim, where it makes a field depend on a
+   *  scope (it names a field as well as scopes); null where it lists scopes only. */
+  scopeCondition: string | null;
   compatibleDevices: { name: string; url: string | null }[];
   guides: { title: string; url: string }[];
   dataPointProperty: string | null;
@@ -198,7 +203,7 @@ export type GhapiMethod = {
 };
 
 /** The date the generator fetched Google's data-types page. */
-export const GHAPI_FETCHED_ON = "2026-10-31";
+export const GHAPI_FETCHED_ON = "2026-12-04";
 
 /** Every source read, with its fetch date and Google's own "Last updated". */
 export const GHAPI_SOURCES: GhapiSource[] = [
@@ -206,26 +211,26 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "discoveryV4",
     "title": "Google Health API discovery document (v4)",
     "url": "https://health.googleapis.com/$discovery/rest?version=v4",
-    "fetchedOn": "2026-10-31",
+    "fetchedOn": "2026-12-04",
     "lastUpdated": null,
-    "revision": "20261030",
+    "revision": "20261203",
     "license": null
   },
   {
     "key": "discoveryV4beta",
     "title": "Google Health API discovery document (v4beta)",
     "url": "https://health.googleapis.com/$discovery/rest?version=v4beta",
-    "fetchedOn": "2026-10-31",
+    "fetchedOn": "2026-12-04",
     "lastUpdated": null,
-    "revision": "20261030",
+    "revision": "20261203",
     "license": null
   },
   {
     "key": "dataTypes",
     "title": "Google Health API data types",
     "url": "https://developers.google.com/health/data-types",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-10-06",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-11-06",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -233,8 +238,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "scopes",
     "title": "Scopes",
     "url": "https://developers.google.com/health/scopes",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-10-09",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-11-10",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -242,8 +247,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "apiSpecifications",
     "title": "API specifications",
     "url": "https://developers.google.com/health/migration/api-specifications",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-09-22",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-10-29",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -251,8 +256,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "about",
     "title": "About the Google Health API",
     "url": "https://developers.google.com/health/about",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-10-23",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-11-26",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -260,8 +265,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "migration",
     "title": "Overview",
     "url": "https://developers.google.com/health/migration",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-09-28",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-10-28",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -269,8 +274,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "rateLimits",
     "title": "Quotas and Rate Limits",
     "url": "https://developers.google.com/health/rate-limits",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-05-18",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-11-16",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -278,8 +283,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "appVerification",
     "title": "App verification",
     "url": "https://developers.google.com/health/app-verification",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-09-25",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-11-04",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -287,8 +292,17 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "webhooks",
     "title": "Webhook subscriptions",
     "url": "https://developers.google.com/health/webhooks",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-10-20",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-12-01",
+    "revision": null,
+    "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
+  },
+  {
+    "key": "notifications",
+    "title": "Notifications",
+    "url": "https://developers.google.com/health/notifications",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-12-01",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -296,7 +310,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "errors",
     "title": "Google Health API Version v4: Error Catalog",
     "url": "https://developers.google.com/health/reference/rest/v4/errors",
-    "fetchedOn": "2026-10-31",
+    "fetchedOn": "2026-12-04",
     "lastUpdated": "2026-10-01",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -305,8 +319,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "troubleshooting",
     "title": "Troubleshooting",
     "url": "https://developers.google.com/health/troubleshooting",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-09-28",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-11-09",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -314,8 +328,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "releaseNotes",
     "title": "Release notes",
     "url": "https://developers.google.com/health/release-notes",
-    "fetchedOn": "2026-10-31",
-    "lastUpdated": "2026-10-14",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-12-03",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -323,8 +337,17 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "endpoints",
     "title": "Endpoints",
     "url": "https://developers.google.com/health/endpoints",
-    "fetchedOn": "2026-10-31",
+    "fetchedOn": "2026-12-04",
     "lastUpdated": "2026-10-05",
+    "revision": null,
+    "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
+  },
+  {
+    "key": "aggregateData",
+    "title": "Aggregate data",
+    "url": "https://developers.google.com/health/aggregate-data",
+    "fetchedOn": "2026-12-04",
+    "lastUpdated": "2026-12-01",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   }
@@ -337,14 +360,30 @@ export const GHAPI_DISCOVERY = {
   "title": "Google Health API",
   "description": "The Google Health API lets you view and manage health and fitness metrics and measurement data.",
   "version": "v4",
-  "revision": "20261030",
-  "betaRevision": "20261030",
+  "revision": "20261203",
+  "betaRevision": "20261203",
   "rootUrl": "https://health.googleapis.com/",
   "documentationLink": "https://developers.google.com/health",
   "schemaCount": 151,
-  "betaSchemaCount": 154,
+  "betaSchemaCount": 166,
   "dataPointPropertyCount": 44,
-  "betaOnlySchemas": ["SensorData","SensorMetadata","SkinTemperatureSensors"],
+  "betaOnlySchemas": [
+    "SkinTemperatureSensors",
+    "SensorData",
+    "RunningVerticalOscillationRollupValue",
+    "StepCadenceRollupValue",
+    "SensorMetadata",
+    "SpeedRollupValue",
+    "MindfulnessSession",
+    "MindfulnessSessionRollupValue",
+    "HeartRateSummary",
+    "Speed",
+    "StepCadence",
+    "HeartRateNotification",
+    "RunningVerticalOscillation",
+    "StrideLengthRollupValue",
+    "StrideLength"
+  ],
   "methodCount": 27
 };
 
@@ -370,16 +409,21 @@ export const GHAPI_TABLE_KEY: { field: string; description: string; items: strin
       "`Interval` (Represents measurements recorded over a duration.)",
       "`Sample` (Represents instantaneous measurements.)",
       "`Daily` (Represents measurements aggregated or recorded on a daily basis.)",
-      "`Session` (Represents a continuous block of recording, such as a workout or an electrocardiogram (ECG) session.)",
+      "`Session` (Represents a continuous block of recording, such as a workout, mindfulness, or electrocardiogram (ECG) session.)",
       "`Food` (Represents a food item or nutrition-related data entity.)"
     ]
   },
   {"field":"Available operations","description":"Lists the API methods supported for the data type (such as `list`, `create`, and `rollUp`).","items":[]},
   {"field":"Scope","description":"The required OAuth scope(s) to access the data type.","items":[]},
-  {"field":"Webhook support","description":"Indicates that the data type supports real-time notifications using webhooks when new data is synced.","items":[]},
+  {"field":"Webhook support","description":"Indicates that the data type supports notifications using webhooks when new data is synced.","items":[]},
   {
     "field": "True zeros support",
     "description": "Indicates that the data type supports recording explicit zero values to differentiate between an active zero value (such as zero active minutes) versus missing or unrecorded data.",
+    "items": []
+  },
+  {
+    "field": "Identifier support",
+    "description": "Indicates that the data type supports unique data point identifiers (IDs) for getting, creating, updating, and deleting individual records.",
     "items": []
   },
   {
@@ -458,17 +502,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [{"title":"Calories and energy guide","url":"https://developers.google.com/health/data-types/calories"}],
     "dataPointProperty": "activeEnergyBurned",
@@ -557,17 +593,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta","url":null},
@@ -575,6 +603,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Blaze","url":null},
       {"name":"Fitbit Charge 2","url":null},
       {"name":"Fitbit Charge 3","url":null},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire HR","url":null},
@@ -664,22 +693,15 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Ionic","url":null},
@@ -760,17 +782,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [],
     "dataPointProperty": "activityLevel",
@@ -876,17 +890,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [],
     "dataPointProperty": "altitude",
@@ -982,17 +988,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [{"title":"Vitals guide","url":"https://developers.google.com/health/data-types/vitals"}],
     "dataPointProperty": "bloodGlucose",
@@ -1096,7 +1094,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/body-fat/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -1129,6 +1127,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [{"name":"Fitbit Aria","url":null},{"name":"Fitbit Aria 2","url":null},{"name":"Fitbit Aria Air","url":"https://store.google.com/product/fitbit_aria_air"}],
     "guides": [],
     "dataPointProperty": "bodyFat",
@@ -1156,8 +1155,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for body-fat, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       }
@@ -1205,17 +1207,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [],
     "dataPointProperty": null,
@@ -1325,17 +1319,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [{"title":"Vitals guide","url":"https://developers.google.com/health/data-types/vitals"}],
     "dataPointProperty": "coreBodyTemperature",
@@ -1401,17 +1387,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta HR","url":null},
@@ -1421,6 +1399,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Inspire HR","url":null},
@@ -1509,17 +1488,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [{"title":"Vitals guide","url":"https://developers.google.com/health/data-types/vitals"}],
     "dataPointProperty": "dailyHeartRateZones",
@@ -1577,22 +1548,15 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Ionic","url":null},
       {"name":"Fitbit Luxe","url":null},
@@ -1665,17 +1629,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta HR","url":null},
@@ -1685,6 +1641,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Inspire HR","url":null},
@@ -1760,17 +1717,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta HR","url":null},
@@ -1780,6 +1729,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Inspire HR","url":null},
@@ -1866,22 +1816,15 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Inspire HR","url":null},
@@ -1957,17 +1900,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta HR","url":null},
@@ -1977,6 +1912,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Ionic","url":null},
@@ -2069,17 +2005,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta","url":null},
@@ -2090,6 +2018,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire 2","url":null},
@@ -2137,7 +2066,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "name": "Electrocardiogram (ECG)",
     "filterParam": "electrocardiogram",
     "recordType": "Session",
-    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout or an electrocardiogram (ECG) session.",
+    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout, mindfulness, or electrocardiogram (ECG) session.",
     "storageResolution": null,
     "webhookSupport": false,
     "trueZerosSupport": false,
@@ -2166,9 +2095,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Pixel Watch","url":null},
       {"name":"Pixel Watch 2","url":null},
       {"name":"Pixel Watch 3","url":"https://store.google.com/product/pixel_watch_3"},
@@ -2195,7 +2126,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "name": "Exercise",
     "filterParam": "exercise",
     "recordType": "Session",
-    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout or an electrocardiogram (ECG) session.",
+    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout, mindfulness, or electrocardiogram (ECG) session.",
     "storageResolution": null,
     "webhookSupport": true,
     "trueZerosSupport": false,
@@ -2250,7 +2181,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/exercise/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -2283,6 +2214,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta","url":null},
@@ -2293,6 +2225,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire 2","url":null},
@@ -2334,8 +2267,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for exercise, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       },
@@ -2405,18 +2341,28 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
-    "compatibleDevices": [],
+    "scopeCondition": null,
+    "compatibleDevices": [
+      {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
+      {"name":"Fitbit Blaze","url":null},
+      {"name":"Fitbit Charge 2","url":null},
+      {"name":"Fitbit Charge 3","url":null},
+      {"name":"Fitbit Charge 4","url":null},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
+      {"name":"Fitbit Ionic","url":null},
+      {"name":"Pixel Watch","url":null},
+      {"name":"Pixel Watch 2","url":null},
+      {"name":"Pixel Watch 3","url":"https://store.google.com/product/pixel_watch_3"},
+      {"name":"Pixel Watch 4","url":"https://store.google.com/product/pixel_watch_4"},
+      {"name":"Fitbit Sense","url":null},
+      {"name":"Fitbit Sense 2","url":"https://store.google.com/product/fitbit_sense_2"},
+      {"name":"Fitbit Versa","url":null},
+      {"name":"Fitbit Versa 2","url":null},
+      {"name":"Fitbit Versa 3","url":null},
+      {"name":"Fitbit Versa 4","url":"https://store.google.com/product/fitbit_versa_4"}
+    ],
     "guides": [],
     "dataPointProperty": "floors",
     "dataPointEvidence": "Optional. Data for points in the `floors` interval data type collection.",
@@ -2488,17 +2434,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health nutrition data.",
         "onScopesPage": true,
         "inDiscoveryV4": false
-      },
-      {
-        "shorthand": ".nutrition.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
-        "family": "nutrition",
-        "access": "write",
-        "permission": "Add nutrition data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [{"title":"Nutrition guide","url":"https://developers.google.com/health/data-types/nutrition"}],
     "dataPointProperty": "food",
@@ -2564,35 +2502,10 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health nutrition data.",
         "onScopesPage": true,
         "inDiscoveryV4": false
-      },
-      {
-        "shorthand": ".nutrition.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
-        "family": "nutrition",
-        "access": "write",
-        "permission": "Add nutrition data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
-    "compatibleDevices": [
-      {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
-      {"name":"Fitbit Blaze","url":null},
-      {"name":"Fitbit Charge 2","url":null},
-      {"name":"Fitbit Charge 3","url":null},
-      {"name":"Fitbit Charge 4","url":null},
-      {"name":"Fitbit Ionic","url":null},
-      {"name":"Pixel Watch","url":null},
-      {"name":"Pixel Watch 2","url":null},
-      {"name":"Pixel Watch 3","url":"https://store.google.com/product/pixel_watch_3"},
-      {"name":"Pixel Watch 4","url":"https://store.google.com/product/pixel_watch_4"},
-      {"name":"Fitbit Sense","url":null},
-      {"name":"Fitbit Sense 2","url":"https://store.google.com/product/fitbit_sense_2"},
-      {"name":"Fitbit Versa","url":null},
-      {"name":"Fitbit Versa 2","url":null},
-      {"name":"Fitbit Versa 3","url":null},
-      {"name":"Fitbit Versa 4","url":"https://store.google.com/product/fitbit_versa_4"}
-    ],
+    "scopeCondition": null,
+    "compatibleDevices": [],
     "guides": [{"title":"Nutrition guide","url":"https://developers.google.com/health/data-types/nutrition"}],
     "dataPointProperty": "foodMeasurementUnit",
     "dataPointEvidence": "Optional. The food measurement unit details.",
@@ -2677,17 +2590,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta HR","url":null},
@@ -2697,6 +2602,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Inspire HR","url":null},
@@ -2735,6 +2641,77 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "fitbit": {"fitbitDataType":"Heart Rate","description":null},
     "fitbitScopes": ["blood_glucose","heartrate","oxygen_saturation","respiratory_rate","temperature","weight"],
     "flags": []
+  },
+  {
+    "dataType": "heart-rate-notification",
+    "name": "Heart Rate Notification",
+    "filterParam": "heart_rate_notification",
+    "recordType": "Interval",
+    "recordTypeDefinition": "Represents measurements recorded over a duration.",
+    "storageResolution": null,
+    "webhookSupport": true,
+    "trueZerosSupport": false,
+    "channel": "v4beta",
+    "referenceUrl": "https://developers.google.com/health/reference/rest/v4beta/users.dataTypes.dataPoints#heartratenotification",
+    "operations": [
+      {
+        "op": "list",
+        "method": "list",
+        "methodId": "health.users.dataTypes.dataPoints.list",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/heart-rate-notification/dataPoints",
+        "evidence": null
+      },
+      {
+        "op": "get",
+        "method": "get",
+        "methodId": "health.users.dataTypes.dataPoints.get",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/heart-rate-notification/dataPoints/{dataPointsId}",
+        "evidence": null
+      }
+    ],
+    "scopes": [
+      {
+        "shorthand": ".health_metrics_and_measurements.readonly",
+        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+        "family": "health_metrics_and_measurements",
+        "access": "read",
+        "permission": "See your Google Health health metrics and measurement data.",
+        "onScopesPage": true,
+        "inDiscoveryV4": true
+      }
+    ],
+    "scopeCondition": null,
+    "compatibleDevices": [],
+    "guides": [{"title":"Vitals guide","url":"https://developers.google.com/health/data-types/vitals"}],
+    "dataPointProperty": "heartRateNotification",
+    "dataPointEvidence": "Optional. Data for points in the `heart-rate-notification` interval data type collection.",
+    "dataPointMatch": "description",
+    "dataPointSource": "v4beta",
+    "schema": {"id":"HeartRateNotification","nested":["ObservationTimeInterval"]},
+    "rollup": null,
+    "dailyRollup": null,
+    "webhookOnWebhooksPage": true,
+    "webhookToken": "WEBHOOK_DATA_TYPE_HEART_RATE_NOTIFICATION",
+    "fitbit": null,
+    "fitbitScopes": ["blood_glucose","heartrate","oxygen_saturation","respiratory_rate","temperature","weight"],
+    "flags": [
+      {
+        "dataType": "heart-rate-notification",
+        "kind": "no-v4-datapoint-property",
+        "summary": "The v4 discovery document has no DataPoint property for heart-rate-notification; the v4beta document has heartRateNotification, matching the table's v4beta tag.",
+        "evidence": [
+          {"source":"dataTypes","text":"Heart Rate Notification"},
+          {"source":"dataTypes","text":"list, get"},
+          {"source":"discoveryV4beta","text":"Optional. Data for points in the `heart-rate-notification` interval data type collection."}
+        ]
+      }
+    ]
   },
   {
     "dataType": "heart-rate-variability",
@@ -2778,17 +2755,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta","url":null},
@@ -2799,6 +2768,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire 2","url":null},
@@ -2896,7 +2866,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/height/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -2929,6 +2899,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [],
     "dataPointProperty": "height",
@@ -2948,8 +2919,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for height, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       }
@@ -2960,7 +2934,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "name": "Hydration Log",
     "filterParam": "hydration_log",
     "recordType": "Session",
-    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout or an electrocardiogram (ECG) session.",
+    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout, mindfulness, or electrocardiogram (ECG) session.",
     "storageResolution": null,
     "webhookSupport": true,
     "trueZerosSupport": false,
@@ -3035,7 +3009,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/hydration-log/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -3068,6 +3042,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [],
     "dataPointProperty": "hydrationLog",
@@ -3095,8 +3070,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for hydration-log, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       },
@@ -3114,7 +3092,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "name": "Irregular Rhythm Notification",
     "filterParam": "irregular_rhythm_notification",
     "recordType": "Session",
-    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout or an electrocardiogram (ECG) session.",
+    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout, mindfulness, or electrocardiogram (ECG) session.",
     "storageResolution": null,
     "webhookSupport": false,
     "trueZerosSupport": false,
@@ -3143,7 +3121,28 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
-    "compatibleDevices": [],
+    "scopeCondition": null,
+    "compatibleDevices": [
+      {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
+      {"name":"Fitbit Charge 3","url":null},
+      {"name":"Fitbit Charge 4","url":null},
+      {"name":"Fitbit Charge 5","url":null},
+      {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
+      {"name":"Fitbit Inspire 2","url":null},
+      {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
+      {"name":"Fitbit Luxe","url":null},
+      {"name":"Pixel Watch","url":null},
+      {"name":"Pixel Watch 2","url":null},
+      {"name":"Pixel Watch 3","url":"https://store.google.com/product/pixel_watch_3"},
+      {"name":"Pixel Watch 4","url":"https://store.google.com/product/pixel_watch_4"},
+      {"name":"Fitbit Sense","url":null},
+      {"name":"Fitbit Sense 2","url":"https://store.google.com/product/fitbit_sense_2"},
+      {"name":"Fitbit Versa 2","url":null},
+      {"name":"Fitbit Versa 3","url":null},
+      {"name":"Fitbit Versa 4","url":"https://store.google.com/product/fitbit_versa_4"},
+      {"name":"Fitbit Versa Lite","url":null}
+    ],
     "guides": [{"title":"Vitals guide","url":"https://developers.google.com/health/data-types/vitals"}],
     "dataPointProperty": "irregularRhythmNotification",
     "dataPointEvidence": "Optional. Data for points in the `irregular-rhythm-notification` session data type collection.",
@@ -3188,7 +3187,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/menstrual-period/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -3212,6 +3211,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [{"title":"Women's Health guide","url":"https://developers.google.com/health/data-types/womens-health"}],
     "dataPointProperty": "menstrualPeriod",
@@ -3231,9 +3231,122 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for menstrual-period, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
+        ]
+      }
+    ]
+  },
+  {
+    "dataType": "mindfulness-session",
+    "name": "Mindfulness Session",
+    "filterParam": "mindfulness_session",
+    "recordType": "Session",
+    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout, mindfulness, or electrocardiogram (ECG) session.",
+    "storageResolution": null,
+    "webhookSupport": true,
+    "trueZerosSupport": false,
+    "channel": "v4beta",
+    "referenceUrl": "https://developers.google.com/health/reference/rest/v4beta/users.dataTypes.dataPoints#mindfulnesssession",
+    "operations": [
+      {
+        "op": "list",
+        "method": "list",
+        "methodId": "health.users.dataTypes.dataPoints.list",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/mindfulness-session/dataPoints",
+        "evidence": null
+      },
+      {
+        "op": "get",
+        "method": "get",
+        "methodId": "health.users.dataTypes.dataPoints.get",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/mindfulness-session/dataPoints/{dataPointsId}",
+        "evidence": null
+      },
+      {
+        "op": "reconcile",
+        "method": "reconcile",
+        "methodId": "health.users.dataTypes.dataPoints.reconcile",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:reconcile",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/mindfulness-session/dataPoints:reconcile",
+        "evidence": null
+      },
+      {
+        "op": "rollup",
+        "method": "rollUp",
+        "methodId": "health.users.dataTypes.dataPoints.rollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:rollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/mindfulness-session/dataPoints:rollUp",
+        "evidence": "Google's table prints \"rollup\"; the discovery document names the method \"rollUp\"."
+      },
+      {
+        "op": "dailyRollup",
+        "method": "dailyRollUp",
+        "methodId": "health.users.dataTypes.dataPoints.dailyRollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:dailyRollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/mindfulness-session/dataPoints:dailyRollUp",
+        "evidence": "Google's table prints \"dailyRollup\"; the discovery document names the method \"dailyRollUp\"."
+      }
+    ],
+    "scopes": [
+      {
+        "shorthand": ".mindfulness.readonly",
+        "url": "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
+        "family": "mindfulness",
+        "access": "read",
+        "permission": "See your Google Health mindfulness data.",
+        "onScopesPage": true,
+        "inDiscoveryV4": true
+      },
+      {
+        "shorthand": ".health_metrics_and_measurements.readonly",
+        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+        "family": "health_metrics_and_measurements",
+        "access": "read",
+        "permission": "See your Google Health health metrics and measurement data.",
+        "onScopesPage": true,
+        "inDiscoveryV4": true
+      }
+    ],
+    "scopeCondition": "`.mindfulness.readonly` — all fields except `heartRateSummary`\n`.mindfulness.readonly` + `.health_metrics_and_measurements.readonly` — all fields",
+    "compatibleDevices": [],
+    "guides": [{"title":"Mindfulness guide","url":"https://developers.google.com/health/data-types/mindfulness"}],
+    "dataPointProperty": "mindfulnessSession",
+    "dataPointEvidence": "Optional. Data for points in the `mindfulness-session` session data type collection.",
+    "dataPointMatch": "description",
+    "dataPointSource": "v4beta",
+    "schema": {"id":"MindfulnessSession","nested":["SessionTimeInterval","HeartRateSummary","Interval"]},
+    "rollup": null,
+    "dailyRollup": null,
+    "webhookOnWebhooksPage": true,
+    "webhookToken": "WEBHOOK_DATA_TYPE_MINDFULNESS_SESSION",
+    "fitbit": null,
+    "fitbitScopes": ["blood_glucose","heartrate","oxygen_saturation","respiratory_rate","temperature","weight"],
+    "flags": [
+      {
+        "dataType": "mindfulness-session",
+        "kind": "no-v4-datapoint-property",
+        "summary": "The v4 discovery document has no DataPoint property for mindfulness-session; the v4beta document has mindfulnessSession, matching the table's v4beta tag.",
+        "evidence": [
+          {"source":"dataTypes","text":"Mindfulness Session"},
+          {"source":"dataTypes","text":"list, get, reconcile, rollup, dailyRollup"},
+          {"source":"discoveryV4beta","text":"Optional. Data for points in the `mindfulness-session` session data type collection."}
         ]
       }
     ]
@@ -3268,7 +3381,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/moods/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -3292,8 +3405,12 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
-    "guides": [{"title":"Women's Health guide","url":"https://developers.google.com/health/data-types/womens-health"}],
+    "guides": [
+      {"title":"Mindfulness guide","url":"https://developers.google.com/health/data-types/mindfulness"},
+      {"title":"Women's Health guide","url":"https://developers.google.com/health/data-types/womens-health"}
+    ],
     "dataPointProperty": "moods",
     "dataPointEvidence": "Optional. Data for points in the `moods` sample data type collection.",
     "dataPointMatch": "description",
@@ -3311,8 +3428,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for moods, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       }
@@ -3323,7 +3443,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "name": "Nutrition Log",
     "filterParam": "nutrition_log",
     "recordType": "Session",
-    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout or an electrocardiogram (ECG) session.",
+    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout, mindfulness, or electrocardiogram (ECG) session.",
     "storageResolution": null,
     "webhookSupport": true,
     "trueZerosSupport": false,
@@ -3398,7 +3518,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/nutrition-log/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -3431,26 +3551,8 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
-    "compatibleDevices": [
-      {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
-      {"name":"Fitbit Charge 3","url":null},
-      {"name":"Fitbit Charge 4","url":null},
-      {"name":"Fitbit Charge 5","url":null},
-      {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
-      {"name":"Fitbit Inspire 2","url":null},
-      {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
-      {"name":"Fitbit Luxe","url":null},
-      {"name":"Pixel Watch","url":null},
-      {"name":"Pixel Watch 2","url":null},
-      {"name":"Pixel Watch 3","url":"https://store.google.com/product/pixel_watch_3"},
-      {"name":"Pixel Watch 4","url":"https://store.google.com/product/pixel_watch_4"},
-      {"name":"Fitbit Sense","url":null},
-      {"name":"Fitbit Sense 2","url":"https://store.google.com/product/fitbit_sense_2"},
-      {"name":"Fitbit Versa 2","url":null},
-      {"name":"Fitbit Versa 3","url":null},
-      {"name":"Fitbit Versa 4","url":"https://store.google.com/product/fitbit_versa_4"},
-      {"name":"Fitbit Versa Lite","url":null}
-    ],
+    "scopeCondition": null,
+    "compatibleDevices": [],
     "guides": [{"title":"Nutrition guide","url":"https://developers.google.com/health/data-types/nutrition"}],
     "dataPointProperty": "nutritionLog",
     "dataPointEvidence": "Optional. Data for points in the `nutrition-log` session data type collection.",
@@ -3477,8 +3579,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for nutrition-log, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       },
@@ -3521,7 +3626,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/ovulation-test/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -3545,6 +3650,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [{"title":"Women's Health guide","url":"https://developers.google.com/health/data-types/womens-health"}],
     "dataPointProperty": "ovulationTest",
@@ -3564,8 +3670,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for ovulation-test, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       }
@@ -3613,22 +3722,15 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Ionic","url":null},
       {"name":"Fitbit Luxe","url":null},
@@ -3704,17 +3806,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta HR","url":null},
@@ -3724,6 +3818,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Inspire HR","url":null},
@@ -3819,17 +3914,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta HR","url":null},
@@ -3839,6 +3926,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Ionic","url":null},
@@ -3876,6 +3964,101 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "fitbit": {"fitbitDataType":"VO2 Max value when the user runs","description":null},
     "fitbitScopes": ["activity","cardio_fitness"],
     "flags": []
+  },
+  {
+    "dataType": "running-vertical-oscillation",
+    "name": "Running Vertical Oscillation",
+    "filterParam": "running_vertical_oscillation",
+    "recordType": "Sample",
+    "recordTypeDefinition": "Represents instantaneous measurements.",
+    "storageResolution": null,
+    "webhookSupport": true,
+    "trueZerosSupport": false,
+    "channel": "v4beta",
+    "referenceUrl": "https://developers.google.com/health/reference/rest/v4beta/users.dataTypes.dataPoints#runningverticaloscillation",
+    "operations": [
+      {
+        "op": "list",
+        "method": "list",
+        "methodId": "health.users.dataTypes.dataPoints.list",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/running-vertical-oscillation/dataPoints",
+        "evidence": null
+      },
+      {
+        "op": "reconcile",
+        "method": "reconcile",
+        "methodId": "health.users.dataTypes.dataPoints.reconcile",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:reconcile",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/running-vertical-oscillation/dataPoints:reconcile",
+        "evidence": null
+      },
+      {
+        "op": "rollup",
+        "method": "rollUp",
+        "methodId": "health.users.dataTypes.dataPoints.rollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:rollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/running-vertical-oscillation/dataPoints:rollUp",
+        "evidence": "Google's table prints \"rollup\"; the discovery document names the method \"rollUp\"."
+      },
+      {
+        "op": "dailyRollup",
+        "method": "dailyRollUp",
+        "methodId": "health.users.dataTypes.dataPoints.dailyRollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:dailyRollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/running-vertical-oscillation/dataPoints:dailyRollUp",
+        "evidence": "Google's table prints \"dailyRollup\"; the discovery document names the method \"dailyRollUp\"."
+      }
+    ],
+    "scopes": [
+      {
+        "shorthand": ".activity_and_fitness.readonly",
+        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+        "family": "activity_and_fitness",
+        "access": "read",
+        "permission": "See your Google Health activity and fitness data.",
+        "onScopesPage": true,
+        "inDiscoveryV4": true
+      }
+    ],
+    "scopeCondition": null,
+    "compatibleDevices": [
+      {"name":"Pixel Watch 3","url":"https://store.google.com/product/pixel_watch_3"},
+      {"name":"Pixel Watch 4","url":"https://store.google.com/product/pixel_watch_4"},
+      {"name":"Pixel Watch 5","url":"https://store.google.com/product/pixel_watch_5"}
+    ],
+    "guides": [{"title":"Workouts guide","url":"https://developers.google.com/health/data-types/workouts"}],
+    "dataPointProperty": "runningVerticalOscillation",
+    "dataPointEvidence": "Optional. Data for points in the `running-vertical-oscillation` sample data type collection.",
+    "dataPointMatch": "description",
+    "dataPointSource": "v4beta",
+    "schema": {"id":"RunningVerticalOscillation","nested":["ObservationSampleTime"]},
+    "rollup": null,
+    "dailyRollup": null,
+    "webhookOnWebhooksPage": true,
+    "webhookToken": "WEBHOOK_DATA_TYPE_RUNNING_VERTICAL_OSCILLATION",
+    "fitbit": null,
+    "fitbitScopes": ["activity","cardio_fitness"],
+    "flags": [
+      {
+        "dataType": "running-vertical-oscillation",
+        "kind": "no-v4-datapoint-property",
+        "summary": "The v4 discovery document has no DataPoint property for running-vertical-oscillation; the v4beta document has runningVerticalOscillation, matching the table's v4beta tag.",
+        "evidence": [
+          {"source":"dataTypes","text":"Running Vertical Oscillation"},
+          {"source":"dataTypes","text":"list, reconcile, rollup, dailyRollup"},
+          {"source":"discoveryV4beta","text":"Optional. Data for points in the `running-vertical-oscillation` sample data type collection."}
+        ]
+      }
+    ]
   },
   {
     "dataType": "sedentary-period",
@@ -3939,17 +4122,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta","url":null},
@@ -3960,6 +4135,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire 2","url":null},
@@ -4034,18 +4210,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health health metrics and measurement data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".health_metrics_and_measurements.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-        "family": "health_metrics_and_measurements",
-        "access": "write",
-        "permission": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Pixel Watch 4","url":"https://store.google.com/product/pixel_watch_4"},
       {"name":"Pixel Watch 5","url":"https://store.google.com/product/pixel_watch_5"}
     ],
@@ -4083,7 +4252,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "name": "Sleep",
     "filterParam": "sleep",
     "recordType": "Session",
-    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout or an electrocardiogram (ECG) session.",
+    "recordTypeDefinition": "Represents a continuous block of recording, such as a workout, mindfulness, or electrocardiogram (ECG) session.",
     "storageResolution": null,
     "webhookSupport": true,
     "trueZerosSupport": false,
@@ -4138,7 +4307,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/sleep/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -4171,6 +4340,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta","url":null},
@@ -4181,6 +4351,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire 2","url":null},
@@ -4218,9 +4389,198 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for sleep, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
+        ]
+      }
+    ]
+  },
+  {
+    "dataType": "speed",
+    "name": "Speed",
+    "filterParam": "speed",
+    "recordType": "Sample",
+    "recordTypeDefinition": "Represents instantaneous measurements.",
+    "storageResolution": null,
+    "webhookSupport": true,
+    "trueZerosSupport": false,
+    "channel": "v4beta",
+    "referenceUrl": "https://developers.google.com/health/reference/rest/v4beta/users.dataTypes.dataPoints#speed",
+    "operations": [
+      {
+        "op": "list",
+        "method": "list",
+        "methodId": "health.users.dataTypes.dataPoints.list",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/speed/dataPoints",
+        "evidence": null
+      },
+      {
+        "op": "reconcile",
+        "method": "reconcile",
+        "methodId": "health.users.dataTypes.dataPoints.reconcile",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:reconcile",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/speed/dataPoints:reconcile",
+        "evidence": null
+      },
+      {
+        "op": "rollup",
+        "method": "rollUp",
+        "methodId": "health.users.dataTypes.dataPoints.rollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:rollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/speed/dataPoints:rollUp",
+        "evidence": "Google's table prints \"rollup\"; the discovery document names the method \"rollUp\"."
+      },
+      {
+        "op": "dailyRollup",
+        "method": "dailyRollUp",
+        "methodId": "health.users.dataTypes.dataPoints.dailyRollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:dailyRollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/speed/dataPoints:dailyRollUp",
+        "evidence": "Google's table prints \"dailyRollup\"; the discovery document names the method \"dailyRollUp\"."
+      }
+    ],
+    "scopes": [
+      {
+        "shorthand": ".activity_and_fitness.readonly",
+        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+        "family": "activity_and_fitness",
+        "access": "read",
+        "permission": "See your Google Health activity and fitness data.",
+        "onScopesPage": true,
+        "inDiscoveryV4": true
+      }
+    ],
+    "scopeCondition": null,
+    "compatibleDevices": [],
+    "guides": [{"title":"Workouts guide","url":"https://developers.google.com/health/data-types/workouts"}],
+    "dataPointProperty": "speed",
+    "dataPointEvidence": "Optional. Data for points in the `speed` sample data type collection.",
+    "dataPointMatch": "description",
+    "dataPointSource": "v4beta",
+    "schema": {"id":"Speed","nested":["ObservationSampleTime"]},
+    "rollup": null,
+    "dailyRollup": null,
+    "webhookOnWebhooksPage": true,
+    "webhookToken": "WEBHOOK_DATA_TYPE_SPEED",
+    "fitbit": null,
+    "fitbitScopes": ["activity","cardio_fitness"],
+    "flags": [
+      {
+        "dataType": "speed",
+        "kind": "no-v4-datapoint-property",
+        "summary": "The v4 discovery document has no DataPoint property for speed; the v4beta document has speed, matching the table's v4beta tag.",
+        "evidence": [
+          {"source":"dataTypes","text":"Speed"},
+          {"source":"dataTypes","text":"list, reconcile, rollup, dailyRollup"},
+          {"source":"discoveryV4beta","text":"Optional. Data for points in the `speed` sample data type collection."}
+        ]
+      }
+    ]
+  },
+  {
+    "dataType": "step-cadence",
+    "name": "Step Cadence",
+    "filterParam": "step_cadence",
+    "recordType": "Sample",
+    "recordTypeDefinition": "Represents instantaneous measurements.",
+    "storageResolution": null,
+    "webhookSupport": true,
+    "trueZerosSupport": false,
+    "channel": "v4beta",
+    "referenceUrl": "https://developers.google.com/health/reference/rest/v4beta/users.dataTypes.dataPoints#stepcadence",
+    "operations": [
+      {
+        "op": "list",
+        "method": "list",
+        "methodId": "health.users.dataTypes.dataPoints.list",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/step-cadence/dataPoints",
+        "evidence": null
+      },
+      {
+        "op": "reconcile",
+        "method": "reconcile",
+        "methodId": "health.users.dataTypes.dataPoints.reconcile",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:reconcile",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/step-cadence/dataPoints:reconcile",
+        "evidence": null
+      },
+      {
+        "op": "rollup",
+        "method": "rollUp",
+        "methodId": "health.users.dataTypes.dataPoints.rollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:rollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/step-cadence/dataPoints:rollUp",
+        "evidence": "Google's table prints \"rollup\"; the discovery document names the method \"rollUp\"."
+      },
+      {
+        "op": "dailyRollup",
+        "method": "dailyRollUp",
+        "methodId": "health.users.dataTypes.dataPoints.dailyRollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:dailyRollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/step-cadence/dataPoints:dailyRollUp",
+        "evidence": "Google's table prints \"dailyRollup\"; the discovery document names the method \"dailyRollUp\"."
+      }
+    ],
+    "scopes": [
+      {
+        "shorthand": ".activity_and_fitness.readonly",
+        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+        "family": "activity_and_fitness",
+        "access": "read",
+        "permission": "See your Google Health activity and fitness data.",
+        "onScopesPage": true,
+        "inDiscoveryV4": true
+      }
+    ],
+    "scopeCondition": null,
+    "compatibleDevices": [
+      {"name":"Pixel Watch 3","url":"https://store.google.com/product/pixel_watch_3"},
+      {"name":"Pixel Watch 4","url":"https://store.google.com/product/pixel_watch_4"},
+      {"name":"Pixel Watch 5","url":"https://store.google.com/product/pixel_watch_5"}
+    ],
+    "guides": [{"title":"Workouts guide","url":"https://developers.google.com/health/data-types/workouts"}],
+    "dataPointProperty": "stepCadence",
+    "dataPointEvidence": "Optional. Data for points in the `step-cadence` sample data type collection.",
+    "dataPointMatch": "description",
+    "dataPointSource": "v4beta",
+    "schema": {"id":"StepCadence","nested":["ObservationSampleTime"]},
+    "rollup": null,
+    "dailyRollup": null,
+    "webhookOnWebhooksPage": true,
+    "webhookToken": "WEBHOOK_DATA_TYPE_STEP_CADENCE",
+    "fitbit": null,
+    "fitbitScopes": ["activity","cardio_fitness"],
+    "flags": [
+      {
+        "dataType": "step-cadence",
+        "kind": "no-v4-datapoint-property",
+        "summary": "The v4 discovery document has no DataPoint property for step-cadence; the v4beta document has stepCadence, matching the table's v4beta tag.",
+        "evidence": [
+          {"source":"dataTypes","text":"Step Cadence"},
+          {"source":"dataTypes","text":"list, reconcile, rollup, dailyRollup"},
+          {"source":"discoveryV4beta","text":"Optional. Data for points in the `step-cadence` sample data type collection."}
         ]
       }
     ]
@@ -4287,17 +4647,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta","url":null},
@@ -4308,6 +4660,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire 2","url":null},
@@ -4349,6 +4702,101 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "fitbit": {"fitbitDataType":"Steps","description":null},
     "fitbitScopes": ["activity","cardio_fitness"],
     "flags": []
+  },
+  {
+    "dataType": "stride-length",
+    "name": "Stride Length",
+    "filterParam": "stride_length",
+    "recordType": "Sample",
+    "recordTypeDefinition": "Represents instantaneous measurements.",
+    "storageResolution": null,
+    "webhookSupport": true,
+    "trueZerosSupport": false,
+    "channel": "v4beta",
+    "referenceUrl": "https://developers.google.com/health/reference/rest/v4beta/users.dataTypes.dataPoints#stridelength",
+    "operations": [
+      {
+        "op": "list",
+        "method": "list",
+        "methodId": "health.users.dataTypes.dataPoints.list",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/stride-length/dataPoints",
+        "evidence": null
+      },
+      {
+        "op": "reconcile",
+        "method": "reconcile",
+        "methodId": "health.users.dataTypes.dataPoints.reconcile",
+        "match": "exact",
+        "httpMethod": "GET",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:reconcile",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/stride-length/dataPoints:reconcile",
+        "evidence": null
+      },
+      {
+        "op": "rollup",
+        "method": "rollUp",
+        "methodId": "health.users.dataTypes.dataPoints.rollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:rollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/stride-length/dataPoints:rollUp",
+        "evidence": "Google's table prints \"rollup\"; the discovery document names the method \"rollUp\"."
+      },
+      {
+        "op": "dailyRollup",
+        "method": "dailyRollUp",
+        "methodId": "health.users.dataTypes.dataPoints.dailyRollUp",
+        "match": "case-insensitive",
+        "httpMethod": "POST",
+        "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:dailyRollUp",
+        "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/stride-length/dataPoints:dailyRollUp",
+        "evidence": "Google's table prints \"dailyRollup\"; the discovery document names the method \"dailyRollUp\"."
+      }
+    ],
+    "scopes": [
+      {
+        "shorthand": ".activity_and_fitness.readonly",
+        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+        "family": "activity_and_fitness",
+        "access": "read",
+        "permission": "See your Google Health activity and fitness data.",
+        "onScopesPage": true,
+        "inDiscoveryV4": true
+      }
+    ],
+    "scopeCondition": null,
+    "compatibleDevices": [
+      {"name":"Pixel Watch 3","url":"https://store.google.com/product/pixel_watch_3"},
+      {"name":"Pixel Watch 4","url":"https://store.google.com/product/pixel_watch_4"},
+      {"name":"Pixel Watch 5","url":"https://store.google.com/product/pixel_watch_5"}
+    ],
+    "guides": [{"title":"Workouts guide","url":"https://developers.google.com/health/data-types/workouts"}],
+    "dataPointProperty": "strideLength",
+    "dataPointEvidence": "Optional. Data for points in the `stride-length` sample data type collection.",
+    "dataPointMatch": "description",
+    "dataPointSource": "v4beta",
+    "schema": {"id":"StrideLength","nested":["ObservationSampleTime"]},
+    "rollup": null,
+    "dailyRollup": null,
+    "webhookOnWebhooksPage": true,
+    "webhookToken": "WEBHOOK_DATA_TYPE_STRIDE_LENGTH",
+    "fitbit": null,
+    "fitbitScopes": ["activity","cardio_fitness"],
+    "flags": [
+      {
+        "dataType": "stride-length",
+        "kind": "no-v4-datapoint-property",
+        "summary": "The v4 discovery document has no DataPoint property for stride-length; the v4beta document has strideLength, matching the table's v4beta tag.",
+        "evidence": [
+          {"source":"dataTypes","text":"Stride Length"},
+          {"source":"dataTypes","text":"list, reconcile, rollup, dailyRollup"},
+          {"source":"discoveryV4beta","text":"Optional. Data for points in the `stride-length` sample data type collection."}
+        ]
+      }
+    ]
   },
   {
     "dataType": "swim-lengths-data",
@@ -4412,23 +4860,16 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Charge 3","url":null},
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire 2","url":null},
@@ -4500,7 +4941,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/symptoms/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -4524,6 +4965,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [{"title":"Women's Health guide","url":"https://developers.google.com/health/data-types/womens-health"}],
     "dataPointProperty": "symptoms",
@@ -4543,8 +4985,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for symptoms, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       }
@@ -4612,17 +5057,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [],
     "guides": [],
     "dataPointProperty": "timeInHeartRateZone",
@@ -4688,17 +5125,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta","url":null},
@@ -4709,6 +5138,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Flex 2","url":null},
       {"name":"Fitbit Inspire","url":null},
       {"name":"Fitbit Inspire 2","url":null},
@@ -4821,17 +5251,9 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "permission": "See your Google Health activity and fitness data.",
         "onScopesPage": true,
         "inDiscoveryV4": true
-      },
-      {
-        "shorthand": ".activity_and_fitness.writeonly",
-        "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-        "family": "activity_and_fitness",
-        "access": "write",
-        "permission": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-        "onScopesPage": true,
-        "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [
       {"name":"Fitbit Air","url":"https://store.google.com/product/google_fitbit_air"},
       {"name":"Fitbit Alta HR","url":null},
@@ -4841,6 +5263,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
       {"name":"Fitbit Charge 4","url":null},
       {"name":"Fitbit Charge 5","url":null},
       {"name":"Fitbit Charge 6","url":"https://store.google.com/product/fitbit_charge_6"},
+      {"name":"Fitbit Edge","url":"https://store.google.com/product/google_fitbit_edge"},
       {"name":"Fitbit Inspire 2","url":null},
       {"name":"Fitbit Inspire 3","url":"https://store.google.com/product/fitbit_inspire_3"},
       {"name":"Fitbit Ionic","url":null},
@@ -4951,7 +5374,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "httpMethod": "PATCH",
         "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints/{dataPointsId}",
         "path": "https://health.googleapis.com/v4/users/{usersId}/dataTypes/weight/dataPoints/{dataPointsId}",
-        "evidence": "Google's endpoint-mapping table: \"CREATE & UPDATE Logs → `patch` method\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
+        "evidence": "Google's endpoint-mapping table: \"UPDATE Logs → `patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)\"; the discovery document's patch method: \"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.\""
       },
       {
         "op": "batchDelete",
@@ -4984,6 +5407,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "inDiscoveryV4": true
       }
     ],
+    "scopeCondition": null,
     "compatibleDevices": [{"name":"Fitbit Aria","url":null},{"name":"Fitbit Aria 2","url":null},{"name":"Fitbit Aria Air","url":"https://store.google.com/product/fitbit_aria_air"}],
     "guides": [],
     "dataPointProperty": "weight",
@@ -5011,8 +5435,11 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
         "kind": "operation-name-differs",
         "summary": "The table lists \"update\" for weight, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
         "evidence": [
-          {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-          {"source":"apiSpecifications","text":"`patch` method"},
+          {"source":"apiSpecifications","text":"UPDATE Logs"},
+          {
+            "source": "apiSpecifications",
+            "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+          },
           {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
         ]
       }
@@ -5111,6 +5538,16 @@ export const GHAPI_DOCUMENTED_SCOPES: {
     "permission": "Add logged symptoms data to Google Health, and edit or delete the data it adds.",
     "inDiscoveryV4": true,
     "discoveryDescription": "Add logged symptoms data to Google Health, and edit or delete the data it adds"
+  },
+  {
+    "shorthand": ".mindfulness.readonly",
+    "url": "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
+    "family": "mindfulness",
+    "familyAnchor": "mindfulness",
+    "access": "read",
+    "permission": "See your Google Health mindfulness data.",
+    "inDiscoveryV4": true,
+    "discoveryDescription": "See your Google Health mindfulness data"
   },
   {
     "shorthand": ".mindfulness.writeonly",
@@ -5217,106 +5654,10 @@ export const GHAPI_DOCUMENTED_SCOPES: {
 /** Every scope the v4 discovery document defines. */
 export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; googleHealth: boolean; shorthand: string | null; onScopesPage: boolean; inV4beta: boolean }[] = [
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.ecg.readonly",
-    "description": "See your Google Health ECG data",
-    "googleHealth": true,
-    "shorthand": ".ecg.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.sleep.writeonly",
-    "description": "Add sleep data to Google Health, and edit or delete the data it adds.",
-    "googleHealth": true,
-    "shorthand": ".sleep.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
-    "description": "See your Google Health activity and fitness data",
-    "googleHealth": true,
-    "shorthand": ".activity_and_fitness.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.settings.writeonly",
-    "description": "Add settings data to Google Health, and edit or delete the data it adds.",
-    "googleHealth": true,
-    "shorthand": ".settings.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
-    "description": "See your Google Health reproductive health data",
-    "googleHealth": true,
-    "shorthand": ".reproductive_health.readonly",
-    "onScopesPage": false,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
-    "description": "See your Google Health mindfulness data",
-    "googleHealth": true,
-    "shorthand": ".mindfulness.readonly",
-    "onScopesPage": false,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
-    "description": "See your Google Health sleep data",
-    "googleHealth": true,
-    "shorthand": ".sleep.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
     "url": "https://www.googleapis.com/auth/googlehealth.location.readonly",
     "description": "See exercise GPS location data in Google Health",
     "googleHealth": true,
     "shorthand": ".location.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
-    "description": "Add reproductive health data to Google Health, and edit or delete the data it adds",
-    "googleHealth": true,
-    "shorthand": ".reproductive_health.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly",
-    "description": "See your Google Health logged symptoms data",
-    "googleHealth": true,
-    "shorthand": ".logged_symptoms.readonly",
-    "onScopesPage": false,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.settings.readonly",
-    "description": "See your Google Health settings",
-    "googleHealth": true,
-    "shorthand": ".settings.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
-    "description": "See your Google Health health metrics and measurement data",
-    "googleHealth": true,
-    "shorthand": ".health_metrics_and_measurements.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.profile.writeonly",
-    "description": "Add profile data to Google Health, and edit or delete the data it adds.",
-    "googleHealth": true,
-    "shorthand": ".profile.writeonly",
     "onScopesPage": true,
     "inV4beta": true
   },
@@ -5329,6 +5670,22 @@ export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; 
     "inV4beta": true
   },
   {
+    "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+    "description": "See your Google Health health metrics and measurement data",
+    "googleHealth": true,
+    "shorthand": ".health_metrics_and_measurements.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.ecg.readonly",
+    "description": "See your Google Health ECG data",
+    "googleHealth": true,
+    "shorthand": ".ecg.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
     "url": "https://www.googleapis.com/auth/cloud-platform",
     "description": "See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.",
     "googleHealth": false,
@@ -5337,26 +5694,34 @@ export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; 
     "inV4beta": true
   },
   {
+    "url": "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
+    "description": "See your Google Health mindfulness data",
+    "googleHealth": true,
+    "shorthand": ".mindfulness.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
+    "description": "See your Google Health sleep data",
+    "googleHealth": true,
+    "shorthand": ".sleep.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.profile.writeonly",
+    "description": "Add profile data to Google Health, and edit or delete the data it adds.",
+    "googleHealth": true,
+    "shorthand": ".profile.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
     "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
     "description": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
     "googleHealth": true,
     "shorthand": ".health_metrics_and_measurements.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
-    "description": "Add logged symptoms data to Google Health, and edit or delete the data it adds",
-    "googleHealth": true,
-    "shorthand": ".logged_symptoms.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.irn.readonly",
-    "description": "See your Google Health Irregular Rhythm Notifications data",
-    "googleHealth": true,
-    "shorthand": ".irn.readonly",
     "onScopesPage": true,
     "inV4beta": true
   },
@@ -5369,10 +5734,10 @@ export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; 
     "inV4beta": true
   },
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.profile.readonly",
-    "description": "See your Google Health profile data",
+    "url": "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
+    "description": "Add logged symptoms data to Google Health, and edit or delete the data it adds",
     "googleHealth": true,
-    "shorthand": ".profile.readonly",
+    "shorthand": ".logged_symptoms.writeonly",
     "onScopesPage": true,
     "inV4beta": true
   },
@@ -5381,6 +5746,78 @@ export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; 
     "description": "Add mindfulness data to Google Health, and edit or delete the data it adds",
     "googleHealth": true,
     "shorthand": ".mindfulness.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+    "description": "Add reproductive health data to Google Health, and edit or delete the data it adds",
+    "googleHealth": true,
+    "shorthand": ".reproductive_health.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+    "description": "See your Google Health activity and fitness data",
+    "googleHealth": true,
+    "shorthand": ".activity_and_fitness.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.profile.readonly",
+    "description": "See your Google Health profile data",
+    "googleHealth": true,
+    "shorthand": ".profile.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.irn.readonly",
+    "description": "See your Google Health Irregular Rhythm Notifications data",
+    "googleHealth": true,
+    "shorthand": ".irn.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
+    "description": "See your Google Health reproductive health data",
+    "googleHealth": true,
+    "shorthand": ".reproductive_health.readonly",
+    "onScopesPage": false,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.settings.writeonly",
+    "description": "Add settings data to Google Health, and edit or delete the data it adds.",
+    "googleHealth": true,
+    "shorthand": ".settings.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly",
+    "description": "See your Google Health logged symptoms data",
+    "googleHealth": true,
+    "shorthand": ".logged_symptoms.readonly",
+    "onScopesPage": false,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.sleep.writeonly",
+    "description": "Add sleep data to Google Health, and edit or delete the data it adds.",
+    "googleHealth": true,
+    "shorthand": ".sleep.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.settings.readonly",
+    "description": "See your Google Health settings",
+    "googleHealth": true,
+    "shorthand": ".settings.readonly",
     "onScopesPage": true,
     "inV4beta": true
   }
@@ -5455,18 +5892,18 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "scopes": ["https://www.googleapis.com/auth/cloud-platform"],
     "parameters": [
       {
-        "name": "parent",
-        "location": "path",
-        "required": true,
-        "type": "string",
-        "description": "Required. The parent, which owns this collection of subscribers. Format: projects/{project}"
-      },
-      {
         "name": "pageSize",
         "location": "query",
         "required": false,
         "type": "integer",
         "description": "Optional. The maximum number of subscribers to return. The service may return fewer than this value. If unspecified, at most 50 subscribers will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000."
+      },
+      {
+        "name": "parent",
+        "location": "path",
+        "required": true,
+        "type": "string",
+        "description": "Required. The parent, which owns this collection of subscribers. Format: projects/{project}"
       },
       {
         "name": "pageToken",
@@ -5779,17 +6216,17 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "httpMethod": "PATCH",
     "flatPath": "v4/users/{usersId}/settings",
     "path": "v4/{+name}",
-    "description": "Updates the user's settings details.",
+    "description": "Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and returns an `INVALID_ARGUMENT` error.",
     "scopes": ["https://www.googleapis.com/auth/googlehealth.settings.writeonly"],
     "parameters": [
+      {"name":"updateMask","location":"query","required":false,"type":"string","description":"Optional. The list of fields to be updated."},
       {
         "name": "name",
         "location": "path",
         "required": true,
         "type": "string",
         "description": "Identifier. The resource name of this Settings resource. Format: `users/{user}/settings` Example: `users/1234567890/settings` or `users/me/settings` The {user} ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only."
-      },
-      {"name":"updateMask","location":"query","required":false,"type":"string","description":"Optional. The list of fields to be updated."}
+      }
     ],
     "request": "Settings",
     "response": "Settings"
@@ -5985,11 +6422,11 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "parameters": [
       {"name":"pageToken","location":"query","required":false,"type":"string","description":"Optional. The `next_page_token` from a previous request, if any."},
       {
-        "name": "parent",
-        "location": "path",
-        "required": true,
-        "type": "string",
-        "description": "Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/weight` - `users/1234567890/dataTypes/weight` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field."
+        "name": "pageSize",
+        "location": "query",
+        "required": false,
+        "type": "integer",
+        "description": "Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. For `exercise` and `sleep` the default page size is 25. The maximum page size for `exercise` and `sleep` is 25."
       },
       {
         "name": "filter",
@@ -5999,18 +6436,18 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "description": "Optional. Filter expression following https://google.aip.dev/160. A time range (either physical or civil) can be specified. The supported filter fields are: - Interval start time: - Pattern: `{interval_data_type}.interval.start_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND` - Example: - `steps.interval.start_time >= \"2023-11-24T00:00:00Z\" AND steps.interval.start_time < \"2023-11-25T00:00:00Z\"` - `distance.interval.start_time >= \"2024-08-14T12:34:56Z\"` - Interval civil start time: - Pattern: `{interval_data_type}.interval.civil_start_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `steps.interval.civil_start_time >= \"2023-11-24\" AND steps.interval.civil_start_time < \"2023-11-25\"` - `distance.interval.civil_start_time >= \"2024-08-14T12:34:56\"` - Sample observation physical time: - Pattern: `{sample_data_type}.sample_time.physical_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND` - Example: - `weight.sample_time.physical_time >= \"2023-11-24T00:00:00Z\" AND weight.sample_time.physical_time < \"2023-11-25T00:00:00Z\"` - `weight.sample_time.physical_time >= \"2024-08-14T12:34:56Z\"` - Sample observation civil time: - Pattern: `{sample_data_type}.sample_time.civil_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `weight.sample_time.civil_time >= \"2023-11-24\" AND weight.sample_time.civil_time < \"2023-11-25\"` - `weight.sample_time.civil_time >= \"2024-08-14T12:34:56\"` - Daily summary date: - Pattern: `{daily_summary_data_type}.date` - Supported comparison operators: `>=`, `<` - Date literal expected in ISO 8601 `YYYY-MM-DD` format - Supported logical operators: `AND` - Example: - `daily_heart_rate_variability.date < \"2024-08-15\"` - Session civil start time (**Excluding Sleep and ECG**): - Pattern: `{session_data_type}.interval.civil_start_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `exercise.interval.civil_start_time >= \"2023-11-24\" AND exercise.interval.civil_start_time < \"2023-11-25\"` - `exercise.interval.civil_start_time >= \"2024-08-14T12:34:56\"` - Session start time (**ECG specific**): - Pattern: `electrocardiogram.interval.start_time` - Supported comparison operators: `>=` - Timestamp literal expected in RFC-3339 format - Example: - `electrocardiogram.interval.start_time >= \"2024-08-14T12:34:56Z\"` - Note: Only filtering by start time is supported for ECG. Filtering by end time (e.g., `electrocardiogram.interval.end_time`) is not supported. - Session end time (**Sleep specific**): - Pattern: `sleep.interval.end_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND`, `OR` - Example: - `sleep.interval.end_time >= \"2023-11-24T00:00:00Z\" AND sleep.interval.end_time < \"2023-11-25T00:00:00Z\"` - Session civil end time (**Sleep specific**): - Pattern: `sleep.interval.civil_end_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND`, `OR` - Example: - `sleep.interval.civil_end_time >= \"2023-11-24\" AND sleep.interval.civil_end_time < \"2023-11-25\"` Data points in the response will be ordered by the interval start time in descending order."
       },
       {
-        "name": "pageSize",
-        "location": "query",
-        "required": false,
-        "type": "integer",
-        "description": "Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. For `exercise` and `sleep` the default page size is 25. The maximum page size for `exercise` and `sleep` is 25."
-      },
-      {
         "name": "dataSourceFamily",
         "location": "query",
         "required": false,
         "type": "string",
         "description": "Optional. The data source family name to filter by. If empty, data points from all available data sources will be returned. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data types may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error. Filtering by data source family is not supported for the `sleep`, `food` and `food-measurement-unit` data types, because the underlying listing implementation cannot restrict results by data source. Such requests fail with `INVALID_ARGUMENT` when the data source family is set explicitly, and with `PERMISSION_DENIED` when the restriction is only implied by the caller's scopes. For `sleep`, use ReconcileDataPoints instead."
+      },
+      {
+        "name": "parent",
+        "location": "path",
+        "required": true,
+        "type": "string",
+        "description": "Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/weight` - `users/1234567890/dataTypes/weight` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field."
       }
     ],
     "request": null,
@@ -6039,7 +6476,7 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "location": "path",
         "required": true,
         "type": "string",
-        "description": "Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or system-generated. If client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and hyphens."
+        "description": "Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated."
       }
     ],
     "request": "DataPoint",
@@ -6073,13 +6510,6 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     ],
     "parameters": [
       {
-        "name": "parent",
-        "location": "path",
-        "required": true,
-        "type": "string",
-        "description": "Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/heart-rate` - `users/1234567890/dataTypes/heart-rate` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field."
-      },
-      {
         "name": "filter",
         "location": "query",
         "required": false,
@@ -6094,13 +6524,20 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "description": "Optional. The data source family name to reconcile. If empty, data points from all data sources will be reconciled. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data type may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error."
       },
       {
+        "name": "parent",
+        "location": "path",
+        "required": true,
+        "type": "string",
+        "description": "Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/heart-rate` - `users/1234567890/dataTypes/heart-rate` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field."
+      },
+      {"name":"pageToken","location":"query","required":false,"type":"string","description":"Optional. The `next_page_token` from a previous request, if any."},
+      {
         "name": "pageSize",
         "location": "query",
         "required": false,
         "type": "integer",
         "description": "Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. For `exercise` and `sleep` the default page size is 25. The maximum page size for `exercise` and `sleep` is 25."
-      },
-      {"name":"pageToken","location":"query","required":false,"type":"string","description":"Optional. The `next_page_token` from a previous request, if any."}
+      }
     ],
     "request": null,
     "response": "ReconcileDataPointsResponse"
@@ -6175,13 +6612,6 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "scopes": ["https://www.googleapis.com/auth/googlehealth.settings.readonly"],
     "parameters": [
       {
-        "name": "pageSize",
-        "location": "query",
-        "required": false,
-        "type": "integer",
-        "description": "Optional. The maximum number of devices to return. The service may return fewer than this value. If unspecified, at most 5 devices will be returned. The maximum value is 100. values above 100 will be coerced to 100."
-      },
-      {
         "name": "parent",
         "location": "path",
         "required": true,
@@ -6194,6 +6624,13 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "required": false,
         "type": "string",
         "description": "Optional. A page token, received from a previous `ListPairedDevices` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPairedDevices` must match the call that provided the page token."
+      },
+      {
+        "name": "pageSize",
+        "location": "query",
+        "required": false,
+        "type": "integer",
+        "description": "Optional. The maximum number of devices to return. The service may return fewer than this value. If unspecified, at most 5 devices will be returned. The maximum value is 100. values above 100 will be coerced to 100."
       }
     ],
     "request": null,
@@ -6226,10 +6663,15 @@ export const GHAPI_OPERATION_COVERAGE: { method: string; dataTypes: string[] }[]
       "floors",
       "heart-rate",
       "hydration-log",
+      "mindfulness-session",
       "nutrition-log",
       "run-vo2-max",
+      "running-vertical-oscillation",
       "sedentary-period",
+      "speed",
+      "step-cadence",
       "steps",
+      "stride-length",
       "swim-lengths-data",
       "time-in-heart-rate-zone",
       "total-calories",
@@ -6239,7 +6681,21 @@ export const GHAPI_OPERATION_COVERAGE: { method: string; dataTypes: string[] }[]
   {"method":"exportExerciseTcx","dataTypes":[]},
   {
     "method": "get",
-    "dataTypes": ["blood-glucose","body-fat","core-body-temperature","exercise","food","food-measurement-unit","height","hydration-log","nutrition-log","sleep","weight"]
+    "dataTypes": [
+      "blood-glucose",
+      "body-fat",
+      "core-body-temperature",
+      "exercise",
+      "food",
+      "food-measurement-unit",
+      "heart-rate-notification",
+      "height",
+      "hydration-log",
+      "mindfulness-session",
+      "nutrition-log",
+      "sleep",
+      "weight"
+    ]
   },
   {
     "method": "list",
@@ -6265,18 +6721,24 @@ export const GHAPI_OPERATION_COVERAGE: { method: string; dataTypes: string[] }[]
       "food",
       "food-measurement-unit",
       "heart-rate",
+      "heart-rate-notification",
       "heart-rate-variability",
       "height",
       "hydration-log",
       "irregular-rhythm-notification",
+      "mindfulness-session",
       "nutrition-log",
       "oxygen-saturation",
       "respiratory-rate-sleep-summary",
       "run-vo2-max",
+      "running-vertical-oscillation",
       "sedentary-period",
       "skin-temperature-sensors",
       "sleep",
+      "speed",
+      "step-cadence",
       "steps",
+      "stride-length",
       "swim-lengths-data",
       "time-in-heart-rate-zone",
       "vo2-max",
@@ -6312,13 +6774,18 @@ export const GHAPI_OPERATION_COVERAGE: { method: string; dataTypes: string[] }[]
       "heart-rate-variability",
       "height",
       "hydration-log",
+      "mindfulness-session",
       "nutrition-log",
       "oxygen-saturation",
       "respiratory-rate-sleep-summary",
       "run-vo2-max",
+      "running-vertical-oscillation",
       "sedentary-period",
       "sleep",
+      "speed",
+      "step-cadence",
       "steps",
+      "stride-length",
       "swim-lengths-data",
       "time-in-heart-rate-zone",
       "vo2-max",
@@ -6340,10 +6807,15 @@ export const GHAPI_OPERATION_COVERAGE: { method: string; dataTypes: string[] }[]
       "floors",
       "heart-rate",
       "hydration-log",
+      "mindfulness-session",
       "nutrition-log",
       "run-vo2-max",
+      "running-vertical-oscillation",
       "sedentary-period",
+      "speed",
+      "step-cadence",
       "steps",
+      "stride-length",
       "swim-lengths-data",
       "time-in-heart-rate-zone",
       "total-calories",
@@ -7895,126 +8367,277 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
         "description": "Required. The type of activity performed during an exercise.",
         "enum": [
           {"value":"EXERCISE_TYPE_UNSPECIFIED","description":"Exercise type is unspecified."},
+          {"value":"ACTIVITY","description":"General physical activity type."},
+          {"value":"AEROBATICS","description":"Aerobatics type."},
           {"value":"AEROBIC_WORKOUT","description":"Aerobic workout type."},
+          {"value":"AFROBEATS","description":"Afrobeats type."},
+          {"value":"AIKIDO","description":"Aikido type."},
+          {"value":"AQUATHLON","description":"Aquathlon type."},
+          {"value":"AQUA_CYCLING","description":"Aqua cycling type."},
           {"value":"ARCHERY","description":"Archery type."},
           {"value":"ASSAULT_BIKE","description":"Assault bike type."},
+          {"value":"ATV_RIDING","description":"ATV riding type."},
+          {"value":"AXE_THROWING","description":"Axe throwing type."},
+          {"value":"BABY_CARRYING","description":"Baby carrying type."},
+          {"value":"BACHATA","description":"Bachata type."},
+          {"value":"BACKCOUNTRY_SKIING","description":"Backcountry skiing type."},
           {"value":"BACKPACKING","description":"Backpacking type."},
           {"value":"BADMINTON","description":"Badminton type."},
           {"value":"BALLET","description":"Ballet type."},
           {"value":"BALLROOM_DANCE","description":"Ballroom dance type."},
+          {"value":"BARRE3","description":"Barre3 type."},
           {"value":"BARRE_CLASS","description":"Barre class type."},
+          {"value":"BARRYS","description":"Barry's type."},
           {"value":"BASEBALL","description":"Baseball type."},
           {"value":"BASKETBALL","description":"Basketball type."},
+          {"value":"BATTLE_ROPES","description":"Battle ropes type."},
+          {"value":"BELLY_DANCE","description":"Belly dance type."},
+          {"value":"BHANGRA","description":"Bhangra type."},
+          {"value":"BIATHLON","description":"Biathlon type."},
+          {"value":"BIKEPACKING","description":"Bikepacking type."},
           {"value":"BIKING","description":"Biking type."},
           {"value":"BILLIARDS","description":"Billiards type."},
+          {"value":"BLIND_FOOTBALL","description":"Blind football type."},
+          {"value":"BMX","description":"BMX type."},
+          {"value":"BOBSLEIGH","description":"Bobsleigh type."},
+          {"value":"BOCCE_BALL","description":"Bocce ball type."},
+          {"value":"BODYBOARDING","description":"Bodyboarding type."},
+          {"value":"BODY_FIT_TRAINING","description":"Body Fit Training type."},
           {"value":"BODY_WEIGHT","description":"Body weight type."},
+          {"value":"BOLLYWOOD_DANCE","description":"Bollywood dance type."},
+          {"value":"BOLLYX","description":"BollyX type."},
           {"value":"BOOTCAMP","description":"Bootcamp type."},
+          {"value":"BOULDERING","description":"Bouldering type."},
+          {"value":"BOULES","description":"Boules type."},
           {"value":"BOWLING","description":"Bowling type."},
           {"value":"BOXING","description":"Boxing type."},
           {"value":"BREAKDANCING","description":"Breakdancing type."},
           {"value":"CALISTHENICS","description":"Calisthenics type."},
+          {"value":"CAMOGIE","description":"Camogie type."},
+          {"value":"CANICROSS","description":"Canicross type."},
           {"value":"CANOEING","description":"Canoeing type."},
+          {"value":"CANOE_POLO","description":"Canoe polo type."},
+          {"value":"CANYONING","description":"Canyoning type."},
+          {"value":"CAPOEIRA","description":"Capoeira type."},
+          {"value":"CARDIO_KICKBOXING","description":"Cardio kickboxing type."},
           {"value":"CARDIO_SCULPT","description":"Cardio sculpt type."},
           {"value":"CARDIO_WORKOUT","description":"Cardio workout type."},
           {"value":"CARPENTRY","description":"Carpentry type."},
+          {"value":"CATCH_WRESTLING","description":"Catch wrestling type."},
+          {"value":"CAVING","description":"Caving type."},
           {"value":"CHEERLEADING","description":"Cheerleading type."},
+          {"value":"CHILDCARE","description":"Childcare type."},
           {"value":"CIRCUIT_TRAINING","description":"Circuit training type."},
           {"value":"CLEANING","description":"Cleaning type."},
           {"value":"CLIMBING","description":"Climbing type."},
+          {"value":"CLOGGING","description":"Clogging type."},
+          {"value":"CLUB_PILATES","description":"Club Pilates type."},
+          {"value":"COLD_PLUNGE","description":"Cold plunge type."},
+          {"value":"CONTEMPORARY_DANCE","description":"Contemporary dance type."},
+          {"value":"CONTRAST_THERAPY","description":"Contrast therapy type."},
+          {"value":"COOKING","description":"Cooking type."},
+          {"value":"COREPOWER_YOGA","description":"CorePower Yoga type."},
           {"value":"CORE_TRAINING","description":"Core training type."},
+          {"value":"CORNHOLE","description":"Cornhole type."},
+          {"value":"COUNTRY_TWO_STEP","description":"Country two-step type."},
           {"value":"CRICKET","description":"Cricket type."},
           {"value":"CROQUET","description":"Croquet type."},
           {"value":"CROSS_COUNTRY_SKI","description":"Cross country ski type."},
           {"value":"CROSS_TRAINING","description":"Cross training type."},
           {"value":"CROSSFIT","description":"Crossfit type."},
           {"value":"CURLING","description":"Curling type."},
+          {"value":"CYCLOCROSS","description":"Cyclocross type."},
+          {"value":"DANCEHALL_DANCE","description":"Dancehall dance type."},
+          {"value":"DANCE_CARDIO","description":"Dance cardio fitness workout type."},
           {"value":"DANCING","description":"Dancing type."},
+          {"value":"DARTS","description":"Darts type."},
+          {"value":"DEEP_WATER_SOLOING","description":"Deep water soloing type."},
+          {"value":"DISC_GOLF","description":"Disc golf type."},
           {"value":"DIVING","description":"Diving type."},
+          {"value":"DODGEBALL","description":"Dodgeball type."},
+          {"value":"DOG_WALKING","description":"Dog walking type."},
+          {"value":"DOWNHILL_SKI","description":"Downhill or alpine skiing type."},
+          {"value":"DRAGON_BOATING","description":"Dragon boating type."},
+          {"value":"DRIVING","description":"Driving type."},
+          {"value":"DRIVING_RANGE","description":"Driving range type."},
+          {"value":"DRY_TOOLING","description":"Dry tooling type."},
+          {"value":"DUATHLON","description":"Duathlon type."},
           {"value":"ELECTRIC_BIKE","description":"Electric bike type."},
           {"value":"ELECTRIC_SCOOTER","description":"Electric scooter type."},
           {"value":"ELLIPTICAL","description":"Elliptical type."},
           {"value":"EQUESTRIAN_SPORTS","description":"Equestrian sports type."},
+          {"value":"ESPORTS","description":"eSports type."},
           {"value":"EXERCISE_CLASS","description":"Exercise class type."},
+          {"value":"F45_TRAINING","description":"F45 Training type."},
           {"value":"FENCING","description":"Fencing type."},
           {"value":"FIELD_HOCKEY","description":"Field hockey type."},
+          {"value":"FIGURE_SKATING","description":"Figure skating type."},
           {"value":"FISHING","description":"Fishing type."},
           {"value":"FITNESS_GAMING","description":"Fitness gaming type."},
+          {"value":"FLAG_FOOTBALL","description":"Flag football type."},
+          {"value":"FLAMENCO","description":"Flamenco type."},
+          {"value":"FLOORBALL","description":"Floorball type."},
+          {"value":"FOAM_ROLLING","description":"Foam rolling type."},
           {"value":"FOILING","description":"Foiling type."},
           {"value":"FOOTBALL_AMERICAN","description":"Football american type."},
           {"value":"FOOTBALL_AUSTRALIAN","description":"Football australian type."},
+          {"value":"FREEDIVING","description":"Freediving type."},
           {"value":"FREE_WEIGHTS","description":"Free weights type."},
           {"value":"FRISBEE_PLAYING_GENERAL","description":"Frisbee playing general type."},
+          {"value":"FRONTENIS","description":"Frontenis type."},
           {"value":"FUNCTIONAL_STRENGTH_TRAINING","description":"Functional strength training type."},
+          {"value":"FUTSAL","description":"Futsal type."},
+          {"value":"GAELIC_FOOTBALL","description":"Gaelic football type."},
           {"value":"GARDENING","description":"Gardening type."},
+          {"value":"GOALBALL","description":"Goalball type."},
           {"value":"GOLF","description":"Golf type."},
+          {"value":"GO_KARTING","description":"Go-karting type."},
+          {"value":"GRAVEL_BIKING","description":"Gravel biking type."},
+          {"value":"GROCERY_SHOPPING","description":"Grocery shopping type."},
           {"value":"GYMNASTICS","description":"Gymnastics type."},
           {"value":"HANDBALL","description":"Handball type."},
           {"value":"HAND_CYCLING","description":"Hand cycling type."},
+          {"value":"HEELS_DANCE","description":"Heels dance type."},
+          {"value":"HEMA","description":"HEMA type."},
           {"value":"HIIT","description":"Hiit type."},
           {"value":"HIKING","description":"Hiking type."},
           {"value":"HIP_HOP","description":"Hip hop type."},
           {"value":"HOCKEY","description":"Hockey type."},
           {"value":"HOEING","description":"Hoeing type."},
+          {"value":"HOME_IMPROVEMENT","description":"Home improvement type."},
+          {"value":"HORSEBACK_RIDING","description":"Horseback riding type."},
+          {"value":"HORSESHOES","description":"Horseshoes type."},
           {"value":"HOUSEHOLD_CHORES","description":"Household chores type."},
+          {"value":"HOUSE_DANCE","description":"House dance type."},
+          {"value":"HOUSE_MOVING","description":"House moving type."},
           {"value":"HUNTING","description":"Hunting type."},
+          {"value":"HURLING","description":"Hurling type."},
+          {"value":"HYROX","description":"HYROX type."},
+          {"value":"ICE_CLIMBING","description":"Ice climbing type."},
           {"value":"ICE_SKATING","description":"Ice skating type."},
           {"value":"INCLINE_RUN","description":"Incline run type."},
           {"value":"INCLINE_WALK","description":"Incline walk type."},
           {"value":"INDOOR_CLIMBING","description":"Indoor climbing type."},
           {"value":"INTERVAL_WORKOUT","description":"Interval workout type."},
+          {"value":"ISOMETRIC_TRAINING","description":"Isometric training type."},
           {"value":"JAZZ_DANCE","description":"Jazz dance type."},
+          {"value":"JET_SKIING","description":"Jet skiing type."},
           {"value":"JIU_JITSU","description":"Jiu jitsu type."},
+          {"value":"JUDO","description":"Judo type."},
           {"value":"JUMPING_ROPE","description":"Jumping rope type."},
+          {"value":"KABADDI","description":"Kabaddi type."},
           {"value":"KARATE","description":"Karate type."},
           {"value":"KAYAKING","description":"Kayaking type."},
+          {"value":"KENDO","description":"Kendo type."},
           {"value":"KICKBOXING","description":"Kickboxing type."},
           {"value":"KITESURFING","description":"Kitesurfing type."},
+          {"value":"KIZOMBA","description":"Kizomba type."},
+          {"value":"KNEEBOARDING","description":"Kneeboarding type."},
+          {"value":"KRAV_MAGA","description":"Krav maga type."},
+          {"value":"KRUMPING","description":"Krumping type."},
+          {"value":"KUNG_FU","description":"Kung fu type."},
+          {"value":"KYUDO","description":"Kyudo type."},
           {"value":"LACROSSE","description":"Lacrosse type."},
+          {"value":"LATIN_BALLROOM","description":"Latin ballroom type."},
+          {"value":"LAUNDRY","description":"Laundry type."},
+          {"value":"LAWN_BOWLING","description":"Lawn bowling type."},
+          {"value":"LES_MILLS_BODY_COMBAT","description":"LES MILLS Body Combat type."},
+          {"value":"LES_MILLS_THE_TRIP","description":"LES MILLS The Trip type."},
+          {"value":"LETHWEI","description":"Lethwei type."},
+          {"value":"LINE_DANCING","description":"Line dancing type."},
+          {"value":"LUGE","description":"Luge type."},
+          {"value":"LYRICAL_DANCE","description":"Lyrical dance type."},
           {"value":"MARTIAL_ARTS","description":"Martial arts type."},
+          {"value":"MAT_PILATES","description":"Mat pilates type."},
           {"value":"MEDITATE","description":"Meditate type."},
+          {"value":"MERENGUE","description":"Merengue type."},
+          {"value":"MIXED_MARTIAL_ARTS","description":"Mixed martial arts type."},
+          {"value":"MOBILITY_TRAINING","description":"Mobility training type."},
           {"value":"MODERN_DANCE","description":"Modern dance type."},
           {"value":"MOTOCROSS","description":"Motocross type."},
           {"value":"MOTORCYCLE","description":"Motorcycle type."},
+          {"value":"MOUNTAINEERING","description":"Mountaineering type."},
           {"value":"MOUNTAIN_BIKE","description":"Mountain bike type."},
           {"value":"MOWING_LAWN","description":"Mowing lawn type."},
           {"value":"MUAY_THAI","description":"Muay thai type."},
           {"value":"MULTISPORT","description":"Multisport type."},
           {"value":"MUSICAL_PERFORMANCE","description":"Musical performance type."},
+          {"value":"MUSICAL_THEATRE_DANCE","description":"Musical theatre dance type."},
+          {"value":"NETBALL","description":"Netball type."},
           {"value":"NORDIC_WALKING","description":"Nordic walking type."},
+          {"value":"OBSTACLE_COURSE_RACING","description":"Obstacle course racing type."},
+          {"value":"OLYMPIC_WEIGHTLIFTING","description":"Olympic weightlifting type."},
+          {"value":"ONE_REBEL","description":"1Rebel type."},
+          {"value":"ORANGETHEORY","description":"Orangetheory type."},
           {"value":"ORIENTEERING","description":"Orienteering type."},
           {"value":"OTHER","description":"Other type."},
           {"value":"OUTDOOR_BIKE","description":"Outdoor bike type."},
           {"value":"OUTDOOR_WORKOUT","description":"Outdoor workout type."},
+          {"value":"OUTRIGGER_CANOEING","description":"Outrigger canoeing type."},
           {"value":"PADDLEBOARDING","description":"Paddleboarding type."},
           {"value":"PADEL","description":"Padel type."},
           {"value":"PAINTING","description":"Painting type."},
           {"value":"PARAGLIDING","description":"Paragliding type."},
+          {"value":"PARA_ICE_HOCKEY","description":"Para ice hockey type."},
           {"value":"PARKOUR","description":"Parkour type."},
+          {"value":"PETANQUE","description":"Petanque type."},
+          {"value":"PHYSICAL_THERAPY","description":"Physical therapy type."},
           {"value":"PICKELBALL","description":"Pickelball type."},
           {"value":"PILATES","description":"Pilates type."},
+          {"value":"PILATES_REFORMER","description":"Pilates reformer type."},
+          {"value":"PLATFORM_TENNIS","description":"Platform tennis type."},
+          {"value":"PLYOMETRICS","description":"Plyometrics type."},
+          {"value":"POLE_FITNESS","description":"Pole fitness type."},
           {"value":"POLO","description":"Polo type."},
+          {"value":"POPPING_AND_LOCKING","description":"Popping and locking type."},
           {"value":"POWERLIFTING","description":"Powerlifting type."},
           {"value":"POWER_WALKING","description":"Power walking type."},
+          {"value":"PRANAYAMA","description":"Pranayama type."},
+          {"value":"PURE_BARRE","description":"Pure Barre type."},
+          {"value":"PVOLVE","description":"Pvolve type."},
+          {"value":"RACE_CAR_DRIVING","description":"Race car driving type."},
+          {"value":"RACE_WALKING","description":"Race walking type."},
+          {"value":"RACING_WHEELCHAIR","description":"Racing wheelchair type."},
+          {"value":"RACKETLON","description":"Racketlon type."},
           {"value":"RACKET_SPORTS","description":"Racket sports type."},
           {"value":"RACQUETBALL","description":"Racquetball type."},
           {"value":"RESISTANCE_BANDS","description":"Resistance bands type."},
           {"value":"ROCK_CLIMBING","description":"Rock climbing type."},
           {"value":"ROLLERBLADING","description":"Rollerblading type."},
           {"value":"ROLLER_SKATING","description":"Roller skating type."},
+          {"value":"ROLLER_SKIING","description":"Roller skiing type."},
           {"value":"ROWING","description":"Rowing type."},
           {"value":"ROWING_MACHINE","description":"Rowing machine type."},
+          {"value":"ROW_HOUSE","description":"Row House type."},
           {"value":"RUCKING","description":"Rucking type."},
           {"value":"RUGBY","description":"Rugby type."},
+          {"value":"RUMBLE_BOXING","description":"Rumble Boxing type."},
           {"value":"RUNNING","description":"Running type."},
           {"value":"SAILING","description":"Sailing type."},
+          {"value":"SALSA","description":"Salsa type."},
+          {"value":"SAMBO","description":"Sambo type."},
+          {"value":"SANDBAG_TRAINING","description":"Sandbag training type."},
+          {"value":"SAUNA","description":"Sauna type."},
+          {"value":"SAVATE","description":"Savate type."},
           {"value":"SCOOTERING","description":"Scootering type."},
           {"value":"SCUBA_DIVING","description":"Scuba diving type."},
+          {"value":"SEPAK_TAKRAW","description":"Sepak takraw type."},
           {"value":"SHOOTING","description":"Shooting type."},
           {"value":"SHOVELING","description":"Shoveling type."},
+          {"value":"SHOWERING","description":"Showering type."},
+          {"value":"SHUFFLE_DANCE","description":"Shuffle dance type."},
           {"value":"SKATEBOARDING","description":"Skateboarding type."},
           {"value":"SKATING","description":"Skating type."},
+          {"value":"SKELETON","description":"Skeleton type."},
           {"value":"SKIING","description":"Skiing type."},
+          {"value":"SKIJORING","description":"Skijoring type."},
+          {"value":"SKIMBOARDING","description":"Skimboarding type."},
+          {"value":"SKI_ERG","description":"SkiErg type."},
           {"value":"SKYDIVING","description":"Skydiving type."},
+          {"value":"SKYRUNNING","description":"Skyrunning type."},
+          {"value":"SLACKLINING","description":"Slacklining type."},
+          {"value":"SLEDDING","description":"Sledding type."},
+          {"value":"SLED_PUSH","description":"Sled push type."},
           {"value":"SNORKELING","description":"Snorkeling type."},
           {"value":"SNOWBOARDING","description":"Snowboarding type."},
           {"value":"SNOWMOBILING","description":"Snowmobiling type."},
@@ -8022,38 +8645,65 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
           {"value":"SNOW_SPORT","description":"Snow sport type."},
           {"value":"SOCCER","description":"Soccer type."},
           {"value":"SOFTBALL","description":"Softball type."},
+          {"value":"SOLIDCORE","description":"Solidcore type."},
+          {"value":"SOMATIC_MOVEMENT","description":"Somatic movement type."},
+          {"value":"SOULCYCLE","description":"SoulCycle type."},
+          {"value":"SPEARFISHING","description":"Spearfishing type."},
           {"value":"SPEED_SKATING","description":"Speed skating type."},
+          {"value":"SPIKEBALL","description":"Spikeball type."},
           {"value":"SPINNING","description":"Spinning type."},
+          {"value":"SPLITBOARDING","description":"Splitboarding type."},
           {"value":"SPORT","description":"Sport type."},
           {"value":"SQUASH","description":"Squash type."},
           {"value":"STAIRCLIMBER","description":"Stairclimber type."},
           {"value":"STATIONARY_BIKE","description":"Stationary bike type."},
+          {"value":"STEAM_ROOM","description":"Steam room type."},
+          {"value":"STEP_AEROBICS","description":"Step aerobics type."},
           {"value":"STEP_TRAINING","description":"Step training type."},
           {"value":"STRENGTH_TRAINING","description":"Strength training type."},
           {"value":"STRETCHING","description":"Stretching type."},
+          {"value":"STROLLER_FITNESS","description":"Stroller-based fitness workout type."},
+          {"value":"STROLLER_RUN","description":"Stroller run type."},
           {"value":"STROLLER_WALK","description":"Stroller walk type."},
+          {"value":"SUMO_WRESTLING","description":"Sumo wrestling type."},
           {"value":"SURFING","description":"Surfing type."},
+          {"value":"SURFSKI","description":"Surfski type."},
           {"value":"SWIMMING","description":"Swimming type."},
           {"value":"SWIMMING_OPEN_WATER","description":"Swimming open water type."},
           {"value":"SWIMMING_POOL","description":"Swimming pool type."},
+          {"value":"SWIM_RUN","description":"Swim run type."},
+          {"value":"SWING_DANCE","description":"Swing dance type."},
           {"value":"SYNCHRONIZED_SWIMMING","description":"Synchronized swimming type."},
           {"value":"TABATA_WORKOUT","description":"Tabata workout type."},
           {"value":"TABLE_TENNIS","description":"Table tennis type."},
           {"value":"TAEKWONDO","description":"Taekwondo type."},
           {"value":"TAI_CHI","description":"Tai chi type."},
           {"value":"TANGO","description":"Tango type."},
+          {"value":"TAP_DANCE","description":"Tap dance type."},
+          {"value":"TCHOUKBALL","description":"Tchoukball type."},
+          {"value":"TECHNICAL_DIVING","description":"Technical diving type."},
           {"value":"TENNIS","description":"Tennis type."},
+          {"value":"TITLE_BOXING_CLUB","description":"TITLE Boxing Club type."},
           {"value":"TRACK_AND_FIELD","description":"Track and field type."},
+          {"value":"TRACK_CYCLING","description":"Track cycling type."},
+          {"value":"TRACK_RUN","description":"Track running type."},
           {"value":"TRAIL_RUN","description":"Trail run type."},
+          {"value":"TRAIN_TRAVEL","description":"Train travel type."},
           {"value":"TRAMPOLINE","description":"Trampoline type."},
           {"value":"TREADMILL","description":"Treadmill type."},
           {"value":"TREADMILL_WALK","description":"Treadmill walk type."},
+          {"value":"TRIATHLON","description":"Triathlon type."},
           {"value":"TRX","description":"Trx type."},
           {"value":"ULTIMATE_FRISBEE","description":"Ultimate frisbee type."},
+          {"value":"ULTRA_RUNNING","description":"Ultra running type."},
           {"value":"UNICYCLING","description":"Unicycling type."},
+          {"value":"VIA_FERRATA","description":"Via ferrata type."},
+          {"value":"VOGUING","description":"Voguing type."},
           {"value":"VOLLEYBALL","description":"Volleyball type."},
           {"value":"VOLLEYBALL_BEACH","description":"Volleyball beach type."},
+          {"value":"VR_FITNESS","description":"VR fitness type."},
           {"value":"WAKEBOARDING","description":"Wakeboarding type."},
+          {"value":"WAKESURFING","description":"Wakesurfing type."},
           {"value":"WALKING","description":"Walking type."},
           {"value":"WALK_WITH_WEIGHTS","description":"Walk with weights type."},
           {"value":"WATER_AEROBICS","description":"Water aerobics type."},
@@ -8061,20 +8711,35 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
           {"value":"WATER_POLO","description":"Water polo type."},
           {"value":"WATER_SKIING","description":"Water skiing type."},
           {"value":"WATER_SPORT","description":"Water sport type."},
+          {"value":"WATER_TUBING","description":"Water tubing type."},
           {"value":"WATER_VOLLEYBALL","description":"Water volleyball type."},
           {"value":"WEEDING","description":"Weeding type."},
           {"value":"WEIGHTLIFTING","description":"Weightlifting type."},
           {"value":"WEIGHT_MACHINES","description":"Weight machines type."},
           {"value":"WEIGHTS","description":"Weights type."},
           {"value":"WHEELCHAIR","description":"Wheelchair type."},
+          {"value":"WHEELCHAIR_BASKETBALL","description":"Wheelchair basketball type."},
+          {"value":"WHEELCHAIR_RACKET_SPORTS","description":"Wheelchair racket sports type."},
+          {"value":"WHEELCHAIR_RUGBY","description":"Wheelchair rugby type."},
+          {"value":"WHEELCHAIR_TENNIS","description":"Wheelchair tennis type."},
+          {"value":"WHITEWATER_RAFTING","description":"Whitewater rafting type."},
           {"value":"WINDSURFING","description":"Windsurfing type."},
+          {"value":"WING_CHUN","description":"Wing chun type."},
           {"value":"WORKOUT","description":"Workout type."},
           {"value":"WRESTLING","description":"Wrestling type."},
+          {"value":"Y7_STUDIO","description":"Y7 Studio type."},
+          {"value":"YARD_WORK","description":"General outdoor yard maintenance type."},
           {"value":"YOGA","description":"Yoga type."},
+          {"value":"YOGA_ACRO","description":"Acro yoga type."},
+          {"value":"YOGA_AERIAL","description":"Aerial yoga type."},
+          {"value":"YOGA_ASHTANGA","description":"Ashtanga yoga type."},
           {"value":"YOGA_BIKRAM","description":"Yoga bikram type."},
           {"value":"YOGA_HATHA","description":"Yoga hatha type."},
+          {"value":"YOGA_KUNDALINI","description":"Kundalini yoga type."},
           {"value":"YOGA_POWER","description":"Yoga power type."},
+          {"value":"YOGA_RESTORATIVE","description":"Restorative yoga type."},
           {"value":"YOGA_VINYASA","description":"Yoga vinyasa type."},
+          {"value":"YOGA_YIN","description":"Yin yoga type."},
           {"value":"ZUMBA","description":"Zumba type."}
         ]
       },
@@ -8673,6 +9338,61 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
       }
     ]
   },
+  "HeartRateNotification": {
+    "id": "HeartRateNotification",
+    "source": "v4beta",
+    "description": "A high or low heart rate notification: an alert sent to the user when their heart rate stayed above their high threshold or below their low threshold while they were inactive.",
+    "fields": [
+      {
+        "name": "interval",
+        "type": "ObservationTimeInterval",
+        "ref": "ObservationTimeInterval",
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. The start and end time of the heart rate episode that triggered the notification.",
+        "enum": null
+      },
+      {
+        "name": "notificationType",
+        "type": "string",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Whether the notification was triggered by a high or a low heart rate.",
+        "enum": [
+          {"value":"HEART_RATE_NOTIFICATION_TYPE_UNSPECIFIED","description":"Unspecified heart rate notification type."},
+          {"value":"HIGH","description":"The heart rate was above the high heart rate threshold."},
+          {"value":"LOW","description":"The heart rate was below the low heart rate threshold."}
+        ]
+      },
+      {
+        "name": "thresholdBeatsPerMinute",
+        "type": "string/int64",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. The heart rate threshold, in beats per minute, that the heart rate went above (for a high notification) or below (for a low notification).",
+        "enum": null
+      },
+      {
+        "name": "triggerValueBeatsPerMinute",
+        "type": "string/int64",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. The heart rate, in beats per minute, that triggered the notification.",
+        "enum": null
+      }
+    ]
+  },
   "HeartRateRollupValue": {
     "id": "HeartRateRollupValue",
     "source": "v4",
@@ -8709,6 +9429,46 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
         "required": false,
         "readOnly": false,
         "description": "The minimum heart rate value in the interval.",
+        "enum": null
+      }
+    ]
+  },
+  "HeartRateSummary": {
+    "id": "HeartRateSummary",
+    "source": "v4beta",
+    "description": "Heart rate summary for the duration of a mindfulness session.",
+    "fields": [
+      {
+        "name": "averageBeatsPerMinute",
+        "type": "string/int64",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Average heart rate during the session, in beats per minute.",
+        "enum": null
+      },
+      {
+        "name": "endBeatsPerMinute",
+        "type": "string/int64",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Heart rate at the end of the session, in beats per minute.",
+        "enum": null
+      },
+      {
+        "name": "startBeatsPerMinute",
+        "type": "string/int64",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Heart rate at the start of the session, in beats per minute.",
         "enum": null
       }
     ]
@@ -8917,7 +9677,7 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
   },
   "Interval": {
     "id": "Interval",
-    "source": "v4",
+    "source": "v4beta",
     "description": "Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time.",
     "fields": [
       {
@@ -9210,6 +9970,46 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
         "required": false,
         "readOnly": false,
         "description": "Optional. Number of full pool lengths completed during the exercise. Only present in the swimming exercises at the top level as in the summary of the whole exercise.",
+        "enum": null
+      }
+    ]
+  },
+  "MindfulnessSession": {
+    "id": "MindfulnessSession",
+    "source": "v4beta",
+    "description": "A mindfulness session, such as a meditation or a guided breathing exercise.",
+    "fields": [
+      {
+        "name": "interval",
+        "type": "SessionTimeInterval",
+        "ref": "SessionTimeInterval",
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Observed interval.",
+        "enum": null
+      },
+      {
+        "name": "heartRateSummary",
+        "type": "HeartRateSummary",
+        "ref": "HeartRateSummary",
+        "itemsRef": null,
+        "label": "Optional",
+        "required": false,
+        "readOnly": false,
+        "description": "Optional. Heart rate summary for the duration of the session.",
+        "enum": null
+      },
+      {
+        "name": "pauseIntervals",
+        "type": "array<Interval>",
+        "ref": null,
+        "itemsRef": "Interval",
+        "label": "Optional",
+        "required": false,
+        "readOnly": false,
+        "description": "Optional. Time intervals during which the user paused the session. `start_time` is always set. `end_time` is unset if the session ended while paused.",
         "enum": null
       }
     ]
@@ -9843,7 +10643,8 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
           {"value":"LUTEINIZING_HORMONE_SURGE","description":"Luteinizing hormone surge."},
           {"value":"ESTROGEN_SURGE","description":"Estrogen surge."},
           {"value":"POSITIVE","description":"Positive result."},
-          {"value":"INDETERMINATE","description":"Indeterminate result."}
+          {"value":"INDETERMINATE","description":"Indeterminate result."},
+          {"value":"OWN_METHOD","description":"Ovulation day the user identified by their own method, not a test kit."}
         ]
       },
       {
@@ -9856,6 +10657,22 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
         "readOnly": false,
         "description": "Required. The time at which ovulation test was measured.",
         "enum": null
+      },
+      {
+        "name": "testType",
+        "type": "string",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Optional",
+        "required": false,
+        "readOnly": false,
+        "description": "Optional. The type of ovulation test.",
+        "enum": [
+          {"value":"TEST_TYPE_UNSPECIFIED","description":"Unspecified test type."},
+          {"value":"STRIP","description":"Test strip."},
+          {"value":"DIGITAL","description":"Digital test."},
+          {"value":"OWN_METHOD","description":"The user's own method, not a test kit."}
+        ]
       }
     ]
   },
@@ -10117,6 +10934,35 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
         "required": false,
         "readOnly": false,
         "description": "Minimum value of run VO2 max in the interval..",
+        "enum": null
+      }
+    ]
+  },
+  "RunningVerticalOscillation": {
+    "id": "RunningVerticalOscillation",
+    "source": "v4beta",
+    "description": "A measurement of the user's running vertical oscillation, the vertical distance the user's center of mass moves with each step while running. A data point can hold the average over a short period, for example one second.",
+    "fields": [
+      {
+        "name": "millimeters",
+        "type": "number/double",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Running vertical oscillation in millimeters.",
+        "enum": null
+      },
+      {
+        "name": "sampleTime",
+        "type": "ObservationSampleTime",
+        "ref": "ObservationSampleTime",
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. The time at which the running vertical oscillation was measured.",
         "enum": null
       }
     ]
@@ -10690,6 +11536,35 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
       }
     ]
   },
+  "Speed": {
+    "id": "Speed",
+    "source": "v4beta",
+    "description": "An instantaneous measurement of the user's speed.",
+    "fields": [
+      {
+        "name": "millimetersPerSecond",
+        "type": "string/int64",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Speed in millimeters per second.",
+        "enum": null
+      },
+      {
+        "name": "sampleTime",
+        "type": "ObservationSampleTime",
+        "ref": "ObservationSampleTime",
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. The time at which the speed was measured.",
+        "enum": null
+      }
+    ]
+  },
   "SplitSummary": {
     "id": "SplitSummary",
     "source": "v4",
@@ -10780,6 +11655,35 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
       }
     ]
   },
+  "StepCadence": {
+    "id": "StepCadence",
+    "source": "v4beta",
+    "description": "An instantaneous measurement of the user's step cadence, the frequency of their foot strikes.",
+    "fields": [
+      {
+        "name": "sampleTime",
+        "type": "ObservationSampleTime",
+        "ref": "ObservationSampleTime",
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. The time at which the step cadence was measured.",
+        "enum": null
+      },
+      {
+        "name": "stepsPerMinute",
+        "type": "string/int64",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Step cadence in steps per minute.",
+        "enum": null
+      }
+    ]
+  },
   "Steps": {
     "id": "Steps",
     "source": "v4",
@@ -10823,6 +11727,35 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
         "required": false,
         "readOnly": false,
         "description": "Total number of steps in the interval.",
+        "enum": null
+      }
+    ]
+  },
+  "StrideLength": {
+    "id": "StrideLength",
+    "source": "v4beta",
+    "description": "An instantaneous measurement of the user's stride length, the distance covered by a single stride.",
+    "fields": [
+      {
+        "name": "millimeters",
+        "type": "string/int64",
+        "ref": null,
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. Stride length in millimeters.",
+        "enum": null
+      },
+      {
+        "name": "sampleTime",
+        "type": "ObservationSampleTime",
+        "ref": "ObservationSampleTime",
+        "itemsRef": null,
+        "label": "Required",
+        "required": true,
+        "readOnly": false,
+        "description": "Required. The time at which the stride length was measured.",
         "enum": null
       }
     ]
@@ -10982,7 +11915,10 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
           {"value":"SWELLING","description":"Swelling."},
           {"value":"VAGINAL_DRYNESS","description":"Vaginal dryness."},
           {"value":"VAGINAL_ITCHING","description":"Vaginal itching."},
-          {"value":"VOMITING","description":"Vomiting."}
+          {"value":"VOMITING","description":"Vomiting."},
+          {"value":"LIMBS_SWELLING","description":"Swelling of the arms or legs."},
+          {"value":"FACE_SWELLING","description":"Swelling of the face."},
+          {"value":"NASAL_CONGESTION","description":"Nasal congestion."}
         ]
       }
     ]
@@ -11689,13 +12625,23 @@ export const GHAPI_DATA_TYPE_MAPPING: { fitbitDataType: string; googleName: stri
 export const GHAPI_ENDPOINT_MAPPING: { fitbitEndpointType: string; googleHealthApi: string }[] = [
   {
     "fitbitEndpointType": "GET (Log | Summary | Daily Summary) where you are requesting a single day of data",
-    "googleHealthApi": "`dailyRollup` method with `windowSize` = 1 day"
+    "googleHealthApi": "`dailyRollUp` method (`POST.../dataPoints:dailyRollUp`) with `windowSizeDays: 1`"
   },
   {"fitbitEndpointType":"GET (Intraday) where you are requesting granular data","googleHealthApi":"`list` method"},
   {"fitbitEndpointType":"GET (Time Series) by Date or Interval","googleHealthApi":"`rollUp` or `dailyRollUp` method including a date range"},
   {"fitbitEndpointType":"GET (Log List)","googleHealthApi":"`list` method"},
-  {"fitbitEndpointType":"CREATE & UPDATE Logs","googleHealthApi":"`patch` method"},
-  {"fitbitEndpointType":"DELETE Logs","googleHealthApi":"`batchDelete` method"},
+  {
+    "fitbitEndpointType": "CREATE Logs",
+    "googleHealthApi": "`create` method (`POST /v4/users/{user}/dataTypes/{type}/dataPoints` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+  },
+  {
+    "fitbitEndpointType": "UPDATE Logs",
+    "googleHealthApi": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+  },
+  {
+    "fitbitEndpointType": "DELETE Logs",
+    "googleHealthApi": "`batchDelete` method (`POST /v4/users/{user}/dataTypes/{type}/dataPoints:batchDelete` with `{\"names\": [...]}` — no HTTP `DELETE` method — returning a synchronous `Operation` wrapper)"
+  },
   {
     "fitbitEndpointType": "GET Profile",
     "googleHealthApi": "`users.getProfile` returns the user's specific information\n`users.getSettings` returns the user's units and timezones"
@@ -11717,15 +12663,15 @@ export const GHAPI_TIMELINE: { date: string; dateText: string; label: string; te
     "date": "2026-09-30",
     "dateText": "September 30, 2026",
     "label": "End of support",
-    "text": "Support for the Fitbit Web API ends. The API will continue to operate, but Google will no longer fix bugs or provide API support.",
-    "item": "September 30, 2026 (End of support): Support for the Fitbit Web API ends. The API will continue to operate, but Google will no longer fix bugs or provide API support."
+    "text": "Support for the Fitbit Web API ended, and Google stopped fixing bugs or providing API support.",
+    "item": "September 30, 2026 (End of support): Support for the Fitbit Web API ended, and Google stopped fixing bugs or providing API support."
   },
   {
     "date": "2026-11-02",
     "dateText": "November 2, 2026",
     "label": "API turn-off",
-    "text": "The Fitbit Web API and Fitbit OAuth endpoints will be turned off and will no longer function or sync data to or from Fitbit users. Requests to these endpoints will fail and return an HTTP `410 Gone` status code.",
-    "item": "November 2, 2026 (API turn-off): The Fitbit Web API and Fitbit OAuth endpoints will be turned off and will no longer function or sync data to or from Fitbit users. Requests to these endpoints will fail and return an HTTP `410 Gone` status code."
+    "text": "The Fitbit Web API and Fitbit OAuth endpoints were turned off and no longer function or sync data to or from Google Health users. Requests to these endpoints fail and return an HTTP `410 Gone` status code.",
+    "item": "November 2, 2026 (API turn-off): The Fitbit Web API and Fitbit OAuth endpoints were turned off and no longer function or sync data to or from Google Health users. Requests to these endpoints fail and return an HTTP `410 Gone` status code."
   }
 ];
 
@@ -11859,15 +12805,21 @@ export const GHAPI_WEBHOOK_TYPES: string[] = [
   "exercise",
   "floors",
   "heart-rate",
+  "heart-rate-notification",
   "heart-rate-variability",
   "height",
   "hydration-log",
+  "mindfulness-session",
   "nutrition-log",
   "respiratory-rate-sleep-summary",
   "run-vo2-max",
+  "running-vertical-oscillation",
   "sedentary-period",
   "sleep",
+  "speed",
+  "step-cadence",
   "steps",
+  "stride-length",
   "time-in-heart-rate-zone",
   "weight"
 ];
@@ -11896,9 +12848,11 @@ export const GHAPI_WEBHOOK_TOKENS: { token: string; dataType: string; systemEven
   {"token":"WEBHOOK_DATA_TYPE_EXERCISE","dataType":"exercise","systemEvent":false,"text":"`exercise`"},
   {"token":"WEBHOOK_DATA_TYPE_FLOORS","dataType":"floors","systemEvent":false,"text":"`floors`"},
   {"token":"WEBHOOK_DATA_TYPE_HEART_RATE","dataType":"heart-rate","systemEvent":false,"text":"`heart-rate`"},
+  {"token":"WEBHOOK_DATA_TYPE_HEART_RATE_NOTIFICATION","dataType":"heart-rate-notification","systemEvent":false,"text":"`heart-rate-notification`"},
   {"token":"WEBHOOK_DATA_TYPE_HEART_RATE_VARIABILITY","dataType":"heart-rate-variability","systemEvent":false,"text":"`heart-rate-variability`"},
   {"token":"WEBHOOK_DATA_TYPE_HEIGHT","dataType":"height","systemEvent":false,"text":"`height`"},
   {"token":"WEBHOOK_DATA_TYPE_HYDRATION_LOG","dataType":"hydration-log","systemEvent":false,"text":"`hydration-log`"},
+  {"token":"WEBHOOK_DATA_TYPE_MINDFULNESS_SESSION","dataType":"mindfulness-session","systemEvent":false,"text":"`mindfulness-session`"},
   {"token":"WEBHOOK_DATA_TYPE_NUTRITION_LOG","dataType":"nutrition-log","systemEvent":false,"text":"`nutrition-log`"},
   {
     "token": "WEBHOOK_DATA_TYPE_RESPIRATORY_RATE_SLEEP_SUMMARY",
@@ -11907,9 +12861,13 @@ export const GHAPI_WEBHOOK_TOKENS: { token: string; dataType: string; systemEven
     "text": "`respiratory-rate-sleep-summary`"
   },
   {"token":"WEBHOOK_DATA_TYPE_RUN_VO2_MAX","dataType":"run-vo2-max","systemEvent":false,"text":"`run-vo2-max`"},
+  {"token":"WEBHOOK_DATA_TYPE_RUNNING_VERTICAL_OSCILLATION","dataType":"running-vertical-oscillation","systemEvent":false,"text":"`running-vertical-oscillation`"},
   {"token":"WEBHOOK_DATA_TYPE_SEDENTARY_PERIOD","dataType":"sedentary-period","systemEvent":false,"text":"`sedentary-period`"},
   {"token":"WEBHOOK_DATA_TYPE_SLEEP","dataType":"sleep","systemEvent":false,"text":"`sleep`"},
+  {"token":"WEBHOOK_DATA_TYPE_SPEED","dataType":"speed","systemEvent":false,"text":"`speed`"},
+  {"token":"WEBHOOK_DATA_TYPE_STEP_CADENCE","dataType":"step-cadence","systemEvent":false,"text":"`step-cadence`"},
   {"token":"WEBHOOK_DATA_TYPE_STEPS","dataType":"steps","systemEvent":false,"text":"`steps`"},
+  {"token":"WEBHOOK_DATA_TYPE_STRIDE_LENGTH","dataType":"stride-length","systemEvent":false,"text":"`stride-length`"},
   {"token":"WEBHOOK_DATA_TYPE_TIME_IN_HEART_RATE_ZONE","dataType":"time-in-heart-rate-zone","systemEvent":false,"text":"`time-in-heart-rate-zone`"},
   {"token":"WEBHOOK_DATA_TYPE_WEIGHT","dataType":"weight","systemEvent":false,"text":"`weight`"},
   {"token":"WEBHOOK_DATA_TYPE_USER_DELETED","dataType":"user-deleted","systemEvent":true,"text":"`user-deleted` (system event)"},
@@ -11918,6 +12876,139 @@ export const GHAPI_WEBHOOK_TOKENS: { token: string; dataType: string; systemEven
 
 /** Dated release-note entries, newest first, as Google prints them. */
 export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string | null; intro: GhapiBlock[]; sections: { heading: string | null; id: string | null; blocks: GhapiBlock[] }[] }[] = [
+  {
+    "date": "2026-12-03",
+    "dateText": "December 3, 2026",
+    "id": "december_3_2026",
+    "intro": [],
+    "sections": [
+      {
+        "heading": "New Scope",
+        "id": "new_scope",
+        "blocks": [
+          {"kind":"p","text":"Added the following read-only scope:"},
+          {"kind":"list","ordered":false,"items":[{"text":"`.mindfulness.readonly` for reading mindfulness session data."}]}
+        ]
+      },
+      {
+        "heading": "New Data Types",
+        "id": "new_data_types",
+        "blocks": [
+          {"kind":"p","text":"v4beta"},
+          {"kind":"p","text":"Added read-only support for the following data types in the `v4beta` channel:"},
+          {
+            "kind": "list",
+            "ordered": false,
+            "items": [
+              {"text":"Activity & Fitness: `running-vertical-oscillation`, `speed`, `step-cadence`, `stride-length`"},
+              {"text":"Health Metrics & Measurements: `heart-rate-notification`"},
+              {"text":"Mindfulness: `mindfulness-session`"}
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Conditional field access",
+        "id": "conditional_field_access",
+        "blocks": [
+          {"kind":"p","text":"v4beta"},
+          {
+            "kind": "p",
+            "text": "Added conditional field access for `mindfulness-session`. Reading `mindfulness-session` records requires `.mindfulness.readonly`. When the user also grants `.health_metrics_and_measurements.readonly`, the `list`, `get`, and `reconcile` endpoints populate `heartRateSummary` on sessions with recorded heart rate data. Without `.health_metrics_and_measurements.readonly`, the API omits `heartRateSummary` from the response."
+          },
+          {"kind":"p","text":"See Conditional scope for heart rate summaries for more information."}
+        ]
+      },
+      {
+        "heading": "New API Guide",
+        "id": "new_api_guide",
+        "blocks": [{"kind":"p","text":"Added a new guide for Mindfulness covering `mindfulness-session`, conditional scope handling for `heartRateSummary`, and `moods`."}]
+      },
+      {
+        "heading": "Highlighted Documentation Updates",
+        "id": "highlighted_documentation_updates",
+        "blocks": [
+          {
+            "kind": "list",
+            "ordered": false,
+            "items": [
+              {
+                "text": "Updated the Workouts guide with schema details, device compatibility, and query examples for `speed`, `step-cadence`, `stride-length`, and `running-vertical-oscillation`."
+              },
+              {"text":"Updated the Vitals guide with schema details and REST examples for `heart-rate-notification`."},
+              {"text":"Updated the Scopes and Filter data guides to document conditional field access for `mindfulness-session`."}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "dateText": "December 2, 2026",
+    "id": "december_2_2026",
+    "intro": [],
+    "sections": [
+      {
+        "heading": "Pagination support for dailyRollUp and v4 client library update",
+        "id": "daily-rollup-pagination",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Added `nextPageToken` pagination support to the `users.dataTypes.dataPoints` `dailyRollUp` response so applications can retrieve multi-page daily aggregation results using `pageSize` and `pageToken`:"
+          },
+          {
+            "kind": "list",
+            "ordered": false,
+            "items": [
+              {"text":"For `calories-in-heart-rate-zone`, `heart-rate`, `active-minutes`, and `total-calories`, the default and maximum `pageSize` is `14` data points."},
+              {"text":"For all other supported data types, the default and maximum `pageSize` is `90` data points."},
+              {
+                "text": "Updated `v4` client libraries (`com.google.cloud:google-cloud-health`, `Google.DevicesAndServices.Health.V4`, `@google-cloud/health`, and `google-devicesandservices-health`) now treat `dailyRollUpDataPoints` as a paginated method that fetches subsequent pages automatically. Adopting the updated versions of these client libraries is a breaking change that requires a code change. Continuing to use existing `v4` library versions requires no code changes. Direct HTTP requests, REST client libraries, and `v4beta` client libraries also continue working with no code changes."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Highlighted Documentation Updates",
+        "id": "highlighted_documentation_updates_2",
+        "blocks": [
+          {
+            "kind": "list",
+            "ordered": false,
+            "items": [
+              {
+                "text": "Updated the Aggregate data guide with `rollUp` and `dailyRollUp` pagination examples, `pageSize` limits, and `v4` client library migration examples for Java,.NET, Node.js, and Python."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "dateText": "November 23, 2026",
+    "id": "november_23_2026",
+    "intro": [],
+    "sections": [
+      {
+        "heading": "Google Health Developer MCP server",
+        "id": "mcp-server",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Launched the Google Health Developer Model Context Protocol (MCP) server (`https://healthdevelopers.googleapis.com/mcp`) so AI coding tools and IDEs can search and retrieve up-to-date Google Health API documentation. The public remote server uses Streamable HTTP and requires no API key or authentication setup."
+          },
+          {
+            "kind": "p",
+            "text": "The server exposes `search_health_docs` for passage search and `get_health_docs` for full Markdown page retrieval. To get started, see the Google Health Developer MCP server guide for setup instructions and the MCP reference for tool schemas."
+          }
+        ]
+      }
+    ]
+  },
   {
     "date": "2026-10-14",
     "dateText": "October 14, 2026",
@@ -11945,7 +13036,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "Highlighted Documentation Updates",
-        "id": "highlighted_documentation_updates",
+        "id": "highlighted_documentation_updates_3",
         "blocks": [
           {
             "kind": "list",
@@ -11974,7 +13065,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
             "kind": "p",
             "text": "Added `v4beta` channel to serve as a public preview for broad partner testing and market validation prior to promotion to the stable `v4` channel. API elements that are only available in `v4beta` will be tagged with v4beta in the documentation."
           },
-          {"kind":"p","text":"See the reference documentation for more information."}
+          {"kind":"p","text":"See API versions and the public beta channel and the reference documentation for more information."}
         ]
       },
       {
@@ -11987,7 +13078,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "New API Guide",
-        "id": "new_api_guide",
+        "id": "new_api_guide_2",
         "blocks": [{"kind":"p","text":"Added a new guide for Skin Temperature that details how to use data types related to skin temperature."}]
       }
     ]
@@ -12016,7 +13107,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "New Data Types",
-        "id": "new_data_types",
+        "id": "new_data_types_2",
         "blocks": [
           {"kind":"p","text":"Added support for the following data types:"},
           {"kind":"list","ordered":false,"items":[{"text":"Women's Health: `menstrual-period`, `moods`, `ovulation-test`, `symptoms`"}]}
@@ -12024,7 +13115,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "Highlighted Documentation Updates",
-        "id": "highlighted_documentation_updates_2",
+        "id": "highlighted_documentation_updates_4",
         "blocks": [
           {
             "kind": "list",
@@ -12121,7 +13212,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "New Data Types",
-        "id": "new_data_types_2",
+        "id": "new_data_types_3",
         "blocks": [
           {"kind":"p","text":"Added support for the following data types:"},
           {
@@ -12173,7 +13264,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "Highlighted Documentation Updates",
-        "id": "highlighted_documentation_updates_3",
+        "id": "highlighted_documentation_updates_5",
         "blocks": [
           {
             "kind": "list",
@@ -12197,7 +13288,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
     "sections": [
       {
         "heading": "New Data Types",
-        "id": "new_data_types_3",
+        "id": "new_data_types_4",
         "blocks": [{"kind":"list","ordered":false,"items":[{"text":"Activity & Fitness: `swim-lengths-data`"},{"text":"Health Metrics & Measurements: `height`"}]}]
       },
       {
@@ -12280,7 +13371,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
               },
               {"text":"Comprehensive Data Coverage: Access read and write support across multiple data types."},
               {
-                "text": "Real-time Notifications: Instantly receive updates with enhanced Webhook support, featuring automatic subscription creation and richer notification message content."
+                "text": "Webhook Notifications: Receive updates with enhanced Webhook support, featuring automatic subscription creation and richer notification message content."
               },
               {"text":"Default Intraday Support: Retrieve granular, intraday data by default using the list endpoint, eliminating extra steps."},
               {
@@ -12411,6 +13502,12 @@ export const GHAPI_MENTIONS: Record<string, { source: GhapiSourceKey; section: s
       "section": "Query historical data",
       "sectionId": "query-historical-data",
       "text": "A maximum range of 14 days for `calories-in-heart-rate-zone`, `heart-rate`, `active-minutes`, and `total-calories`."
+    },
+    {
+      "source": "aggregateData",
+      "section": "Rollup window and storage resolution",
+      "sectionId": "rollup-window-storage-resolution",
+      "text": "Although the `rollUp` endpoint accepts any `windowSize` of 1 second (`\"1s\"`) or larger, different data types record and persist measurements at different sampling rates or interval durations in underlying storage. For example, wearable physical activity metrics such as `steps`, `distance`, `active-minutes`, and `active-energy-burned` are typically recorded in 1-minute (`60s`) intervals."
     }
   ],
   "steps": [
@@ -12419,6 +13516,24 @@ export const GHAPI_MENTIONS: Record<string, { source: GhapiSourceKey; section: s
       "section": "Query constraints",
       "sectionId": "query_constraints",
       "text": "Rollup window size: When calling the `rollUp` endpoint, the `windowSize` duration must be at least 1 second (`\"1s\"`). Sub-second durations are rejected with `INVALID_ARGUMENT`. In addition, choose a `windowSize` equal to or larger than the data type's underlying storage resolution (such as `\"60s\"` for 1-minute interval data types like `steps` and `distance`) to avoid uneven distribution across sub-intervals. For details, see Rollup window and storage resolution."
+    },
+    {
+      "source": "aggregateData",
+      "section": "Rollup window and storage resolution",
+      "sectionId": "rollup-window-storage-resolution",
+      "text": "Although the `rollUp` endpoint accepts any `windowSize` of 1 second (`\"1s\"`) or larger, different data types record and persist measurements at different sampling rates or interval durations in underlying storage. For example, wearable physical activity metrics such as `steps`, `distance`, `active-minutes`, and `active-energy-burned` are typically recorded in 1-minute (`60s`) intervals."
+    },
+    {
+      "source": "aggregateData",
+      "section": "Rollup window and storage resolution",
+      "sectionId": "rollup-window-storage-resolution",
+      "text": "If you specify a `windowSize` that is smaller than the underlying data storage interval (for example, requesting a 10-second window for `steps` stored at 1-minute intervals):"
+    },
+    {
+      "source": "aggregateData",
+      "section": "Rollup window and storage resolution",
+      "sectionId": "rollup-window-storage-resolution",
+      "text": "To obtain evenly distributed and meaningful aggregates, always set `windowSize` to a duration equal to or greater than the underlying storage resolution of the target data type (for example, `\"60s\"` or larger for `steps`). For the storage resolution and minimum recommended rollup window of each data type, see the Google Health API data types reference."
     }
   ],
   "distance": [
@@ -12427,6 +13542,12 @@ export const GHAPI_MENTIONS: Record<string, { source: GhapiSourceKey; section: s
       "section": "Query constraints",
       "sectionId": "query_constraints",
       "text": "Rollup window size: When calling the `rollUp` endpoint, the `windowSize` duration must be at least 1 second (`\"1s\"`). Sub-second durations are rejected with `INVALID_ARGUMENT`. In addition, choose a `windowSize` equal to or larger than the data type's underlying storage resolution (such as `\"60s\"` for 1-minute interval data types like `steps` and `distance`) to avoid uneven distribution across sub-intervals. For details, see Rollup window and storage resolution."
+    },
+    {
+      "source": "aggregateData",
+      "section": "Rollup window and storage resolution",
+      "sectionId": "rollup-window-storage-resolution",
+      "text": "Although the `rollUp` endpoint accepts any `windowSize` of 1 second (`\"1s\"`) or larger, different data types record and persist measurements at different sampling rates or interval durations in underlying storage. For example, wearable physical activity metrics such as `steps`, `distance`, `active-minutes`, and `active-energy-burned` are typically recorded in 1-minute (`60s`) intervals."
     }
   ],
   "oxygen-saturation": [
@@ -12457,6 +13578,14 @@ export const GHAPI_MENTIONS: Record<string, { source: GhapiSourceKey; section: s
       "text": "Because the Google Health API removes all invalid measurements rather than only the 50% sentinel value, it returns fewer `oxygen-saturation` data points than the Fitbit Web API for the same time range, and gaps in minute-by-minute coverage are expected. The returned minute-level readings align with the validated data points used to compute the user's `daily-oxygen-saturation` sleep summary. For more information, see Minute-level SpO2 filtering and data validity."
     }
   ],
+  "height": [
+    {
+      "source": "apiSpecifications",
+      "section": "Body Mass Index (BMI)",
+      "sectionId": "body-mass-index",
+      "text": "`height.heightMillimeters` is serialized as an `int64` JSON string (such as `\"1750\"`), and reading existing user `height` records not created by your app requires `health_metrics_and_measurements.readonly` in addition to `health_metrics_and_measurements.writeonly` when logging weight."
+    }
+  ],
   "exercise": [
     {
       "source": "endpoints",
@@ -12471,6 +13600,14 @@ export const GHAPI_MENTIONS: Record<string, { source: GhapiSourceKey; section: s
       "section": "Query historical data",
       "sectionId": "query-historical-data",
       "text": "Variable page sizes: Capping limits depend on the endpoint and data type. For most data types, page sizes are capped at a maximum of 10,000. However, for certain data types like `exercise` and `sleep`, the default and maximum page size is capped at 25. For example, if a client requests all sleep data for the past 10 years, the API will still return only 25 sleep sessions on the first page."
+    }
+  ],
+  "active-energy-burned": [
+    {
+      "source": "aggregateData",
+      "section": "Rollup window and storage resolution",
+      "sectionId": "rollup-window-storage-resolution",
+      "text": "Although the `rollUp` endpoint accepts any `windowSize` of 1 second (`\"1s\"`) or larger, different data types record and persist measurements at different sampling rates or interval durations in underlying storage. For example, wearable physical activity metrics such as `steps`, `distance`, `active-minutes`, and `active-energy-burned` are typically recorded in 1-minute (`60s`) intervals."
     }
   ]
 };
@@ -12506,8 +13643,11 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for body-fat, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
     ]
   },
@@ -12553,8 +13693,11 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for exercise, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
     ]
   },
@@ -12591,12 +13734,25 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "evidence": [{"source":"dataTypes","text":".nutrition.readonly"},{"source":"scopes","text":"See your Google Health nutrition data."}]
   },
   {
+    "dataType": "heart-rate-notification",
+    "kind": "no-v4-datapoint-property",
+    "summary": "The v4 discovery document has no DataPoint property for heart-rate-notification; the v4beta document has heartRateNotification, matching the table's v4beta tag.",
+    "evidence": [
+      {"source":"dataTypes","text":"Heart Rate Notification"},
+      {"source":"dataTypes","text":"list, get"},
+      {"source":"discoveryV4beta","text":"Optional. Data for points in the `heart-rate-notification` interval data type collection."}
+    ]
+  },
+  {
     "dataType": "height",
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for height, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
     ]
   },
@@ -12605,8 +13761,11 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for hydration-log, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
     ]
   },
@@ -12622,9 +13781,22 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for menstrual-period, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
+    ]
+  },
+  {
+    "dataType": "mindfulness-session",
+    "kind": "no-v4-datapoint-property",
+    "summary": "The v4 discovery document has no DataPoint property for mindfulness-session; the v4beta document has mindfulnessSession, matching the table's v4beta tag.",
+    "evidence": [
+      {"source":"dataTypes","text":"Mindfulness Session"},
+      {"source":"dataTypes","text":"list, get, reconcile, rollup, dailyRollup"},
+      {"source":"discoveryV4beta","text":"Optional. Data for points in the `mindfulness-session` session data type collection."}
     ]
   },
   {
@@ -12632,8 +13804,11 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for moods, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
     ]
   },
@@ -12642,8 +13817,11 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for nutrition-log, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
     ]
   },
@@ -12659,9 +13837,22 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for ovulation-test, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
+    ]
+  },
+  {
+    "dataType": "running-vertical-oscillation",
+    "kind": "no-v4-datapoint-property",
+    "summary": "The v4 discovery document has no DataPoint property for running-vertical-oscillation; the v4beta document has runningVerticalOscillation, matching the table's v4beta tag.",
+    "evidence": [
+      {"source":"dataTypes","text":"Running Vertical Oscillation"},
+      {"source":"dataTypes","text":"list, reconcile, rollup, dailyRollup"},
+      {"source":"discoveryV4beta","text":"Optional. Data for points in the `running-vertical-oscillation` sample data type collection."}
     ]
   },
   {
@@ -12679,9 +13870,42 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for sleep, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
+    ]
+  },
+  {
+    "dataType": "speed",
+    "kind": "no-v4-datapoint-property",
+    "summary": "The v4 discovery document has no DataPoint property for speed; the v4beta document has speed, matching the table's v4beta tag.",
+    "evidence": [
+      {"source":"dataTypes","text":"Speed"},
+      {"source":"dataTypes","text":"list, reconcile, rollup, dailyRollup"},
+      {"source":"discoveryV4beta","text":"Optional. Data for points in the `speed` sample data type collection."}
+    ]
+  },
+  {
+    "dataType": "step-cadence",
+    "kind": "no-v4-datapoint-property",
+    "summary": "The v4 discovery document has no DataPoint property for step-cadence; the v4beta document has stepCadence, matching the table's v4beta tag.",
+    "evidence": [
+      {"source":"dataTypes","text":"Step Cadence"},
+      {"source":"dataTypes","text":"list, reconcile, rollup, dailyRollup"},
+      {"source":"discoveryV4beta","text":"Optional. Data for points in the `step-cadence` sample data type collection."}
+    ]
+  },
+  {
+    "dataType": "stride-length",
+    "kind": "no-v4-datapoint-property",
+    "summary": "The v4 discovery document has no DataPoint property for stride-length; the v4beta document has strideLength, matching the table's v4beta tag.",
+    "evidence": [
+      {"source":"dataTypes","text":"Stride Length"},
+      {"source":"dataTypes","text":"list, reconcile, rollup, dailyRollup"},
+      {"source":"discoveryV4beta","text":"Optional. Data for points in the `stride-length` sample data type collection."}
     ]
   },
   {
@@ -12689,8 +13913,11 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for symptoms, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
     ]
   },
@@ -12712,8 +13939,11 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "kind": "operation-name-differs",
     "summary": "The table lists \"update\" for weight, but the discovery document has no method named update; Google's endpoint-mapping table points updates at patch.",
     "evidence": [
-      {"source":"apiSpecifications","text":"CREATE & UPDATE Logs"},
-      {"source":"apiSpecifications","text":"`patch` method"},
+      {"source":"apiSpecifications","text":"UPDATE Logs"},
+      {
+        "source": "apiSpecifications",
+        "text": "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+      },
       {"source":"discoveryV4","text":"Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail."}
     ]
   },
@@ -12725,16 +13955,6 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
     "evidence": [
       {"source":"discoveryV4","text":"https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly"},
       {"source":"discoveryV4","text":"See your Google Health reproductive health data"}
-    ]
-  },
-  {
-    "dataType": null,
-    "kind": "scope-not-on-scopes-page",
-    "scope": "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
-    "summary": "The v4 discovery document defines .mindfulness.readonly (\"See your Google Health mindfulness data\"); the Scopes page does not list it.",
-    "evidence": [
-      {"source":"discoveryV4","text":"https://www.googleapis.com/auth/googlehealth.mindfulness.readonly"},
-      {"source":"discoveryV4","text":"See your Google Health mindfulness data"}
     ]
   },
   {
@@ -12906,6 +14126,9 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
             "items": [
               {
                 "text": "For minute-level blood oxygen saturation (`oxygen-saturation`), the API returns only validated readings and removes minutes marked invalid due to arm movement, a loose wrist fit, or a sensor confidence score under 50%, as well as the 3 minutes before and after an invalid reading and isolated valid stretches shorter than 4 minutes. As a result, minute-level coverage can be sparse and gaps are expected. For details, see Minute-level SpO2 filtering and data validity."
+              },
+              {
+                "text": "For activity and movement data types that support on-wrist detection, the API excludes off-wrist noise and explicitly records stationary on-wrist intervals as true zeros. For details, see Data presence and true zeros."
               }
             ]
           }
@@ -13013,7 +14236,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           },
           {
             "kind": "p",
-            "text": "The Google Health API scopes are a HTTP URL beginning with https://www.googleapis.com/auth/googlehealth.{scope}. For example, https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly."
+            "text": "The Google Health API scopes are an HTTP URL beginning with `https://www.googleapis.com/auth/googlehealth.{scope}`. For example, `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly`."
           }
         ]
       },
@@ -13053,6 +14276,10 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         "level": 2,
         "blocks": [
           {"kind":"p","text":"Here is a list of Google Health API data types and how they map to the Fitbit Web API."},
+          {
+            "kind": "p",
+            "text": "For more information on how data is reported for these types, see the Data presence and true zeros guide. This guide includes details on inactivity and on-wrist filtering."
+          },
           {
             "kind": "table",
             "caption": "Table: Fitbit Web API to Google Health API data type mappings",
@@ -13221,6 +14448,10 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
               }
             ]
           },
+          {
+            "kind": "p",
+            "text": "`height.heightMillimeters` is serialized as an `int64` JSON string (such as `\"1750\"`), and reading existing user `height` records not created by your app requires `health_metrics_and_measurements.readonly` in addition to `health_metrics_and_measurements.writeonly` when logging weight."
+          },
           {"kind":"p","text":"The resulting BMI values correspond to the following categories:"},
           {
             "kind": "table",
@@ -13317,12 +14548,25 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
             "caption": null,
             "head": ["Fitbit Web API Endpoint Type","Google Health API"],
             "rows": [
-              ["GET (Log | Summary | Daily Summary) where you are requesting a single day of data","`dailyRollup` method with `windowSize` = 1 day"],
+              [
+                "GET (Log | Summary | Daily Summary) where you are requesting a single day of data",
+                "`dailyRollUp` method (`POST.../dataPoints:dailyRollUp`) with `windowSizeDays: 1`"
+              ],
               ["GET (Intraday) where you are requesting granular data","`list` method"],
               ["GET (Time Series) by Date or Interval","`rollUp` or `dailyRollUp` method including a date range"],
               ["GET (Log List)","`list` method"],
-              ["CREATE & UPDATE Logs","`patch` method"],
-              ["DELETE Logs","`batchDelete` method"],
+              [
+                "CREATE Logs",
+                "`create` method (`POST /v4/users/{user}/dataTypes/{type}/dataPoints` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+              ],
+              [
+                "UPDATE Logs",
+                "`patch` method (`PATCH /v4/users/{user}/dataTypes/{type}/dataPoints/{id}` with required `sampleTime.utcOffset` for sample types or `interval.startUtcOffset` and `interval.endUtcOffset` for interval types, returning a synchronous `Operation` wrapper)"
+              ],
+              [
+                "DELETE Logs",
+                "`batchDelete` method (`POST /v4/users/{user}/dataTypes/{type}/dataPoints:batchDelete` with `{\"names\": [...]}` — no HTTP `DELETE` method — returning a synchronous `Operation` wrapper)"
+              ],
               ["GET Profile","`users.getProfile` returns the user's specific information\n`users.getSettings` returns the user's units and timezones"],
               ["UPDATE Profile","`users.updateProfile` modifies the user's specific information\n`users.updateSettings` modifies the user's units and timezones"],
               ["Get User ID","`users.getIdentity` returns the user's Fitbit legacy and Google user ID."],
@@ -13380,22 +14624,20 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         "heading": "What about the Fitbit Web API?",
         "level": 2,
         "blocks": [
-          {"kind":"p","text":"The legacy Fitbit Web API is being turned down according to the following timeline:"},
+          {"kind":"p","text":"The legacy Fitbit Web API was turned down according to the following timeline:"},
           {
             "kind": "list",
             "ordered": false,
             "items": [
+              {"text":"September 30, 2026 (End of support): Support for the Fitbit Web API ended, and Google stopped fixing bugs or providing API support."},
               {
-                "text": "September 30, 2026 (End of support): Support for the Fitbit Web API ends. The API will continue to operate, but Google will no longer fix bugs or provide API support."
-              },
-              {
-                "text": "November 2, 2026 (API turn-off): The Fitbit Web API and Fitbit OAuth endpoints will be turned off and will no longer function or sync data to or from Fitbit users. Requests to these endpoints will fail and return an HTTP `410 Gone` status code."
+                "text": "November 2, 2026 (API turn-off): The Fitbit Web API and Fitbit OAuth endpoints were turned off and no longer function or sync data to or from Google Health users. Requests to these endpoints fail and return an HTTP `410 Gone` status code."
               }
             ]
           },
           {
             "kind": "p",
-            "text": "All current integrations utilizing the Fitbit Web API and Fitbit Authorization must migrate their applications and users to the Google Health API and Google OAuth 2.0 as soon as possible to ensure uninterrupted data continuity."
+            "text": "Developers using the legacy Fitbit Web API and Fitbit Authorization should migrate their applications and users to the Google Health API and Google OAuth 2.0."
           },
           {"kind":"p","text":"See the migration guide to get started."}
         ]
@@ -13578,7 +14820,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         ]
       },
       {
-        "id": "handle-http-412",
+        "id": "handle-http-400",
         "heading": "Handle unlinked Google Accounts",
         "level": 3,
         "blocks": [
@@ -13691,13 +14933,17 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
     ],
     "sections": [
       {
-        "id": "handle_rate_limit_errors",
-        "heading": "Handle Rate Limit Errors",
+        "id": "handle-rate-limit-errors",
+        "heading": "Handle rate limit and transient errors",
         "level": 2,
         "blocks": [
           {
             "kind": "p",
-            "text": "When your application exceeds an allocated rate limit, the API rejects the request and returns the error `429 Too Many Requests`. To mitigate the error, your application should backoff sending requests and implement retry logic to gracefully handle rate-limiting events."
+            "text": "When your application exceeds an allocated rate limit, the API rejects the request and returns `429 Too Many Requests` (`RESOURCE_EXHAUSTED`). Transient server issues can also return `503 Service Unavailable` (`UNAVAILABLE`) or `504 Gateway Timeout` (`DEADLINE_EXCEEDED`)."
+          },
+          {
+            "kind": "p",
+            "text": "To handle these responses reliably without amplifying load, implement retry logic with exponential backoff and random jitter on `429 RESOURCE_EXHAUSTED`, `503 UNAVAILABLE`, and `504 DEADLINE_EXCEEDED` responses. Avoid immediate retries, which compound congestion and increase repeated throttling or timeouts."
           }
         ]
       },
@@ -13848,7 +15094,11 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
     "intro": [
       {
         "kind": "p",
-        "text": "The Google Health API allows your application to receive real-time notifications when a user's health data changes. Instead of polling for changes, your server receives an HTTPS POST request webhook as soon as data is available in the Google Health API."
+        "text": "The Google Health API allows your application to receive notifications when a user's health data changes. Instead of polling for changes, your server receives an HTTPS POST request webhook as soon as data is available in the Google Health API."
+      },
+      {
+        "kind": "p",
+        "text": "This guide explains how to configure IAM permissions, register and verify subscriber endpoints, and manage automatic or manual user subscriptions. To learn about notification payload formats, response handling, signature verification, and delivery best practices, see Notifications."
       }
     ],
     "sections": [
@@ -13937,6 +15187,10 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           },
           {
             "kind": "p",
+            "text": "We recommend creating one subscriber per data type, especially for high-volume data types such as `steps`, so that high-frequency updates are queued and delivered independently from other data types. Multiple subscribers in your project can share the same `endpointUri` webhook URL."
+          },
+          {
+            "kind": "p",
             "text": "Your subscriber endpoint must use HTTPS (TLSv1.2+) and be publicly accessible. During subscriber creation and updates, the Google Health API performs a verification challenge to ensure you own the endpoint URI. If verification fails, subscriber creation and update operations fail with a `FailedPreconditionException`."
           }
         ]
@@ -13966,6 +15220,10 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
             "kind": "p",
             "text": "In `subscriberConfigs` you must set `subscriptionCreatePolicy` for each data type. Set it to `AUTOMATIC` to use automatic subscriptions, or `MANUAL` if you intend to manage user subscriptions yourself. See automatic subscriptions and manual subscriptions for more details on each option."
           },
+          {
+            "kind": "p",
+            "text": "This endpoint returns a synchronous `Operation` resource with `done` set to `true` wrapping the created `Subscriber` resource in `response`. The `endpointAuthorization` object omits the `secret` value and sets `secretSet` to `true`."
+          },
           {"kind":"label","text":"Request"},
           {
             "kind": "code",
@@ -13974,7 +15232,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           {"kind":"label","text":"Response"},
           {
             "kind": "code",
-            "text": "{\n  \"name\": \"projects/project-id/subscribers/subscriber-id\",\n  \"endpointUri\": \"https://myapp.com/webhooks/health\",\n  \"subscriberConfigs\": [\n    {\n      \"dataTypes\": [\"steps\", \"altitude\", \"distance\", \"floors\", \"weight\"],\n      \"subscriptionCreatePolicy\": \"AUTOMATIC\"\n    },\n    {\n      \"dataTypes\": [\"sleep\"],\n      \"subscriptionCreatePolicy\": \"MANUAL\"\n    }\n  ]\n}"
+            "text": "{\n  \"name\": \"projects/project-id/operations/operation-id\",\n  \"metadata\": {\n    \"@type\": \"type.googleapis.com/google.devicesandservices.health.v4.CreateSubscriberMetadata\"\n  },\n  \"done\": true,\n  \"response\": {\n    \"@type\": \"type.googleapis.com/google.devicesandservices.health.v4.Subscriber\",\n    \"name\": \"projects/project-id/subscribers/subscriber-id\",\n    \"endpointUri\": \"https://myapp.com/webhooks/health\",\n    \"subscriberConfigs\": [\n      {\n        \"dataTypes\": [\"steps\", \"altitude\", \"distance\", \"floors\", \"weight\"],\n        \"subscriptionCreatePolicy\": \"AUTOMATIC\"\n      },\n      {\n        \"dataTypes\": [\"sleep\"],\n        \"subscriptionCreatePolicy\": \"MANUAL\"\n      }\n    ],\n    \"endpointAuthorization\": {\n      \"secretSet\": true\n    },\n    \"state\": \"ACTIVE\"\n  }\n}"
           }
         ]
       },
@@ -13989,7 +15247,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           {"kind":"label","text":"Response"},
           {
             "kind": "code",
-            "text": "{\n  \"subscribers\": [\n    {\n      \"name\": \"projects/project-id/subscribers/subscriber-id\",\n      \"endpointUri\": \"https://myapp.com/webhooks/health\",\n      \"subscriberConfigs\": [\n        {\n          \"dataTypes\": [\"steps\", \"altitude\", \"distance\", \"floors\", \"weight\"],\n          \"subscriptionCreatePolicy\": \"AUTOMATIC\"\n        },\n        {\n          \"dataTypes\": [\"sleep\"],\n          \"subscriptionCreatePolicy\": \"MANUAL\"\n        }\n      ],\n      \"endpointAuthorization\": {\n        \"authorizationTokenSet\": true\n      }\n    }\n  ],\n  \"totalSize\": 1\n}"
+            "text": "{\n  \"subscribers\": [\n    {\n      \"name\": \"projects/project-id/subscribers/subscriber-id\",\n      \"endpointUri\": \"https://myapp.com/webhooks/health\",\n      \"subscriberConfigs\": [\n        {\n          \"dataTypes\": [\"steps\", \"altitude\", \"distance\", \"floors\", \"weight\"],\n          \"subscriptionCreatePolicy\": \"AUTOMATIC\"\n        },\n        {\n          \"dataTypes\": [\"sleep\"],\n          \"subscriptionCreatePolicy\": \"MANUAL\"\n        }\n      ],\n      \"endpointAuthorization\": {\n        \"secretSet\": true\n      },\n      \"state\": \"ACTIVE\"\n    }\n  ],\n  \"totalSize\": 1\n}"
           }
         ]
       },
@@ -14011,6 +15269,10 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
             "kind": "p",
             "text": "When updating `subscriberConfigs`, note that it's a full replacement, not a merge. If `subscriberConfigs` is included in `updateMask`, all stored configurations for that subscriber are overwritten with list provided in request body. To add or remove a configuration, you must provide the complete set of configurations. If you are updating other fields and want to keep your current configurations, omit `subscriberConfigs` from `updateMask`."
           },
+          {
+            "kind": "p",
+            "text": "Like `create`, this endpoint returns a synchronous `Operation` resource wrapping the updated `Subscriber` resource with `endpointAuthorization.secretSet` set to `true`."
+          },
           {"kind":"label","text":"Request"},
           {
             "kind": "code",
@@ -14019,7 +15281,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           {"kind":"label","text":"Response"},
           {
             "kind": "code",
-            "text": "{\n  \"name\": \"projects/project-id/subscribers/subscriber-id\",\n  \"endpointUri\": \"https://myapp.com/new-webhooks/health\",\n  \"subscriberConfigs\": [\n    {\n      \"dataTypes\": [\"steps\", \"altitude\", \"distance\", \"floors\", \"weight\"],\n      \"subscriptionCreatePolicy\": \"AUTOMATIC\"\n    },\n    {\n      \"dataTypes\": [\"sleep\"],\n      \"subscriptionCreatePolicy\": \"MANUAL\"\n    }\n  ]\n}"
+            "text": "{\n  \"name\": \"projects/project-id/operations/operation-id\",\n  \"done\": true,\n  \"response\": {\n    \"@type\": \"type.googleapis.com/google.devicesandservices.health.v4.Subscriber\",\n    \"name\": \"projects/project-id/subscribers/subscriber-id\",\n    \"endpointUri\": \"https://myapp.com/new-webhooks/health\",\n    \"subscriberConfigs\": [\n      {\n        \"dataTypes\": [\"steps\", \"altitude\", \"distance\", \"floors\", \"weight\"],\n        \"subscriptionCreatePolicy\": \"AUTOMATIC\"\n      },\n      {\n        \"dataTypes\": [\"sleep\"],\n        \"subscriptionCreatePolicy\": \"MANUAL\"\n      }\n    ],\n    \"endpointAuthorization\": {\n      \"secretSet\": true\n    },\n    \"state\": \"ACTIVE\"\n  }\n}"
           }
         ]
       },
@@ -14028,12 +15290,14 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         "heading": "Delete a subscriber",
         "level": 3,
         "blocks": [
-          {"kind":"p","text":"Use the `delete` endpoint to remove a subscriber from your project. Once deleted, the subscriber will no longer receive notifications."},
+          {"kind":"p","text":"Use the `delete` endpoint to remove a subscriber from your project. Once deleted, the subscriber no longer receives notifications."},
           {"kind":"label","text":"Request"},
           {"kind":"code","text":"DELETE https://health.googleapis.com/v4/projects/project-id/subscribers/subscriber-id"},
           {"kind":"label","text":"Response"},
-          {"kind":"p","text":"An empty response body with HTTP status `200 OK` is returned if deletion is successful."},
-          {"kind":"code","text":"{}"}
+          {
+            "kind": "code",
+            "text": "{\n  \"name\": \"projects/project-id/operations/operation-id\",\n  \"done\": true,\n  \"response\": {\n    \"@type\": \"type.googleapis.com/google.protobuf.Empty\"\n  }\n}"
+          }
         ]
       },
       {
@@ -14110,38 +15374,98 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         "blocks": [
           {
             "kind": "p",
-            "text": "If your subscriber is configured with a MANUAL `subscription_create_policy` for specific data types, you must explicitly create and manage subscriptions for each user. A Subscription links a specific user to your subscriber endpoint for a defined set of data types. Developers can use specific APIs to:"
+            "text": "If your subscriber is configured with a `MANUAL` `subscriptionCreatePolicy` for specific data types, you must explicitly create and manage subscriptions for each user. A subscription links a specific user to your subscriber endpoint for a defined set of data types:"
           },
           {
             "kind": "list",
             "ordered": false,
             "items": [
               {
-                "text": "Create (manual) subscriptions per `healthUserId` - Creates a new subscription for a specific user. This method requires the subscriber to have a `SubscriptionCreatePolicy` set to `MANUAL` for the requested data types."
+                "text": "Use the `create` endpoint to create a manual subscription for a specific `healthUserId`. This method requires the subscriber to have `subscriptionCreatePolicy` set to `MANUAL` for the requested data types."
               },
-              {"text":"Update (manual) subscription - Updates the data types for an existing user subscription."},
+              {"text":"Use the `patch` endpoint to update the data types for an existing user subscription."},
               {
-                "text": "Delete (manual) subscription - Deletes a specific user subscription. Once deleted, your subscriber endpoint will no longer receive notifications for this user for the associated data types."
+                "text": "Use the `delete` endpoint to delete a specific user subscription. Once deleted, your subscriber endpoint no longer receives notifications for this user for the associated data types."
               },
-              {"text":"List (manual) subscriptions - Lists all active subscriptions for a given subscriber. You can filter the results by user or data type."}
+              {"text":"Use the `list` endpoint to list all active manual subscriptions for a given subscriber. You can filter the results by `user` or `dataType`."}
             ]
+          },
+          {"kind":"p","text":"To list active manual subscriptions for a subscriber, send a `GET` request to the `list` endpoint:"},
+          {"kind":"label","text":"Request"},
+          {"kind":"code","text":"GET https://health.googleapis.com/v4/projects/project-id/subscribers/subscriber-id/subscriptions"},
+          {"kind":"label","text":"Response"},
+          {
+            "kind": "code",
+            "text": "{\n  \"subscriptions\": [\n    {\n      \"name\": \"projects/project-id/subscribers/subscriber-id/subscriptions/subscription-id\",\n      \"user\": \"users/health-user-id\",\n      \"dataTypes\": [\n        \"users/health-user-id/dataTypes/sleep\"\n      ]\n    }\n  ]\n}"
           }
         ]
       },
       {
-        "id": "notifications",
-        "heading": "Notifications",
+        "id": "status-and-recovery",
+        "heading": "Subscriber status and recovery",
         "level": 2,
-        "blocks": [{"kind":"p","text":"When a user's data changes for a subscribed data type, the Google Health API sends an HTTPS POST request to the subscriber endpoint URL."}]
-      },
-      {
-        "id": "notification-format",
-        "heading": "Notification format",
-        "level": 3,
         "blocks": [
           {
             "kind": "p",
-            "text": "The notification payload contains details about the data change, including the user ID, data type, and time intervals, which you can use to query the updated data. When multiple updates occur or updates are aggregated, notifications are batched together and delivered as a JSON array of notification objects."
+            "text": "When your endpoint times out, becomes unreachable, or returns an HTTP status code that triggers retries, the Google Health API retains pending notifications in the delivery queue for up to 24 hours and retries delivery with exponential backoff. For details on how the API handles each HTTP response, see Respond to a notification."
+          },
+          {
+            "kind": "p",
+            "text": "Once your endpoint recovers and responds with a status code below `400` (such as `204`), the API delivers the remaining queued messages. Notifications older than 24 hours expire, are permanently discarded, and cannot be recovered."
+          },
+          {
+            "kind": "note",
+            "variant": "tip",
+            "text": "Tip: Have questions about the content on this page? Use the AI assistance and developer tools to get explanations and clarify your understanding. See AI assistance and developer tools to learn more."
+          }
+        ]
+      },
+      {
+        "id": "common_errors",
+        "heading": "Common errors",
+        "level": 2,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": null,
+            "head": ["Error code","Message","Description","Recommendation"],
+            "rows": [
+              [
+                "400 Bad Request",
+                "Invalid project number in resource name",
+                "When deleting or updating a subscriber using your Google Cloud project ID in the request URL instead of project number. This applies to webhook subscriptions using the `projects.subscribers` endpoint.",
+                "Use your Google Cloud project number in the request URL, not the project ID."
+              ],
+              [
+                "403 Forbidden",
+                "The caller does not have permission",
+                "When creating or listing subscribers using your Google Cloud project ID in the request URL instead of project number. This applies to webhook subscriptions using the `projects.subscribers` endpoint.",
+                "Use your Google Cloud project number in the request URL, not the project ID."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "notifications": {
+    "title": "Notifications",
+    "intro": [
+      {"kind":"p","text":"When a user's data changes for a subscribed data type, the Google Health API sends an HTTPS POST request to the subscriber endpoint URL."},
+      {
+        "kind": "p",
+        "text": "To register a subscriber endpoint, check supported data types, and configure automatic or manual user subscriptions, see Webhook subscriptions."
+      }
+    ],
+    "sections": [
+      {
+        "id": "notification-format",
+        "heading": "Notification format",
+        "level": 2,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "The notification payload contains details about the data change, including the user ID, data type, and time intervals, which you can use to query the updated data. Push notification request bodies are always delivered as a JSON array (`[...]`) containing 1 to 99 notification objects, even when a delivery contains a single notification."
           },
           {
             "kind": "p",
@@ -14150,7 +15474,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           {"kind":"label","text":"Upsert (time-series data)"},
           {
             "kind": "code",
-            "text": "POST https://your-endpoint-uri\nAuthorization: Bearer example-secret-token\nGOOGLE-HEALTH-API-SIGNATURE: signature-value\nContent-Type: application/json\n\n{\n  \"data\": {\n    \"version\": \"1\",\n    \"clientProvidedSubscriptionName\": \"subscription-name\",\n    \"healthUserId\": \"health-user-id\",\n    \"operation\": \"UPSERT\",\n    \"dataType\": \"steps\",\n    \"intervals\": [\n      {\n        \"physicalTimeInterval\": {\n          \"startTime\": \"2026-03-08T01:29:00Z\",\n          \"endTime\": \"2026-03-08T01:34:00Z\"\n        },\n        \"civilDateTimeInterval\": {\n          \"startDateTime\": {\n            \"date\": {\n              \"year\": 2026,\n              \"month\": 3,\n              \"day\": 7\n            },\n            \"time\": {\n              \"hours\": 17,\n              \"minutes\": 29\n            }\n          },\n          \"endDateTime\": {\n            \"date\": {\n              \"year\": 2026,\n              \"month\": 3,\n              \"day\": 7\n            },\n            \"time\": {\n              \"hours\": 17,\n              \"minutes\": 34\n            }\n          }\n        },\n        \"civilIso8601TimeInterval\": {\n          \"startTime\": \"2026-03-07T17:29:00\",\n          \"endTime\": \"2026-03-07T17:34:00\"\n        }\n      }\n    ]\n  }\n}"
+            "text": "POST https://your-endpoint-uri\nAuthorization: Bearer example-secret-token\nGOOGLE-HEALTH-API-SIGNATURE: signature-value\nContent-Type: application/json\n\n[\n  {\n    \"data\": {\n      \"version\": \"1\",\n      \"clientProvidedSubscriptionName\": \"subscription-name\",\n      \"healthUserId\": \"health-user-id\",\n      \"operation\": \"UPSERT\",\n      \"dataType\": \"steps\",\n      \"intervals\": [\n        {\n          \"physicalTimeInterval\": {\n            \"startTime\": \"2026-03-08T01:29:00Z\",\n            \"endTime\": \"2026-03-08T01:34:00Z\"\n          },\n          \"civilDateTimeInterval\": {\n            \"startDateTime\": {\n              \"date\": {\n                \"year\": 2026,\n                \"month\": 3,\n                \"day\": 7\n              },\n              \"time\": {\n                \"hours\": 17,\n                \"minutes\": 29\n              }\n            },\n            \"endDateTime\": {\n              \"date\": {\n                \"year\": 2026,\n                \"month\": 3,\n                \"day\": 7\n              },\n              \"time\": {\n                \"hours\": 17,\n                \"minutes\": 34\n              }\n            }\n          },\n          \"civilIso8601TimeInterval\": {\n            \"startTime\": \"2026-03-07T17:29:00\",\n            \"endTime\": \"2026-03-07T17:34:00\"\n          }\n        }\n      ]\n    }\n  }\n]"
           },
           {"kind":"label","text":"Delete (time-series data)"},
           {
@@ -14160,7 +15484,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           {"kind":"label","text":"Delete (identifiable data)"},
           {
             "kind": "code",
-            "text": "POST https://your-endpoint-uri\nAuthorization: Bearer example-secret-token\nGOOGLE-HEALTH-API-SIGNATURE: signature-value\nContent-Type: application/json\n\n{\n  \"data\": {\n    \"version\": \"1\",\n    \"clientProvidedSubscriptionName\": \"subscription-name\",\n    \"healthUserId\": \"health-user-id\",\n    \"operation\": \"DELETE\",\n    \"dataType\": \"sleep\",\n    \"intervals\": [\n      {\n        \"physicalTimeInterval\": {\n          \"startTime\": \"2026-08-12T22:00:00Z\",\n          \"endTime\": \"2026-08-13T06:00:00Z\"\n        },\n        \"civilIso8601TimeInterval\": {\n          \"startTime\": \"2026-08-12T22:00:00\",\n          \"endTime\": \"2026-08-13T06:00:00\"\n        }\n      }\n    ],\n    \"recordId\": \"9875412\"\n  }\n}"
+            "text": "POST https://your-endpoint-uri\nAuthorization: Bearer example-secret-token\nGOOGLE-HEALTH-API-SIGNATURE: signature-value\nContent-Type: application/json\n\n[\n  {\n    \"data\": {\n      \"version\": \"1\",\n      \"clientProvidedSubscriptionName\": \"subscription-name\",\n      \"healthUserId\": \"health-user-id\",\n      \"operation\": \"DELETE\",\n      \"dataType\": \"sleep\",\n      \"intervals\": [\n        {\n          \"physicalTimeInterval\": {\n            \"startTime\": \"2026-08-12T22:00:00Z\",\n            \"endTime\": \"2026-08-13T06:00:00Z\"\n          },\n          \"civilIso8601TimeInterval\": {\n            \"startTime\": \"2026-08-12T22:00:00\",\n            \"endTime\": \"2026-08-13T06:00:00\"\n          }\n        }\n      ],\n      \"recordId\": \"9875412\"\n    }\n  }\n]"
           },
           {"kind":"label","text":"Batch (multiple users and data types)"},
           {
@@ -14209,7 +15533,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
       {
         "id": "user-id-mapping",
         "heading": "User ID mapping",
-        "level": 3,
+        "level": 2,
         "blocks": [
           {
             "kind": "p",
@@ -14224,7 +15548,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
       {
         "id": "time-intervals",
         "heading": "Time intervals",
-        "level": 3,
+        "level": 2,
         "blocks": [
           {"kind":"p","text":"The `intervals` array contains one or more objects representing the time intervals for the modified data:"},
           {
@@ -14254,14 +15578,14 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           {"kind":"p","text":"The following is an example notification payload for a full-day activity where the `physicalTimeInterval` field is omitted:"},
           {
             "kind": "code",
-            "text": "{\n  \"data\": {\n    \"version\": \"1\",\n    \"clientProvidedSubscriptionName\": \"auto-503461148219-lindasubscriber-WEBHOOK_DATA_TYPE_STEPS\",\n    \"healthUserId\": \"343864966078399341\",\n    \"operation\": \"UPSERT\",\n    \"dataType\": \"steps\",\n    \"intervals\": [\n      {\n        \"civilDateTimeInterval\": {\n          \"startDateTime\": {\n            \"date\": {\n              \"year\": 2026,\n              \"month\": 7,\n              \"day\": 14\n            },\n            \"time\": {}\n          },\n          \"endDateTime\": {\n            \"date\": {\n              \"year\": 2026,\n              \"month\": 7,\n              \"day\": 15\n            },\n            \"time\": {}\n          }\n        },\n        \"civilIso8601TimeInterval\": {\n          \"startTime\": \"2026-07-14T00:00:00\",\n          \"endTime\": \"2026-07-15T00:00:00\"\n        }\n      }\n    ]\n  }\n}"
+            "text": "[\n  {\n    \"data\": {\n      \"version\": \"1\",\n      \"clientProvidedSubscriptionName\": \"auto-503461148219-lindasubscriber-WEBHOOK_DATA_TYPE_STEPS\",\n      \"healthUserId\": \"343864966078399341\",\n      \"operation\": \"UPSERT\",\n      \"dataType\": \"steps\",\n      \"intervals\": [\n        {\n          \"civilDateTimeInterval\": {\n            \"startDateTime\": {\n              \"date\": {\n                \"year\": 2026,\n                \"month\": 7,\n                \"day\": 14\n              },\n              \"time\": {}\n            },\n            \"endDateTime\": {\n              \"date\": {\n                \"year\": 2026,\n                \"month\": 7,\n                \"day\": 15\n              },\n              \"time\": {}\n            }\n          },\n          \"civilIso8601TimeInterval\": {\n            \"startTime\": \"2026-07-14T00:00:00\",\n            \"endTime\": \"2026-07-15T00:00:00\"\n          }\n        }\n      ]\n    }\n  }\n]"
           }
         ]
       },
       {
         "id": "dataTypeTokens",
         "heading": "Vocabulary of webhook data type tokens",
-        "level": 3,
+        "level": 2,
         "blocks": [
           {
             "kind": "p",
@@ -14289,15 +15613,21 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
               ["`WEBHOOK_DATA_TYPE_EXERCISE`","`exercise`"],
               ["`WEBHOOK_DATA_TYPE_FLOORS`","`floors`"],
               ["`WEBHOOK_DATA_TYPE_HEART_RATE`","`heart-rate`"],
+              ["`WEBHOOK_DATA_TYPE_HEART_RATE_NOTIFICATION`","`heart-rate-notification`"],
               ["`WEBHOOK_DATA_TYPE_HEART_RATE_VARIABILITY`","`heart-rate-variability`"],
               ["`WEBHOOK_DATA_TYPE_HEIGHT`","`height`"],
               ["`WEBHOOK_DATA_TYPE_HYDRATION_LOG`","`hydration-log`"],
+              ["`WEBHOOK_DATA_TYPE_MINDFULNESS_SESSION`","`mindfulness-session`"],
               ["`WEBHOOK_DATA_TYPE_NUTRITION_LOG`","`nutrition-log`"],
               ["`WEBHOOK_DATA_TYPE_RESPIRATORY_RATE_SLEEP_SUMMARY`","`respiratory-rate-sleep-summary`"],
               ["`WEBHOOK_DATA_TYPE_RUN_VO2_MAX`","`run-vo2-max`"],
+              ["`WEBHOOK_DATA_TYPE_RUNNING_VERTICAL_OSCILLATION`","`running-vertical-oscillation`"],
               ["`WEBHOOK_DATA_TYPE_SEDENTARY_PERIOD`","`sedentary-period`"],
               ["`WEBHOOK_DATA_TYPE_SLEEP`","`sleep`"],
+              ["`WEBHOOK_DATA_TYPE_SPEED`","`speed`"],
+              ["`WEBHOOK_DATA_TYPE_STEP_CADENCE`","`step-cadence`"],
               ["`WEBHOOK_DATA_TYPE_STEPS`","`steps`"],
+              ["`WEBHOOK_DATA_TYPE_STRIDE_LENGTH`","`stride-length`"],
               ["`WEBHOOK_DATA_TYPE_TIME_IN_HEART_RATE_ZONE`","`time-in-heart-rate-zone`"],
               ["`WEBHOOK_DATA_TYPE_WEIGHT`","`weight`"],
               ["`WEBHOOK_DATA_TYPE_USER_DELETED`","`user-deleted` (system event)"],
@@ -14309,35 +15639,49 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
       {
         "id": "aggregation-of-updates",
         "heading": "Aggregation of updates",
-        "level": 3,
+        "level": 2,
         "blocks": [
           {
             "kind": "p",
-            "text": "To minimize network traffic, the Google Health API batches messages together. The system is configured to send out a maximum of 99 messages per batch, which are automatically pushed as they become available."
+            "text": "To minimize network traffic, the Google Health API batches messages together. Every push delivery sends its payload as a JSON array (`[...]`) of 1 to 99 notification objects, which are automatically pushed as they become available."
           },
           {
             "kind": "p",
-            "text": "When messages are batched, the payload is delivered as a JSON array containing multiple notification objects. A single batch can include updates for multiple users across multiple subscribed data types. For an example payload, see the Batch (multiple users and data types) example in the Notification format section."
+            "text": "A single batch can include updates for multiple users across multiple subscribed data types. For an example payload, see the Batch (multiple users and data types) example in the Notification format section."
           }
         ]
       },
       {
-        "id": "respond_to_a_notification",
+        "id": "respond-to-notification",
         "heading": "Respond to a notification",
-        "level": 3,
+        "level": 2,
         "blocks": [
           {
             "kind": "p",
-            "text": "Your server must validate the `Authorization` header, handle the synchronous endpoint verification handshake, and respond to data change notifications with an HTTP `204 No Content` status code immediately. To avoid timeouts, process the notification payload asynchronously after sending the response. If the Google Health API receives any other status code or the request times out, it retries sending the notification later."
+            "text": "Your server must validate the `Authorization` header, handle the synchronous endpoint verification handshake, and acknowledge data change notifications immediately (for example, with an HTTP `204 No Content` status code). To avoid timeouts, process the notification payload asynchronously after sending the response."
+          },
+          {"kind":"p","text":"The Google Health API handles each notification batch based on your endpoint's HTTP response:"},
+          {
+            "kind": "table",
+            "caption": null,
+            "head": ["HTTP response","Delivery behavior"],
+            "rows": [
+              ["Below `400` (for example, `200`, `202`, `204`)","Acknowledges delivery of the notification batch."],
+              [
+                "`408`, `429`, `5xx`, request timeout, or unreachable endpoint",
+                "Retries delivery with exponential backoff. For queue retention and recovery details, see Subscriber status and recovery."
+              ],
+              ["Other `4xx` (for example, `400`, `401`, `403`, `404`)","Permanently discards the notification batch without retry."]
+            ]
           },
           {"kind":"p","text":"Node.js (Express) Example:"},
           {
             "kind": "code",
-            "text": "app.post('/webhook-receiver', (req, res) => {\n    if (req.headers.authorization !== EXPECTED_SECRET) {\n        return res.status(401).send();\n    }\n    if (req.body && !Array.isArray(req.body) && req.body.type === 'verification') {\n        return res.status(200).send();\n    }\n\n    // 1. Immediately acknowledge the notification batch\n    res.status(204).send();\n\n    // 2. Normalize single-object or batched array notifications and reconcile asynchronously\n    const notifications = Array.isArray(req.body) ? req.body : [req.body];\n    setImmediate(async () => {\n        for (const notification of notifications) {\n            const { healthUserId, dataType, intervals = [] } = notification.data || {};\n            console.log(`Update for user ${healthUserId} of type ${dataType}`);\n            // Query /v4/users/${healthUserId}/dataTypes/${dataType}/dataPoints:reconcile?filter=...\n            // for each interval in `intervals` (using >= and < comparators; for sleep, filter on\n            // sleep.interval.end_time or sleep.interval.civil_end_time).\n        }\n    });\n});"
+            "text": "app.post('/webhook-receiver', (req, res) => {\n    if (req.headers.authorization !== EXPECTED_SECRET) {\n        return res.status(401).send();\n    }\n    if (req.body && !Array.isArray(req.body) && req.body.type === 'verification') {\n        return res.status(200).send();\n    }\n\n    // 1. Immediately acknowledge the notification batch\n    res.status(204).send();\n\n    // 2. Group and coalesce batched notifications by (healthUserId, dataType)\n    //    into a single [minStart, maxEnd) window before reconciling asynchronously\n    const notifications = Array.isArray(req.body) ? req.body : [];\n    setImmediate(async () => {\n        const windows = new Map();\n        for (const notification of notifications) {\n            const { healthUserId, dataType, intervals = [] } = notification.data || {};\n            if (!healthUserId || !dataType) {\n                continue;\n            }\n            const key = `${healthUserId}:${dataType}`;\n            for (const interval of intervals) {\n                const civil = interval.civilIso8601TimeInterval;\n                if (!civil || !civil.startTime || !civil.endTime) {\n                    continue;\n                }\n                const current = windows.get(key);\n                if (!current) {\n                    windows.set(key, {\n                        healthUserId,\n                        dataType,\n                        minStart: civil.startTime,\n                        maxEnd: civil.endTime,\n                    });\n                } else {\n                    if (civil.startTime < current.minStart) {\n                        current.minStart = civil.startTime;\n                    }\n                    if (civil.endTime > current.maxEnd) {\n                        current.maxEnd = civil.endTime;\n                    }\n                }\n            }\n        }\n\n        for (const { healthUserId, dataType, minStart, maxEnd } of windows.values()) {\n            const filterType = dataType.replace(/-/g, '_');\n            const timeField = dataType === 'sleep'\n                ? `${filterType}.interval.civil_end_time`\n                : dataType === 'weight'\n                    ? `${filterType}.sample_time.civil_time`\n                    : `${filterType}.interval.civil_start_time`;\n            const filter = `${timeField} >= \"${minStart}\" AND ${timeField} < \"${maxEnd}\"`;\n            console.log(\n                `Reconcile ${dataType} for user ${healthUserId}: [${minStart}, ${maxEnd})`\n            );\n            // Call GET /v4/users/${healthUserId}/dataTypes/${dataType}/dataPoints:reconcile\n            // with query parameter `filter=${encodeURIComponent(filter)}`.\n        }\n    });\n});"
           },
           {
             "kind": "p",
-            "text": "To fetch the updated data for each notified interval, call the `reconcile` endpoint with a filter for the interval's time range. This automatically deduplicates overlapping intervals from connected devices. For details and examples, see Get a reconciled view of interval data."
+            "text": "Group notifications in each batch by `(healthUserId, dataType)` and coalesce their intervals into a single `[minStart, maxEnd)` window before calling the `reconcile` endpoint with a filter for that time range. Coalescing avoids issuing redundant API requests for batched deliveries, and `reconcile` automatically deduplicates overlapping intervals from connected devices. For details and examples, see Get a reconciled view of interval data."
           },
           {"kind":"p","text":"There are three common strategies for updating your database after receiving a data change notification:"},
           {
@@ -14353,23 +15697,32 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           },
           {
             "kind": "p",
-            "text": "The queueing strategy lets you process data in near real-time while remaining resilient to a flood of notifications (for example, if a service outage causes a backlog of notifications to be delivered all at once). While you can choose to process these queues on a long-interval batch schedule (for example, every 3 hours) to save resources, the drawback is that users typically expect to see their data updated in near real-time."
+            "text": "The queueing strategy lets you process data promptly while remaining resilient to a flood of notifications (for example, if a service outage causes a backlog of notifications to be delivered all at once). While you can choose to process these queues on a long-interval batch schedule (for example, every 3 hours) to save resources, the drawback is that users typically expect to see their data updated promptly."
           }
         ]
       },
       {
         "id": "best-practices",
         "heading": "Best practices",
-        "level": 3,
+        "level": 2,
         "blocks": [
           {"kind":"p","text":"Follow these best practices to ensure reliable and efficient handling of data updates:"},
           {
             "kind": "list",
             "ordered": false,
             "items": [
-              {"text":"Use the Subscription API: Use the Subscription API to be notified when a user has new data to download rather than polling endpoints."},
+              {"text":"Subscribe to webhooks and call the Google Health API when you receive a notification, rather than polling endpoints."},
               {
-                "text": "Queue and process notifications separately: When receiving subscription notifications, place them into a queue and process them separately based on your system's resources. Keep the webhook endpoint lightweight by acknowledging the request immediately."
+                "text": "Create one subscriber per data type, especially for high-volume data types such as `steps`, to isolate notification queues across data types. All of your subscribers can share the same `endpointUri` webhook URL."
+              },
+              {
+                "text": "The Google Health API delivers webhook notifications on a best-effort basis, which means some notifications might be delayed or dropped. If a screen or user journey requires data freshness, call the Google Health API directly at those times even without a webhook notification. For example, when a user pulls to refresh your app, query the Google Health API for the relevant data types."
+              },
+              {
+                "text": "When you receive webhook notifications, place them into a queue and process them separately based on your system's resources. Keep your webhook endpoint lightweight by acknowledging the request immediately."
+              },
+              {
+                "text": "Track the timestamp when you receive notifications, and query from the last time you received a notification to the current time. This ensures you have the latest data in case a notification is missed. You can use the timestamps in the notification to verify the time period when the data changed."
               }
             ]
           }
@@ -14378,7 +15731,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
       {
         "id": "signature_verification",
         "heading": "Signature verification",
-        "level": 3,
+        "level": 2,
         "blocks": [
           {
             "kind": "p",
@@ -14389,7 +15742,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
       {
         "id": "how_to_verify_the_signature",
         "heading": "How to verify the signature",
-        "level": 4,
+        "level": 3,
         "blocks": [
           {
             "kind": "p",
@@ -14409,52 +15762,11 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
               {"text":"Instantiate a standard ECDSA P-256 public key in a built-in cryptography library using the extracted x and y coordinates."},
               {"text":"Verify the raw webhook JSON payload against the extracted DER signature using the SHA-256 algorithm."}
             ]
-          }
-        ]
-      },
-      {
-        "id": "subscriber_status_and_recovery",
-        "heading": "Subscriber status and recovery",
-        "level": 2,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "If your subscriber endpoint becomes unavailable or returns an error status code (anything other than `204`), the Google Health API stores pending notifications for up to 7 days and retries delivery with exponential backoff."
-          },
-          {
-            "kind": "p",
-            "text": "Once your endpoint is back online and responds with `204`, the API automatically delivers the backlog of stored messages. Notifications older than 7 days are discarded and cannot be recovered."
           },
           {
             "kind": "note",
             "variant": "tip",
             "text": "Tip: Have questions about the content on this page? Use the AI assistance and developer tools to get explanations and clarify your understanding. See AI assistance and developer tools to learn more."
-          }
-        ]
-      },
-      {
-        "id": "common_errors",
-        "heading": "Common errors",
-        "level": 2,
-        "blocks": [
-          {
-            "kind": "table",
-            "caption": null,
-            "head": ["Error code","Message","Description","Recommendation"],
-            "rows": [
-              [
-                "400 Bad Request",
-                "Invalid project number in resource name",
-                "When deleting or updating a subscriber using your Google Cloud project ID in the request URL instead of project number. This applies to webhook subscriptions using the `projects.subscribers` endpoint.",
-                "Use your Google Cloud project number in the request URL, not the project ID."
-              ],
-              [
-                "403 Forbidden",
-                "The caller does not have permission",
-                "When creating or listing subscribers using your Google Cloud project ID in the request URL instead of project number. This applies to webhook subscriptions using the `projects.subscribers` endpoint.",
-                "Use your Google Cloud project number in the request URL, not the project ID."
-              ]
-            ]
           }
         ]
       }
@@ -14753,7 +16065,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         "blocks": [
           {
             "kind": "p",
-            "text": "After a user consents through Google OAuth 2.0, the token response does not contain the Fitbit or Google user ID. Call the `getIdentity` endpoint immediately after exchanging the authorization code to retrieve both `legacyUserId` and `healthUserId` and verify that the user's Google Account is linked to Google Health. If the account is not yet linked, `getIdentity` returns `400 Bad Request` with reason `ACCOUNT_NOT_LINKED` (see Handle unlinked Google Accounts)."
+            "text": "After a user consents through Google OAuth 2.0, the token response does not contain the Fitbit or Google user ID. Once at least one Google Health scope is granted, call the `getIdentity` endpoint immediately after exchanging the authorization code to retrieve both `legacyUserId` and `healthUserId` and verify that the user's Google Account is linked to Google Health, keeping legacy Fitbit tokens active until `legacyUserId` is verified. If the account is not yet linked, `getIdentity` returns HTTP `400 Bad Request` (`status: \"FAILED_PRECONDITION\"`, `ErrorInfo.reason: \"ACCOUNT_NOT_LINKED\"`, see Handle unlinked Google Accounts)."
           },
           {"kind":"p","text":"For example:"},
           {"kind":"label","text":"Request"},
@@ -14983,18 +16295,7 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           },
           {
             "kind": "p",
-            "text": "When calling the `rollUp` endpoint, provide the request body representing the required closed-open time `range` and `windowSize` (at least `\"1s\"`). For detailed guidelines on `windowSize` requirements, storage resolution alignment, bucketing rules, and response ordering, see Aggregate over physical time intervals in the Aggregate data guide."
-          },
-          {"kind":"p","text":"For example, to roll up step counts in 1-minute intervals (`60s`):"},
-          {"kind":"label","text":"Request"},
-          {
-            "kind": "code",
-            "text": "POST https://health.googleapis.com/v4/users/me/dataTypes/steps/dataPoints:rollUp\nAuthorization: Bearer access-token\nAccept: application/json\n\n{\n  \"range\": {\n    \"startTime\": \"2026-02-17T17:00:00Z\",\n    \"endTime\": \"2026-02-17T17:59:59Z\"\n  },\n  \"windowSize\": \"60s\"\n}"
-          },
-          {"kind":"label","text":"Response"},
-          {
-            "kind": "code",
-            "text": "{\n  \"rollupDataPoints\": [\n    {\n      \"startTime\": \"2026-02-17T17:55:00Z\",\n      \"endTime\": \"2026-02-17T17:56:00Z\",\n      \"steps\": {\n        \"countSum\": \"72\"\n      }\n    },\n    {\n      \"startTime\": \"2026-02-17T17:54:00Z\",\n      \"endTime\": \"2026-02-17T17:55:00Z\",\n      \"steps\": {\n        \"countSum\": \"85\"\n      }\n    },\n...\n  ]\n}"
+            "text": "When calling the `rollUp` endpoint, provide the request body representing the required closed-open time `range` and `windowSize` (at least `\"1s\"`). For detailed guidelines on `windowSize` requirements, storage resolution alignment, bucketing rules, and request and response examples, see Aggregate over physical time intervals in the Aggregate data guide."
           }
         ]
       },
@@ -15005,52 +16306,11 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         "blocks": [
           {
             "kind": "p",
-            "text": "Use the `dailyRollUp` endpoint to aggregate data across a single day or multiple days (`windowSizeDays`). Provide the closed-open civil time range for the required interval in the request body. Depending on the data type, the endpoint returns either the sum or the average over the interval."
+            "text": "Use the `dailyRollUp` endpoint to aggregate data across a single day or multiple days (`windowSizeDays`). Provide the closed-open civil time `range` for the required interval in the request body. Depending on the data type, the endpoint returns either the sum or the average over each window."
           },
           {
             "kind": "p",
-            "text": "For details on daily aggregation behavior, civil time handling across time zones, and bucketing rules, see Aggregate across calendar days in the Aggregate data guide."
-          },
-          {"kind":"p","text":"For example:"},
-          {"kind":"label","text":"Request"},
-          {
-            "kind": "code",
-            "text": "POST https://health.googleapis.com/v4/users/me/dataTypes/steps/dataPoints:dailyRollUp\nAuthorization: Bearer access-token\nAccept: application/json\n\n{\n  \"range\": {\n    \"start\": {\n      \"date\": {\n        \"year\": 2026,\n        \"month\": 2,\n        \"day\": 26\n      },\n      \"time\": {\n        \"hours\": 0,\n        \"minutes\": 0,\n        \"seconds\": 0,\n        \"nanos\": 0\n      }\n    },\n    \"end\": {\n      \"date\": {\n        \"year\": 2026,\n        \"month\": 2,\n        \"day\": 26\n      },\n      \"time\": {\n        \"hours\": 23,\n        \"minutes\": 59,\n        \"seconds\": 59,\n        \"nanos\": 0\n      }\n    }\n  },\n  \"windowSizeDays\": 1\n}"
-          },
-          {"kind":"label","text":"Response"},
-          {
-            "kind": "code",
-            "text": "{\n  \"rollupDataPoints\": [\n    {\n      \"civilStartTime\": {\n        \"date\": {\n          \"year\": 2026,\n          \"month\": 2,\n          \"day\": 26\n        },\n        \"time\": {}\n      },\n      \"civilEndTime\": {\n        \"date\": {\n          \"year\": 2026,\n          \"month\": 2,\n          \"day\": 26\n        },\n        \"time\": {\n          \"hours\": 23,\n          \"minutes\": 59,\n          \"seconds\": 59\n        }\n      },\n      \"steps\": {\n        \"countSum\": \"3822\"\n      }\n    }\n  ]\n}"
-          }
-        ]
-      },
-      {
-        "id": "rollup-alignment",
-        "heading": "Bucketing when range is not a multiple of window size",
-        "level": 3,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "If the requested range is not an exact multiple of `windowSize` (or `windowSizeDays`), the API uses ceiling division to compute the number of windows and clamps the final chronological bucket at the upper endpoint of the range. Because rollup responses are returned in reverse-chronological order, this truncated bucket appears as the first element (`index 0`) in the returned list."
-          },
-          {
-            "kind": "p",
-            "text": "For the bucketing formula, non-divisible range truncation examples, and guidance on normalizing additive metrics, see Bucketing when range is not a multiple of window size in the Aggregate data guide."
-          }
-        ]
-      },
-      {
-        "id": "rollup-window-storage-resolution",
-        "heading": "Rollup window and storage resolution",
-        "level": 3,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "When aggregating interval data types, the `rollUp` endpoint places each recorded data point into the bucket containing the data point's `startTime` without slicing or interpolating across sub-interval buckets. To obtain evenly distributed aggregates, set `windowSize` to a duration equal to or greater than the underlying storage resolution of the target data type (such as `\"60s\"` for 1-minute step intervals)."
-          },
-          {
-            "kind": "p",
-            "text": "For underlying storage resolutions and sub-interval behavior examples, see Rollup window and storage resolution in the Aggregate data guide."
+            "text": "For details on daily aggregation behavior, civil time handling, per-request range limits, and request and response examples, see Aggregate across calendar days in the Aggregate data guide."
           }
         ]
       },
@@ -15062,13 +16322,13 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           {"kind":"p","text":"Use the `patch` endpoint to update a user's health data."},
           {
             "kind": "p",
-            "text": "The `patch` endpoint updates an existing record based on the identifier specified in the request URL. Provide the identifier of a previously inserted data point. The API overwrites the existing record."
+            "text": "The `patch` endpoint updates an existing record based on the identifier specified in the request URL. Provide the identifier of a previously inserted data point. The API overwrites the existing record and returns a synchronous `google.longrunning.Operation` wrapper."
           },
           {
-            "kind": "note",
-            "variant": "note",
-            "text": "Note: `PATCH` cannot be used to create new records. To insert a new record, see Log a food item for an example of using the `POST` method."
+            "kind": "p",
+            "text": "When creating (`POST`) or updating (`PATCH`) data points, sample data types (such as `weight` and `body-fat`) require `sampleTime.utcOffset`, while interval data types (such as `steps`, `sleep`, and `exercise`) require `interval.startUtcOffset` and `interval.endUtcOffset`. Specify these offsets as durations in seconds relative to UTC, such as `\"-14400s\"` for UTC-4 or `\"3600s\"` for UTC+1."
           },
+          {"kind":"p","text":"`PATCH` cannot be used to create new records. To insert a new record, see Log a food item for an example of using the `POST` method."},
           {
             "kind": "p",
             "text": "A data point's interval timestamps (`startTime` and `endTime`) can also be updated by the record's owner or propagated from upstream platforms like Health Connect. For details on timestamp mutability, see the Data management guide. For an example of updating interval timestamps, see Update interval timestamps for existing data."
@@ -15096,12 +16356,12 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
           {"kind":"label","text":"Request"},
           {
             "kind": "code",
-            "text": "PATCH https://health.googleapis.com/v4/users/me/dataTypes/body-fat/dataPoints/1234567890\nAuthorization: Bearer access-token\nContent-Type: application/json\n\n{\n  \"name\": \"users/me/dataTypes/body-fat/dataPoints/1234567890\",\n  \"dataSource\": {\n    \"recordingMethod\": \"ACTIVELY_MEASURED\",\n    \"device\": {\n      \"formFactor\": \"SCALE\",\n      \"manufacturer\": \"Scales R Us\",\n      \"displayName\": \"HumanScale\"\n    }\n  },\n  \"bodyFat\": {\n    \"sampleTime\": {\n      \"physicalTime\": \"2026-03-10T10:00:00Z\"\n    },\n    \"percentage\": 20\n  }\n}"
+            "text": "PATCH https://health.googleapis.com/v4/users/me/dataTypes/body-fat/dataPoints/1234567890\nAuthorization: Bearer access-token\nContent-Type: application/json\n\n{\n  \"name\": \"users/me/dataTypes/body-fat/dataPoints/1234567890\",\n  \"dataSource\": {\n    \"recordingMethod\": \"ACTIVELY_MEASURED\",\n    \"device\": {\n      \"formFactor\": \"SCALE\",\n      \"manufacturer\": \"Scales R Us\",\n      \"displayName\": \"HumanScale\"\n    }\n  },\n  \"bodyFat\": {\n    \"sampleTime\": {\n      \"physicalTime\": \"2026-03-10T10:00:00Z\",\n      \"utcOffset\": \"-14400s\"\n    },\n    \"percentage\": 20\n  }\n}"
           },
           {"kind":"label","text":"Response"},
           {
             "kind": "code",
-            "text": "{\n  \"done\": true,\n  \"response\": {\n    \"@type\": \"type.googleapis.com/google.devicesandservices.health.v4main.DataPoint\",\n    \"name\": \"users/123456789/dataTypes/body-fat/dataPoints/1234567890\",\n    \"dataSource\": {\n      \"recordingMethod\": \"ACTIVELY_MEASURED\",\n      \"device\": {\n        \"formFactor\": \"SCALE\",\n        \"manufacturer\": \"Scales R Us\",\n        \"displayName\": \"HumanScale\"\n      },\n      \"application\": {\n        \"googleWebClientId\": \"618308034039.apps.googleusercontent.com\"\n      },\n      \"platform\": \"GOOGLE_WEB_API\"\n    },\n    \"bodyFat\": {\n      \"sampleTime\": {\n        \"physicalTime\": \"2026-03-10T10:00:00Z\"\n      },\n      \"percentage\": 20\n    }\n  }\n}"
+            "text": "{\n  \"done\": true,\n  \"response\": {\n    \"@type\": \"type.googleapis.com/google.devicesandservices.health.v4main.DataPoint\",\n    \"name\": \"users/123456789/dataTypes/body-fat/dataPoints/1234567890\",\n    \"dataSource\": {\n      \"recordingMethod\": \"ACTIVELY_MEASURED\",\n      \"device\": {\n        \"formFactor\": \"SCALE\",\n        \"manufacturer\": \"Scales R Us\",\n        \"displayName\": \"HumanScale\"\n      },\n      \"application\": {\n        \"googleWebClientId\": \"618308034039.apps.googleusercontent.com\"\n      },\n      \"platform\": \"GOOGLE_WEB_API\"\n    },\n    \"bodyFat\": {\n      \"sampleTime\": {\n        \"physicalTime\": \"2026-03-10T10:00:00Z\",\n        \"utcOffset\": \"-14400s\"\n      },\n      \"percentage\": 20\n    }\n  }\n}"
           }
         ]
       },
@@ -15110,7 +16370,10 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         "heading": "Delete user health data",
         "level": 3,
         "blocks": [
-          {"kind":"p","text":"Use the `batchDelete` method to delete an array of a user's Fitbit app data."},
+          {
+            "kind": "p",
+            "text": "Use the `batchDelete` method with `{\"names\": [...]}` to delete an array of a user's data points. There is no HTTP `DELETE` method for data points, and `batchDelete` returns a synchronous `google.longrunning.Operation` wrapper."
+          },
           {
             "kind": "p",
             "text": "Here's an example where a user previously recorded their body fat on a scale, but they want to delete the record. Using the user-id and data-point-id from the original insert action:"
@@ -15251,6 +16514,99 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
             ]
           },
           {"kind":"note","variant":"warning","text":"Warning: Not following these guidelines can introduce unexpected behavior and errors."}
+        ]
+      }
+    ]
+  },
+  "aggregateData": {
+    "title": "Aggregate data",
+    "intro": [
+      {
+        "kind": "p",
+        "text": "The Google Health API provides dedicated aggregation endpoints that group and summarize health records into time windows. Instead of retrieving and summing individual raw records on the client, use the aggregation endpoints to compute metrics (such as totals, averages, minimums, and maximums) over a reconciled data stream:"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          {"text":"The `rollUp` endpoint aggregates data points over physical time intervals in UTC using a configurable window duration in seconds (`windowSize`)."},
+          {
+            "text": "The `dailyRollUp` endpoint aggregates data points across one or more calendar days (`windowSizeDays`) using civil time relative to the user's local clock."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "Both endpoints automatically reconcile overlapping data points across connected devices and exclude off-wrist periods for wearable data types that support on-wrist detection. For more information on how data is reported for these types, see the Data presence and true zeros guide. This guide includes details on inactivity and on-wrist filtering."
+      }
+    ],
+    "sections": [
+      {
+        "id": "rollup-window-storage-resolution",
+        "heading": "Rollup window and storage resolution",
+        "level": 2,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Although the `rollUp` endpoint accepts any `windowSize` of 1 second (`\"1s\"`) or larger, different data types record and persist measurements at different sampling rates or interval durations in underlying storage. For example, wearable physical activity metrics such as `steps`, `distance`, `active-minutes`, and `active-energy-burned` are typically recorded in 1-minute (`60s`) intervals."
+          },
+          {"kind":"p","text":"The following table lists the underlying storage resolutions and minimum recommended `windowSize` values for common data types:"},
+          {
+            "kind": "table",
+            "caption": null,
+            "head": ["Storage resolution","Minimum recommended `windowSize`","Data types"],
+            "rows": [
+              ["1 second (`1s`)","`\"1s\"`","`heart-rate`"],
+              [
+                "1 minute (`60s`)",
+                "`\"60s\"`",
+                "`active-energy-burned`, `active-minutes`, `active-zone-minutes`, `altitude`, `calories-in-heart-rate-zone`, `distance`, `floors`, `steps`, `time-in-heart-rate-zone`, `total-calories`"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "When aggregating interval data types, the `rollUp` endpoint places each recorded data point into the bucket containing the data point's `startTime`. The API does not slice, interpolate, or distribute interval data across sub-interval buckets."
+          },
+          {
+            "kind": "p",
+            "text": "If you specify a `windowSize` that is smaller than the underlying data storage interval (for example, requesting a 10-second window for `steps` stored at 1-minute intervals):"
+          },
+          {
+            "kind": "list",
+            "ordered": true,
+            "items": [
+              {
+                "text": "The first sub-bucket matching the interval's `startTime` (for example, `10:00:00` to `10:00:10`) receives the entire minute's accumulated count (for example, all 100 steps recorded for that minute)."
+              },
+              {
+                "text": "The remaining sub-buckets within that same minute (`10:00:10` to `10:00:20`, `10:00:20` to `10:00:30`, and so on) receive no data points, because no interval begins within those windows."
+              }
+            ]
+          },
+          {"kind":"p","text":"This produces spiky data where the entire interval's value is concentrated in the first sub-window, as shown in Figure 1."},
+          {"kind":"p","text":"Figure 1: Sub-interval rollup bucketing where a 1-minute interval is assigned to the first 10-second sub-bucket by startTime"},
+          {
+            "kind": "p",
+            "text": "To obtain evenly distributed and meaningful aggregates, always set `windowSize` to a duration equal to or greater than the underlying storage resolution of the target data type (for example, `\"60s\"` or larger for `steps`). For the storage resolution and minimum recommended rollup window of each data type, see the Google Health API data types reference."
+          }
+        ]
+      },
+      {
+        "id": "rollup-alignment",
+        "heading": "Bucketing when range is not a multiple of window size",
+        "level": 2,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "If the requested range is not an exact multiple of `windowSize` (or `windowSizeDays`), the final chronological bucket is truncated at the upper endpoint of the range and covers a duration shorter than the window size. The API accepts your request without modification and does not perform rounding, time shifts, or data interpolation."
+          },
+          {"kind":"p","text":"To cover the entire requested range, the API uses ceiling division to compute the total number of aggregation windows:"},
+          {"kind":"p","text":"`Number of windows = ceiling(Range duration / Window size)`"},
+          {
+            "kind": "p",
+            "text": "Every bucket starts sequentially from the beginning of your range. If adding another full-sized window extends beyond your requested end time, the final window is truncated (clamped) at the range end time."
+          }
         ]
       }
     ]

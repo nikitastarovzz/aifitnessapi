@@ -12,11 +12,13 @@ import { FaqSection, JsonLd, faqGraph, type Faq } from "../../error-codes/_share
 import { Blocks, CAPSULE, Code, FetchedLine, FlagList, GoogleSection, H2, LINK, QuotedFrom, SourcesChecked, TH, TopicNav, ghapiGraph } from "../_shared";
 
 /**
- * Google Health API webhooks, from Google's webhooks guide: which data types
- * notify (the guide's list, joined to the data-types table's badge and the
- * token vocabulary), subscribers, the endpoint-verification handshake,
- * automatic and manual subscriptions, the payload, signatures, retries and
- * the common errors. Google's text is quoted section by section.
+ * Google Health API webhooks, from Google's webhooks guide and the
+ * notifications guide Google split out of it in November 2026: which data
+ * types notify (the webhooks guide's list, joined to the data-types table's
+ * badge and the notifications guide's token vocabulary), subscribers, the
+ * endpoint-verification handshake, automatic and manual subscriptions, the
+ * payload, signatures, retries and the common errors. Google's text is quoted
+ * section by section.
  */
 
 const PATH = GHAPI_PATHS.webhooks;
@@ -37,14 +39,15 @@ export const metadata: Metadata = {
 };
 
 const plain = (s: string) => s.replace(/`/g, "");
-const INTRO = quote("webhooks", null, "receive real-time notifications");
-const RESPOND = quote("webhooks", "respond_to_a_notification", "204 No Content");
-const RECOVERY = quote("webhooks", "subscriber_status_and_recovery", "7 days");
+const INTRO = quote("webhooks", null, "receive notifications when a user");
+const RESPOND = quote("notifications", "respond-to-notification", "204 No Content");
+const ACK_ROW = quote("notifications", "respond-to-notification", "Acknowledges delivery");
+const RECOVERY = quote("webhooks", "status-and-recovery", "24 hours");
 const HANDSHAKE = quote("webhooks", "endpoint_verification", "two-step verification handshake");
 const AUTH_STEP = quote("webhooks", "endpoint_verification", "Authorized Handshake", true);
 const UNAUTH_STEP = quote("webhooks", "endpoint_verification", "Unauthorized Challenge", true);
-const SIGNATURE = quote("webhooks", "signature_verification", "GOOGLE-HEALTH-API-SIGNATURE");
-const ROTATION = quote("webhooks", "signature_verification", "rotated every 30 days");
+const SIGNATURE = quote("notifications", "signature_verification", "GOOGLE-HEALTH-API-SIGNATURE");
+const ROTATION = quote("notifications", "signature_verification", "rotated every 30");
 const WEBHOOK_FLAGS = GHAPI_FLAGS.filter((f) => /webhook/.test(f.kind));
 const systemTokens = GHAPI_WEBHOOK_TOKENS.filter((t) => t.systemEvent);
 const BADGED = allTypes()
@@ -61,7 +64,7 @@ const FAQS: Faq[] = [
         ? ` The same ${TYPES.length} carry the Webhook support badge in Google's data-types table.`
         : ` Google's data-types table badges ${BADGED.length} types, which is not the same set; this page lists the differences.`
     }${
-      systemTokens.length ? ` The guide's token vocabulary adds ${systemTokens.length} system events: ${joinList(systemTokens.map((t) => t.dataType))}.` : ""
+      systemTokens.length ? ` The token vocabulary in Google's notifications guide adds ${systemTokens.length} system events: ${joinList(systemTokens.map((t) => t.dataType))}.` : ""
     }`,
   },
   {
@@ -70,11 +73,11 @@ const FAQS: Faq[] = [
   },
   {
     q: "What status code should a Google Health API webhook endpoint return?",
-    a: `204. Google's webhooks guide: "${plain(RESPOND)}"`,
+    a: `Any status below 400 acknowledges the batch; Google's example is 204. Google's notifications guide: "${plain(RESPOND)}" Its response table: "${plain(ACK_ROW)}"`,
   },
   {
     q: "How long does the Google Health API retry an undelivered webhook?",
-    a: `Up to 7 days. Google's webhooks guide: "${plain(RECOVERY)}" ${plain(quote("webhooks", "subscriber_status_and_recovery", "cannot be recovered"))}`,
+    a: `Up to 24 hours. Google's webhooks guide: "${plain(RECOVERY)}" ${plain(quote("webhooks", "status-and-recovery", "cannot be recovered"))}`,
   },
   {
     q: "How do you verify a Google Health API webhook signature?",
@@ -87,7 +90,7 @@ export default function GhapiWebhooksPage() {
   const tokenFor = (id: string) => GHAPI_WEBHOOK_TOKENS.find((t) => t.dataType === id);
   return (
     <Container className="py-14">
-      <JsonLd data={ghapiGraph({ path: PATH, title: TITLE, headline: H1, description: DESCRIPTION, sources: ["webhooks", "dataTypes", "discoveryV4", "releaseNotes"] })} />
+      <JsonLd data={ghapiGraph({ path: PATH, title: TITLE, headline: H1, description: DESCRIPTION, sources: ["webhooks", "notifications", "dataTypes", "discoveryV4", "releaseNotes"] })} />
       <JsonLd data={faqGraph(PATH, FAQS)} />
 
       <div className="mx-auto max-w-4xl">
@@ -103,8 +106,9 @@ export default function GhapiWebhooksPage() {
 
         <p id="answer" className={CAPSULE}>
           Google’s webhooks guide: “{plain(INTRO)}” It lists {TYPES.length} data types that notify. A subscriber’s endpoint
-          must pass a two-step verification handshake when it is created or its endpoint changes, answer every notification
-          with 204 No Content, and can verify a signature on each; undelivered notifications are retried for up to 7 days.
+          must pass a two-step verification handshake when it is created or its endpoint changes, acknowledge each notification
+          batch with a status below 400 (Google’s example is 204 No Content), and can verify a signature on each; batches the
+          endpoint does not take are retried for up to 24 hours.
         </p>
 
         <PageActions path={PATH} url={url} title={H1} updated={GHAPI_FETCHED_ON} markdown={false} />
@@ -113,7 +117,8 @@ export default function GhapiWebhooksPage() {
         <section id="types" className="mt-12 scroll-mt-24">
           <h2 className={H2}>The {TYPES.length} data types that send notifications</h2>
           <p className="mt-2 text-[var(--muted)]">
-            The webhooks guide’s list, with the token an automatic subscription’s name carries for each.{" "}
+            The webhooks guide’s list, with the token an automatic subscription’s name carries for each (from the notifications
+            guide’s vocabulary).{" "}
             {AGREE
               ? `The same ${TYPES.length} types carry the Webhook support badge in Google's data-types table.`
               : "The data-types table's Webhook support badge does not mark exactly these types; see the flags below."}
@@ -186,24 +191,25 @@ export default function GhapiWebhooksPage() {
         <section id="notifications" className="mt-14 scroll-mt-24">
           <h2 className={H2}>Notifications</h2>
           <div className="text-[var(--muted)]">
-            <Blocks blocks={GHAPI_PAGES.webhooks.sections.find((s) => s.id === "notifications")?.blocks ?? []} />
+            <Blocks blocks={GHAPI_PAGES.notifications.intro} />
           </div>
-          <GoogleSection page="webhooks" id="notification-format" heading="The payload" />
-          <GoogleSection page="webhooks" id="user-id-mapping" heading="Mapping healthUserId to a user" />
-          <GoogleSection page="webhooks" id="time-intervals" heading="Time intervals" />
-          <GoogleSection page="webhooks" id="aggregation-of-updates" heading="Batching" />
-          <GoogleSection page="webhooks" id="respond_to_a_notification" heading="Responding" />
-          <GoogleSection page="webhooks" id="best-practices" heading="Google’s best practices" />
-          <GoogleSection page="webhooks" id="signature_verification" heading="Signature verification" childIds={["how_to_verify_the_signature"]} />
+          <GoogleSection page="notifications" id="notification-format" heading="The payload" />
+          <GoogleSection page="notifications" id="user-id-mapping" heading="Mapping healthUserId to a user" />
+          <GoogleSection page="notifications" id="time-intervals" heading="Time intervals" />
+          <GoogleSection page="notifications" id="aggregation-of-updates" heading="Batching" />
+          <GoogleSection page="notifications" id="respond-to-notification" heading="Responding" />
+          <GoogleSection page="notifications" id="best-practices" heading="Google’s best practices" />
+          <GoogleSection page="notifications" id="signature_verification" heading="Signature verification" childIds={["how_to_verify_the_signature"]} />
         </section>
 
         <section id="recovery" className="mt-14 scroll-mt-24">
           <h2 className={H2}>When the endpoint is down</h2>
-          <GoogleSection page="webhooks" id="subscriber_status_and_recovery" heading="Subscriber status and recovery" />
+          <GoogleSection page="webhooks" id="status-and-recovery" heading="Subscriber status and recovery" />
           <GoogleSection page="webhooks" id="common_errors" heading="Common errors" />
         </section>
 
         <QuotedFrom page="webhooks" />
+        <QuotedFrom page="notifications" />
         <p className="mt-6 text-[var(--muted)]">
           The subscriber methods in the discovery document, with the rest of the API’s methods:{" "}
           <Link href={`${GHAPI_BASE}#methods`} className={LINK}>
@@ -226,7 +232,7 @@ export default function GhapiWebhooksPage() {
           id="cta-ghapi-webhooks"
         />
 
-        <SourcesChecked keys={["webhooks", "dataTypes", "discoveryV4", "releaseNotes"]} />
+        <SourcesChecked keys={["webhooks", "notifications", "dataTypes", "discoveryV4", "releaseNotes"]} />
       </div>
     </Container>
   );
