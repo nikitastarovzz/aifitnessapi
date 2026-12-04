@@ -43,8 +43,16 @@ const ANALYTICS = /\/_vercel\/(insights|speed-insights)\//;
 const ANALYTICS_HOSTS = new Set(["va.vercel-scripts.com", "vitals.vercel-insights.com"]);
 /** Pages that must never carry the panel (plan section 2). */
 const ABSENT_PATHS = ["/integrate/healthkit", "/integrate/mindbody-api", "/fitness-apis/wearable-data-apis", "/tools/api-coverage-matrix"];
-/** The weight scenario: a guide with a panel against a sibling guide without one. */
-const WEIGHT_PAIR = ["/integrate/oura-api", "/integrate/mindbody-api"];
+/**
+ * The weight scenario: a guide with a panel against a sibling guide without one.
+ * The pair has to differ in the panel only. Oura's guide also carries the
+ * access-report and preflight blocks, which are client components and cost one
+ * more chunk (about 7 KB) with or without the panel: measured on 2026-12-04,
+ * the live site before this change had the same gap. Samsung Health's guide
+ * has the panel and none of those blocks, and ships byte for byte what
+ * Mindbody's does.
+ */
+const WEIGHT_PAIR = ["/integrate/samsung-health-api", "/integrate/mindbody-api"];
 const WEIGHT_MAX_DIFF = 3 * 1024;
 const PANEL_MAX_PX = 2600;
 

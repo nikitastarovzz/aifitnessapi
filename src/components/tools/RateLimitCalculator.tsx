@@ -43,10 +43,14 @@ export default function RateLimitCalculator({ vendors }: { vendors: RateLimitVen
   const router = useRouter();
   const pathname = usePathname();
 
+  // Read once after mount; the write effect below waits for it, or a shared
+  // link's query is replaced by the defaults' bare path before the read lands.
+  const [urlRead, setUrlRead] = useState(false);
   const readUrl = useCallback(() => {
     const s = parseCalcState(window.location.search, vendors);
     setInputs(s.inputs);
     setTiers(s.tiers);
+    setUrlRead(true);
   }, [vendors]);
   useEffect(() => {
     readUrl();
@@ -54,9 +58,10 @@ export default function RateLimitCalculator({ vendors }: { vendors: RateLimitVen
     return () => window.removeEventListener("popstate", readUrl);
   }, [readUrl]);
   useEffect(() => {
+    if (!urlRead) return;
     const next = `${pathname}${calcStateToSearch({ inputs, tiers })}`;
     if (window.location.pathname + window.location.search !== next) router.replace(next, { scroll: false });
-  }, [inputs, tiers, pathname, router]);
+  }, [inputs, tiers, pathname, router, urlRead]);
 
   const set = (k: keyof CalcInputs, v: string | number) =>
     setInputs((s) => {

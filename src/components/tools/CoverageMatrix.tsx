@@ -42,7 +42,14 @@ export default function CoverageMatrix({ vendors, checked }: { vendors: Coverage
   const pathname = usePathname();
   const ids = useMemo(() => vendors.map((v) => v.id), [vendors]);
 
-  const readUrl = useCallback(() => setState(parseCoverageState(window.location.search, ids)), [ids]);
+  // The URL is read once after mount; until then the write effect below must
+  // not run, or it replaces a deep link such as ?v=oura with the empty state's
+  // bare path before the read lands, and now and then the filter is lost.
+  const [urlRead, setUrlRead] = useState(false);
+  const readUrl = useCallback(() => {
+    setState(parseCoverageState(window.location.search, ids));
+    setUrlRead(true);
+  }, [ids]);
   useEffect(() => {
     readUrl();
     window.addEventListener("popstate", readUrl);
@@ -50,9 +57,10 @@ export default function CoverageMatrix({ vendors, checked }: { vendors: Coverage
   }, [readUrl]);
 
   useEffect(() => {
+    if (!urlRead) return;
     const next = `${pathname}${coverageStateToSearch(state)}`;
     if (window.location.pathname + window.location.search !== next) router.replace(next, { scroll: false });
-  }, [state, pathname, router]);
+  }, [state, pathname, router, urlRead]);
 
   const shown = filterVendors(vendors, state);
   const metrics = visibleMetrics(state);
