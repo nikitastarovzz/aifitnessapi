@@ -160,24 +160,19 @@
     "quote": "After that, you'll start paying a minimal monthly fee to continue building and testing, which includes access for up to 100 active users."
   },
   {
-    "claim": "Sency's packages page: a free Starter plan for up to 100 monthly active users.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Up to 100 monthly active users"
+    "claim": "Sency's pricing page: a fixed $99.99 a month for up to 100 users.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "Up to 100 users $99.99 Fixed price"
   },
   {
-    "claim": "Sency's packages page: a Growth plan from $499 a month.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Publish & Monetize From $499 / month"
+    "claim": "Sency's pricing page: $499 a month for 101 to 500 users, at $0.99 per user.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "101 - 500 $499 $0.99"
   },
   {
-    "claim": "Sency's packages page: Growth up to 3,800 monthly active users.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "Up to 3,800 monthly active users"
-  },
-  {
-    "claim": "Sency's packages page: $0.79 per active user.",
-    "url": "https://www.sency.ai/pricing-packages",
-    "quote": "$0.79 per active user"
+    "claim": "Sency's pricing page starts with a free trial.",
+    "url": "https://www.sency.ai/pricing",
+    "quote": "Start with a free trial"
   },
   {
     "claim": "Kemtai's site routes buyers to a demo request.",

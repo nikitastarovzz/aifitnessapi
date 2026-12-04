@@ -130,6 +130,11 @@ export const TOOL_NEXT_STEPS: Record<string, string[]> = {
     "/fitness-apis/health-data-aggregator-apis",
     "/pricing/how-much-does-a-fitness-api-cost",
   ],
+  "/one-heartbeat": [
+    "/data/heart-rate-api",
+    "/data/hrv-api",
+    "/fitness-apis/wearable-data-apis",
+  ],
   "/quiz/which-wearable-api": [
     "/fitness-apis/wearable-data-apis",
     "/fitness-apis/health-data-aggregator-apis",

@@ -49,6 +49,7 @@ import { contributorsFrom } from "@/lib/correctionReport.mjs";
 import { UNIFIED_READ_ON } from "@/data/unifiedSchema";
 import { FG_UPDATED } from "@/lib/fitbitGoogleMap";
 import { DS_UPDATED } from "@/lib/deprecationScannerText";
+import { PATH as OHB_PATH, UPDATED as OHB_UPDATED } from "@/lib/oneHeartbeatPage";
 import { hkPageIdentifiers, hkIdentifierPath, hkPageModified } from "@/data/hkIdentifierPages";
 import { hsPageTypes, hsDataTypePath, hsPageModified } from "@/data/hsDataTypePages";
 import { GHAPI_PATHS, allTypes as ghapiTypes, typePath as ghapiTypePath, ghapiModified } from "@/data/ghapiPages";
@@ -323,6 +324,10 @@ function computeSections(): SitemapSection[] {
     // The graveyard declares the newest day any entry's source was read as its
     // dateModified; this reads the same function.
     [GRAVEYARD_PATH]: graveyardCheckedOn(),
+    // One heartbeat keeps its review date in lib/oneHeartbeatPage (shared by
+    // the page, its mirror and qa), not in a page-local const, so pageStamp()
+    // cannot read it; this is the same constant the page declares.
+    [OHB_PATH]: OHB_UPDATED,
     // The webhook payload library declares the day its vendor pages were read.
     "/webhooks": WEBHOOKS_FETCHED_ON,
     // The press page declares the newest date any of its inputs was written
@@ -409,6 +414,7 @@ function computeSections(): SitemapSection[] {
     "/openness-index",
     "/compare-apis",
     "/play/ship-it",
+    OHB_PATH,
     "/datasets",
     "/schema",
     "/developers",

@@ -63,7 +63,7 @@ export type Library = {
 };
 
 /** The date this file was last written from a successful run. */
-export const LIBRARIES_FETCHED_ON = "2026-11-24";
+export const LIBRARIES_FETCHED_ON = "2026-12-01";
 
 /** Rows the generator expects; it refuses to write fewer. */
 export const LIBRARIES_EXPECTED_ROWS = 20;
@@ -107,12 +107,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 156,
       "pushedAt": "2026-04-27",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2024-10-15",
       "sha": "84d946aad6f2",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -151,16 +151,16 @@ export const LIBRARIES: Library[] = [
     "repo": "kingstinct/react-native-healthkit",
     "repoFullName": "kingstinct/react-native-healthkit",
     "repoStats": {
-      "stars": 721,
-      "openIssues": 19,
+      "stars": 722,
+      "openIssues": 20,
       "pushedAt": "2026-11-18",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-10-12",
       "sha": "44e4de5e3cb6",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -207,12 +207,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 60,
       "pushedAt": "2026-08-26",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-08-26",
       "sha": "8d72b6a07743",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -256,12 +256,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 1,
       "pushedAt": "2026-08-01",
       "archived": true,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-08-01",
       "sha": "36856dff8cfc",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -303,12 +303,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 6,
       "pushedAt": "2026-11-13",
       "archived": true,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-13",
       "sha": "244504d70390",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -353,12 +353,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 6,
       "pushedAt": "2026-09-23",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-09-23",
       "sha": "7666a54bf3a2",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -369,10 +369,10 @@ export const LIBRARIES: Library[] = [
     "why": "Capgo's Capacitor plugin over HealthKit and Health Connect — the other cross-platform choice for Capacitor apps.",
     "registryUrl": "https://www.npmjs.com/package/@capgo/capacitor-health",
     "description": "Capacitor plugin to interact with data from Apple HealthKit and Health Connect",
-    "latestVersion": "8.13.0",
-    "latestPublished": "2026-11-14",
+    "latestVersion": "9.0.0",
+    "latestPublished": "2026-12-01",
     "firstPublished": "2025-09-24",
-    "versionCount": 115,
+    "versionCount": 119,
     "license": "MPL-2.0",
     "licenseEvidence": "package.json license",
     "repositoryUrl": "git+https://github.com/Cap-go/capacitor-health.git",
@@ -383,13 +383,13 @@ export const LIBRARIES: Library[] = [
     ],
     "platformsEvidence": "package.json \"capacitor\" keys: ios, android",
     "requires": {
-      "@capacitor/core": ">=8.0.0"
+      "@capacitor/core": "^9.0.0"
     },
     "requiresSource": "package.json peerDependencies",
     "deprecated": null,
     "registryStatus": null,
     "distTags": {
-      "latest": "8.13.0"
+      "latest": "9.0.0"
     },
     "wraps": [
       "Apple HealthKit",
@@ -399,16 +399,16 @@ export const LIBRARIES: Library[] = [
     "repo": "Cap-go/capacitor-health",
     "repoFullName": "Cap-go/capacitor-health",
     "repoStats": {
-      "stars": 33,
+      "stars": 34,
       "openIssues": 3,
-      "pushedAt": "2026-11-23",
+      "pushedAt": "2026-12-01",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
-      "date": "2026-11-23",
-      "sha": "49f6a9094f84",
-      "checkedOn": "2026-11-24"
+      "date": "2026-12-01",
+      "sha": "e3b05bad7c29",
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -453,12 +453,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 13,
       "pushedAt": "2025-02-13",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2025-02-13",
       "sha": "59a6dedd4158",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -505,12 +505,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 19,
       "pushedAt": "2026-11-12",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-12",
       "sha": "eb85a7a76be6",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -554,12 +554,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 188,
       "pushedAt": "2026-11-20",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-20",
       "sha": "3c9bb3bc6541",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -603,12 +603,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 8,
       "pushedAt": "2026-11-23",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-23",
       "sha": "d99789e29461",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -650,12 +650,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 2,
       "pushedAt": "2026-10-10",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-10-10",
       "sha": "6dba9c5af44e",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -698,12 +698,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 18,
       "pushedAt": "2024-07-29",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2023-07-04",
       "sha": "d35ff4c4b0d6",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -714,10 +714,10 @@ export const LIBRARIES: Library[] = [
     "why": "The Python client most people reach for to read their own Garmin Connect data.",
     "registryUrl": "https://pypi.org/project/garminconnect/",
     "description": "Python 3 API wrapper for Garmin Connect",
-    "latestVersion": "0.3.20",
-    "latestPublished": "2026-10-23",
+    "latestVersion": "0.3.21",
+    "latestPublished": "2026-11-28",
     "firstPublished": "2020-01-04",
-    "versionCount": 113,
+    "versionCount": 114,
     "license": "MIT",
     "licenseEvidence": "PyPI license field",
     "repositoryUrl": "https://github.com/cyberjunky/python-garminconnect",
@@ -738,16 +738,16 @@ export const LIBRARIES: Library[] = [
     "repo": "cyberjunky/python-garminconnect",
     "repoFullName": "cyberjunky/python-garminconnect",
     "repoStats": {
-      "stars": 3289,
-      "openIssues": 3,
-      "pushedAt": "2026-10-31",
+      "stars": 3300,
+      "openIssues": 0,
+      "pushedAt": "2026-11-28",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
-      "date": "2026-10-31",
-      "sha": "82bc11073b59",
-      "checkedOn": "2026-11-24"
+      "date": "2026-11-28",
+      "sha": "6f8cd338a492",
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -786,12 +786,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 12,
       "pushedAt": "2026-06-09",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-03-28",
       "sha": "f99159a15c4c",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -827,15 +827,15 @@ export const LIBRARIES: Library[] = [
     "repoFullName": "stravalib/stravalib",
     "repoStats": {
       "stars": 1002,
-      "openIssues": 21,
-      "pushedAt": "2026-11-24",
+      "openIssues": 20,
+      "pushedAt": "2026-12-01",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-24",
-      "sha": "aac6b29ec036",
-      "checkedOn": "2026-11-24"
+      "sha": "2d95f284cb3d",
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -874,12 +874,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 2,
       "pushedAt": "2026-11-14",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-09",
       "sha": "50ecd2499f6a",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -914,16 +914,16 @@ export const LIBRARIES: Library[] = [
     "repo": "turing-complet/python-ouraring",
     "repoFullName": "turing-complet/python-ouraring",
     "repoStats": {
-      "stars": 144,
+      "stars": 143,
       "openIssues": 7,
       "pushedAt": "2024-04-23",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2024-04-23",
       "sha": "35fd39c1b1ad",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -960,12 +960,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 61,
       "pushedAt": "2024-07-23",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2019-08-12",
       "sha": "6a0a7cba26c2",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   },
   {
@@ -1000,16 +1000,16 @@ export const LIBRARIES: Library[] = [
     "repo": "vangorra/python_withings_api",
     "repoFullName": "vangorra/python_withings_api",
     "repoStats": {
-      "stars": 111,
+      "stars": 112,
       "openIssues": 10,
       "pushedAt": "2022-04-22",
       "archived": false,
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2022-03-05",
       "sha": "69c21c32449b",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-01"
     }
   }
 ];

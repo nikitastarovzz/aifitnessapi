@@ -366,3 +366,301 @@ h4:hover > .heading-anchor {
 .path-rail.path-rail-done::after {
   background: rgb(52 211 153 / 0.6);
 }
+
+/* ——— /one-heartbeat (src/components/play/OneHeartbeat.tsx) ———————————————
+   Every selector here starts with .ohb. The beat sets --rr (ms) on the root,
+   and every animation's duration derives from it. Animations are defined only
+   under prefers-reduced-motion: no-preference, touch transform and opacity
+   only, and pause whenever the root says data-live="off" (out of view, tab
+   hidden, or no interaction for 20 s), so an idle page costs nothing; see
+   scripts/perf-audit.mjs. Colours on text pass WCAG AA (4.5:1) on --bg and
+   --surface in both schemes; the stations' line colours are for marks only. */
+.ohb {
+  --rr: 833ms;
+  --ohb-beat: #e11d48;
+  --ohb-bytes: #b45309;
+  --ohb-sample: var(--color-brand-600);
+  --ohb-avg: #475569;
+  --ohb-row: var(--fg);
+  --ohb-link: var(--color-brand-700);
+  --ohb-kept: #047857;
+  --ohb-optional: #0369a1;
+  --ohb-elsewhere: #6d28d9;
+  --ohb-reduced: #b45309;
+  --ohb-gone: #be123c;
+  --ohb-unread: #4b5563;
+  --ohb-present: var(--fg);
+  --ohb-field-flags: #475569;
+  --ohb-field-hr: #e11d48;
+  --ohb-field-rr: #b45309;
+  --ohb-field-energy: #6d28d9;
+  --ohb-field-other: #0369a1;
+}
+@media (prefers-color-scheme: dark) {
+  .ohb {
+    --ohb-beat: #fb7185;
+    --ohb-bytes: #fbbf24;
+    --ohb-sample: var(--color-brand-400);
+    --ohb-avg: #94a3b8;
+    --ohb-link: var(--color-brand-400);
+    --ohb-kept: #34d399;
+    --ohb-optional: #7dd3fc;
+    --ohb-elsewhere: #c4b5fd;
+    --ohb-reduced: #fbbf24;
+    --ohb-gone: #fb7185;
+    --ohb-unread: #9ca3af;
+    --ohb-field-flags: #94a3b8;
+    --ohb-field-hr: #fb7185;
+    --ohb-field-rr: #fbbf24;
+    --ohb-field-energy: #c4b5fd;
+    --ohb-field-other: #7dd3fc;
+  }
+}
+.ohb a:not(.ohb-btn) {
+  color: var(--ohb-link);
+}
+.ohb a:not(.ohb-btn):hover {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+}
+.ohb :is(button, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+.ohb pre {
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+.ohb .ohb-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* State colours: chips, lamps and the ending's lamps read --st. */
+.ohb [data-st="kept"] { --st: var(--ohb-kept); }
+.ohb [data-st="optional"] { --st: var(--ohb-optional); }
+.ohb [data-st="elsewhere"] { --st: var(--ohb-elsewhere); }
+.ohb [data-st="reduced"] { --st: var(--ohb-reduced); }
+.ohb [data-st="gone"] { --st: var(--ohb-gone); }
+.ohb [data-st="unread"] { --st: var(--ohb-unread); }
+.ohb [data-st="present"] { --st: var(--ohb-present); }
+.ohb .ohb-chip {
+  border-color: color-mix(in srgb, var(--st) 55%, var(--border));
+  box-shadow: inset 3px 0 0 var(--st);
+}
+.ohb .ohb-glyph {
+  color: var(--st);
+}
+.ohb .ohb-lamp {
+  border-color: color-mix(in srgb, var(--st) 50%, var(--border));
+}
+.ohb .ohb-lamp-big {
+  border-color: color-mix(in srgb, var(--st) 60%, var(--border));
+  box-shadow: inset 0 3px 0 var(--st);
+}
+
+/* Station colours, in the order the line cools. */
+.ohb .ohb-st-beat { --c: var(--ohb-beat); }
+.ohb .ohb-st-radio { --c: var(--ohb-bytes); }
+.ohb .ohb-st-phone { --c: var(--ohb-sample); }
+.ohb .ohb-st-cloud { --c: var(--ohb-avg); }
+.ohb .ohb-st-webhook { --c: var(--ohb-avg); }
+.ohb .ohb-st-database { --c: var(--ohb-row); }
+
+/* The rail: a node per station and a stretch of line whose form says how
+   abstract the beat has become. Marks only, aria-hidden. */
+.ohb .ohb-rail {
+  position: relative;
+  overflow: hidden;
+}
+.ohb .ohb-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.4rem;
+  border-radius: 9999px;
+  border: 2px solid var(--c);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ohb .ohb-line {
+  position: absolute;
+  left: 50%;
+  top: calc(0.4rem + 26px);
+  bottom: 6px;
+  transform: translateX(-50%);
+  background: var(--c);
+}
+.ohb .ohb-st-beat .ohb-line {
+  width: 12px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='28'%3E%3Cpath d='M6 0C11.5 7 11.5 7 6 14S.5 21 6 28' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center top / 12px 28px repeat-y;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='28'%3E%3Cpath d='M6 0C11.5 7 11.5 7 6 14S.5 21 6 28' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center top / 12px 28px repeat-y;
+}
+.ohb .ohb-st-radio .ohb-line {
+  width: 12px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='24'%3E%3Cpath d='M3 0V6H9V18H3V24' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center top / 12px 24px repeat-y;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='24'%3E%3Cpath d='M3 0V6H9V18H3V24' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center top / 12px 24px repeat-y;
+}
+.ohb .ohb-st-phone .ohb-line {
+  width: 6px;
+  background: radial-gradient(circle, var(--c) 2.25px, transparent 2.75px) center top / 6px 11px repeat-y;
+}
+.ohb .ohb-st-cloud .ohb-line {
+  width: 5px;
+  border-radius: 9999px;
+}
+.ohb .ohb-st-webhook .ohb-line {
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--c) 0 9px, transparent 9px 16px);
+}
+.ohb .ohb-st-database .ohb-line {
+  width: 1.5px;
+  bottom: 40%;
+  background: linear-gradient(to bottom, var(--c), transparent);
+}
+.ohb .ohb-dot-track {
+  display: none;
+}
+@media (min-width: 640px) {
+  .ohb .ohb-node {
+    width: 36px;
+    height: 36px;
+    margin-top: 0;
+    font-size: 14px;
+  }
+  .ohb .ohb-line {
+    top: calc(36px + 6px);
+  }
+}
+
+/* The heart-rate trace: an illustration, drawn at the reader's interval. */
+.ohb .ohb-trace {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 18%, black 94%, transparent);
+}
+
+/* Byte boxes: one per byte of the 0x2A37 value, coloured by field. */
+.ohb [data-field="flags"] { --k: var(--ohb-field-flags); }
+.ohb [data-field="hr"] { --k: var(--ohb-field-hr); }
+.ohb [data-field="rr"] { --k: var(--ohb-field-rr); }
+.ohb [data-field="energy"] { --k: var(--ohb-field-energy); }
+.ohb [data-field="other"],
+.ohb [data-field="trailing"] { --k: var(--ohb-field-other); }
+.ohb .ohb-byte {
+  position: relative;
+  border-color: var(--k);
+  background: color-mix(in srgb, var(--k) 9%, var(--surface));
+}
+.ohb .ohb-byte::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--k);
+  opacity: 0;
+  pointer-events: none;
+}
+.ohb .ohb-swatch {
+  background: var(--k);
+}
+
+/* The ladder: how many beats stand behind one stored value. */
+.ohb .ohb-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--ohb-avg) 70%, transparent) 0 1px,
+    transparent 1px calc(100% / var(--n))
+  );
+}
+.ohb .ohb-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ohb-avg) 45%, transparent) 0 2px,
+    transparent 2px 9px
+  );
+}
+
+/* The share card preview, before it is drawn. */
+.ohb .ohb-card-canvas {
+  background: #0a0a0a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ohb-beat {
+    0% { transform: scale(1); }
+    10% { transform: scale(1.06); }
+    35%, 100% { transform: scale(1); }
+  }
+  @keyframes ohb-trace {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-1 * var(--ohb-period))); }
+  }
+  @keyframes ohb-travel {
+    0% { transform: translateY(0); opacity: 0; }
+    12% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+  }
+  @keyframes ohb-flash {
+    0%, 100% { opacity: 0; }
+    6% { opacity: 0.3; }
+    40% { opacity: 0; }
+  }
+  @keyframes ohb-lamp-in {
+    from { opacity: 0.25; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .ohb .ohb-pulse {
+    display: inline-block;
+    transform-origin: 50% 60%;
+    animation: ohb-beat var(--rr) cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  }
+  .ohb .ohb-trace-line {
+    will-change: transform;
+    animation: ohb-trace var(--rr) linear infinite;
+  }
+  .ohb .ohb-dot-track {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+    animation: ohb-travel var(--rr) cubic-bezier(0.45, 0, 0.55, 1) infinite both;
+    animation-delay: calc(var(--rr) * var(--i, 0) * 0.16);
+  }
+  .ohb .ohb-dot {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 9999px;
+    background: var(--c);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+  .ohb .ohb-byte::after {
+    animation: ohb-flash var(--rr) ease-out infinite;
+  }
+  .ohb .ohb-lamp-glyph {
+    display: inline-block;
+    animation: ohb-lamp-in 300ms cubic-bezier(0.2, 0.7, 0.3, 1) 1 both;
+  }
+  .ohb[data-live="off"] *,
+  .ohb[data-live="off"] *::after {
+    animation-play-state: paused !important;
+  }
+  /* A finished lamp transition is not held back by the pause. */
+  .ohb[data-live="off"] .ohb-lamp-glyph {
+    animation: none;
+  }
+}

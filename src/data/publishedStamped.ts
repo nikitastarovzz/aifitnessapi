@@ -5,7 +5,7 @@
  * First-published date of every page that keeps a hand-set review date and
  * passes it to publishedDate() (hubs, tools, standalone pages): the commit
  * that first added its page.tsx. Keyed by URL path without the leading slash.
- * 54 rows.
+ * 55 rows.
  *
  * Read only by publishedDate() in src/lib/schema.ts, for JSON-LD
  * datePublished. Kept out of published.ts on purpose: that file is the page
@@ -43,6 +43,7 @@ export const PUBLISHED_STAMPED: Record<string, string> = {
   "motion": "2026-07-25",
   "my-stack": "2026-11-05",
   "no-code-fitness-app": "2026-08-14",
+  "one-heartbeat": "2026-11-30",
   "own-your-data": "2026-11-05",
   "phone-sensors": "2026-10-03",
   "picker": "2026-07-25",

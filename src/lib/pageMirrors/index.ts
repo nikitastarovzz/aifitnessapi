@@ -43,6 +43,7 @@ import { fitnessApiIndexMirror } from "./fitnessApiIndex";
 import { year2026Mirror } from "./year2026";
 import { dailyMirror } from "./daily";
 import { shipItMirror } from "./shipIt";
+import { oneHeartbeatMirror } from "./oneHeartbeat";
 import { challengeMirror } from "./challenge";
 import { wearableQuizMirror } from "./wearableQuiz";
 import { myStackMirror } from "./myStack";
@@ -108,6 +109,7 @@ export const PAGE_MIRRORS: Record<string, () => MirrorDoc> = {
   "/2026": year2026Mirror,
   "/daily": dailyMirror,
   "/play/ship-it": shipItMirror,
+  "/one-heartbeat": oneHeartbeatMirror,
   "/challenge": challengeMirror,
   "/my-stack": myStackMirror,
   "/quiz/which-wearable-api": wearableQuizMirror,

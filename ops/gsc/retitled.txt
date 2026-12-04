@@ -119,3 +119,6 @@
 /devices/ant-plus-vs-bluetooth
 # 2026-11-30: Bing showed it 44 times for "garmin api for personal use" / "garmin personal api (key)" with 0 clicks; title and metaDescription now carry those words. Same day: the own-data route chooser and starter script added.
 /fix/garmin-api-personal-use
+# 2026-11-30: WeGuide added as a fifth research platform (vendor suggestion forwarded by the owner, checked against its own pages and the BRACE reports); metaDescription and h1 now name it, metaTitle unchanged. The quiz result's description names it too.
+/fitness-apis/wearable-research-data-platforms
+/quiz/which-wearable-api/research-platform

@@ -467,6 +467,13 @@ function toolLines(): string[] {
     `A short client-side game. The player picks a product (running app, AI running coach, sleep app, employer wellness, camera workout app) and up to three data stacks, then meets, in date order, each of the ${SHIP_IT_EVENTS.length} real events that hit those stacks: ${SHIP_IT_EVENTS.map((e) => `${e.title} (${e.date})`).join("; ")}. Every event quotes the page on this site that sources it, and a build check fails if the quote or its date stops appearing there. Each choice (act now, hedge, ignore) costs game weeks or game users against a ${SHIP_IT_RUNWAY}-week runway; those numbers are invented rules, not estimates of real migration effort or churn. The result is shared as a canvas-drawn card and spoiler-free text.`,
   );
   out.push("");
+  out.push(`## One heartbeat: how a beat becomes JSON — ${absoluteUrl("/one-heartbeat")}`);
+  out.push("Primary query: how heart rate data flows from a bluetooth strap to json");
+  out.push("");
+  out.push(
+    "Follow one heartbeat, yours if you tap it or pair a strap, from Bluetooth bytes through HealthKit, Health Connect, a cloud API and a webhook to a database row, and see which of six properties each format keeps.",
+  );
+  out.push("");
   out.push(`## The 30-second webcam rep challenge — ${absoluteUrl("/challenge")}`);
   out.push("Primary query: webcam squat counter challenge");
   out.push("");

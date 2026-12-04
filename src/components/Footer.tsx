@@ -67,6 +67,7 @@ const GROUPS: { title: string; links: FooterEntry[] }[] = [
       { href: "/tools", label: "Tools" },
       { href: "/daily", label: "Daily Puzzle" },
       { href: "/play/ship-it", label: "Ship It (game)" },
+      { href: "/one-heartbeat", label: "One heartbeat" },
       { href: "/challenge", label: "Rep Challenge" },
       { href: "/paths", label: "Reading paths" },
       { href: "/saved", label: "Saved pages" },

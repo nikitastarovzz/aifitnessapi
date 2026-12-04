@@ -300,7 +300,7 @@ export function quizOutcomePages(): QuizOutcomePage[] {
       label: "A wearable research platform",
       h1: "Your result: a wearable research data platform",
       title: "Quiz Result: A Wearable Research Platform",
-      description: "Your answers point to a research data platform built for studies: participant management and exports. Fitabase, Labfront, Empatica and Ametris.",
+      description: "Your answers point to a research data platform built for studies: participant management and exports. Fitabase, Labfront, Empatica, Ametris, WeGuide.",
       verdict: "Your answers point to a research data platform: tools built for studies, with participant management and exports.",
       fits: [
         "You run a study under an IRB or ethics board, not a consumer product.",

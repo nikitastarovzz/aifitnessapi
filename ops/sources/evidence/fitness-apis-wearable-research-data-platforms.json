@@ -483,5 +483,150 @@
     "claim": "Google's pages date the turn-off November 2, 2026.",
     "url": "https://developers.google.com/health/migration?hl=en",
     "quote": "As of November 2, 2026 , the legacy Fitbit Web API"
+  },
+  {
+    "claim": "WeGuide's eCOA page describes eCOA and ePRO software that puts questionnaires, symptom diaries and wearable data in one participant app.",
+    "url": "https://www.weguide.health/platform/ecoa-epro",
+    "quote": "WeGuide is eCOA and ePRO software that puts questionnaires, symptom diaries and wearable data in one participant app, on participants' own phones or provisioned devices."
+  },
+  {
+    "claim": "On phones, WeGuide says it \"is BYOD first, and provisioned devices are supported when a protocol needs them.\"",
+    "url": "https://www.weguide.health/platform/ecoa-epro",
+    "quote": "WeGuide is BYOD first, and provisioned devices are supported when a protocol needs them."
+  },
+  {
+    "claim": "\"Through Garmin devices, WeGuide can collect raw accelerometer and gyroscope data at 25 Hz\", and \"Garmin is the only route for raw sensor data on WeGuide\".",
+    "url": "https://www.weguide.health/platform/garmin-integration",
+    "quote": "Through Garmin devices, WeGuide can collect raw accelerometer and gyroscope data at 25 Hz. Garmin is the only route for raw sensor data on WeGuide"
+  },
+  {
+    "claim": "Raw accelerometer and gyroscope data at 25 Hz on supported Garmin models, through the Garmin Health SDK; WeGuide also reads Apple HealthKit data, including ECG, and Health Connect data.",
+    "url": "https://www.weguide.health/platform/ecoa-epro",
+    "quote": "On supported Garmin models, WeGuide collects raw accelerometer and gyroscope data at 25 Hz through the Garmin Health SDK. It also reads Apple HealthKit data, including ECG, and Health Connect data."
+  },
+  {
+    "claim": "Its Garmin page lists heart rate, heart rate variability, steps and distance, calories and intensity minutes, sleep stages, stress, respiration rate, blood oxygen, Body Battery and floors climbed, depending on the device model, its settings and participant consent.",
+    "url": "https://www.weguide.health/platform/garmin-integration",
+    "quote": "WeGuide supports heart rate, heart rate variability, steps and distance, calories and intensity minutes, sleep stages, stress, respiration rate, blood oxygen (SpO2), Body Battery and floors climbed. Which metrics are available depends on the Garmin device model, its settings and participant consent."
+  },
+  {
+    "claim": "Heart rate variability comes from Garmin's beat-to-beat interval data.",
+    "url": "https://www.weguide.health/platform/garmin-integration",
+    "quote": "Every heartbeat captured as individual data points, or via BBI (beat-to-beat interval) data logging"
+  },
+  {
+    "claim": "WeGuide connects to Garmin devices through the Garmin Health SDK.",
+    "url": "https://www.weguide.health/platform/garmin-integration",
+    "quote": "WeGuide connects to Garmin devices through the Garmin Health SDK, with no extra build work."
+  },
+  {
+    "claim": "Participants connect a Garmin by signing into their Garmin account in the WeGuide app.",
+    "url": "https://www.weguide.health/platform/garmin-integration",
+    "quote": "Participants connect their Garmin device by signing into their Garmin account within the WeGuide app."
+  },
+  {
+    "claim": "Its wearable-studies FAQ says it is compatible with \"Garmin devices, Apple Watches, and all HealthKit supported devices\".",
+    "url": "https://www.weguide.health/wearable-device-studies",
+    "quote": "Presently, WeGuide is compatible with Garmin devices, Apple Watches, and all HealthKit supported devices."
+  },
+  {
+    "claim": "WeGuide says participants sync the devices they already have.",
+    "url": "https://www.weguide.health/wearable-device-studies",
+    "quote": "This extensive compatibility enables users to effortlessly track and sync health metrics with the devices they already know and trust."
+  },
+  {
+    "claim": "Garmin data can be exported \"for a single participant or for your whole cohort\".",
+    "url": "https://www.weguide.health/platform/garmin-integration",
+    "quote": "You can export data for a single participant or for your whole cohort."
+  },
+  {
+    "claim": "WeGuide's Integration Engine connects to REDCap through the REDCap API, and to Castor and Medidata Rave.",
+    "url": "https://www.weguide.health/platform/econsent",
+    "quote": "WeGuide's Integration Engine connects to REDCap through the REDCap API, and also to Castor and Medidata Rave, for data flow between your eConsent module and your EDC."
+  },
+  {
+    "claim": "WeGuide's team sets each integration up with the study team, mapping fields and testing before go-live.",
+    "url": "https://www.weguide.health/integration-engine",
+    "quote": "Together with you, we will setup a flowchart on how your integration should work."
+  },
+  {
+    "claim": "eConsent: participants review consent forms with text, video, audio and comprehension quizzes and sign electronically, onsite or remotely.",
+    "url": "https://www.weguide.health/platform/econsent",
+    "quote": "Participants review interactive consent forms with text, video, audio and comprehension quizzes, then sign electronically on any device, onsite or remotely."
+  },
+  {
+    "claim": "eConsent includes version control, reconsent tracking and an audit trail.",
+    "url": "https://www.weguide.health/platform/econsent",
+    "quote": "Your team gets version control, reconsent tracking when the protocol changes and a complete audit trail, on TGA Class I medical device software (ARTG 355337) that supports HIPAA, GDPR and 21 CFR Part 11 aligned workflows."
+  },
+  {
+    "claim": "WeGuide says it is \"TGA registered Class I medical device software (ARTG 355337)\" and \"ISO/IEC 27001:2022 certified\" (as WeGuide states them, not independently checked).",
+    "url": "https://www.weguide.health/platform/ecoa-epro",
+    "quote": "WeGuide is TGA registered Class I medical device software (ARTG 355337) and ISO/IEC 27001:2022 certified."
+  },
+  {
+    "claim": "WeGuide says it \"supports HIPAA, GDPR and 21 CFR Part 11 aligned workflows\".",
+    "url": "https://www.weguide.health/platform/ecoa-epro",
+    "quote": "WeGuide supports HIPAA, GDPR and 21 CFR Part 11 aligned workflows."
+  },
+  {
+    "claim": "\"Data is hosted in Australia.\"",
+    "url": "https://www.weguide.health/platform/ecoa-epro",
+    "quote": "Data is hosted in Australia."
+  },
+  {
+    "claim": "On its own REDCap comparison page, WeGuide gives its pricing as \"Project-based, includes hosting, support, and all modules\".",
+    "url": "https://www.weguide.health/alternatives/redcap",
+    "quote": "Project-based, includes hosting, support, and all modules"
+  },
+  {
+    "claim": "WeGuide's REDCap comparison page lists a Fitbit Air integration.",
+    "url": "https://www.weguide.health/alternatives/redcap",
+    "quote": "Garmin, Apple Health, Health Connect, and Fitbit Air integrations are built into WeGuide."
+  },
+  {
+    "claim": "WeGuide's pages put BRACE at \"over 6,800 participants across five countries\".",
+    "url": "https://www.weguide.health/case-studies",
+    "quote": "Discover how the BRACE Trial utilised WeGuide's digital platform to engage over 6,800 participants across five countries, assessing the BCG vaccine's impact on COVID-19."
+  },
+  {
+    "claim": "WeGuide names Murdoch Children's Research Institute for BRACE.",
+    "url": "https://www.weguide.health/alternatives/redcap",
+    "quote": "BRACE Trial (Murdoch Children's Research Institute) An international randomised controlled trial studying whether the BCG vaccine could reduce COVID-19 symptom severity in healthcare workers."
+  },
+  {
+    "claim": "The trial's NEJM report says \"The REDCap platform was used for data collection.\"",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10497190/fullTextXML",
+    "quote": "The REDCap platform was used for data collection."
+  },
+  {
+    "claim": "Participants were asked weekly whether they had been unwell \"using a custom-built smartphone application (Trial Symptom Tracker, WeGuide)\".",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10497190/fullTextXML",
+    "quote": "Participants were asked weekly if they had been unwell using a custom-built smartphone application (Trial Symptom Tracker, WeGuide)"
+  },
+  {
+    "claim": "During each illness, symptoms were \"recorded daily\".",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10497190/fullTextXML",
+    "quote": "During each episode of illness, symptoms were recorded daily"
+  },
+  {
+    "claim": "Stage 2 randomised 3,988 participants.",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10497190/fullTextXML",
+    "quote": "a total of 3988 participants were randomised"
+  },
+  {
+    "claim": "Stage 2 ran in Australia, the Netherlands, Spain, the United Kingdom and Brazil.",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10497190/fullTextXML",
+    "quote": "Stage 2 (recruitment May 2020 to April 2021) took place in Australia, the Netherlands, Spain, the United Kingdom and Brazil"
+  },
+  {
+    "claim": "The 2021 protocol in BMJ Open names the same app.",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8557250/fullTextXML",
+    "quote": "using a smartphone application designed for the trial (Trial Symptom Tracker, WeGuide)"
+  },
+  {
+    "claim": "TGA is Australia's Therapeutic Goods Administration.",
+    "url": "https://www.weguide.health/platform/econsent",
+    "quote": "Australian Therapeutic Goods Administration classification for clinical software"
   }
 ]

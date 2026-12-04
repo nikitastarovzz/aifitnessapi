@@ -483,5 +483,30 @@
     "claim": "Your Move's comparison page frames ExerciseDB as GIF-based.",
     "url": "https://ymove.app/exercise-api/compare",
     "quote": "ExerciseDB and most alternatives ship animated GIFs."
+  },
+  {
+    "claim": "Your Move: API Terms section 4 allow commercial use on every paid plan, including Starter (read November 30, 2026).",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "Commercial use is allowed on every paid plan, including Starter."
+  },
+  {
+    "claim": "Your Move: the license page was last updated 30 November 2026.",
+    "url": "https://ymove.app/exercise-api/license",
+    "quote": "Last updated 30 November 2026"
+  },
+  {
+    "claim": "Your Move: no credit is needed for videos served through a paid API plan (license page).",
+    "url": "https://ymove.app/exercise-api/license",
+    "quote": "No credit is needed for videos served through a paid API plan."
+  },
+  {
+    "claim": "Your Move: API Terms section 4 say attribution on the 25 free clips is appreciated but not required (read November 30, 2026).",
+    "url": "https://ymove.app/terms-and-conditions",
+    "quote": "The 25 free exercise videos offered at ymove.app/free-exercise-videos may also be used commercially, free of charge, in apps, websites, social media, adverts and client materials. Attribution is appreciated but not required."
+  },
+  {
+    "claim": "Your Move: the free-clips page says clips downloaded before 9 November 2026 keep their no-credit terms.",
+    "url": "https://ymove.app/free-exercise-videos",
+    "quote": "Clips downloaded before 9 November 2026 were released without a credit requirement and keep those terms."
   }
 ]

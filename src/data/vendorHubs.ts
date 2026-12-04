@@ -96,6 +96,7 @@ export const VENDOR_HUBS: VendorHub[] = [
       "/compare/strava-vs-garmin-connect",
       "/compare/whoop-vs-garmin",
       "/compare/apple-watch-vs-garmin",
+      "/compare/polar-vs-garmin",
       "/fix/garmin-api-approval",
       "/fix/garmin-api-personal-use",
       "/libraries/garminconnect",
@@ -156,6 +157,7 @@ export const VENDOR_HUBS: VendorHub[] = [
     pages: [
       "/integrate/polar-api",
       "/pricing/polar-api-pricing",
+      "/compare/polar-vs-garmin",
       "/alternatives/polar-api-alternatives",
       "/apis/polar",
     ],

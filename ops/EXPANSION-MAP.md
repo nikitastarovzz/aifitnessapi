@@ -62,7 +62,7 @@ availability from on-site pages only.
 
 ### /compare (4) — all B, facts already on-site for both sides.
 - [x] apple-watch-vs-garmin 2026-08-12
-- [ ] polar-vs-garmin
+- [x] polar-vs-garmin 2026-12-01
 - [x] rook-vs-spike 2026-08-12
 - [x] usda-fooddata-central-vs-open-food-facts 2026-08-12
 
