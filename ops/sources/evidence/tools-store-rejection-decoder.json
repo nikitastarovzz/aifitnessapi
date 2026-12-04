@@ -1,0 +1,152 @@
+[
+  {
+    "claim": "Rejection decoder, what to send back (Apple): with questions or more information after a rejection, use App Store Connect to reach App Review.",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "If your app has been rejected and you have questions or would like to provide additional information, please use App Store Connect to communicate directly with the App Review team."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): the reply goes through Reply to App Review in App Store Connect.",
+    "url": "https://developer.apple.com/help/app-review/after-submitting-for-review/contact-app-review",
+    "quote": "If you have questions, contact App Review directly by clicking Reply to App Review in App Store Connect"
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): be specific in the reply.",
+    "url": "https://developer.apple.com/help/app-review/after-submitting-for-review/contact-app-review",
+    "quote": "Be specific about what you're asking, such as the exact feature, guideline, or step you need clarified."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): the reply field is not for appeals.",
+    "url": "https://developer.apple.com/help/app-review/after-submitting-for-review/contact-app-review",
+    "quote": "Don't use the Reply to App Review field to appeal a rejection or removal or to request an expedited review"
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): disagreeing with the outcome means an appeal.",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "If you disagree with the outcome of your review, please submit an appeal"
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): reply to the rejection message before appealing.",
+    "url": "https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board",
+    "quote": "Before filing an appeal, reply to the rejection, removal, or termination message you received in App Store Connect and provide clarification about the issue."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): an appeal points to the specific requirements.",
+    "url": "https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board",
+    "quote": "For app rejections or removals, point to the specific requirements involved and explain how your app satisfies them."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): one appeal per app, covering every cited guideline.",
+    "url": "https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board",
+    "quote": "Only submit one appeal per rejected or removed app. If an app's rejection or removal message cites multiple guideline violations, address all of them in one appeal."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): no appeal after fixing and resubmitting.",
+    "url": "https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board",
+    "quote": "Don't file an appeal if you've addressed the issues App Review identified and resubmitted the app for review"
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): a complete appeal is no guarantee.",
+    "url": "https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board",
+    "quote": "Submitting a complete appeal does not guarantee that the App Review Board will overturn the rejection, removal, or termination."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Apple): bug fixes for apps already on the store.",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "For apps that are already on the App Store or alternative distribution, bug fixes will not be delayed over guideline violations except for those related to legal or safety issues."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): read the policy named in the enforcement message.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/2477981?hl=en",
+    "quote": "Read through the relevant policy noted in the enforcement message for more details."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): fix every release type, not only production.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/2477981?hl=en",
+    "quote": "Make the appropriate changes to your app and update all release types in addition to your production release (for example, the open, closed, and internal test track releases)."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): upload the compliant bundle across all tracks and deactivate the old one.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/2477981?hl=en",
+    "quote": "Open Play Console and upload the modified, policy-compliant app bundle across all tracks, and deactivate the non-compliant app bundle(s)."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): do not republish a rejected app before the fix.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/2477981?hl=en",
+    "quote": "Until a policy violation has been fixed, don't republish a rejected app."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): one appeal per enforcement action.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/2477981?hl=en",
+    "quote": "You may submit one appeal per app removal, suspension, or other enforcement action."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): the languages appeals are answered in.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/2477981?hl=en",
+    "quote": "we can only respond to appeals in Chinese, English, Japanese, and Korean at this time."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): the Health apps declaration is required even without health features.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/14738291?hl=en",
+    "quote": "Even developers with apps that do not offer any health features must complete this form and certify that no health features are offered through the app."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): declare every health feature.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/14738291?hl=en",
+    "quote": "Declare all the health features that your app offers to its users."
+  },
+  {
+    "claim": "Rejection decoder, what to send back (Google Play): Google reviews the declaration with the app.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/14738291?hl=en",
+    "quote": "After you complete and submit the Health apps declaration, the information that you provided will be reviewed by Google as part of the app review process."
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Health Content and Services\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/16679511?hl=en",
+    "quote": "Health Content and Services"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Health and Medical Apps\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/16679511?hl=en",
+    "quote": "Health and Medical Apps"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Health apps declaration\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/16679511?hl=en",
+    "quote": "Health and medical apps must complete the Health apps declaration form in Play Console"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Health Connect by Android Permissions\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/16558241?hl=en",
+    "quote": "Health Connect by Android Permissions"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Permissions and APIs that Access Sensitive Information\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/16558241?hl=en",
+    "quote": "Permissions and APIs that Access Sensitive Information"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"User Data\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+    "quote": "then you are in violation of the User Data policy"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Personal and Sensitive User Data\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+    "quote": "any handling of personal and sensitive user data is also subject to additional requirements in the \"Personal and Sensitive User Data\" section below"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Prominent Disclosure & Consent Requirement\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+    "quote": "Prominent Disclosure & Consent Requirement"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Data safety section\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+    "quote": "Data safety section"
+  },
+  {
+    "claim": "Rejection decoder recognizes the Google Play policy title \"Account Deletion Requirement\".",
+    "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+    "quote": "Account Deletion Requirement"
+  }
+]

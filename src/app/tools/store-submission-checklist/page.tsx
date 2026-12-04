@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CHECKLIST_DECODER_NOTE as NOTE } from "@/lib/rejectionDecoderLinks";
 import StoreChecklistTool from "@/components/tools/StoreChecklistTool";
 import PrivacyLabelHelper from "@/components/tools/PrivacyLabelHelper";
 import PlannerPageShell from "@/components/tools/PlannerPageShell";
@@ -39,6 +41,13 @@ export default function StoreChecklistPage() {
   return (
     <PlannerPageShell page={PAGE} crumb="Store submission checklist" toolId="store-submission-checklist" alternativeHeadline="App Store and Google Play review checklist for health and fitness apps">
       <StoreChecklistTool items={b.storeItems} sources={b.sources} traitLabels={b.traitLabels} pageLabels={b.labels} origin={site.url} />
+      <p data-rejection-decoder-link className="mt-6 rounded-xl border border-[var(--border)] px-4 py-3 text-sm text-[var(--muted)]">
+        <span className="font-semibold text-[var(--fg)]">{NOTE.lead}</span> {NOTE.before}{" "}
+        <Link href={NOTE.href} data-cta="rejection-decoder-open" data-cta-source="store-checklist" className="font-medium text-brand-600 hover:text-brand-500">
+          {NOTE.linkText}
+        </Link>{" "}
+        {NOTE.after}
+      </p>
       <PrivacyLabelHelper />
     </PlannerPageShell>
   );
