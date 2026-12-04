@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { OAuthVendor, OAuthSource } from "@/data/oauthVendors";
 import { buildAuthorizeUrl, generateState, pkceDefault, pkcePair, refreshCurl, tokenCurl } from "@/lib/oauthPlayground";
+import { parseVendorParam } from "@/lib/vendorParam.mjs";
 
 /**
  * The interactive half of /tools/oauth-playground.
@@ -61,6 +62,15 @@ export default function OAuthPlayground({ vendors, sources }: Props) {
   const [method, setMethod] = useState<"S256" | "plain">("S256");
   const [pair, setPair] = useState<{ verifier: string; challenge: string } | null>(null);
   const [authorizeUrl, setAuthorizeUrl] = useState("");
+
+  // `?vendor=<id>` (the vendor guides' "at a glance" panel links here with
+  // it): read after mount so the server HTML and the first client render
+  // match, then picked exactly as a click on the vendor would. Unknown,
+  // blank or differently cased ids change nothing; the URL is never written.
+  useEffect(() => {
+    const id = parseVendorParam(window.location.search, vendors.map((v) => v.id));
+    if (id) setVendorId(id);
+  }, [vendors]);
 
   // Reset per vendor: its own state length, its PKCE default.
   useEffect(() => {

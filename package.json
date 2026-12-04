@@ -20,6 +20,8 @@
     "test:ship-it": "node --test scripts/ship-it.test.mjs",
     "test:one-heartbeat": "node --test scripts/one-heartbeat.test.mjs",
     "test:one-heartbeat-e2e": "node scripts/one-heartbeat-e2e.mjs",
+    "test:vendor-glance": "node --test scripts/vendor-glance.test.mjs",
+    "test:vendor-glance-e2e": "node scripts/vendor-glance-e2e.mjs",
     "test:responsive": "node scripts/responsive-audit.mjs",
     "test:perf": "node scripts/perf-audit.mjs",
     "stale": "node scripts/stale-report.mjs",

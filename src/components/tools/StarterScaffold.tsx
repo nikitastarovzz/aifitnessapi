@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SCAFFOLD_STACKS, SCAFFOLD_VENDORS, generateScaffold } from "@/lib/starterScaffold.mjs";
+import { parseVendorParam } from "@/lib/vendorParam.mjs";
 import { zipFiles } from "@/lib/zipWriter.mjs";
 
 /**
@@ -19,6 +20,16 @@ export default function StarterScaffold() {
   const [vendors, setVendors] = useState<string[]>(["oura", "whoop"]);
   const [project, setProject] = useState("fitness-integration");
   const [open, setOpen] = useState<string | null>(null);
+
+  // `?vendor=<id>` (the vendor guides' "at a glance" panel links here with
+  // it): read after mount so the server HTML and the first client render
+  // match, then that one vendor is the whole pick, as if the reader had
+  // unticked the defaults and ticked it. Unknown, blank or differently cased
+  // ids change nothing; the URL is never written.
+  useEffect(() => {
+    const id = parseVendorParam(window.location.search, SCAFFOLD_VENDORS.map((v) => v.id));
+    if (id) setVendors([id]);
+  }, []);
 
   const result = useMemo(() => {
     if (!vendors.length) return null;

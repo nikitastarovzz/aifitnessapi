@@ -1356,6 +1356,332 @@ if (fs.existsSync(matrixPath)) {
   }
 }
 
+// ── Vendor at a glance (ops/VENDOR-GLANCE-2026-12-04.md). The 13 vendor guides
+// the coverage dataset covers each render a panel (components/VendorGlance)
+// from compileVendorGlances (src/lib/vendorGlance.mjs, wired by
+// src/lib/vendorGlanceData.ts). The quiet failure is a guide that still builds
+// while its panel shows a state, a limit, a check, a tool link or a quotation
+// the data no longer holds, or a panel that leaks onto another page. So the
+// glances are recompiled here from the raw data modules by relative import,
+// exactly as scripts/vendor-glance.test.mjs does, and each guide's built HTML
+// is held to its glance: the root and heading, the 13 metric cells in order
+// with their states, sentences and resolutions, the delivery, history and
+// rate text (the first tier's rows, as the panel prints them), the eight
+// access checks or the not-scored line, the tool links (each href exact,
+// each path a built page, each #fragment an id on that page), and every
+// quotation, exactly and in both directions, inside a rel=noopener link to
+// its own source. No other built page, the pt-BR editions included, may carry
+// the panel, and the panel's markup may not be compiled into client chunks.
+//
+// What this does not check: whether compileVendorGlances derives the right
+// states. It runs the same function the page runs, so a wrong derivation
+// passes here; the independent pin of the 13 × 13 state table and the rate
+// kinds is EXPECTED_GRID / EXPECTED_RATE in scripts/vendor-glance.test.mjs.
+// Whether each quote is still at its source is source-quotes.yml's job. Nor
+// does it check layout, contrast, the tools' handling of ?vendor= after
+// hydration, or JS weight: scripts/vendor-glance-e2e.mjs does, in a browser.
+{
+  const bad = (m) => problems.push(`VENDOR-GLANCE  ${m}`);
+  const fullDecode = (s) =>
+    decode(s)
+      .replace(/&nbsp;/g, " ")
+      .replace(/&lsquo;/g, "‘")
+      .replace(/&ldquo;/g, "“")
+      .replace(/&rdquo;/g, "”")
+      .replace(/&ndash;/g, "–")
+      .replace(/&hellip;/g, "…")
+      .replace(/&times;/g, "×")
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+  const ws = (s) => String(s).replace(/\s+/g, " ").trim();
+  const stripMarkup = (html) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, " ");
+  /** Visible text with tag boundaries as spaces. */
+  const blockText = (html) => ws(fullDecode(stripMarkup(html).replace(/<[^>]+>/g, " ")));
+  /** Tags removed without a space, so a sentence split across inline tags reads whole. */
+  const inlineText = (html) => ws(fullDecode(stripMarkup(html).replace(/<[^>]+>/g, "")));
+  const holds = (html, s) => {
+    const want = ws(s);
+    return blockText(html).includes(want) || inlineText(html).includes(want);
+  };
+  const attrsOf = (tag) => Object.fromEntries([...tag.matchAll(/\s([a-zA-Z-:]+)(?:="([^"]*)")?/g)].map((m) => [m[1], fullDecode(m[2] ?? "")]));
+  /** Inner HTML of the first element whose opening tag matches `re`. */
+  const innerOf = (html, re) => {
+    const open = re.exec(html);
+    if (!open) return null;
+    const name = /^<([a-zA-Z0-9-]+)/.exec(open[0])[1];
+    let depth = 1;
+    const tagRe = new RegExp(`<(/?)${name}\\b[^>]*>`, "gi");
+    tagRe.lastIndex = open.index + open[0].length;
+    for (let m; (m = tagRe.exec(html)); ) {
+      if (m[0].endsWith("/>")) continue;
+      depth += m[1] ? -1 : 1;
+      if (depth === 0) return html.slice(open.index + open[0].length, m.index);
+    }
+    return null;
+  };
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const short = (s, n = 80) => (s.length > n ? `${s.slice(0, n)}…` : s);
+
+  let vg = null;
+  let compiled = null;
+  try {
+    const at = (p) => new URL(`../${p}`, import.meta.url);
+    const load = (p) => import(at(p).href);
+    const { loadOpennessSources } = await import(new URL("./lib/openness-sources.mjs", import.meta.url));
+    const [g, vc, rl, oi, ie, oa, wp, wv, ss, tr, pt] = await Promise.all([
+      load("src/lib/vendorGlance.mjs"),
+      load("src/lib/vendorCoverage.mjs"),
+      load("src/lib/rateLimitCalc.mjs"),
+      load("src/lib/opennessIndex.mjs"),
+      load("src/data/integrate.entries.ts"),
+      load("src/data/oauthVendors.ts"),
+      load("src/data/webhookPayloads.ts"),
+      load("src/lib/webhookVerifier.mjs"),
+      load("src/lib/starterScaffold.mjs"),
+      load("src/lib/toolRegistry.ts"),
+      load("src/data/pageTitles.ts"),
+    ]);
+    // The read dates as src/lib/coverageView.ts computes them (each guide's
+    // `updated`), and OPENNESS_UPDATED read as a literal: src/lib/openness.ts
+    // imports with `@/`, which plain node does not resolve.
+    const guideUpdated = (guide) => ie.integrateEntries.find((e) => e.slug === guide.slice("/integrate/".length))?.updated ?? "unknown";
+    const dates = (list) => Object.fromEntries(list.map((v) => [v.id, guideUpdated(v.guide)]));
+    const opennessUpdated = /export const OPENNESS_UPDATED = "(\d{4}-\d{2}-\d{2})"/.exec(fs.readFileSync(at("src/lib/openness.ts"), "utf8"))?.[1];
+    if (!opennessUpdated) throw new Error("OPENNESS_UPDATED could not be read from src/lib/openness.ts");
+    compiled = g.compileVendorGlances({
+      coverage: {
+        metrics: vc.COVERAGE_METRICS,
+        vendors: vc.COVERAGE_VENDORS,
+        deliveryLabels: vc.DELIVERY_LABELS,
+        kindLabels: vc.KIND_LABELS,
+        cellState: vc.cellState,
+        pushes: vc.pushes,
+        stateToSearch: vc.coverageStateToSearch,
+        checked: dates(vc.COVERAGE_VENDORS),
+      },
+      rate: { vendors: rl.RATE_LIMIT_VENDORS, notDocumented: rl.NOT_DOCUMENTED, windowLabel: rl.windowLabel, checked: dates([...rl.RATE_LIMIT_VENDORS, ...rl.NOT_DOCUMENTED]) },
+      openness: {
+        checks: oi.OPENNESS_CHECKS,
+        vendors: oi.deriveOpenness(await loadOpennessSources()),
+        notScored: oi.OPENNESS_NOT_SCORED,
+        statusLabels: oi.STATUS_LABEL,
+        path: oi.OPENNESS_PATH,
+        vendorAnchor: oi.vendorAnchor,
+        updated: opennessUpdated,
+      },
+      tools: {
+        names: { ...Object.fromEntries(tr.ALL_TOOLS.map((t) => [t.path, t.name])), "/webhooks": pt.PAGE_H1["/webhooks"] },
+        oauth: oa.OAUTH_VENDORS,
+        verifier: wv.WEBHOOK_VENDORS,
+        scaffold: ss.SCAFFOLD_VENDORS,
+        webhookPayloads: wp.WEBHOOK_VENDORS,
+      },
+    });
+    vg = g;
+  } catch (err) {
+    bad(`the glances could not be recompiled from the data modules: ${err instanceof Error ? err.message : err}`);
+  }
+
+  const fileOf = new Map(htmls.map((h) => [routeOf(h), h]));
+  const idCache = new Map();
+  const idsOf = (route) => {
+    if (!idCache.has(route)) idCache.set(route, new Set([...fs.readFileSync(fileOf.get(route), "utf8").matchAll(/\sid="([^"]*)"/g)].map((m) => fullDecode(m[1]))));
+    return idCache.get(route);
+  };
+  const n = { pages: 0, cells: 0, checks: 0, texts: 0, quotesIn: 0, quotesOut: 0, tools: 0, fragments: 0, scanned: 0, ptbr: 0, chunks: 0 };
+  const glancePaths = new Set(compiled ? Object.keys(compiled.glances) : []);
+
+  if (compiled) {
+    if (glancePaths.size !== vg.GLANCE_VENDOR_COUNT) bad(`${glancePaths.size} glances compiled, expected ${vg.GLANCE_VENDOR_COUNT}`);
+    for (const [route, g] of Object.entries(compiled.glances)) {
+      const at = (m) => bad(`${route}: ${m}`);
+      const file = fileOf.get(route);
+      if (!file || notFoundSet.has(route)) {
+        at(file ? "renders notFound()" : "was not built");
+        continue;
+      }
+      const html = fs.readFileSync(file, "utf8");
+      const roots = [...html.matchAll(/<section\b[^>]*\sdata-vendor-glance(?:="([^"]*)")?[^>]*>/g)];
+      if (roots.length !== 1) {
+        at(`has ${roots.length} section[data-vendor-glance] elements, expected exactly 1`);
+        if (!roots.length) continue;
+      }
+      if (fullDecode(roots[0][1] ?? "") !== g.id) at(`section[data-vendor-glance] is ${JSON.stringify(roots[0][1] ?? "")}, expected "${g.id}"`);
+      const sec = innerOf(html, /<section\b[^>]*\sdata-vendor-glance(?:="[^"]*")?[^>]*>/);
+      if (sec === null) {
+        at("section[data-vendor-glance] is not closed");
+        continue;
+      }
+      n.pages++;
+
+      // 1. Heading and summary.
+      const h2s = [...sec.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => blockText(m[1]));
+      if (h2s.length !== 1 || h2s[0] !== vg.glanceHeading(g)) at(`the panel's h2 is ${JSON.stringify(h2s)}, expected exactly one, ${JSON.stringify(vg.glanceHeading(g))}`);
+      if (!holds(sec, vg.summarySentence(g))) at(`the summary sentence is not in the panel: "${short(vg.summarySentence(g))}"`);
+
+      // 2. The 13 metric cells, in dataset order.
+      const cells = [...sec.matchAll(/<li\b[^>]*\sdata-glance-metric="[^"]*"[^>]*>/g)].map((m) => attrsOf(m[0]));
+      const gotIds = cells.map((c) => c["data-glance-metric"]);
+      const wantIds = g.metrics.map((m) => m.id);
+      if (gotIds.join() !== wantIds.join()) at(`metric cells are [${gotIds.join(", ")}], expected the ${wantIds.length} metrics in order [${wantIds.join(", ")}]`);
+      for (const m of g.metrics) {
+        const c = cells.find((x) => x["data-glance-metric"] === m.id);
+        if (!c) {
+          at(`li[data-glance-metric="${m.id}"] is missing`);
+          continue;
+        }
+        if (c["data-state"] !== m.state) at(`${m.id} is data-state=${JSON.stringify(c["data-state"])}; the data gives "${m.state}"`);
+        else n.cells++;
+        const li = innerOf(sec, new RegExp(`<li\\b[^>]*\\sdata-glance-metric="${reEsc(m.id)}"[^>]*>`)) ?? "";
+        if (!holds(li, vg.stateSentence(m))) at(`${m.id} does not carry "${vg.stateSentence(m)}"`);
+        if (m.state === "yes" && m.res && !holds(li, m.res)) at(`${m.id} is documented at "${m.res}", which its cell does not show`);
+      }
+
+      // 3. Delivery, history and rate, each in its own block.
+      const block = (id) => {
+        const re = new RegExp(`<[a-z0-9]+\\b[^>]*\\sdata-glance-block="${id}"[^>]*>`, "g");
+        const count = [...sec.matchAll(re)].length;
+        if (count !== 1) at(`has ${count} [data-glance-block="${id}"], expected 1`);
+        return count ? innerOf(sec, new RegExp(re.source)) ?? "" : null;
+      };
+      const want = (b, id, s, what) => {
+        if (b === null) return;
+        n.texts++;
+        if (!holds(b, s)) at(`the ${id} block does not show ${what}: "${short(ws(s))}"`);
+      };
+      const delivery = block("delivery");
+      for (const d of g.delivery) {
+        want(delivery, "delivery", d.label, `the ${d.mode} label`);
+        want(delivery, "delivery", d.note, `the ${d.mode} note`);
+      }
+      const history = block("history");
+      for (const h of g.history) want(history, "history", h.note, "a history note");
+      for (const r of g.resolution ?? []) want(sec, "panel", r.note, "a resolution note");
+      const rate = block("rate");
+      if (g.rate.kind === "limits") {
+        // The panel prints the first tier's rows and counts the rest.
+        const tiers = [...new Set(g.rate.rows.map((r) => r.tier))];
+        for (const r of g.rate.rows.filter((x) => x.tier === tiers[0])) {
+          want(rate, "rate", r.allowed, `the ${r.tier} "${r.label}" limit`);
+          want(rate, "rate", r.scope, `the ${r.tier} "${r.label}" scope`);
+        }
+        if (tiers.length > 1) want(rate, "rate", `${tiers.length - 1} more tier`, "the count of the other tiers");
+        if (g.rate.scopeNote) want(rate, "rate", g.rate.scopeNote.text, "the scope note");
+      } else if (g.rate.kind === "unlimited") want(rate, "rate", g.rate.text, "the not-rate-limited statement");
+      else if (g.rate.kind === "not-documented") want(rate, "rate", g.rate.reason, "the not-documented reason");
+      else want(rate, "rate", "No request limit is tracked for this vendor.", "the no-limit line");
+
+      // 4. Developer basics.
+      const access = block("access");
+      const checks = [...sec.matchAll(/<li\b[^>]*\sdata-glance-check="[^"]*"[^>]*>/g)].map((m) => attrsOf(m[0]));
+      if (g.access) {
+        const got = checks.map((c) => `${c["data-glance-check"]}=${c["data-status"]}`);
+        const exp = g.access.map((c) => `${c.id}=${c.status}`);
+        if (got.join() !== exp.join()) at(`access checks are [${got.join(", ")}], expected [${exp.join(", ")}]`);
+        else n.checks += exp.length;
+        if (access !== null && [...access.matchAll(/<li\b[^>]*\sdata-glance-check=/g)].length !== checks.length) at("an li[data-glance-check] sits outside the access block");
+      } else {
+        if (checks.length) at(`renders ${checks.length} li[data-glance-check], but ${g.name} is not in the openness index`);
+        if (g.accessNote) want(access, "access", g.accessNote, "the not-scored reason");
+      }
+
+      // 5. Tool links: exactly the recomputed set, in the tools block, each a built page.
+      const tools = block("tools");
+      const links = [...sec.matchAll(/<a\b[^>]*\sdata-glance-tool="[^"]*"[^>]*>/g)].map((m) => attrsOf(m[0]));
+      if (tools !== null && [...tools.matchAll(/<a\b[^>]*\sdata-glance-tool=/g)].length !== links.length) at("an a[data-glance-tool] sits outside the tools block");
+      const gotT = links.map((a) => `${a["data-glance-tool"]} ${a.href}`).sort();
+      const expT = g.tools.map((t) => `${t.id} ${t.href}`).sort();
+      if (gotT.join(" | ") !== expT.join(" | ")) {
+        const missing = expT.filter((x) => !gotT.includes(x));
+        const extra = gotT.filter((x) => !expT.includes(x));
+        at(`tool links differ from the glance: missing [${missing.join(", ")}], unexpected [${extra.join(", ")}]${missing.length + extra.length === 0 ? " (a link is repeated)" : ""}`);
+      }
+      for (const t of g.tools) {
+        n.tools++;
+        const u = new URL(t.href, "https://aifitnessapi.com");
+        if (!fileOf.has(u.pathname) || notFoundSet.has(u.pathname)) {
+          at(`tool ${t.id} links ${t.href}, and ${u.pathname} ${fileOf.has(u.pathname) ? "renders notFound()" : "was not built"}`);
+          continue;
+        }
+        if (u.hash) {
+          const frag = decodeURIComponent(u.hash.slice(1));
+          if (!idsOf(u.pathname).has(frag)) at(`tool ${t.id} links ${t.href}, and ${u.pathname} has no element with id="${frag}"`);
+          else n.fragments++;
+        }
+      }
+
+      // 6. Quotations, exactly, in both directions, each inside a link to its own source.
+      const sources = block("sources");
+      if (sources !== null && !/<details\b[^>]*\sdata-glance-block="sources"/.test(sec)) at('[data-glance-block="sources"] is not a <details> element');
+      const allQs = [...sec.matchAll(/<q\b[^>]*>([\s\S]*?)<\/q>/g)].map((m) => inlineText(m[1]));
+      const linked = []; // { q, href, rel }
+      for (const a of sec.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+        const attrs = attrsOf(` ${a[1]}`);
+        for (const q of a[2].matchAll(/<q\b[^>]*>([\s\S]*?)<\/q>/g)) linked.push({ q: inlineText(q[1]), href: attrs.href ?? "", rel: attrs.rel ?? "" });
+      }
+      for (const q of allQs.filter((x) => !linked.some((l) => l.q === x))) at(`a <q> is not inside a link: "${short(q)}"`);
+      for (const l of linked) if (!/(^|\s)noopener(\s|$)/.test(l.rel)) at(`the link around "${short(l.q, 50)}" has rel=${JSON.stringify(l.rel)}, without noopener`);
+      const srcs = vg.glanceSources(g);
+      const secInline = inlineText(sec);
+      for (const s of srcs) {
+        n.quotesIn++;
+        const q = ws(s.quote);
+        if (!allQs.includes(q)) at(`a source quote is not in the panel as a <q>: "${short(q)}"${secInline.includes(q) ? " (it is there, outside a quotation element)" : ""}`);
+        else if (!linked.some((l) => l.q === q && l.href === s.url)) at(`the quote "${short(q, 60)}" is not inside a link to its source ${s.url} (links: ${[...new Set(linked.filter((l) => l.q === q).map((l) => l.href))].join(", ") || "none"})`);
+      }
+      for (const q of allQs) {
+        n.quotesOut++;
+        if (!srcs.some((s) => ws(s.quote) === q)) at(`the panel quotes "${short(q)}" in a <q>, and no fact of the glance holds that quotation`);
+      }
+      for (const l of linked) {
+        const owners = srcs.filter((s) => ws(s.quote) === l.q);
+        if (owners.length && !owners.some((s) => s.url === l.href)) at(`"${short(l.q, 60)}" links ${l.href}, not its source ${owners.map((s) => s.url).join(" or ")}`);
+      }
+    }
+  }
+
+  // 7. Nowhere else: no other built page carries the panel, pt-BR editions included.
+  for (const h of htmls) {
+    const r = routeOf(h);
+    if (glancePaths.has(r)) continue;
+    n.scanned++;
+    if (r.startsWith("/pt-br/") && glancePaths.has(r.slice("/pt-br".length))) n.ptbr++;
+    if (/<[a-z][a-z0-9]*\b[^>]*\sdata-vendor-glance\b/.test(fs.readFileSync(h, "utf8"))) bad(`${r} renders a vendor glance panel; only the ${glancePaths.size} English vendor guides may`);
+  }
+
+  // 8. No client JavaScript: the panel is a server component, so its markup
+  // reaches the browser as HTML and RSC payload, never as code in a static
+  // chunk. A chunk that names one of its contract attributes means the panel
+  // (or a piece of it) was compiled for the client. Minified identifiers make
+  // a component-name search meaningless; attribute names survive as string
+  // keys. This does not see a client island added inside the panel that
+  // uses none of these attributes; the e2e weight scenario does.
+  {
+    const CHUNKS = ".next/static/chunks";
+    const leaks = [];
+    if (!fs.existsSync(CHUNKS)) bad(`${CHUNKS} is missing, so the client chunks could not be checked`);
+    else
+      (function walk(dir) {
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+          const p = path.join(dir, e.name);
+          if (e.isDirectory()) walk(p);
+          else if (e.name.endsWith(".js")) {
+            n.chunks++;
+            if (/data-(?:vendor-glance|glance-metric|glance-block|glance-check|glance-tool)\b/.test(fs.readFileSync(p, "utf8"))) leaks.push(path.relative(CHUNKS, p));
+          }
+        }
+      })(CHUNKS);
+    n.leaks = leaks.length;
+    if (leaks.length) bad(`client chunks carry the panel's markup (${leaks.slice(0, 4).join(", ")}${leaks.length > 4 ? ` +${leaks.length - 4}` : ""}); VendorGlance must stay a server component with no client JavaScript`);
+  }
+
+  if (compiled) {
+    console.log(
+      `Vendor glance: ${n.pages}/${glancePaths.size} guides; ${n.cells} metric cells and ${n.checks} access checks match the data; ${n.texts} delivery, history, rate and access texts shown; ${n.quotesIn} source quotations found as linked <q>, ${n.quotesOut} panel quotations traced to the glance; ${n.tools} tool links exact (${n.fragments} fragments resolved); ${n.scanned} other pages (${n.ptbr} pt-BR editions of the guides) without a panel; ${n.chunks - (n.leaks ?? 0)} of ${n.chunks} client chunks without its markup.`,
+    );
+  }
+}
+
 // ── Vendor menus (ops/EXPANSION-3-2026-10-17.md, item 1.2). src/data/vendorHubs.ts
 // lists every page about each vendor; each of them renders the same menu
 // (components/VendorHubMenu), and the vendor's hub links them all, so a search

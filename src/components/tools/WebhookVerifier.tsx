@@ -9,6 +9,7 @@ import {
   explainPayload,
   verifyWebhook,
 } from "@/lib/webhookVerifier.mjs";
+import { parseVendorParam } from "@/lib/vendorParam.mjs";
 
 /**
  * The interactive half of /tools/webhook-verifier.
@@ -75,6 +76,16 @@ export default function WebhookVerifier() {
     },
     [vendor.id],
   );
+
+  // `?vendor=<id>` (the vendor guides' "at a glance" panel links here with
+  // it): read after mount so the server HTML and the first client render
+  // match, then picked exactly as a click on the vendor would, so the reset
+  // below runs for it. Unknown, blank or differently cased ids change
+  // nothing; the URL is never written.
+  useEffect(() => {
+    const id = parseVendorParam(window.location.search, WEBHOOK_VENDORS.map((v) => v.id));
+    if (id) setVendorId(id);
+  }, []);
 
   // A new vendor starts clean: a Polar secret is not a WHOOP secret.
   useEffect(() => {
