@@ -460,6 +460,18 @@ export function convertHash(from, to) {
 }
 
 /**
+ * The link other pages use into the converter: the pair in the query string
+ * and a plain #convert fragment, so the fragment names a real element (qa's
+ * FRAGMENT-DEAD). The converter reads it and rewrites the address to
+ * convertHash(), the form its own share link copies.
+ *
+ * @param {string} from @param {string} to
+ */
+export function convertQuery(from, to) {
+  return `?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}${HASH_PREFIX}`;
+}
+
+/**
  * Read #convert?from=&to= against the data. Returns null when the hash holds
  * no converter state; an unknown source falls back to the default and a missing,
  * unknown or repeated target to defaultTarget().

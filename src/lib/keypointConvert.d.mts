@@ -43,6 +43,7 @@ export function pythonCode(conv: Conversion | null, meta: CodeMeta): string;
 export function jsCode(conv: Conversion | null, meta: CodeMeta): string;
 export function mappingJson(conv: Conversion | null, meta: CodeMeta): string;
 export function convertHash(from: string, to: string): string;
+export function convertQuery(from: string, to: string): string;
 export function parseConvertHash(
   schemes: KScheme[],
   crosswalk: KRow[],

@@ -110,7 +110,15 @@ export default function KeypointConverter({ schemes, crosswalk, meta, rule, cano
 
   useEffect(() => {
     const load = () => {
-      const s = parseConvertHash(schemes, crosswalk, window.location.hash, CONVERT_DEFAULTS);
+      let s = parseConvertHash(schemes, crosswalk, window.location.hash, CONVERT_DEFAULTS);
+      // Links from other pages carry the pair as ?from=&to=#convert (so the
+      // fragment is a real id); read it, then rewrite the address to the
+      // hash form the share link uses.
+      const q = new URLSearchParams(window.location.search);
+      if (!s && q.has("from")) {
+        s = parseConvertHash(schemes, crosswalk, `${HASH_PREFIX}?${q.toString()}`, CONVERT_DEFAULTS);
+        if (s) window.history.replaceState(null, "", `${window.location.pathname}${convertHash(s.from, s.to)}`);
+      }
       if (!s) return;
       setFrom(s.from);
       setTo(s.to);

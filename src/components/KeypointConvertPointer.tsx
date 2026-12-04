@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { POSE_CROSSWALK, POSE_SCHEMES } from "@/data/poseKeypoints";
-import { convertHash, defaultTarget } from "@/lib/keypointConvert.mjs";
+import { convertQuery, defaultTarget } from "@/lib/keypointConvert.mjs";
 
 /**
  * A one-line pointer from the /pose-keypoints hub and every scheme page to
@@ -15,7 +15,7 @@ const LINK = "font-medium text-brand-600 hover:text-brand-500";
 export default function KeypointConvertPointer({ scheme }: { scheme?: string }) {
   const s = scheme ? POSE_SCHEMES.find((x) => x.slug === scheme) : undefined;
   const to = s ? defaultTarget(POSE_SCHEMES, POSE_CROSSWALK, s.slug) : null;
-  const href = s && to ? `${TOOL}${convertHash(s.slug, to)}` : `${TOOL}#convert`;
+  const href = s && to ? `${TOOL}${convertQuery(s.slug, to)}` : `${TOOL}#convert`;
   return (
     <p className="mt-6 rounded-xl border border-[var(--border)] p-4 text-sm leading-relaxed text-[var(--muted)]" data-kp-convert-pointer>
       {s ? `Have keypoints in ${s.shortName} order?` : "Have keypoints in one scheme’s order and need another’s?"}{" "}

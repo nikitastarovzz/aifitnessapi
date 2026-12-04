@@ -358,3 +358,9 @@ test("formatted output parses back to the same value", () => {
     assert.deepEqual(JSON.parse(lib.formatJson(r.output, r.stride ?? 3)), r.output);
   }
 });
+
+test("links from other pages put the pair in the query and keep #convert a real id", () => {
+  assert.equal(lib.convertQuery("halpe-26", "coco-17"), "?from=halpe-26&to=coco-17#convert");
+  const q = new URLSearchParams(lib.convertQuery("halpe-26", "coco-17").split("#")[0]);
+  assert.deepEqual(lib.parseConvertHash(SCHEMES, XW, `#convert?${q}`, { from: "coco-17" }), { from: "halpe-26", to: "coco-17" });
+});

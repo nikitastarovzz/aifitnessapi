@@ -33,6 +33,9 @@ page.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
 page.on("pageerror", (e) => errors.push(String(e)));
+// /_vercel/insights is served by Vercel's platform, not by `next start`;
+// answer it with an empty script so a local production server runs clean.
+await page.route("**/_vercel/**", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
 // Third-party hosts (analytics, fonts) may be unreachable from a sandbox; a
 // failed load of one is listed, not counted. Any failed load from BASE fails.
 const external = [];
@@ -92,7 +95,7 @@ await noHScroll("/tools/keypoint-playground");
 // 6. The pointer on a scheme page lands on the converter with that scheme as source.
 await page.goto(`${BASE}/pose-keypoints/openpose-body-25`, { waitUntil: "networkidle" });
 const href = await page.$eval('[data-cta="keypoint-convert-pointer"]', (e) => e.getAttribute("href"));
-assert.equal(href, "/tools/keypoint-playground#convert?from=openpose-body-25&to=openpose-coco-18");
+assert.equal(href, "/tools/keypoint-playground?from=openpose-body-25&to=openpose-coco-18#convert");
 await noHScroll("/pose-keypoints/openpose-body-25");
 await page.click('[data-cta="keypoint-convert-pointer"]');
 await page.waitForFunction(() => document.querySelector("[data-kc-from]")?.value === "openpose-body-25");
