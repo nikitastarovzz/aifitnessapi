@@ -64,6 +64,15 @@
  *   - Derived fields keep their evidence (matches, publisherEvidence,
  *     licenseEvidence), and are null where the source does not state them.
  *
+ * How each package runs. Besides names, the generator keeps what an entry
+ * declares for starting a package: its runtimeArguments and packageArguments
+ * (argumentsOf below), which environment variables and headers it marks
+ * required, values it sets for non-secret variables and header templates such
+ * as "Bearer {token}", and the local URL of a package served over HTTP. The
+ * "Add to your client" configs on /health-mcp-servers
+ * (src/lib/mcpServerFinder.ts) are built from these fields alone, so a field
+ * dropped here is an argument missing there.
+ *
  * Writes only when something changed, or when the stamp is a week old. The
  * workflow (.github/workflows/mcp-health-servers.yml) decides whether a diff
  * is worth a commit.
@@ -631,6 +640,47 @@ async function packageFacts(p) {
 
 const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/**
+ * A package's runtimeArguments or packageArguments, as the registry's
+ * server.schema.json defines them: "positional" (a value inserted verbatim, or
+ * a valueHint naming one the user supplies) or "named" (a flag, with or
+ * without a value). Kept: the type, flag name, the value the entry sets (never
+ * one it marks secret unless it is a {template}), the valueHint, isRequired,
+ * a non-secret default, and the {variable} names a value refers to with which
+ * are secret. `expectsValue` separates a bare flag such as docker's --rm from
+ * a flag that takes a value the user supplies: the entry sets no value but
+ * describes one (a description, default, format, choices or placeholder),
+ * the same test VS Code's registry installer applies before it prompts for a
+ * value. Not kept: descriptions and placeholders, which are prose for a human.
+ */
+function argumentsOf(list) {
+  return (Array.isArray(list) ? list : [])
+    .filter((a) => a && (a.type === "positional" || (a.type === "named" && typeof a.name === "string")))
+    .map((a) => {
+      const vars = a.variables && typeof a.variables === "object" ? Object.entries(a.variables) : [];
+      const value = typeof a.value === "string" && (a.isSecret !== true || /\{[^}]+\}/.test(a.value)) ? a.value : null;
+      return {
+        type: a.type,
+        name: a.type === "named" ? a.name : null,
+        value,
+        valueHint: typeof a.valueHint === "string" ? a.valueHint : null,
+        isRequired: a.isRequired === true,
+        isSecret: a.isSecret === true,
+        default: typeof a.default === "string" && a.isSecret !== true ? a.default : null,
+        expectsValue:
+          value === null &&
+          (a.type === "positional" ||
+            typeof a.description === "string" ||
+            a.default !== undefined ||
+            a.format !== undefined ||
+            Array.isArray(a.choices) ||
+            typeof a.placeholder === "string"),
+        variables: vars.map(([name]) => name),
+        secretVariables: vars.filter(([, v]) => v?.isSecret === true).map(([name]) => name),
+      };
+    });
+}
+
 const servers = [];
 let npmLookups = 0;
 let pypiLookups = 0;
@@ -653,11 +703,24 @@ for (const { entry, versionRule, matches } of inScope) {
       identifier: p.identifier,
       version: p.version ?? null,
       transport: p.transport?.type ?? null,
+      // A local package served over HTTP names the URL it listens on; it may
+      // carry {--flag} or {valueHint} placeholders that refer to its arguments.
+      transportUrl: typeof p.transport?.url === "string" ? p.transport.url : null,
       runtimeHint: p.runtimeHint ?? null,
       // Names only, never a value: the variables the entry says the package
       // reads, and which of them it marks isSecret (tokens, passwords).
       environmentVariables: env.map((v) => v.name),
       secretEnvironmentVariables: env.filter((v) => v.isSecret === true).map((v) => v.name),
+      requiredEnvironmentVariables: env.filter((v) => v.isRequired === true).map((v) => v.name),
+      // The schema says a set value "should not be configurable by end users";
+      // kept only for variables the entry does not mark secret.
+      environmentValues: env
+        .filter((v) => typeof v.value === "string" && v.isSecret !== true)
+        .map((v) => ({ name: v.name, value: v.value })),
+      // The command-line arguments the entry declares, in its order: for the
+      // runtime command (docker, npx, uvx) and for the package's own binary.
+      runtimeArguments: argumentsOf(p.runtimeArguments),
+      packageArguments: argumentsOf(p.packageArguments),
       facts,
     });
   }
@@ -671,6 +734,12 @@ for (const { entry, versionRule, matches } of inScope) {
         // Header names the entry declares for the remote, and which are secret.
         headers: (r.headers ?? []).filter((h) => typeof h?.name === "string").map((h) => h.name),
         secretHeaders: (r.headers ?? []).filter((h) => typeof h?.name === "string" && h.isSecret === true).map((h) => h.name),
+        requiredHeaders: (r.headers ?? []).filter((h) => typeof h?.name === "string" && h.isRequired === true).map((h) => h.name),
+        // A header value the entry sets, such as "Bearer {token}": kept only
+        // when it is a template or the header is not secret, never a literal secret.
+        headerValues: (r.headers ?? [])
+          .filter((h) => typeof h?.name === "string" && typeof h.value === "string" && (h.isSecret !== true || /\{[^}]+\}/.test(h.value)))
+          .map((h) => ({ name: h.name, value: h.value })),
         // {name} placeholders in the URL, and which the entry marks secret:
         // a secret here travels inside the URL itself.
         urlVariables: variables.map(([name]) => name),
@@ -819,6 +888,26 @@ export type McpPackageFacts = {
   deprecated?: string | null;
 };
 
+/** A runtime or package argument as the entry declares it (server.schema.json Argument). */
+export type McpArgument = {
+  type: "positional" | "named";
+  /** The flag, leading dashes included; null for a positional argument. */
+  name: string | null;
+  /** The value the entry sets; may contain {variable} placeholders. Never a value the entry marks secret. */
+  value: string | null;
+  /** For a positional argument without a value: the label of the value the user supplies. */
+  valueHint: string | null;
+  isRequired: boolean;
+  isSecret: boolean;
+  /** The default the entry states, when the argument is not secret. */
+  default: string | null;
+  /** True when the entry sets no value but describes one for the user to supply; false for a bare flag or a set value. */
+  expectsValue: boolean;
+  /** {variable} names the value refers to, and the subset marked isSecret. */
+  variables: string[];
+  secretVariables: string[];
+};
+
 export type McpPackage = {
   registryType: string;
   registryBaseUrl: string | null;
@@ -827,11 +916,21 @@ export type McpPackage = {
   version: string | null;
   /** stdio, streamable-http or sse, as the entry states it. */
   transport: string | null;
+  /** For a package served over HTTP: the local URL the entry lists, which may carry {placeholders}. */
+  transportUrl: string | null;
   runtimeHint: string | null;
   /** Environment variable names the entry declares (never values). */
   environmentVariables: string[];
   /** The subset the entry marks isSecret. */
   secretEnvironmentVariables: string[];
+  /** The subset the entry marks isRequired. */
+  requiredEnvironmentVariables: string[];
+  /** Values the entry sets for variables it does not mark secret. */
+  environmentValues: { name: string; value: string }[];
+  /** Arguments for the runtime command (docker, npx, uvx), in the entry's order. */
+  runtimeArguments: McpArgument[];
+  /** Arguments for the package's own binary, in the entry's order. */
+  packageArguments: McpArgument[];
   facts: McpPackageFacts | null;
 };
 
@@ -843,6 +942,10 @@ export type McpRemote = {
   headers: string[];
   /** The subset the entry marks isSecret. */
   secretHeaders: string[];
+  /** The subset the entry marks isRequired. */
+  requiredHeaders: string[];
+  /** Header values the entry sets: templates such as "Bearer {token}", or a non-secret value. */
+  headerValues: { name: string; value: string }[];
   /** {name} placeholders the URL carries (never values). */
   urlVariables: string[];
   /** The subset the entry marks isSecret — a secret that travels inside the URL. */

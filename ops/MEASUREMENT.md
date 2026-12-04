@@ -313,6 +313,16 @@ holds the message, an app name or a guideline.
 | `rejection-appeal-apple`, `rejection-appeal-google` | `compliance-hub` | "Apple's appeal form" and "Google's appeal form" in "What to send back" | a link to Apple's appeal form (behind Apple sign-in) or Google's appeal troubleshooter |
 | `rejection-decoder-open` | `compliance-hub-top`, `compliance-spoke`, `store-checklist` | The line near the top of `/compliance`, the line on each App Store and Google Play rule page in `/compliance` (`components/RejectionDecoderLink`, opening the decoder on that page's guideline where the page has one), and the line under the checklist on `/tools/store-submission-checklist` | opening the decoder |
 
+Added 2026-12-04 (the MCP server finder on `/health-mcp-servers#finder`,
+`components/McpServerFinder`). Fixed ids only: the filters live in the
+address hash and are not part of the event, and no event names the server,
+the config or the search text.
+
+| id | source | Where | What the click is |
+|---|---|---|---|
+| `mcp-finder-copy-command` | `health-mcp-finder` | "Copy" beside the command a package's registry record implies, under "Add to your client" on a finder result | copying that command (the click is counted; the text is not sent) |
+| `mcp-finder-copy-claude`, `mcp-finder-copy-cursor`, `mcp-finder-copy-vscode` | `health-mcp-finder` | "Copy config" on the Claude Desktop, Cursor or VS Code tab of the same panel | copying that client's JSON config (the click is counted; the config is not sent) |
+
 ## UTM on links to the funder
 
 Every placement link to kinestex.com is built by `funderHref(placement, path)`
