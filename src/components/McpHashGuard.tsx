@@ -13,9 +13,11 @@ import { useEffect } from "react";
 export default function McpHashGuard() {
   useEffect(() => {
     const go = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      // The finder keeps its filters after the anchor (#finder?source=garmin): scroll to the anchor.
+      const id = decodeURIComponent(window.location.hash.slice(1)).split("?")[0];
       if (!id) return;
-      document.documentElement.classList.add("mcp-cv-off");
+      // The finder sits above the groups, so its anchor needs no real group heights.
+      if (id !== "finder") document.documentElement.classList.add("mcp-cv-off");
       requestAnimationFrame(() =>
         requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView()),
       );
