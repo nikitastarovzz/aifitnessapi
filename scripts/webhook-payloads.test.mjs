@@ -62,9 +62,9 @@ test("a changed field type fails validation", () => {
   assert.notDeepEqual(validate(ws, { userid: "abc", appli: "1" }), []);
   const g = WEBHOOK_VENDORS.find((x) => x.id === "google-health");
   const gs = payloadSchema(g, g.payloads[0], "");
-  assert.notDeepEqual(validate(gs, { data: { ...g.payloads[0].sample.data, operation: "MERGE" } }), []);
-  // Batched Google notifications (an array of the same objects) also validate.
-  assert.deepEqual(validate(gs, [g.payloads[0].sample, g.payloads[3].sample]), []);
+  assert.notDeepEqual(validate(gs, [{ data: { ...g.payloads[0].sample[0].data, operation: "MERGE" } }]), []);
+  // Google delivers every notification as an array; a batch joining two documented examples also validates.
+  assert.deepEqual(validate(gs, [...g.payloads[0].sample, ...g.payloads[3].sample]), []);
 });
 
 test("the sender file is current with the data", () => {

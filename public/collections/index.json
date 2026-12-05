@@ -410,8 +410,8 @@
       ],
       "postman": "/collections/google-health.postman_collection.json",
       "bruno": "/collections/google-health.bruno.zip",
-      "postmanBytes": 21867,
-      "brunoBytes": 16054,
+      "postmanBytes": 22088,
+      "brunoBytes": 16281,
       "brunoFiles": [
         "bruno.json",
         "collection.bru",
