@@ -8,7 +8,7 @@
  * posts and translations: the commit that added the file; generated
  * sections: the commit that added the route, or the item to the data file if
  * that came later). Keyed by URL path without the leading slash.
- * 610 rows.
+ * 616 rows.
  *
  * This is datePublished; an entry's `updated` stamp is dateModified. A key
  * missing here means the page postdates the last regeneration — rerun the
@@ -358,22 +358,28 @@ export const PUBLISHED: Record<string, string> = {
   "google-health-api/food": "2026-10-17",
   "google-health-api/food-measurement-unit": "2026-10-17",
   "google-health-api/heart-rate": "2026-10-17",
+  "google-health-api/heart-rate-notification": "2026-12-04",
   "google-health-api/heart-rate-variability": "2026-10-17",
   "google-health-api/height": "2026-10-17",
   "google-health-api/hydration-log": "2026-10-17",
   "google-health-api/irregular-rhythm-notification": "2026-10-17",
   "google-health-api/menstrual-period": "2026-10-17",
+  "google-health-api/mindfulness-session": "2026-12-04",
   "google-health-api/moods": "2026-10-17",
   "google-health-api/nutrition-log": "2026-10-17",
   "google-health-api/ovulation-test": "2026-10-17",
   "google-health-api/oxygen-saturation": "2026-10-17",
   "google-health-api/respiratory-rate-sleep-summary": "2026-10-17",
   "google-health-api/run-vo2-max": "2026-10-17",
+  "google-health-api/running-vertical-oscillation": "2026-12-04",
   "google-health-api/scopes": "2026-10-17",
   "google-health-api/sedentary-period": "2026-10-17",
   "google-health-api/skin-temperature-sensors": "2026-10-17",
   "google-health-api/sleep": "2026-10-17",
+  "google-health-api/speed": "2026-12-04",
+  "google-health-api/step-cadence": "2026-12-04",
   "google-health-api/steps": "2026-10-17",
+  "google-health-api/stride-length": "2026-12-04",
   "google-health-api/swim-lengths-data": "2026-10-17",
   "google-health-api/symptoms": "2026-10-17",
   "google-health-api/time-in-heart-rate-zone": "2026-10-17",
