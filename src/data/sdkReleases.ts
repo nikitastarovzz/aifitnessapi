@@ -35,7 +35,7 @@ export type SdkRepo = {
 };
 
 /** The date CI last reached the GitHub API. */
-export const SDK_CHECKED_ON = "2026-12-04";
+export const SDK_CHECKED_ON = "2026-12-07";
 
 export const SDK_REPOS: SdkRepo[] = [
   {
@@ -93,7 +93,7 @@ export const SDK_REPOS: SdkRepo[] = [
     "url": "https://github.com/matinzd/react-native-health-connect",
     "stars": 426,
     "archived": false,
-    "pushedAt": "2026-12-04",
+    "pushedAt": "2026-12-07",
     "releases": [
       {
         "tag": "v5.0.0",
