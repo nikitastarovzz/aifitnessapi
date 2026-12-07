@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -38,6 +38,7 @@
     "/alternatives/human-api-alternatives": "2026-10-21",
     "/alternatives/junction-alternatives": "2026-11-25",
     "/alternatives/kinestex-alternatives": "2026-10-10",
+    "/alternatives/nutritics-alternatives": "2026-12-06",
     "/alternatives/nutritionix-alternatives": "2026-07-16",
     "/alternatives/oura-api-alternatives": "2026-07-17",
     "/alternatives/sency-alternatives": "2026-10-21",
@@ -47,6 +48,7 @@
     "/alternatives/wahoo-api-alternatives": "2026-11-12",
     "/alternatives/whoop-api-alternatives": "2026-07-22",
     "/alternatives/withings-api-alternatives": "2026-11-14",
+    "/answers-search": "2026-12-06",
     "/apis": "2026-10-08",
     "/apis/apple-vision": "2026-08-28",
     "/apis/edamam": "2026-08-30",
@@ -193,6 +195,7 @@
     "/compare/exercisedb-vs-wger": "2026-07-28",
     "/compare/fitbit-vs-apple-watch": "2026-07-27",
     "/compare/fitbit-vs-oura": "2026-07-26",
+    "/compare/kinestex-vs-kemtai": "2026-12-06",
     "/compare/kinestex-vs-quickpose": "2026-09-04",
     "/compare/kinestex-vs-sency": "2026-09-04",
     "/compare/ml-kit-vs-mediapipe": "2026-12-03",
