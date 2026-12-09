@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-09",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
@@ -171,15 +171,15 @@
     },
     {
       "file": "health-mcp-servers-2026.csv",
-      "bytes": 206058,
-      "rows": 325,
-      "sha256": "48948943a6afb04217a9cdfc9addc241bcf69ccfd96ab676a258f920c137f818"
+      "bytes": 219549,
+      "rows": 347,
+      "sha256": "3d26ae21cc85cff6e78f6a9d0c925f23285b2b8214a769f987d7770b835f6a86"
     },
     {
       "file": "health-mcp-servers-2026.json",
-      "bytes": 390927,
-      "rows": 325,
-      "sha256": "93d888fedaf11279a4c11ca6aad7fcd88a139418991d7aca93efcf2f8733eaea"
+      "bytes": 416744,
+      "rows": 347,
+      "sha256": "b74adef6d7a466ac738c2163842cf8fab707969a00da96df5e5502c13cbde765"
     },
     {
       "file": "healthkit-metadata-keys-2026.csv",
