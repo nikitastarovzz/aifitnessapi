@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
       "bytes": 203249,
       "rows": 378,
-      "sha256": "70718a687ca72345fd0bf12576a5ec3c6babc764d73cdff5bfed5869b617dae6"
+      "sha256": "5a792fd742c6d2ccdaadc9a4305385a24afab941e1c8b0024a778cfb25c039e8"
     },
     {
       "file": "bluetooth-fitness-gatt-2026.json",
       "bytes": 384778,
       "rows": 378,
-      "sha256": "ca8f807fa6f76d363e7c7cb072a5e8a3113b2a08d24cc59fbb92ecd2846c5296"
+      "sha256": "77b8c025b2efc736799253a4c11290fd5ba8d855805ee57e194572c308139c04"
     },
     {
       "file": "exercise-form-rules-2026.csv",
@@ -111,15 +111,15 @@
     },
     {
       "file": "google-health-api-data-types-2026.csv",
-      "bytes": 41299,
-      "rows": 44,
-      "sha256": "b2d65a74df079e523c59fe87a2b6fc696923eee178097eb3d9815679be6a645b"
+      "bytes": 43231,
+      "rows": 50,
+      "sha256": "190d7b677e75cb10835bd32997151f5326c0c2d201e8900381737336563f1ef8"
     },
     {
       "file": "google-health-api-data-types-2026.json",
-      "bytes": 70003,
-      "rows": 44,
-      "sha256": "9ce1d1c69adb8523664510709aa7a6773ba8cbc18a0b16fb52650c243f35b1e0"
+      "bytes": 75457,
+      "rows": 50,
+      "sha256": "7f325b85866bd6fb7bfcc9822eda120a9b97bd49d5c5bb3404376ac3d4772324"
     },
     {
       "file": "health-connect-permissions-2026.csv",
@@ -171,15 +171,15 @@
     },
     {
       "file": "health-mcp-servers-2026.csv",
-      "bytes": 201215,
-      "rows": 317,
-      "sha256": "76c4eab6b074db86be4a0ff7f31d2889f1715921aedddbe58e45a978159fb300"
+      "bytes": 206058,
+      "rows": 325,
+      "sha256": "48948943a6afb04217a9cdfc9addc241bcf69ccfd96ab676a258f920c137f818"
     },
     {
       "file": "health-mcp-servers-2026.json",
-      "bytes": 381580,
-      "rows": 317,
-      "sha256": "56ae5963c60adb68613b89d017691af960e5007683f5555a49fe859f041d4397"
+      "bytes": 390927,
+      "rows": 325,
+      "sha256": "93d888fedaf11279a4c11ca6aad7fcd88a139418991d7aca93efcf2f8733eaea"
     },
     {
       "file": "healthkit-metadata-keys-2026.csv",
