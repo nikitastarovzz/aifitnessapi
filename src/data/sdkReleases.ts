@@ -35,7 +35,7 @@ export type SdkRepo = {
 };
 
 /** The date CI last reached the GitHub API. */
-export const SDK_CHECKED_ON = "2026-12-07";
+export const SDK_CHECKED_ON = "2026-12-09";
 
 export const SDK_REPOS: SdkRepo[] = [
   {
@@ -93,8 +93,22 @@ export const SDK_REPOS: SdkRepo[] = [
     "url": "https://github.com/matinzd/react-native-health-connect",
     "stars": 426,
     "archived": false,
-    "pushedAt": "2026-12-07",
+    "pushedAt": "2026-12-09",
     "releases": [
+      {
+        "tag": "v5.2.0",
+        "name": null,
+        "publishedAt": "2026-12-09",
+        "prerelease": false,
+        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v5.2.0"
+      },
+      {
+        "tag": "v5.1.0",
+        "name": null,
+        "publishedAt": "2026-12-08",
+        "prerelease": false,
+        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v5.1.0"
+      },
       {
         "tag": "v5.0.0",
         "name": "Release 5.0.0",
@@ -115,20 +129,6 @@ export const SDK_REPOS: SdkRepo[] = [
         "publishedAt": "2026-12-03",
         "prerelease": false,
         "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.6"
-      },
-      {
-        "tag": "v4.1.5",
-        "name": "Release 4.1.5",
-        "publishedAt": "2026-12-03",
-        "prerelease": false,
-        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.5"
-      },
-      {
-        "tag": "v4.1.4",
-        "name": "Release 4.1.4",
-        "publishedAt": "2026-12-03",
-        "prerelease": false,
-        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.4"
       }
     ]
   },
@@ -140,7 +140,7 @@ export const SDK_REPOS: SdkRepo[] = [
     "url": "https://github.com/android/health-samples",
     "stars": 349,
     "archived": false,
-    "pushedAt": "2026-12-03",
+    "pushedAt": "2026-12-08",
     "releases": []
   }
 ];
