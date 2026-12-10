@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -545,6 +545,7 @@
     "/healthkit-identifiers/high-heart-rate-event": "2026-10-24",
     "/healthkit-identifiers/infrequent-menstrual-cycles": "2026-11-27",
     "/healthkit-identifiers/insulin-delivery": "2026-11-14",
+    "/healthkit-identifiers/irregular-heart-rhythm-event": "2026-12-08",
     "/healthkit-identifiers/irregular-menstrual-cycles": "2026-11-28",
     "/healthkit-identifiers/lean-body-mass": "2026-10-22",
     "/healthkit-identifiers/low-cardio-fitness-event": "2026-10-25",
@@ -833,6 +834,7 @@
     "/wear-os-data-types": "2026-10-06",
     "/wear-os-data-types/calories": "2026-12-03",
     "/wear-os-data-types/calories-daily": "2026-10-22",
+    "/wear-os-data-types/elevation-gain": "2026-12-09",
     "/wear-os-data-types/floors": "2026-10-30",
     "/wear-os-data-types/heart-rate-bpm": "2026-10-23",
     "/wear-os-data-types/location": "2026-11-10",
