@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-09",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
       "bytes": 203249,
       "rows": 378,
-      "sha256": "5a792fd742c6d2ccdaadc9a4305385a24afab941e1c8b0024a778cfb25c039e8"
+      "sha256": "f595205f00ca721e9c4a50cfcc863cb9a55213e24e55ecdc2cc7f2d46d34b726"
     },
     {
       "file": "bluetooth-fitness-gatt-2026.json",
       "bytes": 384778,
       "rows": 378,
-      "sha256": "77b8c025b2efc736799253a4c11290fd5ba8d855805ee57e194572c308139c04"
+      "sha256": "6d07b3817f9e0491814d3b13e322ea9e06f41a8b5f81d1f4e6c506a77787f3a0"
     },
     {
       "file": "exercise-form-rules-2026.csv",
