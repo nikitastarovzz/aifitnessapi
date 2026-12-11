@@ -35,7 +35,7 @@ export type SdkRepo = {
 };
 
 /** The date CI last reached the GitHub API. */
-export const SDK_CHECKED_ON = "2026-12-09";
+export const SDK_CHECKED_ON = "2026-12-11";
 
 export const SDK_REPOS: SdkRepo[] = [
   {
@@ -93,8 +93,15 @@ export const SDK_REPOS: SdkRepo[] = [
     "url": "https://github.com/matinzd/react-native-health-connect",
     "stars": 426,
     "archived": false,
-    "pushedAt": "2026-12-09",
+    "pushedAt": "2026-12-11",
     "releases": [
+      {
+        "tag": "v6.0.0",
+        "name": null,
+        "publishedAt": "2026-12-11",
+        "prerelease": false,
+        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v6.0.0"
+      },
       {
         "tag": "v5.2.0",
         "name": null,
@@ -122,13 +129,6 @@ export const SDK_REPOS: SdkRepo[] = [
         "publishedAt": "2026-12-03",
         "prerelease": false,
         "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.7"
-      },
-      {
-        "tag": "v4.1.6",
-        "name": "Release 4.1.6",
-        "publishedAt": "2026-12-03",
-        "prerelease": false,
-        "url": "https://github.com/matinzd/react-native-health-connect/releases/tag/v4.1.6"
       }
     ]
   },
