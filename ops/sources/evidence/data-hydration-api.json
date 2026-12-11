@@ -1,0 +1,147 @@
+[
+ {
+  "claim": "Apple describes dietaryWater as the amount of water consumed.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkquantitytypeidentifier/dietarywater.json",
+  "quote": "A quantity sample type that measures the amount of water consumed."
+ },
+ {
+  "claim": "dietaryWater samples use volume units.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkquantitytypeidentifier/dietarywater.json",
+  "quote": "These samples use volume units (described in"
+ },
+ {
+  "claim": "dietaryWater samples measure cumulative values.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkquantitytypeidentifier/dietarywater.json",
+  "quote": "and measure cumulative values (described in"
+ },
+ {
+  "claim": "HKUnit has an imperial fluid ounce.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkunit.json",
+  "quote": "Returns a HealthKit unit for measuring volume in imperial fluid ounces."
+ },
+ {
+  "claim": "HKUnit has a US fluid ounce.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkunit.json",
+  "quote": "Returns a HealthKit unit for measuring volume in US fluid ounces."
+ },
+ {
+  "claim": "HKUnit has an imperial pint.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkunit.json",
+  "quote": "Returns a HealthKit unit for measuring volume in imperial pints."
+ },
+ {
+  "claim": "HKUnit has prefixed liters.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkunit.json",
+  "quote": "Returns a HealthKit unit for measuring volume, using liter units with the provided prefix."
+ },
+ {
+  "claim": "A food correlation combines nutritional samples.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkcorrelationtypeidentifier/food.json",
+  "quote": "Food correlation types combine any number of nutritional samples into a single food object."
+ },
+ {
+  "claim": "Google describes HydrationRecord as one drink of water.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HydrationRecord?hl=en",
+  "quote": "Captures how much water a user drank in a single drink."
+ },
+ {
+  "claim": "The volume field is required and ranges from 0 to 100 liters.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HydrationRecord?hl=en",
+  "quote": "Required field. Valid range: 0-100 liters."
+ },
+ {
+  "claim": "VOLUME_TOTAL retrieves total hydration.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HydrationRecord?hl=en",
+  "quote": "Metric identifier to retrieve total hydration from"
+ },
+ {
+  "claim": "Zone offsets keep history aggregations consistent across travel.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HydrationRecord?hl=en",
+  "quote": "Providing these will help history aggregations results stay consistent should user travel."
+ },
+ {
+  "claim": "Without an offset, queries assume the system's current zone offset.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HydrationRecord?hl=en",
+  "quote": "Queries with user experienced time filters will assume system current zone offset if the information is absent."
+ },
+ {
+  "claim": "Volume supports liters, milliliters and US fluid ounces.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/units/Volume?hl=en",
+  "quote": "Represents a unit of volume. Supported units:"
+ },
+ {
+  "claim": "Volume has a US fluid ounce factory function.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/units/Volume?hl=en",
+  "quote": "Creates Volume with the specified value in US fluid ounces."
+ },
+ {
+  "claim": "The data-types table lists the hydration read permission.",
+  "url": "https://developer.android.com/health-and-fitness/health-connect/data-types?hl=en",
+  "quote": "android.permission.health.READ_HYDRATION"
+ },
+ {
+  "claim": "The data-types table lists the hydration write permission.",
+  "url": "https://developer.android.com/health-and-fitness/health-connect/data-types?hl=en",
+  "quote": "android.permission.health.WRITE_HYDRATION"
+ },
+ {
+  "claim": "The Google Health API's HydrationLog holds user logged hydration.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4",
+  "quote": "Holds information about a user logged hydration."
+ },
+ {
+  "claim": "amountConsumed is an amount of liquid, with water as the example.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4",
+  "quote": "Required. Amount of liquid (ex. water) consumed."
+ },
+ {
+  "claim": "milliliters must be between 0 and 100000.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4",
+  "quote": "Required. Value representing the volume in milliliters. Must be in the range `[0, 100000]`."
+ },
+ {
+  "claim": "userProvidedUnit is for display only; values are converted to milliliters.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4",
+  "quote": "used only for user-facing input and display purposes. In the API format, all volume quantities are converted to milliliters."
+ },
+ {
+  "claim": "A rollup returns the sum of volume in milliliters.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4",
+  "quote": "Required. The sum of volume in milliliters."
+ },
+ {
+  "claim": "The discovery document describes the nutrition.writeonly scope.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4",
+  "quote": "Add nutrition data to Google Health, and edit or delete the data it adds."
+ },
+ {
+  "claim": "Google's data-types page lists a nutrition.readonly scope for hydration-log.",
+  "url": "https://developers.google.com/health/data-types?hl=en",
+  "quote": ".nutrition.readonly"
+ },
+ {
+  "claim": "Google's data-types page names the hydration_log filter parameter.",
+  "url": "https://developers.google.com/health/data-types?hl=en",
+  "quote": "filter parameter: hydration_log"
+ },
+ {
+  "claim": "Fitbit's Get Water Log, in Fitbit's words.",
+  "url": "https://dev.fitbit.com/build/reference/web-api/nutrition/get-water-log/",
+  "quote": "Retrieves a summary and list of a user's water log entries for a given day."
+ },
+ {
+  "claim": "Fitbit's Get Water Log needs the nutrition scope.",
+  "url": "https://dev.fitbit.com/build/reference/web-api/nutrition/get-water-log/",
+  "quote": "Scope: nutrition"
+ },
+ {
+  "claim": "Fitbit's Create Water Log, in Fitbit's words.",
+  "url": "https://dev.fitbit.com/build/reference/web-api/nutrition/create-water-log/",
+  "quote": "Create a user's water log entry."
+ },
+ {
+  "claim": "Fitbit has a daily water goal.",
+  "url": "https://dev.fitbit.com/build/reference/web-api/nutrition/get-water-goal/",
+  "quote": "Retrieves a user's daily water consumption goal."
+ }
+]

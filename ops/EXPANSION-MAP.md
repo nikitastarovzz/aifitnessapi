@@ -45,8 +45,8 @@ availability from on-site pages only.
 - [x] blood-pressure-api (A) 2026-08-12
 - [x] respiratory-rate-api (A) 2026-08-12
 - [x] resting-heart-rate-api (A) 2026-10-04
-- [ ] skin-temperature-api (A)
-- [ ] hydration-api (A)
+- [~] skin-temperature-api (A) (owned by /data/body-temperature-api since 2026-10-18)
+- [x] hydration-api (A) 2026-12-11
 - [ ] mindfulness-sessions-api (A)
 
 ### /fix — exact-error pages (5) — the proven GSC winner pattern.

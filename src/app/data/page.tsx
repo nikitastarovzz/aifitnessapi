@@ -63,8 +63,8 @@ const GROUPS: { title: string; blurb: string; slugs: string[] }[] = [
   },
   {
     title: "Sleep & body",
-    blurb: "Overnight staging and body measurements.",
-    slugs: ["sleep-tracking-api", "body-composition-api"],
+    blurb: "Overnight staging, body measurements and logged water intake.",
+    slugs: ["sleep-tracking-api", "body-composition-api", "hydration-api"],
   },
   {
     title: "Vitals & reproductive health",
