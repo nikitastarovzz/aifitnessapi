@@ -1142,6 +1142,27 @@ export const METRIC_TYPE_MAP: MetricGuideMap[] = [
         "quote": "Count of swimming laps since the last update."
       }
     ]
+  },
+  {
+    "guide": "hydration-api",
+    "metric": "Hydration",
+    "types": [
+      {
+        "family": "google-health-api",
+        "id": "hydration-log",
+        "quote": "Optional. Data for points in the `hydration-log` session data type collection."
+      },
+      {
+        "family": "healthkit",
+        "id": "dietaryWater",
+        "quote": "A quantity sample type that measures the amount of water consumed."
+      },
+      {
+        "family": "health-connect",
+        "id": "HydrationRecord",
+        "quote": "Captures how much water a user drank in a single drink."
+      }
+    ]
   }
 ];
 

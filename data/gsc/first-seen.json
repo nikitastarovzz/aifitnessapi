@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-10",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -141,6 +141,7 @@
     "/bluetooth-fitness/date-time": "2026-10-24",
     "/bluetooth-fitness/enhanced-blood-pressure-measurement": "2026-10-24",
     "/bluetooth-fitness/enhanced-intermediate-cuff-pressure": "2026-10-18",
+    "/bluetooth-fitness/four-zone-heart-rate-limits": "2026-12-09",
     "/bluetooth-fitness/glucose-measurement": "2026-10-19",
     "/bluetooth-fitness/glucose-measurement-context": "2026-10-27",
     "/bluetooth-fitness/heart-rate-measurement": "2026-10-22",

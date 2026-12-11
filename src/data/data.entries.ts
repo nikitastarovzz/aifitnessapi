@@ -1568,5 +1568,108 @@ export const dataEntries: ClusterEntry[] =
     "cta": {
       "pitch": "Swim data is split between sample types and workout records on every platform - subscribe for developer notes when a platform documents a new swimming key or record."
     }
+  },
+  {
+    "slug": "hydration-api",
+    "primaryQuery": "hydration api",
+    "h1": "Hydration API: Water Intake in HealthKit, Health Connect and Google Health",
+    "metaTitle": "Hydration API: HealthKit, Health Connect, Google Health",
+    "metaDescription": "Read and write water intake: HealthKit dietaryWater, Health Connect HydrationRecord and Google Health hydration-log, with units, ranges and scopes.",
+    "updated": "2026-12-11",
+    "answer": "Water intake reaches an app from three platform types, and all three are logs a person or app writes, not sensor measurements. Apple HealthKit stores it as HKQuantityTypeIdentifier.dietaryWater, a cumulative quantity in volume units, available since iOS 9.0. Android Health Connect stores it as HydrationRecord, an interval record Google describes as how much water a user drank in a single drink, with a valid range of 0 to 100 liters and one aggregate, VOLUME_TOTAL. The Google Health API stores it as the hydration-log data type, whose amountConsumed is always in milliliters, from 0 to 100000, with the user's original unit kept only for display. On our pages, Fitbit's Web API and Samsung Health also expose water logs. All platform facts were read from Apple's and Google's documentation on December 11, 2026.",
+    "faqs": [
+      {
+        "q": "What is the HealthKit identifier for water intake?",
+        "a": "It is HKQuantityTypeIdentifier.dietaryWater. Apple describes it as a quantity sample type that measures the amount of water consumed, and says its samples use volume units and measure cumulative values. Apple's page lists iOS 9.0 and watchOS 2.0 as the first versions. Because the type is cumulative, a day's intake is the sum of that day's samples. Apple documents no valid range for it, as read on December 11, 2026."
+      },
+      {
+        "q": "What is the maximum volume a Health Connect HydrationRecord accepts?",
+        "a": "Google's Jetpack reference states the valid range for the volume field as 0 to 100 liters and marks the field as required. The Google Health API documents the same ceiling for its hydration-log type in different units: milliliters must be in the range 0 to 100000. HealthKit's dietaryWater page documents no range, so validate a value read from HealthKit before writing it to either Google store. Read from Google's documentation on December 11, 2026."
+      },
+      {
+        "q": "Which volume units does Health Connect support for hydration?",
+        "a": "Three. Google's reference for the Volume class lists liters, milliliters and US fluid ounces, with a factory function and a property for each. There is no imperial fluid ounce, pint or cup. HealthKit's HKUnit has US and imperial versions of the fluid ounce, pint and cup as separate units, so an imperial value read from HealthKit has to be converted before it is written to Health Connect. Read on December 11, 2026."
+      },
+      {
+        "q": "Does hydration data in HealthKit or Health Connect include coffee, tea and other drinks?",
+        "a": "The platform documents only say water. Apple describes dietaryWater as the amount of water consumed, and Google describes HydrationRecord as how much water a user drank in a single drink. The Google Health API is wider: its HydrationLog field is the amount of liquid consumed, with water given as an example. None of the three has a field for the kind of drink, so an app that counts other drinks has to record that itself."
+      },
+      {
+        "q": "Which scope reads hydration-log data from the Google Health API?",
+        "a": "Google's documents disagree, as read on December 11, 2026. The data-types page lists .nutrition.readonly and .nutrition.writeonly for hydration-log. The v4 discovery document, revision 20261209, defines only googlehealth.nutrition.writeonly, and its list, get, rollUp and dailyRollUp methods name that scope among those they accept. We have not tested a live read, so check the consent screen your OAuth client is offered before relying on either."
+      },
+      {
+        "q": "Can a smartwatch measure how much water I drink?",
+        "a": "Nothing in the platform documentation describes one doing so. HealthKit, Health Connect and the Google Health API all model hydration as an amount that is logged: Google's schema calls it user logged hydration, and Wear OS Health Services has no hydration data type in this site's generated reference. Treat every hydration value as an entry someone made, and a day without entries as unknown, not as zero intake."
+      }
+    ],
+    "related": [
+      {
+        "href": "/data/calorie-tracking-api",
+        "label": "Calorie tracking API"
+      },
+      {
+        "href": "/healthkit-identifiers/dietary-water",
+        "label": "dietaryWater reference"
+      },
+      {
+        "href": "/health-connect/hydration-record",
+        "label": "HydrationRecord reference"
+      },
+      {
+        "href": "/google-health-api/hydration-log",
+        "label": "Google Health API hydration-log"
+      },
+      {
+        "href": "/data",
+        "label": "All health-data metrics"
+      }
+    ],
+    "cta": {
+      "pitch": "Hydration is three platforms agreeing on a volume and disagreeing on units, ranges and scopes - subscribe for developer notes when HealthKit, Health Connect or the Google Health API changes one of them."
+    },
+    "sources": [
+      {
+        "url": "https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarywater",
+        "checked": "2026-12-11",
+        "note": "amount of water consumed; volume units, cumulative values; iOS 9.0, watchOS 2.0; no range stated"
+      },
+      {
+        "url": "https://developer.apple.com/documentation/healthkit/hkunit",
+        "checked": "2026-12-11",
+        "note": "liter(), literUnit(with:), fluidOunceUS(), fluidOunceImperial(), pintUS(), pintImperial(), cupUS(), cupImperial()"
+      },
+      {
+        "url": "https://developer.apple.com/documentation/healthkit/hkcorrelationtypeidentifier/food",
+        "checked": "2026-12-11",
+        "note": "food correlation types combine any number of nutritional samples into a single food object"
+      },
+      {
+        "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HydrationRecord",
+        "checked": "2026-12-11",
+        "note": "how much water a user drank in a single drink; added in 1.1.0; volume required, valid range 0-100 liters; VOLUME_TOTAL; nullable zone offsets"
+      },
+      {
+        "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/units/Volume",
+        "checked": "2026-12-11",
+        "note": "supported units: liters, milliliters, US fluid ounces"
+      },
+      {
+        "url": "https://developer.android.com/health-and-fitness/health-connect/data-types",
+        "checked": "2026-12-11",
+        "note": "Hydration row: Interval, Volume, Nutrition, mandatory endTime/metadata/startTime/volume, READ_HYDRATION and WRITE_HYDRATION, VOLUME_TOTAL"
+      },
+      {
+        "url": "https://health.googleapis.com/$discovery/rest?version=v4",
+        "checked": "2026-12-11",
+        "note": "revision 20261209: HydrationLog, VolumeQuantity (milliliters in [0, 100000], userProvidedUnit enum), HydrationLogRollupValue millilitersSum; only nutrition.writeonly defined; scopes per dataPoints method"
+      },
+      {
+        "url": "https://developers.google.com/health/data-types",
+        "checked": "2026-12-11",
+        "note": "Hydration Log: dataType hydration-log, filter hydration_log, Session, webhook support, operations, .nutrition.readonly and .nutrition.writeonly"
+      }
+    ],
+    "body": "Hydration is the one nutrition metric every health platform models the same way: a volume, logged by a person, summed over a day. That agreement makes it look trivial. The differences are in the small print: what counts as a drink, which units survive a round trip, where the valid range ends, and one Google scope that its own documents disagree about.\n\n## The type on each platform\n\n| | Apple HealthKit | Android Health Connect | Google Health API |\n|---|---|---|---|\n| Type | [`dietaryWater`](/healthkit-identifiers/dietary-water) | [`HydrationRecord`](/health-connect/hydration-record) | [`hydration-log`](/google-health-api/hydration-log) |\n| Shape | Quantity sample, cumulative | Interval record | Session data point |\n| Value | Volume in an `HKUnit` | `volume`, a `Volume` | `amountConsumed.milliliters`, a double |\n| Documented range | None on the type page | 0 to 100 liters | 0 to 100000 milliliters |\n| Total | Sum of samples | `VOLUME_TOTAL` | `millilitersSum` in a rollup |\n| Access | HealthKit authorization for the type | `READ_HYDRATION`, `WRITE_HYDRATION` | Google Health nutrition scopes |\n\nEvery cell was read from the platform's own documentation on 2026-12-11: Apple's `dietaryWater` page, Google's Jetpack reference for `HydrationRecord` and `Volume`, the Health Connect data-types table, and the Google Health API's v4 discovery document (revision 20261209) and data-types page.\n\n## HealthKit: one line of documentation\n\nApple describes `HKQuantityTypeIdentifier.dietaryWater` as \"A quantity sample type that measures the amount of water consumed.\" The whole discussion is one sentence: \"These samples use volume units (described in HKUnit) and measure cumulative values (described in HKQuantityAggregationStyle).\" The page lists iOS 9.0 and watchOS 2.0 as the first versions.\n\nCumulative is the part that matters. A cumulative type is summed, so a day's intake is the sum of that day's samples, and an average of samples is the average drink size, which is rarely what a product wants. Apple documents no valid range for the type and says nothing about what a sample's start and end dates should mean for a drink.\n\n`HKUnit` gives you more volume units than the other two platforms: `liter()` and `literUnit(with:)` for prefixed liters, `fluidOunceUS()` and `fluidOunceImperial()`, `pintUS()` and `pintImperial()`, and `cupUS()` and `cupImperial()`. US and imperial are separate units in every pair, so a converter that treats \"fl oz\" as one unit is wrong for one of them.\n\nWater can also be part of a meal. Apple's `HKCorrelationTypeIdentifier.food` page says \"Food correlation types combine any number of nutritional samples into a single food object.\" A `dietaryWater` sample is a nutritional sample, so an app may have written it inside a food correlation instead of on its own.\n\n## Health Connect: one record per drink\n\nGoogle's reference describes `HydrationRecord` in one sentence: \"Captures how much water a user drank in a single drink.\" The class was added in connect-client 1.1.0. Its constructor takes `startTime`, `startZoneOffset`, `endTime`, `endZoneOffset`, `volume` and `metadata`, and the data-types table lists it as an Interval record in the Nutrition category with `endTime`, `metadata`, `startTime` and `volume` as mandatory fields.\n\nThe reference puts a bound on the value: \"Volume of water in Volume unit. Required field. Valid range: 0-100 liters.\" A daily total written as one record fits; a unit mistake that turns 500 milliliters into 500 liters does not.\n\n`Volume` supports three units, and Google lists them: liters, milliliters and US fluid ounces. There is no imperial fluid ounce, pint or cup, so a HealthKit value entered in imperial units has to be converted before it is written.\n\nThe one aggregate is `VOLUME_TOTAL`, documented as the \"Metric identifier to retrieve total hydration\" from an `AggregationResult`. The permissions are `android.permission.health.READ_HYDRATION` and `android.permission.health.WRITE_HYDRATION`.\n\nBoth zone offsets are nullable, and the reference explains the cost of leaving them out: providing them \"will help history aggregations results stay consistent should user travel,\" and queries with user-experienced time filters \"will assume system current zone offset if the information is absent.\" For a metric people read as a per-day total, that decides which day a late-evening glass lands on.\n\n## Google Health API: liquid, in milliliters\n\nThe Google Health API's `HydrationLog` schema \"Holds information about a user logged hydration.\" It has two required fields: `interval`, a `SessionTimeInterval`, and `amountConsumed`, described as the \"Amount of liquid (ex. water) consumed.\" That wording is wider than the other two platforms, which both say water.\n\n`amountConsumed` is a `VolumeQuantity`. Its `milliliters` field is required and \"Must be in the range `[0, 100000]`\", the same 100-liter ceiling Health Connect documents. A second field, `userProvidedUnit`, records the unit the user typed in, from an enum of imperial and US cups, imperial and US fluid ounces, liters, milliliters, and imperial and US pints. Google is explicit that it is \"used only for user-facing input and display purposes. In the API format, all volume quantities are converted to milliliters.\"\n\nGoogle's data-types page lists `hydration-log` as a Session record type with webhook support, the filter parameter `hydration_log`, and the operations list, get, reconcile, rollup, dailyRollup, create, update and batchDelete. A rollup returns `HydrationLogRollupValue`, whose `amountConsumed.millilitersSum` is \"The sum of volume in milliliters.\"\n\n### The read scope the documents disagree about\n\nThe data-types page lists two scopes for `hydration-log`: `.nutrition.readonly` and `.nutrition.writeonly`. The v4 discovery document at revision 20261209 defines only one scope with nutrition in its name, `googlehealth.nutrition.writeonly`, described as \"Add nutrition data to Google Health, and edit or delete the data it adds.\" No `nutrition.readonly` scope is defined there, and the document's `list`, `get`, `rollUp` and `dailyRollUp` methods name `nutrition.writeonly` among the scopes they accept. We have not tested which scope a live read needs, so check the consent screen your client actually gets before you build on either document.\n\n## Wearable cloud APIs\n\nOn the pages this site documents, two vendor APIs carry water:\n\n- **Fitbit.** Fitbit's Web API reference, read 2026-11-05, has six water endpoints under the `nutrition` scope, among them Get Water Log, which \"Retrieves a summary and list of a user's water log entries for a given day,\" Create Water Log, and a daily water goal. See the [Fitbit to Google Health mapping](/tools/fitbit-to-google-health) for where each Fitbit endpoint goes.\n- **Samsung Health.** Our [Samsung Health guide](/integrate/samsung-health-api) lists water intake and water intake goal among the data types Samsung lists as readable, and water intake among those it lists as writable.\n\nOur Garmin, Oura, WHOOP, Polar and Strava guides document no hydration field. That is a statement about our pages, not about those vendors, so check each vendor's live data dictionary before you rule one out.\n\nWear OS Health Services has no hydration data type in this site's generated reference, which fits the metric: nothing on the wrist measures a drink.\n\n## What to build around\n\n- **It is a log, not a measurement.** Google's schema says \"user logged,\" Health Connect says \"a user drank,\" and none of the three documents describes a sensor. A day with no samples means nobody logged, so show it as unknown instead of zero.\n- **Sum, never average.** All three platforms give you a total: cumulative samples on HealthKit, `VOLUME_TOTAL` on Health Connect, `millilitersSum` on Google.\n- **Store milliliters, keep the entry unit separately.** Google's API already works this way. Health Connect cannot hold an imperial unit and HealthKit can, so a canonical milliliter value plus a display unit survives all three.\n- **Validate against 100 liters before writing to Android or Google.** HealthKit documents no ceiling, so a value HealthKit accepted can be out of range elsewhere.\n- **Decide what a drink is.** Apple and Health Connect say water; Google says liquid. If your app logs coffee or juice as hydration, say so in your own schema, because the stores will not carry that distinction for you.\n\nHydration data is self-reported wellness data. Treat a total as what the user chose to log, not as a clinical intake record."
   }
 ];
