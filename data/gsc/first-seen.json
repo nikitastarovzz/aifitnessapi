@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -391,6 +391,7 @@
     "/google-health-api/hydration-log": "2026-10-23",
     "/google-health-api/irregular-rhythm-notification": "2026-10-19",
     "/google-health-api/menstrual-period": "2026-10-19",
+    "/google-health-api/mindfulness-session": "2026-12-11",
     "/google-health-api/moods": "2026-11-11",
     "/google-health-api/nutrition-log": "2026-10-22",
     "/google-health-api/ovulation-test": "2026-10-19",
