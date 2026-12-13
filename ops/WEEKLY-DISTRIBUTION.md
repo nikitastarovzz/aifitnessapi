@@ -26,9 +26,10 @@ a draft looks ready.
 ## 1. Packages and the dataset mirror — are they going out?
 
 Two workflows publish by themselves when their credentials exist:
-`publish-packages.yml` (the MCP server and the data library to npm, on every
-change to their bundled data) and `dataset-mirror.yml` (the CC BY datasets to
-a standalone repository). Read the newest run of each.
+`publish-packages.yml` (the MCP server, the data library and the exercise
+adapter to npm, on every change to their packed content) and
+`dataset-mirror.yml` (the CC BY datasets to a standalone repository). Read the
+newest run of each.
 
 - Published, or unchanged since the last publish: one line in the report,
   with the version.

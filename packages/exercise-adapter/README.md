@@ -7,8 +7,12 @@ free tier (oss.exercisedb.dev) and aifitnessapi.com's static JSON copy of
 free-exercise-db (`/api/v1/exercises`). No API keys, no paid providers, no
 dependencies, TypeScript with ESM output.
 
-**Not published on npm.** Publishing is the site owner's call; until then, use
-it from a clone of this repository.
+**npm.** The repository's publish workflow
+(`.github/workflows/publish-packages.yml`) builds, tests and publishes this
+package as `@aifitnessapi/exercise-adapter` once the owner's npm token is set;
+whether a release is out yet is on
+[npmjs.com](https://www.npmjs.com/package/@aifitnessapi/exercise-adapter).
+If none is, use it from a clone of this repository.
 
 ## Providers
 
@@ -27,7 +31,7 @@ this site read say, not legal advice.
 ```sh
 git clone https://github.com/nikitastarovzz/aifitnessapi.git
 cd aifitnessapi/packages/exercise-adapter
-npx -p typescript tsc -p tsconfig.build.json   # writes dist/ (ESM + .d.ts)
+npm ci && npm run build   # pinned typescript; writes dist/ (ESM + .d.ts)
 ```
 
 Then `npm install /path/to/aifitnessapi/packages/exercise-adapter`, or copy
@@ -105,9 +109,14 @@ scripts/build-exercise-adapter-fixtures.mjs` renders them from the site's own
 npm run test:exercise-adapter   # from the repository root; also part of npm test
 ```
 
-## Publishing (owner only)
+## Publishing
 
-To publish: drop `"private": true` from `package.json`, confirm the code
-license (MIT here, like `@aifitnessapi/api-client`), build `dist/`, and
-`npm publish --access public` from an npm account that owns the
-`@aifitnessapi` scope. Nothing in the repository publishes it.
+`.github/workflows/publish-packages.yml` publishes this package with
+`@aifitnessapi/mcp` and `@aifitnessapi/health-data`: on a push to `main` that
+touches this directory it runs `npm ci`, `npm run build` and `npm test` here,
+then `scripts/publish-package.mjs`, which publishes only when the packed
+files (`dist/`, `src/`, this README, `LICENSE`, `package.json`) changed since
+the registry's latest release. It skips with a notice until the repository
+secret `NPM_TOKEN` exists; the workflow's SETUP comment lists the owner's
+one-time steps. The code is MIT (`LICENSE`); the data each provider returns
+keeps its source's license, as the table above says.

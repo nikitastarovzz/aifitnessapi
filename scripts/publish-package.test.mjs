@@ -1,12 +1,14 @@
 /**
  * Tests for the pure parts of scripts/publish-package.mjs: the content hash,
- * the publish decision and the patch bump. No npm, no network.
+ * the publish decision, the patch bump, the entry-point check, and the list
+ * of packages the workflow publishes. No npm, no network.
  *
  *   node --test scripts/publish-package.test.mjs
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { contentHash, decide, nextPatch } from "./publish-package.mjs";
+import fs from "node:fs";
+import { contentHash, decide, entryPoints, nextPatch } from "./publish-package.mjs";
 
 const pkg = (version, extra = {}) =>
   JSON.stringify({ name: "@x/y", version, files: ["src"], ...extra }, null, 2);
@@ -94,4 +96,47 @@ test("a non-semver registry version is refused", () => {
     () => decide({ localVersion: "0.1.0", localHash: "sha256:b", registry: { version: "latest", contentHash: "sha256:a" } }),
     /not a plain x\.y\.z/,
   );
+});
+
+test("entry points: main, types, bin and exports, without the leading ./", () => {
+  assert.deepEqual(
+    entryPoints({
+      main: "./dist/index.js",
+      types: "./dist/index.d.ts",
+      bin: { cli: "./src/cli.js" },
+      exports: { ".": { types: "./dist/index.d.ts", default: "./dist/index.js" }, "./data/*": "./data/*.json" },
+    }),
+    ["dist/index.d.ts", "dist/index.js", "src/cli.js"],
+  );
+  assert.deepEqual(entryPoints({ bin: "./src/index.js" }), ["src/index.js"]);
+  assert.deepEqual(entryPoints({}), []);
+});
+
+// The three packages the workflow ships, each public, each with its entry
+// points inside `files`, and each a matrix entry and a push path.
+const PUBLISHED = ["mcp", "packages/health-data", "packages/exercise-adapter"];
+const workflow = fs.readFileSync(new URL("../.github/workflows/publish-packages.yml", import.meta.url), "utf8");
+
+test("publish-packages.yml publishes exactly the three packages", () => {
+  const matrix = /^\s*dir: \[(.*)\]\s*$/m.exec(workflow);
+  assert.ok(matrix, "matrix.dir line not found");
+  assert.deepEqual(matrix[1].split(",").map((s) => s.trim()), PUBLISHED);
+  for (const dir of PUBLISHED) assert.ok(workflow.includes(`- "${dir}/**"`), `push.paths lacks ${dir}/**`);
+});
+
+for (const dir of PUBLISHED) {
+  test(`${dir} is publishable: not private, entry points under files`, () => {
+    const pkg = JSON.parse(fs.readFileSync(new URL(`../${dir}/package.json`, import.meta.url), "utf8"));
+    assert.ok(!pkg.private, `${dir} is private`);
+    assert.ok(pkg.name.startsWith("@aifitnessapi/"));
+    assert.ok(pkg.license);
+    for (const f of entryPoints(pkg)) {
+      assert.ok(pkg.files.some((top) => f === top || f.startsWith(`${top}/`)), `${dir}: ${f} is outside files`);
+    }
+  });
+}
+
+test("the exercise adapter ships its own MIT license file", () => {
+  const text = fs.readFileSync(new URL("../packages/exercise-adapter/LICENSE", import.meta.url), "utf8");
+  assert.match(text, /^MIT License\n\nCopyright \(c\) 2026 Nikita Starov\n/);
 });
