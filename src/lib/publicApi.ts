@@ -770,7 +770,7 @@ const COLLECTIONS: Collection[] = [
     tag: "Pose estimation",
     title: "Pose-estimation keypoint maps",
     description:
-      "Every point of each pose-estimation keypoint scheme this site maps, with its index and name exactly as the model's own source spells them (Apple Vision's named joints have no index, so theirs is null), the source file and the SHA-256 of the bytes read. crosswalkKey is derived (the name lowercased, everything outside a-z0-9 removed), and points are joined across schemes on it and nothing else.",
+      "Every point of each pose-estimation keypoint scheme this site maps, with its index and name exactly as the model's own source spells them (Apple Vision's named joints have no index, so theirs is null), the source file and the SHA-256 of the bytes read. crosswalkKey is derived (the name lowercased, everything outside a-z0-9 removed; for an OpenPose part its own COCO exporter maps to a COCO keypoint, L or R read as left or right first, with that position in crosswalkKeyProof), and points are joined across schemes on it and nothing else.",
     page: "/pose-keypoints",
     extra: {
       compute: (r) => ({ id: keypointId(r) }),

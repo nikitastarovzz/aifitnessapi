@@ -4470,12 +4470,30 @@ function checkSitemapIndex(SITE) {
   // lowercased with every character outside a-z0-9 removed — the rule the
   // pages state. A join that rule does not produce is a guess, and a key the
   // rule does produce but the crosswalk leaves out is a dropped mapping.
+  // The one exception (2026-12-13): an OpenPose part with a keyProof, the COCO
+  // 17 position OpenPose's own COCO JSON exporter writes it into, reads a
+  // leading L or R as left or right. That key is accepted only when the
+  // scheme's quoted exporter vector puts this part at that position and the
+  // COCO 17 point there has exactly that key; anything else is still a guess.
   {
     const src = fs.readFileSync("src/data/poseKeypoints.ts", "utf8");
     const schemes = jsonArray(src, "POSE_SCHEMES");
     const crosswalk = jsonArray(src, "POSE_CROSSWALK") ?? [];
     const POSE_MIN_SCHEMES = 9;
     const keyOf = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const lrKey = (n) => {
+      const m = /^([LR])([A-Z][a-z].*)$/.exec(n);
+      return m ? `${m[1] === "L" ? "left" : "right"}${keyOf(m[2])}` : keyOf(n);
+    };
+    /** The key the rule gives a point, or null when its keyProof does not hold. */
+    const ruleKey = (s, p) => {
+      if (!p.keyProof) return keyOf(p.name);
+      const quoted = (s.keyRule?.evidence ?? []).map((e) => /indexesInCocoOrder = std::vector<int>\{([^}]*)\}/.exec(e)?.[1]).find(Boolean);
+      const order = quoted ? quoted.split(",").map((x) => Number(x.trim())) : [];
+      const coco = schemes?.find((x) => x.slug === "coco-17")?.points[p.keyProof.cocoIndex];
+      if (order[p.keyProof.cocoIndex] !== p.index || !coco || coco.name !== p.keyProof.cocoName || keyOf(coco.name) !== lrKey(p.name)) return null;
+      return lrKey(p.name);
+    };
     const kpId = (p) => (p.index !== null ? `kp-${p.index}` : `kp-${p.key}`);
     if (!schemes || schemes.length < POSE_MIN_SCHEMES) {
       problems.push(`POSE-KEYPOINT-ROWS  src/data/poseKeypoints.ts yields ${schemes?.length ?? 0} schemes, expected at least ${POSE_MIN_SCHEMES}`);
@@ -4497,7 +4515,9 @@ function checkSitemapIndex(SITE) {
           problems.push(`POSE-KEYPOINT-ROWS  /pose-keypoints/${s.slug} does not show the row and source name for ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? "…" : ""}`);
         }
         for (const p of s.points) {
-          if (p.key !== keyOf(p.name)) problems.push(`POSE-KEYPOINT-MAPPING  ${s.slug} ${p.name} carries the key ${p.key}, not ${keyOf(p.name)}`);
+          const want = ruleKey(s, p);
+          if (want === null) problems.push(`POSE-KEYPOINT-MAPPING  ${s.slug} ${p.name} claims COCO 17 position ${p.keyProof.cocoIndex}, which the scheme's quoted exporter vector or COCO 17's name there does not support`);
+          else if (p.key !== want) problems.push(`POSE-KEYPOINT-MAPPING  ${s.slug} ${p.name} carries the key ${p.key}, not ${want}`);
         }
       }
       const owners = new Map();
@@ -4505,9 +4525,10 @@ function checkSitemapIndex(SITE) {
       for (const r of crosswalk) {
         if (r.cells.length < 2) problems.push(`POSE-KEYPOINT-MAPPING  crosswalk row ${r.key} joins ${r.cells.length} point`);
         for (const c of r.cells) {
-          const point = schemes.find((x) => x.slug === c.scheme)?.points.find((x) => x.name === c.name && x.index === c.index);
+          const sc = schemes.find((x) => x.slug === c.scheme);
+          const point = sc?.points.find((x) => x.name === c.name && x.index === c.index);
           if (!point) problems.push(`POSE-KEYPOINT-MAPPING  crosswalk row ${r.key} names ${c.scheme} ${c.name}, which is not a point of that scheme`);
-          else if (keyOf(c.name) !== r.key) problems.push(`POSE-KEYPOINT-MAPPING  crosswalk row ${r.key} joins ${c.scheme} ${c.name}, whose name does not normalise to ${r.key}`);
+          else if (ruleKey(sc, point) !== r.key) problems.push(`POSE-KEYPOINT-MAPPING  crosswalk row ${r.key} joins ${c.scheme} ${c.name}, whose name does not normalise to ${r.key}`);
         }
       }
       for (const [k, slugs] of owners) {
@@ -4518,6 +4539,16 @@ function checkSitemapIndex(SITE) {
       else {
         const noColumn = schemes.filter((s) => !hub.includes(`data-scheme="${s.slug}"`)).map((s) => s.slug);
         if (noColumn.length) problems.push(`POSE-KEYPOINT-CROSSWALK  the /pose-keypoints crosswalk has no column for ${noColumn.join(", ")}`);
+        // Row anchors published before the OpenPose side-letter keys
+        // (#xw-lshoulder) must still land on the row that now holds the point.
+        for (const s of schemes) {
+          for (const p of s.points) {
+            if (!p.keyProof || keyOf(p.name) === p.key || !p.sharedWith.length) continue;
+            const at = hub.indexOf(`id="xw-${keyOf(p.name)}"`);
+            const rowStart = hub.lastIndexOf("<tr", at);
+            if (at === -1 || !hub.slice(rowStart, at).includes(`id="xw-${p.key}"`)) problems.push(`POSE-KEYPOINT-CROSSWALK  /pose-keypoints lost the anchor #xw-${keyOf(p.name)} (${s.slug} ${p.name}), which should sit in row #xw-${p.key}`);
+          }
+        }
         for (const r of crosswalk) {
           const row = rowOf(hub, `xw-${r.key}`);
           if (!row) problems.push(`POSE-KEYPOINT-CROSSWALK  /pose-keypoints has no crosswalk row for ${r.key}`);
@@ -4529,7 +4560,8 @@ function checkSitemapIndex(SITE) {
           }
         }
       }
-      console.log(`Pose keypoints: ${schemes.length} schemes, ${rendered} points rendered with their source names, ${crosswalk.length} crosswalk rows, every join name-identical.`);
+      const proved = schemes.reduce((n, s) => n + s.points.filter((p) => p.keyProof).length, 0);
+      console.log(`Pose keypoints: ${schemes.length} schemes, ${rendered} points rendered with their source names, ${crosswalk.length} crosswalk rows, every join name-identical (${proved} OpenPose side letters read through its COCO exporter).`);
     }
   }
 

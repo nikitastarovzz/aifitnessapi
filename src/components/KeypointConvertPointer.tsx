@@ -23,7 +23,8 @@ export default function KeypointConvertPointer({ scheme }: { scheme?: string }) 
         {s ? `Convert ${s.shortName} data to another scheme` : "Convert keypoint data between schemes"}
       </Link>
       : paste it and get it back in the target order, with Python and JavaScript for the same conversion. Joints
-      are matched by name only and the ones without a match stay empty; nothing you paste leaves your browser.
+      are matched by name (OpenPose’s L and R as its own COCO exporter maps them) and the ones without a match stay
+      empty; nothing you paste leaves your browser.
     </p>
   );
 }

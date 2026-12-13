@@ -1,5 +1,5 @@
 import { POSE_CROSSWALK, POSE_KEYPOINTS_FETCHED_ON, POSE_SCHEMES } from "@/data/poseKeypoints";
-import { CROSSWALK_RULE, POSE_BASE, schemePath, sideMismatches } from "@/data/poseKeypointPages";
+import { CROSSWALK_RULE, OPENPOSE_KEY_SOURCE, POSE_BASE, schemePath, sideMismatches } from "@/data/poseKeypointPages";
 import { mappingBetween, totalPairs, type KRow, type KScheme } from "@/lib/keypointMapping.mjs";
 import { site } from "@/lib/site";
 import { interactiveNote, link, moreToolsSection, table, type MirrorDoc } from "./core";
@@ -14,6 +14,7 @@ export function keypointPlaygroundMirror(): MirrorDoc {
     shortName: s.shortName,
     indexed: s.indexed,
     points: s.points.map((p) => ({ index: p.index, name: p.name, key: p.key })),
+    keyRule: s.keyRule ? { url: s.keyRule.url } : null,
   }));
   const XW: KRow[] = POSE_CROSSWALK;
   const href = Object.fromEntries(POSE_SCHEMES.map((s) => [s.slug, schemePath(s)]));
@@ -35,16 +36,18 @@ export function keypointPlaygroundMirror(): MirrorDoc {
     path: PATH,
     title: "Pose keypoint playground",
     description:
-      "See a joint's index in BlazePose 33, COCO 17, Halpe26, OpenPose, ML Kit and Apple Vision, and convert pasted keypoints between them. Name matches only.",
+      "See a joint's index in BlazePose 33, COCO 17, Halpe26, OpenPose, ML Kit and Apple Vision, and convert pasted keypoints between them. Matched by name.",
     updated: POSE_KEYPOINTS_FETCHED_ON,
     type: "tool",
-    capsule: `Pick a keypoint scheme, click a joint, and see the index and name the same point carries in each of the ${SCHEMES.length} schemes this site reads from source (${SCHEMES.map((s) => s.shortName).join(", ")}), or “not in this scheme”. Then copy a TypeScript or Python dict that maps one scheme’s indices to another’s. Two points are paired only when their names match once lowercased with separators removed, which gives ${T.unordered} pairs across ${T.schemePairsWithAny} of the ${schemePairs} scheme pairs; everything else is listed as unmapped, not guessed. The converter below uses the same pairs to reorder keypoint data you paste from one scheme into another, leaving every target joint without a name match empty, and hands you the same conversion as a Python or JavaScript function.`,
+    capsule: `Pick a keypoint scheme, click a joint, and see the index and name the same point carries in each of the ${SCHEMES.length} schemes this site reads from source (${SCHEMES.map((s) => s.shortName).join(", ")}), or “not in this scheme”. Then copy a TypeScript or Python dict that maps one scheme’s indices to another’s. Two points are paired only when their names match once lowercased with separators removed (OpenPose’s L and R read as left and right where its own COCO exporter says so), which gives ${T.unordered} pairs across ${T.schemePairsWithAny} of the ${schemePairs} scheme pairs; everything else is listed as unmapped, not guessed. The converter below uses the same pairs to reorder keypoint data you paste from one scheme into another, leaving every target joint without a name match empty, and hands you the same conversion as a Python or JavaScript function.`,
     body: [
       interactiveNote(PATH, "the clickable body, the snippet builder and the data converter"),
       "",
       "## Convert keypoint data between schemes",
       "",
-      "Paste one person’s keypoints, or a list of people, in the source scheme’s order and get them back in the target’s order, in the same shape. The joints are matched with the playground’s name pairs above and nothing else, so a target joint the source has no point of that name for stays empty: null, or 0, 0, 0 in a COCO annotation’s x, y, v array. No joint is made up: no midpoint neck, no averaged pelvis. Nothing you paste leaves this browser; the link to this view holds only the two scheme names.",
+      `Paste one person’s keypoints, or a list of people, in the source scheme’s order and get them back in the target’s order, in the same shape. The joints are matched with the playground’s name pairs above and nothing else, so a target joint the source has no point of that name for stays empty: null, or 0, 0, 0 in a COCO annotation’s x, y, v array. No joint is made up: no midpoint neck, no averaged pelvis. Nothing you paste leaves this browser; the link to this view holds only the two scheme names.${
+        OPENPOSE_KEY_SOURCE ? ` OpenPose’s L and R parts (LShoulder) are joined to left and right ones only as OpenPose’s own COCO exporter, ${link(OPENPOSE_KEY_SOURCE.file, OPENPOSE_KEY_SOURCE.url)}, maps them.` : ""
+      }`,
       "",
       "Accepted: a flat array of 2, 3 or 4 values per point; a list of [x, y, …] arrays; a list of point objects such as {x, y, z, visibility}; an object with a `keypoints` field (a COCO annotation’s [x, y, v, …], or a list of points); or a list of any one of these, one per person.",
       "",
@@ -56,7 +59,9 @@ export function keypointPlaygroundMirror(): MirrorDoc {
       "",
       `Every index and name comes from this site’s ${link("pose keypoint reference", POSE_BASE)}, which reads each scheme from the model’s own source file or documentation (${totalPoints} points, read on ${POSE_KEYPOINTS_FETCHED_ON}). The pairing rule is that reference’s crosswalk, unchanged: ${CROSSWALK_RULE}`,
       "",
-      `So a pair says the two sources use the same name. It does not say the two models put the point in the same place on the body, and it does not join points whose names differ only in style. OpenPose spells sides as L and R (LShoulder), so its points pair with its own two schemes and little else; ML Kit writes LEFT_MOUTH where MediaPipe writes MOUTH_LEFT, so those two stay apart.${empty.length > 0 ? ` ${empty.join("; ")} share no name at all, and the snippet says so.` : ""} If you decide two differently named points are the same joint for your model, that is your call to write down; this tool will not make it for you.`,
+      `So a pair says the two sources use the same name. It does not say the two models put the point in the same place on the body, and it does not join points whose names differ only in style: ML Kit writes LEFT_MOUTH where MediaPipe writes MOUTH_LEFT, so those two stay apart. The one exception is settled by OpenPose’s own code. It spells sides as L and R (LShoulder), and its COCO JSON exporter${
+        OPENPOSE_KEY_SOURCE ? `, ${link(OPENPOSE_KEY_SOURCE.file, OPENPOSE_KEY_SOURCE.url)},` : ""
+      } writes those parts into COCO’s 17 keypoints, so LShoulder pairs with left_shoulder; OpenPose parts it does not list, such as the feet, keep their own spelling.${empty.length > 0 ? ` ${empty.join("; ")} share no name at all, and the snippet says so.` : ""} If you decide two differently named points are the same joint for your model, that is your call to write down; this tool will not make it for you.`,
       "",
       "## Pairs per scheme",
       "",

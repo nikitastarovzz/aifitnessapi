@@ -792,6 +792,7 @@ export interface PoseKeypoint {
   description: string | null;
   group: string | null;
   crosswalkKey: string | null;
+  crosswalkKeyProof: string | null;
   sharedWith: string | null;
   usedBy: string | null;
   source: string | null;

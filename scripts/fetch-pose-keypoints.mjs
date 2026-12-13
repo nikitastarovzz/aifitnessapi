@@ -31,9 +31,22 @@
  * derived field is the crosswalk key: a point's name lowercased with every
  * character outside a-z and 0-9 removed. Two points share a crosswalk row only
  * when their keys are identical, so left_knee, LEFT_KNEE and leftKnee join,
- * while MOUTH_LEFT / LEFT_MOUTH and RShoulder / right_shoulder do not: names
- * that are not identical after that normalisation stay unmapped rather than
- * guessed.
+ * while MOUTH_LEFT / LEFT_MOUTH do not: names that are not identical after
+ * that normalisation stay unmapped rather than guessed.
+ *
+ * One exception, for the two OpenPose schemes only, and only where OpenPose's
+ * own source proves it. OpenPose spells sides as one letter (LShoulder,
+ * RKnee). Its COCO JSON exporter, src/openpose/filestream/cocoJsonSaver.cpp
+ * (read at the commit `git ls-remote` names as HEAD), lists for BODY_25 and
+ * for COCO 18 the body part it writes into each of COCO's 17 keypoint
+ * positions (`indexesInCocoOrder`). For every one of those 17 positions the
+ * generator checks that the OpenPose part, with a leading L or R before a
+ * capitalized word read as left or right, has the same key as the COCO 17
+ * point at that position (LShoulder -> leftshoulder = left_shoulder). Only the parts
+ * that vector names get the rewritten key, each with the COCO position that
+ * proves it (`keyProof`) and the scheme with the quoted vector (`keyRule`).
+ * The parts it does not name (BODY_25's feet, MidHip, Neck) keep the plain
+ * key. One mismatch, a missing vector or a short parse refuses the write.
  *
  * A short parse, an unexpected count, or two sources that disagree about the
  * same scheme makes the script refuse to write.
@@ -45,19 +58,45 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { googleLastUpdated } from "./lib/html.mjs";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { lrKey, proveOpenposeKeys, parseCocoJsonOrders } from "./lib/openposeKeyRule.mjs";
 
 const CACHE = ".cache/pose-keypoints";
 const META = join(CACHE, "meta.json");
 const OUT = "src/data/poseKeypoints.ts";
 const OFFLINE = process.argv.includes("--offline");
 
+mkdirSync(CACHE, { recursive: true });
+const meta = existsSync(META) ? JSON.parse(readFileSync(META, "utf8")) : {};
+const problems = [];
+
+/**
+ * The commit OpenPose's default branch points at, for the one file read at a
+ * pinned commit (cocoJsonSaver.cpp). A cached read keeps the commit it was
+ * read at; a fresh read asks `git ls-remote` and requires HEAD and
+ * refs/heads/master to agree.
+ */
+const OPENPOSE_REPO = "CMU-Perceptual-Computing-Lab/openpose";
+function openposeHead() {
+  const cached = meta.openposeCocoJson?.commit;
+  if (cached && existsSync(join(CACHE, "openposeCocoJson.txt"))) return cached;
+  if (OFFLINE) throw new Error(`offline and ${join(CACHE, "openposeCocoJson.txt")} (with its commit in ${META}) is not cached`);
+  const out = execFileSync("git", ["ls-remote", `https://github.com/${OPENPOSE_REPO}`, "HEAD", "refs/heads/master"], { encoding: "utf8", timeout: 60_000 });
+  const refs = Object.fromEntries(out.trim().split("\n").map((l) => l.split("\t").reverse()));
+  if (!/^[0-9a-f]{40}$/.test(refs.HEAD ?? "")) throw new Error(`git ls-remote returned no HEAD for ${OPENPOSE_REPO}`);
+  if (refs["refs/heads/master"] !== refs.HEAD) throw new Error(`${OPENPOSE_REPO}: HEAD ${refs.HEAD} is not refs/heads/master ${refs["refs/heads/master"]}`);
+  return refs.HEAD;
+}
+const OPENPOSE_COMMIT = openposeHead();
+
 const APPLE_DATA = "https://developer.apple.com/tutorials/data";
-const gh = (repo, branch, path) => ({
+const gh = (repo, branch, path, commit = null) => ({
   kind: "github",
-  url: `https://raw.githubusercontent.com/${repo}/${branch}/${path}`,
-  page: `https://github.com/${repo}/blob/${branch}/${path}`,
+  url: `https://raw.githubusercontent.com/${repo}/${commit ?? branch}/${path}`,
+  page: `https://github.com/${repo}/blob/${commit ?? branch}/${path}`,
   repo,
   branch,
+  commit,
   path,
 });
 const devsite = (path) => ({
@@ -66,6 +105,7 @@ const devsite = (path) => ({
   page: `https://developers.google.com${path}`,
   repo: null,
   branch: null,
+  commit: null,
   path: null,
 });
 const apple = (path) => ({
@@ -74,6 +114,7 @@ const apple = (path) => ({
   page: `https://developer.apple.com/documentation/${path}`,
   repo: null,
   branch: null,
+  commit: null,
   path: null,
 });
 
@@ -91,6 +132,7 @@ const SOURCES = {
   ultralyticsDocs: { ...gh("ultralytics/ultralytics", "main", "docs/en/tasks/pose.md"), title: "Ultralytics pose task docs (pose.md)" },
   openposeParams: { ...gh("CMU-Perceptual-Computing-Lab/openpose", "master", "src/openpose/pose/poseParameters.cpp"), title: "OpenPose poseParameters.cpp" },
   openposeDoc: { ...gh("CMU-Perceptual-Computing-Lab/openpose", "master", "doc/02_output.md"), title: "OpenPose output format doc (02_output.md)" },
+  openposeCocoJson: { ...gh(OPENPOSE_REPO, "master", "src/openpose/filestream/cocoJsonSaver.cpp", OPENPOSE_COMMIT), title: "OpenPose COCO JSON exporter (cocoJsonSaver.cpp)" },
   mlkitLandmark: { ...devsite("/android/reference/com/google/mlkit/vision/pose/PoseLandmark"), title: "ML Kit PoseLandmark (Android reference)" },
   mlkitAndroid: { ...devsite("/ml-kit/vision/pose-detection/android"), title: "Detect poses with ML Kit on Android" },
   appleJoints2d: { ...apple("vision/vnhumanbodyposeobservation/jointname"), title: "VNHumanBodyPoseObservation.JointName" },
@@ -117,10 +159,6 @@ const EXPECTED = {
   "apple-vision-2d": 19,
   "apple-vision-3d": 17,
 };
-
-mkdirSync(CACHE, { recursive: true });
-const meta = existsSync(META) ? JSON.parse(readFileSync(META, "utf8")) : {};
-const problems = [];
 
 const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
@@ -152,7 +190,7 @@ async function read(id) {
       }
       if (src.kind === "apple") JSON.parse(text);
       writeFileSync(file, text);
-      meta[id] = { url: src.url, fetchedOn: new Date().toISOString().slice(0, 10), sha256: hash };
+      meta[id] = { url: src.url, fetchedOn: new Date().toISOString().slice(0, 10), sha256: hash, ...(src.commit ? { commit: src.commit } : {}) };
       writeFileSync(META, JSON.stringify(meta, null, 2));
       await new Promise((r) => setTimeout(r, 200));
       return text;
@@ -729,6 +767,11 @@ for (const [slug, id, short, name, evidenceRe] of [
     /`pose_keypoints_2d`: Body part locations \(`x`, `y`\) and detection confidence \(`c`\) formatted as `x0,y0,c0,x1,y1,c1,\.\.\.`\./,
     "openpose pose_keypoints_2d",
   );
+  // The exporter's body vectors: which OpenPose part fills each COCO position.
+  const cocoJson = parseCocoJsonOrders(T.openposeCocoJson);
+  problems.push(...cocoJson.problems.map((p) => `openpose cocoJsonSaver: ${p}`));
+  const bodyBranch = cocoJson.bodyCondition ? evidence(T.openposeCocoJson, cocoJson.bodyCondition, "openpose cocoJsonSaver body branch") : null;
+  const cocoPoints = coco.points.map((p) => ({ index: p.index, name: p.name }));
   const scaleNote = evidence(
     T.openposeDoc,
     /The coordinates `x` and `y` can be normalized to the range \[0,1\], \[-1,1\], \[0, source size\], \[0, output size\], etc\. \(see the flag `--keypoint_scale` for more information\), while the confidence score \(`c`\) in the range \[0,1\]\./,
@@ -763,6 +806,18 @@ for (const [slug, id, short, name, evidenceRe] of [
     }
     const heading = headingRe.exec(T.openposeDoc)?.[0]?.replace(/^#+\s*/, "") ?? null;
     if (!heading) problems.push(`${slug}: doc heading ${headingRe} not found`);
+    const proof = proveOpenposeKeys(parts, cocoPoints, cocoJson.orders);
+    problems.push(...proof.problems.map((p) => `${slug}: side-letter key not proved — ${p}`));
+    const vectorQuote = proof.order ? evidence(T.openposeCocoJson, proof.order.quote, `${slug} cocoJsonSaver vector`) : null;
+    if (proof.order) {
+      checks.push(
+        crossCheck(
+          slug,
+          proof.proofs.size === cocoPoints.length,
+          `OpenPose's COCO JSON exporter writes ${proof.proofs.size} of its ${parts.length} body parts into COCO 17's ${cocoPoints.length} positions, and at every position the part's key, with a leading L or R read as left or right, equals the COCO point's key`,
+        ),
+      );
+    }
     schemes.push({
       slug,
       name,
@@ -771,10 +826,27 @@ for (const [slug, id, short, name, evidenceRe] of [
       sourceId: "openposeParams",
       nameSource: `${mapName} in OpenPose's src/openpose/pose/poseParameters.cpp`,
       indexed: true,
-      points: parts.map((p, i) => ({ index: p.index, order: i, name: p.name, altNames: [], description: null, group: null, swap: null, docUrl: null })),
+      points: parts.map((p, i) => ({
+        index: p.index,
+        order: i,
+        name: p.name,
+        altNames: [],
+        description: null,
+        group: null,
+        swap: null,
+        docUrl: null,
+        keyProof: proof.proofs.get(p.index) ?? null,
+      })),
+      keyRule: {
+        rule: "A leading L or R before a capitalized word is read as left or right (LShoulder -> leftshoulder), for the body parts OpenPose's COCO JSON exporter writes into COCO 17's positions, and only those.",
+        sourceId: "openposeCocoJson",
+        url: SOURCES.openposeCocoJson.page,
+        evidence: [bodyBranch, vectorQuote].filter(Boolean),
+        cocoOrder: proof.order?.indexes ?? [],
+      },
       excluded: background.map((b) => ({ index: b.index, name: b.name, sourceId: "openposeParams", reason: backgroundComment })),
       crossChecks: checks,
-      checkSources: slug === "openpose-body-25" ? ["openposeDoc"] : [],
+      checkSources: slug === "openpose-body-25" ? ["openposeDoc", "openposeCocoJson"] : ["openposeCocoJson"],
       usedBy: [{ modelId: "openpose", model, sourceId: "openposeDoc", evidence: heading }],
       notes: [
         { sourceId: "openposeDoc", text: jsonNote },
@@ -830,15 +902,22 @@ for (const [slug, jointsId, requestId, typeTitle, short, name, model] of [
 // ── Counts, uniqueness and the crosswalk ───────────────────────────────────
 const ORDER = Object.keys(EXPECTED);
 schemes.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
+const cocoKeys = coco.points.map((p) => keyOf(p.name));
 for (const s of schemes) {
   if (s.points.length !== EXPECTED[s.slug]) problems.push(`${s.slug}: ${s.points.length} points parsed, expected exactly ${EXPECTED[s.slug]}`);
-  const keys = s.points.map((p) => keyOf(p.name));
-  const dup = keys.filter((k, i) => keys.indexOf(k) !== i);
-  if (dup.length) problems.push(`${s.slug}: two points normalise to the same key (${dup.join(", ")}) — the crosswalk rule cannot place them`);
+  s.keyRule ??= null;
   for (const p of s.points) {
-    p.key = keyOf(p.name);
+    p.keyProof ??= null;
+    if (p.keyProof && !s.keyRule) problems.push(`${s.slug}: ${p.name} has a key proof but the scheme has no key rule`);
+    // The side-letter key only where the exporter's vector proved it; the
+    // plain key everywhere else.
+    p.key = p.keyProof ? lrKey(p.name) : keyOf(p.name);
+    if (p.keyProof && p.key !== cocoKeys[p.keyProof.cocoIndex]) problems.push(`${s.slug}: ${p.name} key ${p.key} is not COCO ${p.keyProof.cocoIndex}'s ${cocoKeys[p.keyProof.cocoIndex]}`);
     for (const a of p.altNames) if (keyOf(a.name) !== p.key) problems.push(`${s.slug}: alternate spelling ${a.name} does not normalise to ${p.key}`);
   }
+  const keys = s.points.map((p) => p.key);
+  const dup = keys.filter((k, i) => keys.indexOf(k) !== i);
+  if (dup.length) problems.push(`${s.slug}: two points normalise to the same key (${dup.join(", ")}) — the crosswalk rule cannot place them`);
   if (!s.usedBy.length || s.usedBy.some((u) => !u.evidence)) problems.push(`${s.slug}: a "used by" claim has no evidence text`);
 }
 if (schemes.length !== ORDER.length) problems.push(`${schemes.length} schemes built, expected ${ORDER.length}`);
@@ -871,6 +950,7 @@ for (const s of schemes) {
 const fetchedDates = Object.keys(SOURCES).map((id) => meta[id]?.fetchedOn).filter(Boolean);
 const fetchedOn = fetchedDates.sort().at(-1) ?? new Date().toISOString().slice(0, 10);
 for (const id of Object.keys(SOURCES)) if (!meta[id]?.sha256) problems.push(`${id}: no fetch record in ${META}`);
+for (const [id, src] of Object.entries(SOURCES)) if (src.commit && meta[id]?.commit !== src.commit) problems.push(`${id}: cached at commit ${meta[id]?.commit}, expected ${src.commit}`);
 
 if (problems.length) {
   console.error("REFUSING TO WRITE — a source's shape may have changed, or two sources disagree:");
@@ -885,6 +965,7 @@ const sources = Object.entries(SOURCES).map(([id, s]) => ({
   page: s.page,
   repo: s.repo,
   branch: s.branch,
+  commit: s.commit,
   path: s.path,
   fetchedOn: meta[id].fetchedOn,
   sha256: meta[id].sha256,
@@ -897,15 +978,19 @@ const body = `/**
  *
  * GENERATED — do not hand-edit; regenerate with NODE_USE_ENV_PROXY=1 node scripts/fetch-pose-keypoints.mjs
  *
- * Sources (GitHub files on the branch shown; sha256 is of the bytes read):
-${sources.map((s) => ` *   ${s.page}${s.branch ? ` (branch ${s.branch})` : ""}`).join("\n")}
+ * Sources (GitHub files on the branch shown, or at the commit in the URL; sha256 is of the bytes read):
+${sources.map((s) => ` *   ${s.page}${s.commit ? ` (commit on ${s.branch})` : s.branch ? ` (branch ${s.branch})` : ""}`).join("\n")}
  * Fetched: ${fetchedOn}
  *
  * Names are copied exactly. \`key\` is the one derived field: the name
- * lowercased with every character outside a-z0-9 removed. A crosswalk row
- * joins points whose keys are identical and nothing else; a point whose key
- * no other scheme shares has an empty \`sharedWith\` and no row. Each "used
- * by" claim carries the source text it was read from in \`evidence\`.
+ * lowercased with every character outside a-z0-9 removed. The one exception
+ * is OpenPose: a body part its COCO JSON exporter writes into a COCO 17
+ * position reads a leading L or R as left or right (LShoulder ->
+ * leftshoulder); the point carries that position in \`keyProof\` and the
+ * scheme carries the quoted vector in \`keyRule\`. A crosswalk row joins
+ * points whose keys are identical and nothing else; a point whose key no
+ * other scheme shares has an empty \`sharedWith\` and no row. Each "used by"
+ * claim carries the source text it was read from in \`evidence\`.
  */
 
 /** The date the generator last read its sources (the latest fetch date). */
@@ -919,7 +1004,10 @@ export type PoseSource = {
   /** The human-readable page for the same file. */
   page: string;
   repo: string | null;
+  /** The branch read, or the branch whose head \`commit\` was. */
   branch: string | null;
+  /** The commit read, where the generator pins one (\`git ls-remote\` HEAD); null where it reads the branch. */
+  commit: string | null;
   path: string | null;
   fetchedOn: string;
   /** SHA-256 of the bytes as served. */
@@ -947,8 +1035,10 @@ export type PosePoint = {
   /** MMPose's \`swap\` field, verbatim; null elsewhere or where it is empty. */
   swap: string | null;
   docUrl: string | null;
-  /** DERIVED: name lowercased, characters outside a-z0-9 removed. */
+  /** DERIVED: name lowercased, characters outside a-z0-9 removed; for a point with \`keyProof\`, a leading L or R read as left or right first. */
   key: string;
+  /** OpenPose only: the COCO 17 position OpenPose's COCO JSON exporter writes this body part into, which proves its key; null elsewhere. */
+  keyProof: { cocoIndex: number; cocoName: string } | null;
   /** Other schemes with a point of the same key. */
   sharedWith: string[];
 };
@@ -964,6 +1054,8 @@ export type PoseScheme = {
   /** false for Apple Vision: joint names are constants with no numeric index. */
   indexed: boolean;
   points: PosePoint[];
+  /** OpenPose only: the side-letter key rule, the exporter lines that prove it (verbatim, whitespace collapsed) and the vector they hold; null elsewhere. */
+  keyRule: { rule: string; sourceId: string; url: string; evidence: string[]; cocoOrder: number[] } | null;
   /** Entries the source lists that are not keypoints, and the source's reason. */
   excluded: { index: number; name: string; sourceId: string; reason: string | null }[];
   /** What was checked against the other sources (every check passed). */
@@ -985,7 +1077,7 @@ export type PoseScheme = {
 export const POSE_SCHEMES: PoseScheme[] = ${JSON.stringify(schemes, null, 2)};
 
 export type PoseCrosswalkRow = {
-  /** The shared key (name lowercased, separators removed). */
+  /** The shared key (name lowercased, separators removed; OpenPose's proven side letters read as left or right). */
   key: string;
   /** Display label: the first spelling found in a fixed order of schemes. */
   label: string;
@@ -1001,6 +1093,11 @@ console.log(`wrote ${OUT}: ${schemes.length} schemes, ${schemes.reduce((n, s) =>
 for (const s of schemes) {
   const mapped = s.points.filter((p) => p.sharedWith.length).length;
   console.log(`  ${s.slug.padEnd(20)} ${String(s.points.length).padStart(3)} points, ${mapped} mapped, ${s.points.length - mapped} unmapped`);
+}
+for (const s of schemes.filter((x) => x.keyRule)) {
+  console.log(`  ${s.slug} key proof (${s.keyRule.url}):`);
+  for (const e of s.keyRule.evidence) console.log(`    "${e}"`);
+  for (const p of s.points.filter((x) => x.keyProof)) console.log(`    COCO ${String(p.keyProof.cocoIndex).padStart(2)} ${p.keyProof.cocoName.padEnd(15)} <- ${String(p.index).padStart(2)} ${p.name.padEnd(10)} ${p.key}`);
 }
 console.log("read:");
 for (const s of sources) console.log(`  ${s.fetchedOn} ${s.url}`);

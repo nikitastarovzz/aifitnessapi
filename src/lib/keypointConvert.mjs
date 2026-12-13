@@ -21,7 +21,7 @@
  * `node --test` runs it without a build step.
  */
 
-import { mappingBetween, schemeOf } from "./keypointMapping.mjs";
+import { keyRuleLines, mappingBetween, schemeOf } from "./keypointMapping.mjs";
 
 /** @typedef {import("./keypointMapping.mjs").KScheme} KScheme */
 /** @typedef {import("./keypointMapping.mjs").KRow} KRow */
@@ -298,6 +298,7 @@ function header(conv, c, meta) {
     `${c} A target joint is filled only where both sources spell its name the same after`,
     `${c} lowercasing and dropping non-alphanumerics. ${conv.pairs} of ${n} target joints have one;`,
     `${c} the other ${n - conv.pairs} stay empty (None/null, or 0, 0, 0 in a COCO [x, y, v] array).`,
+    ...keyRuleLines(c, conv.from, conv.to),
     `${c} Nothing is synthesized: no midpoint, average or nearest joint fills a gap.`,
     `${c} A name match does not guarantee two models place the point identically.`,
   );

@@ -1301,12 +1301,12 @@ export const GATES: { code: string; refuses: string; area: string }[] = [
   {
     code: "POSE-KEYPOINT-CROSSWALK",
     area: "Derived blocks",
-    refuses: "A /pose-keypoints hub that was not built, whose crosswalk has no column for one of the schemes, or that is missing a crosswalk row or a cell's link and source spelling.",
+    refuses: "A /pose-keypoints hub that was not built, whose crosswalk has no column for one of the schemes, that is missing a crosswalk row or a cell's link and source spelling, or that lost a row anchor an OpenPose part had before its L and R were read as left and right (#xw-lshoulder).",
   },
   {
     code: "POSE-KEYPOINT-MAPPING",
     area: "Derived blocks",
-    refuses: "A crosswalk that joins two points whose names are not identical once lowercased with separators removed, names a point its scheme does not have, holds a single point, or leaves out a name two schemes share — the one rule that lets the pages map keypoints without guessing.",
+    refuses: "A crosswalk that joins two points whose names are not identical once lowercased with separators removed (OpenPose's L and R read as left and right only where the point carries the COCO position its own exporter writes it to, and that COCO point has the same key), names a point its scheme does not have, holds a single point, or leaves out a name two schemes share — the one rule that lets the pages map keypoints without guessing.",
   },
   {
     code: "GHAPI-TYPE-COVERAGE",
