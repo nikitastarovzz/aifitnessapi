@@ -275,7 +275,7 @@ export default function KeypointConverter({ schemes, crosswalk, meta, rule, cano
             <span className="font-semibold text-[var(--fg)]">
               {conv.pairs} of {nTo} {toScheme.shortName} joints
             </span>{" "}
-            {conv.pairs === 1 ? "has" : "have"} a {fromScheme.shortName} point of the same name and{" "}
+            {conv.pairs === 1 ? "has" : "have"} {/^(?:[AEIOU]|ML\b)/.test(fromScheme.shortName) ? "an" : "a"} {fromScheme.shortName} point of the same name and{" "}
             {conv.pairs === 1 ? "is" : "are"} filled.
             {conv.pairs === 0
               ? ` The two schemes share no name, so every ${toScheme.shortName} joint stays empty.`
