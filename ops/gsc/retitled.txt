@@ -122,3 +122,5 @@
 # 2026-11-30: WeGuide added as a fifth research platform (vendor suggestion forwarded by the owner, checked against its own pages and the BRACE reports); metaDescription and h1 now name it, metaTitle unchanged. The quiz result's description names it too.
 /fitness-apis/wearable-research-data-platforms
 /quiz/which-wearable-api/research-platform
+# 2026-12-13: daily search loop. "gym management software with open api and third-party integrations" 52 Google impressions at 6.3 with 0 clicks (2026-11-13 to 2026-12-10); title and metaDescription now carry those words. Body unchanged.
+/fitness-apis/gym-management-software-apis

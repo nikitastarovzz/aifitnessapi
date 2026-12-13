@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-12",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -592,6 +592,7 @@
     "/healthkit-queries/healthkit-async-query-descriptors": "2026-10-11",
     "/healthkit-queries/hkanchoredobjectquery": "2026-10-09",
     "/healthkit-queries/hkworkoutroutequery": "2026-10-10",
+    "/healthkit-status": "2026-12-11",
     "/healthkit-units": "2026-10-05",
     "/healthkit-versions": "2026-10-06",
     "/healthkit-versions/ios-10": "2026-10-09",
