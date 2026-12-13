@@ -1,9 +1,14 @@
 name: Publish npm packages
 
-# Publishes @aifitnessapi/mcp (mcp/) and @aifitnessapi/health-data
-# (packages/health-data/) to npm whenever their packed content changes
-# (ops/DISTRIBUTION.md section 1). packages/api-client is private and is not
-# published.
+# Publishes three packages to npm whenever their packed content changes
+# (ops/DISTRIBUTION.md section 1): @aifitnessapi/mcp (mcp/),
+# @aifitnessapi/health-data (packages/health-data/) and
+# @aifitnessapi/exercise-adapter (packages/exercise-adapter/).
+# packages/api-client is private and is not published.
+#
+# The exercise adapter is TypeScript: its dist/ is not committed, so the job
+# installs its pinned typescript from its lockfile and runs its `build`
+# script before packing. A package without a `build` script skips that step.
 #
 # scripts/publish-package.mjs decides per package from a content hash, not
 # from the version in package.json: a regenerated dataset in data/ is a new
@@ -36,6 +41,7 @@ on:
     paths:
       - "mcp/**"
       - "packages/health-data/**"
+      - "packages/exercise-adapter/**"
       - "scripts/publish-package.mjs"
       - ".github/workflows/publish-packages.yml"
   workflow_dispatch:
@@ -82,10 +88,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
-      # One package failing its test must not stop the other from shipping.
+      # One package failing its test must not stop the others from shipping.
       fail-fast: false
       matrix:
-        dir: [mcp, packages/health-data]
+        dir: [mcp, packages/health-data, packages/exercise-adapter]
     steps:
       - uses: actions/checkout@v4
 
@@ -96,7 +102,9 @@ jobs:
 
       - name: Install dependencies
         # mcp/ depends on @modelcontextprotocol/sdk (its test spawns the
-        # server over stdio); health-data has no dependencies and no lockfile.
+        # server over stdio); exercise-adapter has typescript as its only
+        # (dev) dependency, for its build and its test; health-data has no
+        # dependencies and no lockfile.
         working-directory: ${{ matrix.dir }}
         run: |
           if [ -f package-lock.json ]; then
@@ -105,10 +113,30 @@ jobs:
             echo "No package-lock.json in ${{ matrix.dir }}, nothing to install."
           fi
 
-      - name: Test
-        # Both tests read the committed data/ bundle; no build is needed.
+      - name: Build
+        # Only where package.json has a `build` script (the exercise adapter:
+        # a clean dist/ from tsc). The publish script refuses a package whose
+        # main, types or exports point at a file npm pack would not include,
+        # so a skipped build cannot ship an empty package.
         working-directory: ${{ matrix.dir }}
-        run: node test.mjs
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
+            npm run build
+          else
+            echo "No build script in ${{ matrix.dir }}, nothing to build."
+          fi
+
+      - name: Test
+        # mcp and health-data read their committed data/ bundle with
+        # `node test.mjs`; a package with a `test` script (the exercise
+        # adapter, against its saved fixtures) runs that instead.
+        working-directory: ${{ matrix.dir }}
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then
+            npm test
+          else
+            node test.mjs
+          fi
 
       - name: Publish if the content changed
         env:

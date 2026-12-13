@@ -214,7 +214,7 @@ export const ENTRIES: Entry[] = [
     ],
     presentedBy: { href: "/pose-keypoints", label: "Pose estimation keypoint maps" },
     caveat:
-      "crosswalkKey is derived, not copied: the name lowercased with separators removed. Points are joined on that key alone, so a shared row means the names match, not that two models place the point in the same spot, and names that differ stay unmapped rather than guessed.",
+      "crosswalkKey is derived, not copied: the name lowercased with separators removed, and for an OpenPose part its own COCO JSON exporter maps to a COCO keypoint, L or R read as left or right (crosswalkKeyProof says which). Points are joined on that key alone, so a shared row means the names match, not that two models place the point in the same spot, and names that differ stay unmapped rather than guessed.",
   },
   {
     slug: "google-health-api-data-types-2026",

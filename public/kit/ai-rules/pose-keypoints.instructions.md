@@ -4,7 +4,7 @@ applyTo: "**"
 
 # Pose keypoints rules for AI coding assistants
 
-> Generated 2026-11-24 by https://aifitnessapi.com from its pose keypoint dataset, read from each model's own source on 2026-10-17 (https://aifitnessapi.com/pose-keypoints). Every name below is copied from the vendors' documentation or source; regenerate or re-download from https://aifitnessapi.com/kit/ai-rules/ (listed at https://aifitnessapi.com/developers#ai-rules). Quoted sentences are the vendors' own words.
+> Generated 2026-12-13 by https://aifitnessapi.com from its pose keypoint dataset, read from each model's own source on 2026-12-13 (https://aifitnessapi.com/pose-keypoints). Every name below is copied from the vendors' documentation or source; regenerate or re-download from https://aifitnessapi.com/kit/ai-rules/ (listed at https://aifitnessapi.com/developers#ai-rules). Quoted sentences are the vendors' own words.
 
 Use these rules whenever you write or review code that reads body keypoints from a pose-estimation model (MediaPipe, ML Kit, MoveNet, YOLO pose, RTMPose, OpenPose, Apple Vision), for rep counting, form checks or any joint angle.
 
@@ -112,27 +112,27 @@ Used by: Apple Vision VNDetectHumanBodyPose3DRequest. Names from the static join
 
 ## Crosswalk: the same joint across schemes
 
-Rows join points whose names are identical once lowercased with separators removed; a dash means the scheme has no point by that name.
+Rows join points whose names are identical once lowercased with separators removed, with OpenPose's L and R read as left and right for the body parts its own COCO JSON exporter maps to COCO keypoints (https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/5c5d96523ef917bd30301245fdc8343937cae48d/src/openpose/filestream/cocoJsonSaver.cpp); a dash means the scheme has no point by that name.
 
 | Joint | BlazePose 33 | ML Kit 33 | COCO 17 | Halpe26 | COCO-WholeBody 133 | OpenPose BODY_25 | OpenPose COCO 18 | Apple Vision 2D | Apple Vision 3D |
 |---|---|---|---|---|---|---|---|---|---|
 | nose | 0 | 0 | 0 | 0 | 0 | 0 | 0 | `nose` | — |
-| left_eye | 2 | 2 | 1 | 1 | 1 | — | — | `leftEye` | — |
-| right_eye | 5 | 5 | 2 | 2 | 2 | — | — | `rightEye` | — |
-| left_ear | 7 | 7 | 3 | 3 | 3 | — | — | `leftEar` | — |
-| right_ear | 8 | 8 | 4 | 4 | 4 | — | — | `rightEar` | — |
-| left_shoulder | 11 | 11 | 5 | 5 | 5 | — | — | `leftShoulder` | `leftShoulder` |
-| right_shoulder | 12 | 12 | 6 | 6 | 6 | — | — | `rightShoulder` | `rightShoulder` |
-| left_elbow | 13 | 13 | 7 | 7 | 7 | — | — | `leftElbow` | `leftElbow` |
-| right_elbow | 14 | 14 | 8 | 8 | 8 | — | — | `rightElbow` | `rightElbow` |
-| left_wrist | 15 | 15 | 9 | 9 | 9 | — | — | `leftWrist` | `leftWrist` |
-| right_wrist | 16 | 16 | 10 | 10 | 10 | — | — | `rightWrist` | `rightWrist` |
-| left_hip | 23 | 23 | 11 | 11 | 11 | — | — | `leftHip` | `leftHip` |
-| right_hip | 24 | 24 | 12 | 12 | 12 | — | — | `rightHip` | `rightHip` |
-| left_knee | 25 | 25 | 13 | 13 | 13 | — | — | `leftKnee` | `leftKnee` |
-| right_knee | 26 | 26 | 14 | 14 | 14 | — | — | `rightKnee` | `rightKnee` |
-| left_ankle | 27 | 27 | 15 | 15 | 15 | — | — | `leftAnkle` | `leftAnkle` |
-| right_ankle | 28 | 28 | 16 | 16 | 16 | — | — | `rightAnkle` | `rightAnkle` |
+| left_eye | 2 | 2 | 1 | 1 | 1 | 16 | 15 | `leftEye` | — |
+| right_eye | 5 | 5 | 2 | 2 | 2 | 15 | 14 | `rightEye` | — |
+| left_ear | 7 | 7 | 3 | 3 | 3 | 18 | 17 | `leftEar` | — |
+| right_ear | 8 | 8 | 4 | 4 | 4 | 17 | 16 | `rightEar` | — |
+| left_shoulder | 11 | 11 | 5 | 5 | 5 | 5 | 5 | `leftShoulder` | `leftShoulder` |
+| right_shoulder | 12 | 12 | 6 | 6 | 6 | 2 | 2 | `rightShoulder` | `rightShoulder` |
+| left_elbow | 13 | 13 | 7 | 7 | 7 | 6 | 6 | `leftElbow` | `leftElbow` |
+| right_elbow | 14 | 14 | 8 | 8 | 8 | 3 | 3 | `rightElbow` | `rightElbow` |
+| left_wrist | 15 | 15 | 9 | 9 | 9 | 7 | 7 | `leftWrist` | `leftWrist` |
+| right_wrist | 16 | 16 | 10 | 10 | 10 | 4 | 4 | `rightWrist` | `rightWrist` |
+| left_hip | 23 | 23 | 11 | 11 | 11 | 12 | 11 | `leftHip` | `leftHip` |
+| right_hip | 24 | 24 | 12 | 12 | 12 | 9 | 8 | `rightHip` | `rightHip` |
+| left_knee | 25 | 25 | 13 | 13 | 13 | 13 | 12 | `leftKnee` | `leftKnee` |
+| right_knee | 26 | 26 | 14 | 14 | 14 | 10 | 9 | `rightKnee` | `rightKnee` |
+| left_ankle | 27 | 27 | 15 | 15 | 15 | 14 | 13 | `leftAnkle` | `leftAnkle` |
+| right_ankle | 28 | 28 | 16 | 16 | 16 | 11 | 10 | `rightAnkle` | `rightAnkle` |
 | left_heel | 29 | 29 | — | 24 | 19 | — | — | — | — |
 | right_heel | 30 | 30 | — | 25 | 22 | — | — | — | — |
 | neck | — | — | — | 18 | — | 1 | 1 | `neck` | — |

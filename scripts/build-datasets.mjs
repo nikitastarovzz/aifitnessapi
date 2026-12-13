@@ -1007,7 +1007,11 @@ function buildWearOsDataTypesDataset() {
  * expectations (read 2026-10-17); a row whose crosswalk key is not its name
  * lowercased with separators removed, or whose sharedWith disagrees with the
  * other schemes' keys, fails the build — the crosswalk is name identity and
- * nothing else.
+ * nothing else. The one exception is an OpenPose part with a keyProof: the
+ * COCO 17 position OpenPose's own COCO JSON exporter writes it into. Its key
+ * reads a leading L or R as left or right, and must equal that COCO point's
+ * key and sit at that position of the scheme's quoted vector, or the build
+ * fails.
  */
 const POSE_REL = "src/data/poseKeypoints.ts";
 const POSE_EXPECTED = {
@@ -1028,6 +1032,10 @@ function buildPoseKeypointsDataset() {
   const { rows: sources } = hcJsonArray(src, POSE_REL, "POSE_SOURCES");
   const fetchedOn = hcConst(src, POSE_REL, "POSE_KEYPOINTS_FETCHED_ON");
   const keyOf = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const lrKey = (n) => {
+    const m = /^([LR])([A-Z][a-z].*)$/.exec(n);
+    return m ? `${m[1] === "L" ? "left" : "right"}${keyOf(m[2])}` : keyOf(n);
+  };
   for (const [slug, n] of Object.entries(POSE_EXPECTED)) {
     const s = schemes.find((x) => x.slug === slug);
     if (!s) fail(`pose keypoints: scheme ${slug} missing from ${POSE_REL}`);
@@ -1037,12 +1045,24 @@ function buildPoseKeypointsDataset() {
   const byKey = new Map();
   for (const s of schemes) for (const p of s.points) (byKey.get(p.key) ?? byKey.set(p.key, new Set()).get(p.key)).add(s.slug);
   const declared = countOf(src, /^\s{8}"key":\s*"/gm);
+  const cocoScheme = schemes.find((x) => x.slug === "coco-17");
+  const keyRuleSource = sources.find((x) => schemes.some((s) => s.keyRule?.sourceId === x.id)) ?? null;
+  /** The key a point must carry: the plain key, or the side-letter key its keyProof proves. */
+  const expectedKey = (s, p) => {
+    if (!p.keyProof) return keyOf(p.name);
+    const coco = cocoScheme?.points[p.keyProof.cocoIndex];
+    if (!s.keyRule || s.keyRule.cocoOrder[p.keyProof.cocoIndex] !== p.index) fail(`pose keypoints: ${s.slug} ${p.name} claims COCO position ${p.keyProof.cocoIndex}, which the scheme's quoted vector does not give it`);
+    if (!coco || coco.name !== p.keyProof.cocoName || coco.key !== lrKey(p.name)) fail(`pose keypoints: ${s.slug} ${p.name} read as ${lrKey(p.name)} is not COCO ${p.keyProof.cocoIndex} ${coco?.name}`);
+    const quoted = s.keyRule.evidence.map((e) => /indexesInCocoOrder = std::vector<int>\{([^}]*)\}/.exec(e)?.[1]).find(Boolean);
+    if (quoted?.split(",").map((x) => Number(x.trim())).join(",") !== s.keyRule.cocoOrder.join(",")) fail(`pose keypoints: ${s.slug} key rule's quoted vector is not its cocoOrder`);
+    return lrKey(p.name);
+  };
   const items = [];
   for (const s of schemes) {
     const source = sources.find((x) => x.id === s.sourceId);
     if (!source) fail(`pose keypoints: ${s.slug} names unknown source ${s.sourceId}`);
     for (const p of s.points) {
-      if (p.key !== keyOf(p.name)) fail(`pose keypoints: ${s.slug} ${p.name} carries key ${p.key}`);
+      if (p.key !== expectedKey(s, p)) fail(`pose keypoints: ${s.slug} ${p.name} carries key ${p.key}`);
       const others = [...byKey.get(p.key)].filter((x) => x !== s.slug);
       if (others.join(",") !== p.sharedWith.join(",")) fail(`pose keypoints: ${s.slug} ${p.name} sharedWith disagrees with the other schemes' keys`);
       items.push({
@@ -1054,6 +1074,7 @@ function buildPoseKeypointsDataset() {
         description: p.description,
         group: p.group,
         crosswalkKey: p.key,
+        crosswalkKeyProof: p.keyProof ? `${keyRuleSource?.title ?? s.keyRule.sourceId} writes ${p.name} into COCO 17 position ${p.keyProof.cocoIndex}, ${p.keyProof.cocoName}` : null,
         sharedWith: p.sharedWith.length ? p.sharedWith.join("; ") : null,
         usedBy: s.usedBy.map((u) => u.model).join("; "),
         source: source.page,
@@ -1069,7 +1090,7 @@ function buildPoseKeypointsDataset() {
     slug: "pose-keypoint-maps-2026",
     declared,
     columns: [
-      "scheme", "schemeName", "index", "name", "altNames", "description", "group", "crosswalkKey", "sharedWith",
+      "scheme", "schemeName", "index", "name", "altNames", "description", "group", "crosswalkKey", "crosswalkKeyProof", "sharedWith",
       "usedBy", "source", "sourceBranch", "sourceSha256", "page",
     ],
     doc: {
@@ -1078,7 +1099,7 @@ function buildPoseKeypointsDataset() {
       publisher: PUBLISHER,
       license: LICENSE,
       methodology:
-        `Every point of ${schemes.length} pose-estimation keypoint schemes (${schemes.map((s) => s.shortName).join(", ")}), read on ${fetchedOn} from each model's own source: Python and C++ source files, configs and READMEs on raw.githubusercontent.com (branch and SHA-256 of the bytes recorded per row), Google's ML Kit reference, and the JSON Apple serves for its Vision documentation. Index and name are copied exactly as the source spells them; Apple's joint names have no numeric index and carry a null one. usedBy lists only models a fetched source ties to the scheme. One column is DERIVED: crosswalkKey, the name lowercased with every character outside a-z0-9 removed; sharedWith lists the other schemes with a point of the same key. Points are joined on that key and nothing else, so names that differ (MOUTH_LEFT and LEFT_MOUTH, RShoulder and right_shoulder) are not joined.`,
+        `Every point of ${schemes.length} pose-estimation keypoint schemes (${schemes.map((s) => s.shortName).join(", ")}), read on ${fetchedOn} from each model's own source: Python and C++ source files, configs and READMEs on raw.githubusercontent.com (branch and SHA-256 of the bytes recorded per row), Google's ML Kit reference, and the JSON Apple serves for its Vision documentation. Index and name are copied exactly as the source spells them; Apple's joint names have no numeric index and carry a null one. usedBy lists only models a fetched source ties to the scheme. One column is DERIVED: crosswalkKey, the name lowercased with every character outside a-z0-9 removed; sharedWith lists the other schemes with a point of the same key. Points are joined on that key and nothing else, so names that differ (MOUTH_LEFT and LEFT_MOUTH) are not joined. The one exception is OpenPose, which writes sides as L and R: for the body parts its own COCO JSON exporter${keyRuleSource ? ` (${keyRuleSource.page})` : ""} writes into COCO 17's positions, the L or R is read as left or right (RShoulder becomes rightshoulder, as right_shoulder does), and only after the generator checked all 17 positions against COCO 17's names. crosswalkKeyProof names that position; it is null everywhere else, and OpenPose parts the exporter does not list keep the plain key.`,
       generatedFrom: `${POSE_REL} (generated by scripts/fetch-pose-keypoints.mjs, then by scripts/build-datasets.mjs)`,
       isBasedOn: sources.map((x) => x.page),
       sourceReadOn: fetchedOn,
@@ -1090,7 +1111,8 @@ function buildPoseKeypointsDataset() {
         altNames: "Other spellings of the same index in the cross-checked sources, where they differ",
         description: "The source's own description of the point, verbatim (ML Kit, Apple); null elsewhere",
         group: "Apple's documentation topic group; null elsewhere",
-        crosswalkKey: "DERIVED: name lowercased, characters outside a-z0-9 removed",
+        crosswalkKey: "DERIVED: name lowercased, characters outside a-z0-9 removed; for a row with crosswalkKeyProof, a leading L or R read as left or right first",
+        crosswalkKeyProof: "OpenPose only: the COCO 17 position OpenPose's COCO JSON exporter writes this body part into, which is why its L or R is read as left or right; null elsewhere",
         sharedWith: "Other schemes with a point of the same crosswalkKey; null when none (unmapped)",
         usedBy: "Models a fetched source ties to the scheme",
         source: "The file or page the names and indices were copied from",

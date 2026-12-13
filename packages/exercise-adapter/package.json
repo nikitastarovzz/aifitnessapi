@@ -1,7 +1,6 @@
 {
   "name": "@aifitnessapi/exercise-adapter",
   "version": "0.1.0",
-  "private": true,
   "description": "One Exercise type over free-exercise-db, wger, ExerciseDB V1's free tier and aifitnessapi.com's exercise API. No API keys, no paid providers, no dependencies.",
   "license": "MIT",
   "type": "module",
@@ -12,10 +11,11 @@
   "sideEffects": false,
   "engines": { "node": ">=18" },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "test": "node --test test/run.mjs"
   },
+  "devDependencies": { "typescript": "5.9.3" },
   "keywords": ["exercise-database", "free-exercise-db", "wger", "exercisedb", "fitness-api"],
   "homepage": "https://aifitnessapi.com/pricing/exercise-database-api-pricing#which-exercisedb",
-  "repository": { "type": "git", "url": "https://github.com/nikitastarovzz/aifitnessapi", "directory": "packages/exercise-adapter" }
+  "repository": { "type": "git", "url": "git+https://github.com/nikitastarovzz/aifitnessapi.git", "directory": "packages/exercise-adapter" }
 }

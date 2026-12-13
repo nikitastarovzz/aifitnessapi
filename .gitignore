@@ -41,6 +41,10 @@ next-env.d.ts
 # Nested package deps (mcp/)
 **/node_modules/
 
+# Build output of the TypeScript packages (packages/*/tsconfig.build.json);
+# built in CI before packing, never committed
+/packages/*/dist/
+
 # IndexNow diff snapshot (restored/saved by the Actions cache, never committed)
 .indexnow/
 

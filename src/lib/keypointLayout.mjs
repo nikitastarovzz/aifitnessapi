@@ -4,7 +4,7 @@
  * These coordinates place a dot on a hand-drawn front-facing figure so a
  * reader can click it. They are not measurements, not any model's output and
  * not a claim that two models put a point in the same place: two keys drawn
- * at one spot (left_shoulder and OpenPose's LShoulder) stay separate points,
+ * at one spot (left_big_toe and OpenPose's LBigToe) stay separate points,
  * and only the dataset's name crosswalk ever joins points. Placement follows
  * the words in each name (left, shoulder, inner, big toe) and nothing else.
  *
@@ -58,8 +58,9 @@ export const LAYOUT = (() => {
   // Spellings with the side after the part (BlazePose MOUTH_LEFT).
   put("mouthright", RIGHT.mouth);
   put("mouthleft", mirror(RIGHT.mouth));
-  // OpenPose's one-letter sides.
-  for (const part of ["shoulder", "elbow", "wrist", "hip", "knee", "ankle", "eye", "ear", "bigtoe", "smalltoe", "heel"]) {
+  // OpenPose's one-letter sides, for the parts that keep them: the feet,
+  // which its COCO exporter does not map (the others carry left/right keys).
+  for (const part of ["bigtoe", "smalltoe", "heel"]) {
     put(`r${part}`, RIGHT[part]);
     put(`l${part}`, mirror(RIGHT[part]));
   }

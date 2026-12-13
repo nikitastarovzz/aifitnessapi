@@ -337,7 +337,9 @@ function poseBody(d) {
   lines.push(
     "## Crosswalk: the same joint across schemes",
     "",
-    "Rows join points whose names are identical once lowercased with separators removed; a dash means the scheme has no point by that name.",
+    `Rows join points whose names are identical once lowercased with separators removed${
+      schemes.some((s) => s.keyRule) ? `, with OpenPose's L and R read as left and right for the body parts its own COCO JSON exporter maps to COCO keypoints (${schemes.find((s) => s.keyRule).keyRule.url})` : ""
+    }; a dash means the scheme has no point by that name.`,
     "",
     `| Joint | ${schemes.map((s) => s.shortName).join(" | ")} |`,
     `|---|${schemes.map(() => "---").join("|")}|`,

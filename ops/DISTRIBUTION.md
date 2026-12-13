@@ -11,24 +11,32 @@ publishing is outward-facing and needs your credentials or your say-so.
 
 ## 1. npm packages
 
-Two, sharing one data bundler (`scripts/bundle-package-data.mjs`).
+Three. The first two share one data bundler (`scripts/bundle-package-data.mjs`);
+the third is TypeScript code with no data bundle.
 
-| Package | What it is | Tests |
-|---|---|---|
-| `mcp/` → `@aifitnessapi/mcp` | MCP server, 4 tools | 21 assertions over real stdio framing |
-| `packages/health-data/` → `@aifitnessapi/health-data` | Typed data library | 14 contract assertions |
+| Package | What it is | Tests | License |
+|---|---|---|---|
+| `mcp/` → `@aifitnessapi/mcp` | MCP server, 4 tools | 21 assertions over real stdio framing | CC-BY-4.0 |
+| `packages/health-data/` → `@aifitnessapi/health-data` | Typed data library | 14 contract assertions | CC-BY-4.0 |
+| `packages/exercise-adapter/` → `@aifitnessapi/exercise-adapter` | One `Exercise` type over four free exercise sources; `dist/` built by `tsc` at publish time, not committed | 12 tests against saved fixtures (`npm test` there) | MIT (`LICENSE` in the package) |
 
-To publish:
+`.github/workflows/publish-packages.yml` publishes all three on a push to
+`main` that changes them, deciding per package from a content hash of what
+`npm pack` would upload (`scripts/publish-package.mjs`); for the adapter it
+runs `npm ci` and `npm run build` first. It skips with a notice until the
+repository secret `NPM_TOKEN` exists. The owner's one-time steps are the
+SETUP comment at the top of that workflow: create the `aifitnessapi`
+organization on npm, make a granular token with read and write on the
+`@aifitnessapi` scope, and add it as `NPM_TOKEN`. A manual run with
+`dry_run` ticked needs no token.
+
+To check a package locally without publishing:
 
 ```bash
-node scripts/build-datasets.mjs && node scripts/bundle-package-data.mjs
-cd mcp && npm test 2>/dev/null; node test.mjs && npm publish --access public
-cd ../packages/health-data && node test.mjs && npm publish --access public
+node scripts/publish-package.mjs mcp --dry-run
+node scripts/publish-package.mjs packages/health-data --dry-run
+(cd packages/exercise-adapter && npm ci && npm run build) && node scripts/publish-package.mjs packages/exercise-adapter --dry-run
 ```
-
-Both declare `"license": "CC-BY-4.0"`. The `@aifitnessapi` scope must exist on
-npm and your account must own it — create it once with
-`npm org create aifitnessapi` or publish under a scope you already hold.
 
 **Why the MCP server matters more than its download count.** It puts verified
 answers inside the coding assistants where this audience now asks their

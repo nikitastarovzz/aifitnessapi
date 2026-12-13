@@ -28,12 +28,12 @@
     {
       "slug": "pose-keypoints",
       "title": "Pose keypoints cheat sheet",
-      "asOf": "2026-10-17",
-      "htmlSha256": "dda1152ffb14c04df9a4cec5bf5c7f07583de416789518e61002d24c03e5efd5",
+      "asOf": "2026-12-13",
+      "htmlSha256": "e9a7d994f1f0dcd1ca905864bd89346324f6cd1c94e217c54b36d6e4adf9d837",
       "pdf": "/cheat-sheets/pose-keypoints.pdf",
       "png": "/cheat-sheets/pose-keypoints.png",
       "pdfBytes": 41603,
-      "pngBytes": 325252,
+      "pngBytes": 325119,
       "pngWidth": 1588,
       "pngHeight": 2246
     }

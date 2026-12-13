@@ -1,11 +1,18 @@
 #!/usr/bin/env node
 /**
  * Publishes one npm package from this repo when, and only when, its content
- * changed. Run by .github/workflows/publish-packages.yml for mcp/
- * (@aifitnessapi/mcp) and packages/health-data/ (@aifitnessapi/health-data).
- * ops/DISTRIBUTION.md section 1 is the background: both packages were built
- * and tested months ago and never published, because publishing needed the
+ * changed. Run by .github/workflows/publish-packages.yml for three packages:
+ * mcp/ (@aifitnessapi/mcp), packages/health-data/ (@aifitnessapi/health-data)
+ * and packages/exercise-adapter/ (@aifitnessapi/exercise-adapter).
+ * ops/DISTRIBUTION.md section 1 is the background: the packages were built
+ * and tested long before any was published, because publishing needed the
  * owner at the keyboard each time.
+ *
+ * The exercise adapter ships compiled output (dist/, from its `build`
+ * script), which is not committed. The workflow builds it before this script
+ * runs, and this script refuses a package whose main, types, bin or exports
+ * name a file `npm pack` would not pack, so a missing build fails loudly
+ * instead of publishing a package without its entry point.
  *
  * Why a content hash and not the version in package.json. Nobody remembers
  * to bump a version when a regenerated dataset lands in a package's data/,
@@ -13,10 +20,12 @@
  * already has) or ships nothing. So the decision is made from the bytes:
  *
  *   1. Hash the files `npm pack --dry-run --json` says it would pack, in
- *      sorted path order, path and bytes each. package.json is hashed with
- *      its `version` and `aifitnessapi.contentHash` removed, and server.json
- *      (if packed) with its version fields removed, so a version bump alone
- *      never looks like a change.
+ *      sorted path order, path and bytes each; for a package with a build,
+ *      that includes the built output, so the hash describes what is
+ *      uploaded. package.json is hashed with its `version` and
+ *      `aifitnessapi.contentHash` removed, and server.json (if packed) with
+ *      its version fields removed, so a version bump alone never looks like
+ *      a change.
  *   2. Read the latest release from the registry: `npm view <name>@latest
  *      --json`, fields `version` and `aifitnessapi.contentHash`. E404 means
  *      the package was never published.
@@ -34,6 +43,8 @@
  * Usage:
  *   node scripts/publish-package.mjs mcp
  *   node scripts/publish-package.mjs packages/health-data --dry-run
+ *   (cd packages/exercise-adapter && npm ci && npm run build) &&
+ *     node scripts/publish-package.mjs packages/exercise-adapter --dry-run
  *
  * --dry-run does everything except the publish (it runs `npm publish
  * --dry-run`) and never needs a token. The token, when there is one, comes
@@ -129,6 +140,26 @@ function npm(args, cwd) {
   return execFileSync("npm", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
 }
 
+/**
+ * The files package.json points consumers at (main, types, bin, every string
+ * under exports, except subpath patterns with `*`), as paths relative to the
+ * package. A missing one in the packed list means the build did not run.
+ */
+export function entryPoints(pkg) {
+  const out = new Set();
+  const add = (v) => {
+    if (typeof v === "string") {
+      if (!v.includes("*")) out.add(path.posix.normalize(v.replace(/^\.\//, "")));
+    } else if (v && typeof v === "object") for (const x of Object.values(v)) add(x);
+  };
+  add(pkg.main);
+  add(pkg.types);
+  add(pkg.typings);
+  add(pkg.bin);
+  add(pkg.exports);
+  return [...out].sort();
+}
+
 function packedFiles(dir) {
   const out = npm(["pack", "--dry-run", "--json", "--ignore-scripts"], dir);
   const list = JSON.parse(out);
@@ -175,6 +206,11 @@ function main() {
   if (pkg.private) throw new Error(`${rel}/package.json is private; not publishing`);
 
   const files = packedFiles(dir);
+  const missing = entryPoints(pkg).filter((f) => !files.includes(f));
+  if (missing.length) {
+    const hint = pkg.scripts?.build ? ` (run \`npm run build\` in ${rel} first)` : "";
+    throw new Error(`${rel}: package.json points at ${missing.join(", ")}, which npm pack would not include${hint}`);
+  }
   const hash = contentHash(files, (p) => fs.readFileSync(path.join(dir, p)));
   const registry = readRegistry(pkg.name, dir);
   const d = decide({ localVersion: pkg.version, localHash: hash, registry });

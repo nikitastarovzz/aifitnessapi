@@ -4,7 +4,7 @@
  *
  * GENERATED — do not hand-edit; regenerate with NODE_USE_ENV_PROXY=1 node scripts/fetch-pose-keypoints.mjs
  *
- * Sources (GitHub files on the branch shown; sha256 is of the bytes read):
+ * Sources (GitHub files on the branch shown, or at the commit in the URL; sha256 is of the bytes read):
  *   https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/python/vision/pose_landmarker.py (branch master)
  *   https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/python/solutions/pose.py (branch master)
  *   https://github.com/tensorflow/tfjs-models/blob/master/pose-detection/src/constants.ts (branch master)
@@ -17,6 +17,7 @@
  *   https://github.com/ultralytics/ultralytics/blob/main/docs/en/tasks/pose.md (branch main)
  *   https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/master/src/openpose/pose/poseParameters.cpp (branch master)
  *   https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/master/doc/02_output.md (branch master)
+ *   https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/5c5d96523ef917bd30301245fdc8343937cae48d/src/openpose/filestream/cocoJsonSaver.cpp (commit on master)
  *   https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark
  *   https://developers.google.com/ml-kit/vision/pose-detection/android
  *   https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname
@@ -24,17 +25,21 @@
  *   https://developer.apple.com/documentation/vision/vndetecthumanbodyposerequest
  *   https://developer.apple.com/documentation/vision/vndetecthumanbodypose3drequest
  *   https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation
- * Fetched: 2026-10-17
+ * Fetched: 2026-12-13
  *
  * Names are copied exactly. `key` is the one derived field: the name
- * lowercased with every character outside a-z0-9 removed. A crosswalk row
- * joins points whose keys are identical and nothing else; a point whose key
- * no other scheme shares has an empty `sharedWith` and no row. Each "used
- * by" claim carries the source text it was read from in `evidence`.
+ * lowercased with every character outside a-z0-9 removed. The one exception
+ * is OpenPose: a body part its COCO JSON exporter writes into a COCO 17
+ * position reads a leading L or R as left or right (LShoulder ->
+ * leftshoulder); the point carries that position in `keyProof` and the
+ * scheme carries the quoted vector in `keyRule`. A crosswalk row joins
+ * points whose keys are identical and nothing else; a point whose key no
+ * other scheme shares has an empty `sharedWith` and no row. Each "used by"
+ * claim carries the source text it was read from in `evidence`.
  */
 
 /** The date the generator last read its sources (the latest fetch date). */
-export const POSE_KEYPOINTS_FETCHED_ON = "2026-10-17";
+export const POSE_KEYPOINTS_FETCHED_ON = "2026-12-13";
 
 export type PoseSource = {
   id: string;
@@ -44,7 +49,10 @@ export type PoseSource = {
   /** The human-readable page for the same file. */
   page: string;
   repo: string | null;
+  /** The branch read, or the branch whose head `commit` was. */
   branch: string | null;
+  /** The commit read, where the generator pins one (`git ls-remote` HEAD); null where it reads the branch. */
+  commit: string | null;
   path: string | null;
   fetchedOn: string;
   /** SHA-256 of the bytes as served. */
@@ -62,9 +70,10 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/python/vision/pose_landmarker.py",
     "repo": "google-ai-edge/mediapipe",
     "branch": "master",
+    "commit": null,
     "path": "mediapipe/tasks/python/vision/pose_landmarker.py",
-    "fetchedOn": "2026-10-17",
-    "sha256": "bb49f0c12742e982130765720471d7963692f53e0b02c8df44419fb765d1eb79",
+    "fetchedOn": "2026-12-13",
+    "sha256": "ce5ef16da063152b099cfd25e018adf83d49398ecb906aa2ebf50cc250cf46b8",
     "sourceUpdated": null
   },
   {
@@ -74,8 +83,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/python/solutions/pose.py",
     "repo": "google-ai-edge/mediapipe",
     "branch": "master",
+    "commit": null,
     "path": "mediapipe/python/solutions/pose.py",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "dcf9bdcfc1f42c310e16e544cc55d46b0be0157d468383bec7dbe867c9b3aaf4",
     "sourceUpdated": null
   },
@@ -86,8 +96,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/tensorflow/tfjs-models/blob/master/pose-detection/src/constants.ts",
     "repo": "tensorflow/tfjs-models",
     "branch": "master",
+    "commit": null,
     "path": "pose-detection/src/constants.ts",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "2463578c8dd96e195699523949269c3461d0b067f75c0546af1bcb13860f1009",
     "sourceUpdated": null
   },
@@ -98,8 +109,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/tensorflow/tfjs-models/blob/master/pose-detection/README.md",
     "repo": "tensorflow/tfjs-models",
     "branch": "master",
+    "commit": null,
     "path": "pose-detection/README.md",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "805c17684646f8fc26afc7374df723fe38724e3a3a97d78df1bc91d1e14398cb",
     "sourceUpdated": null
   },
@@ -110,8 +122,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/open-mmlab/mmpose/blob/main/configs/_base_/datasets/coco.py",
     "repo": "open-mmlab/mmpose",
     "branch": "main",
+    "commit": null,
     "path": "configs/_base_/datasets/coco.py",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "e4b3082868495da20c30e8d29974d8228c51c4af6919fdac1e70d54bc4abba16",
     "sourceUpdated": null
   },
@@ -122,8 +135,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/open-mmlab/mmpose/blob/main/configs/_base_/datasets/halpe26.py",
     "repo": "open-mmlab/mmpose",
     "branch": "main",
+    "commit": null,
     "path": "configs/_base_/datasets/halpe26.py",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "b0115f045ade245b9ca5bff2dcbcc43323bb470882e56146471bded91327229e",
     "sourceUpdated": null
   },
@@ -134,8 +148,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/open-mmlab/mmpose/blob/main/configs/_base_/datasets/coco_wholebody.py",
     "repo": "open-mmlab/mmpose",
     "branch": "main",
+    "commit": null,
     "path": "configs/_base_/datasets/coco_wholebody.py",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "8c73971296517eadef6b7df6de92eb8943119cb467b3f4d488a6e062470cf179",
     "sourceUpdated": null
   },
@@ -146,8 +161,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/open-mmlab/mmpose/blob/main/projects/rtmpose/README.md",
     "repo": "open-mmlab/mmpose",
     "branch": "main",
+    "commit": null,
     "path": "projects/rtmpose/README.md",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "21a455d285fbe64956f04f248b4a1cde94bff7c7984487c04dd45bf0e504a6ee",
     "sourceUpdated": null
   },
@@ -158,8 +174,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/datasets/coco-pose.yaml",
     "repo": "ultralytics/ultralytics",
     "branch": "main",
+    "commit": null,
     "path": "ultralytics/cfg/datasets/coco-pose.yaml",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "06a3a4ab8960f4555a9324a7bc0bde1ddac80603d1d2a2015d39336b73d9325f",
     "sourceUpdated": null
   },
@@ -170,9 +187,10 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/ultralytics/ultralytics/blob/main/docs/en/tasks/pose.md",
     "repo": "ultralytics/ultralytics",
     "branch": "main",
+    "commit": null,
     "path": "docs/en/tasks/pose.md",
-    "fetchedOn": "2026-10-17",
-    "sha256": "5fd4e786153cc558911a6041e94085874db5285df449f03641c0ca64ce471909",
+    "fetchedOn": "2026-12-13",
+    "sha256": "aec2da32890f00605ca862885008d10303d5ff117d945614ad11236b872860a2",
     "sourceUpdated": null
   },
   {
@@ -182,8 +200,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/master/src/openpose/pose/poseParameters.cpp",
     "repo": "CMU-Perceptual-Computing-Lab/openpose",
     "branch": "master",
+    "commit": null,
     "path": "src/openpose/pose/poseParameters.cpp",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "d2e441fa73f9713888f76560317dee75c1a4c880ab9c904530eff9958dd546f8",
     "sourceUpdated": null
   },
@@ -194,9 +213,23 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/master/doc/02_output.md",
     "repo": "CMU-Perceptual-Computing-Lab/openpose",
     "branch": "master",
+    "commit": null,
     "path": "doc/02_output.md",
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "a423925737344a07d726996966311ab160356b6d7b55d3c3c2bb9c0864e0ec6d",
+    "sourceUpdated": null
+  },
+  {
+    "id": "openposeCocoJson",
+    "title": "OpenPose COCO JSON exporter (cocoJsonSaver.cpp)",
+    "url": "https://raw.githubusercontent.com/CMU-Perceptual-Computing-Lab/openpose/5c5d96523ef917bd30301245fdc8343937cae48d/src/openpose/filestream/cocoJsonSaver.cpp",
+    "page": "https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/5c5d96523ef917bd30301245fdc8343937cae48d/src/openpose/filestream/cocoJsonSaver.cpp",
+    "repo": "CMU-Perceptual-Computing-Lab/openpose",
+    "branch": "master",
+    "commit": "5c5d96523ef917bd30301245fdc8343937cae48d",
+    "path": "src/openpose/filestream/cocoJsonSaver.cpp",
+    "fetchedOn": "2026-12-13",
+    "sha256": "6b494c5b01e373e604559a4f78a65ee8d908a36d1c312825db6e98e45d66d884",
     "sourceUpdated": null
   },
   {
@@ -206,9 +239,10 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark",
     "repo": null,
     "branch": null,
+    "commit": null,
     "path": null,
-    "fetchedOn": "2026-10-17",
-    "sha256": "211ef8c098c39970957c1b3cd20f4471111d94ff350e09e43082642ae557af24",
+    "fetchedOn": "2026-12-13",
+    "sha256": "4b9a96a6efe3c1bf36686e294eeab8a46337a8ffc3ce5342627c1d4fedf48183",
     "sourceUpdated": "2024-10-31"
   },
   {
@@ -218,10 +252,11 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://developers.google.com/ml-kit/vision/pose-detection/android",
     "repo": null,
     "branch": null,
+    "commit": null,
     "path": null,
-    "fetchedOn": "2026-10-17",
-    "sha256": "dfe15ff2410dc73682a0426651c3fb42bdfce3c05ce966203bf386fd12439da8",
-    "sourceUpdated": "2026-10-15"
+    "fetchedOn": "2026-12-13",
+    "sha256": "4b348cadfce1877c0fb32aafaa3231f8926c28f9d34d147cb88e1fd23f1885ce",
+    "sourceUpdated": "2026-12-08"
   },
   {
     "id": "appleJoints2d",
@@ -230,8 +265,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname",
     "repo": null,
     "branch": null,
+    "commit": null,
     "path": null,
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "fe73c7fb2ae244b7a66a4d515e83a970e8a938689dff36bea0965555e20b4bf4",
     "sourceUpdated": null
   },
@@ -242,8 +278,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname",
     "repo": null,
     "branch": null,
+    "commit": null,
     "path": null,
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "0f03e72204ce352b489c8a14759a13c53ef355f274e071bd6d1fb9fc218797c6",
     "sourceUpdated": null
   },
@@ -254,8 +291,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://developer.apple.com/documentation/vision/vndetecthumanbodyposerequest",
     "repo": null,
     "branch": null,
+    "commit": null,
     "path": null,
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "8513a041dcf7b744724c3ba55b025eb269cb2fc3cb098edc6db657dbd961d59c",
     "sourceUpdated": null
   },
@@ -266,8 +304,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://developer.apple.com/documentation/vision/vndetecthumanbodypose3drequest",
     "repo": null,
     "branch": null,
+    "commit": null,
     "path": null,
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "926efd6c2c85c08f4b8300487c3fc08c97f7e106f4267475d100fa13f3ed2578",
     "sourceUpdated": null
   },
@@ -278,8 +317,9 @@ export const POSE_SOURCES: PoseSource[] = [
     "page": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation",
     "repo": null,
     "branch": null,
+    "commit": null,
     "path": null,
-    "fetchedOn": "2026-10-17",
+    "fetchedOn": "2026-12-13",
     "sha256": "8fff13ea23640fdc5e28e00343ed417843e784222a5cf41023105fca77874611",
     "sourceUpdated": null
   }
@@ -301,8 +341,10 @@ export type PosePoint = {
   /** MMPose's `swap` field, verbatim; null elsewhere or where it is empty. */
   swap: string | null;
   docUrl: string | null;
-  /** DERIVED: name lowercased, characters outside a-z0-9 removed. */
+  /** DERIVED: name lowercased, characters outside a-z0-9 removed; for a point with `keyProof`, a leading L or R read as left or right first. */
   key: string;
+  /** OpenPose only: the COCO 17 position OpenPose's COCO JSON exporter writes this body part into, which proves its key; null elsewhere. */
+  keyProof: { cocoIndex: number; cocoName: string } | null;
   /** Other schemes with a point of the same key. */
   sharedWith: string[];
 };
@@ -318,6 +360,8 @@ export type PoseScheme = {
   /** false for Apple Vision: joint names are constants with no numeric index. */
   indexed: boolean;
   points: PosePoint[];
+  /** OpenPose only: the side-letter key rule, the exporter lines that prove it (verbatim, whitespace collapsed) and the vector they hold; null elsewhere. */
+  keyRule: { rule: string; sourceId: string; url: string; evidence: string[]; cocoOrder: number[] } | null;
   /** Entries the source lists that are not keypoints, and the source's reason. */
   excluded: { index: number; name: string; sourceId: string; reason: string | null }[];
   /** What was checked against the other sources (every check passed). */
@@ -360,6 +404,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "nose",
         "sharedWith": [
           "ml-kit",
@@ -385,6 +430,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "lefteyeinner",
         "sharedWith": [
           "ml-kit"
@@ -404,12 +450,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "lefteye",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -427,6 +476,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "lefteyeouter",
         "sharedWith": [
           "ml-kit"
@@ -446,6 +496,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "righteyeinner",
         "sharedWith": [
           "ml-kit"
@@ -465,12 +516,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "righteye",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -488,6 +542,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "righteyeouter",
         "sharedWith": [
           "ml-kit"
@@ -507,12 +562,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftear",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -530,12 +588,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightear",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -553,6 +614,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "mouthleft",
         "sharedWith": []
       },
@@ -570,6 +632,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "mouthright",
         "sharedWith": []
       },
@@ -587,12 +650,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftshoulder",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -611,12 +677,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightshoulder",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -635,12 +704,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftelbow",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -659,12 +731,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightelbow",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -683,12 +758,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftwrist",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -707,12 +785,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightwrist",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -731,6 +812,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftpinky",
         "sharedWith": [
           "ml-kit"
@@ -750,6 +832,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightpinky",
         "sharedWith": [
           "ml-kit"
@@ -769,6 +852,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftindex",
         "sharedWith": [
           "ml-kit"
@@ -788,6 +872,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightindex",
         "sharedWith": [
           "ml-kit"
@@ -807,6 +892,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftthumb",
         "sharedWith": [
           "ml-kit"
@@ -826,6 +912,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightthumb",
         "sharedWith": [
           "ml-kit"
@@ -845,12 +932,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "lefthip",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -869,12 +959,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "righthip",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -893,12 +986,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftknee",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -917,12 +1013,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightknee",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -941,12 +1040,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftankle",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -965,12 +1067,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightankle",
         "sharedWith": [
           "ml-kit",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -989,6 +1094,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftheel",
         "sharedWith": [
           "ml-kit",
@@ -1010,6 +1116,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightheel",
         "sharedWith": [
           "ml-kit",
@@ -1031,6 +1138,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "leftfootindex",
         "sharedWith": [
           "ml-kit"
@@ -1050,6 +1158,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rightfootindex",
         "sharedWith": [
           "ml-kit"
@@ -1127,7 +1236,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
       }
     ],
     "datasetInfo": null,
-    "platforms": null
+    "platforms": null,
+    "keyRule": null
   },
   {
     "slug": "ml-kit",
@@ -1147,6 +1257,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#NOSE",
+        "keyProof": null,
         "key": "nose",
         "sharedWith": [
           "blazepose-33",
@@ -1167,6 +1278,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_EYE_INNER",
+        "keyProof": null,
         "key": "lefteyeinner",
         "sharedWith": [
           "blazepose-33"
@@ -1181,12 +1293,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_EYE",
+        "keyProof": null,
         "key": "lefteye",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -1199,6 +1314,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_EYE_OUTER",
+        "keyProof": null,
         "key": "lefteyeouter",
         "sharedWith": [
           "blazepose-33"
@@ -1213,6 +1329,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_EYE_INNER",
+        "keyProof": null,
         "key": "righteyeinner",
         "sharedWith": [
           "blazepose-33"
@@ -1227,12 +1344,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_EYE",
+        "keyProof": null,
         "key": "righteye",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -1245,6 +1365,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_EYE_OUTER",
+        "keyProof": null,
         "key": "righteyeouter",
         "sharedWith": [
           "blazepose-33"
@@ -1259,12 +1380,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_EAR",
+        "keyProof": null,
         "key": "leftear",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -1277,12 +1401,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_EAR",
+        "keyProof": null,
         "key": "rightear",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -1295,6 +1422,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_MOUTH",
+        "keyProof": null,
         "key": "leftmouth",
         "sharedWith": []
       },
@@ -1307,6 +1435,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_MOUTH",
+        "keyProof": null,
         "key": "rightmouth",
         "sharedWith": []
       },
@@ -1319,12 +1448,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_SHOULDER",
+        "keyProof": null,
         "key": "leftshoulder",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1338,12 +1470,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_SHOULDER",
+        "keyProof": null,
         "key": "rightshoulder",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1357,12 +1492,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_ELBOW",
+        "keyProof": null,
         "key": "leftelbow",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1376,12 +1514,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_ELBOW",
+        "keyProof": null,
         "key": "rightelbow",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1395,12 +1536,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_WRIST",
+        "keyProof": null,
         "key": "leftwrist",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1414,12 +1558,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_WRIST",
+        "keyProof": null,
         "key": "rightwrist",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1433,6 +1580,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_PINKY",
+        "keyProof": null,
         "key": "leftpinky",
         "sharedWith": [
           "blazepose-33"
@@ -1447,6 +1595,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_PINKY",
+        "keyProof": null,
         "key": "rightpinky",
         "sharedWith": [
           "blazepose-33"
@@ -1461,6 +1610,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_INDEX",
+        "keyProof": null,
         "key": "leftindex",
         "sharedWith": [
           "blazepose-33"
@@ -1475,6 +1625,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_INDEX",
+        "keyProof": null,
         "key": "rightindex",
         "sharedWith": [
           "blazepose-33"
@@ -1489,6 +1640,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_THUMB",
+        "keyProof": null,
         "key": "leftthumb",
         "sharedWith": [
           "blazepose-33"
@@ -1503,6 +1655,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_THUMB",
+        "keyProof": null,
         "key": "rightthumb",
         "sharedWith": [
           "blazepose-33"
@@ -1517,12 +1670,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_HIP",
+        "keyProof": null,
         "key": "lefthip",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1536,12 +1692,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_HIP",
+        "keyProof": null,
         "key": "righthip",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1555,12 +1714,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_KNEE",
+        "keyProof": null,
         "key": "leftknee",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1574,12 +1736,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_KNEE",
+        "keyProof": null,
         "key": "rightknee",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1593,12 +1758,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_ANKLE",
+        "keyProof": null,
         "key": "leftankle",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1612,12 +1780,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_ANKLE",
+        "keyProof": null,
         "key": "rightankle",
         "sharedWith": [
           "blazepose-33",
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1631,6 +1802,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_HEEL",
+        "keyProof": null,
         "key": "leftheel",
         "sharedWith": [
           "blazepose-33",
@@ -1647,6 +1819,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_HEEL",
+        "keyProof": null,
         "key": "rightheel",
         "sharedWith": [
           "blazepose-33",
@@ -1663,6 +1836,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#LEFT_FOOT_INDEX",
+        "keyProof": null,
         "key": "leftfootindex",
         "sharedWith": [
           "blazepose-33"
@@ -1677,6 +1851,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": "https://developers.google.com/android/reference/com/google/mlkit/vision/pose/PoseLandmark#RIGHT_FOOT_INDEX",
+        "keyProof": null,
         "key": "rightfootindex",
         "sharedWith": [
           "blazepose-33"
@@ -1723,7 +1898,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
     ],
     "datasetInfo": null,
     "platforms": null,
-    "sourceUpdated": "2024-10-31"
+    "sourceUpdated": "2024-10-31",
+    "keyRule": null
   },
   {
     "slug": "coco-17",
@@ -1748,6 +1924,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "nose",
         "sharedWith": [
           "blazepose-33",
@@ -1773,12 +1950,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_eye",
         "docUrl": null,
+        "keyProof": null,
         "key": "lefteye",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -1796,12 +1976,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_eye",
         "docUrl": null,
+        "keyProof": null,
         "key": "righteye",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -1819,12 +2002,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ear",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftear",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -1842,12 +2028,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ear",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightear",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -1865,12 +2054,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_shoulder",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftshoulder",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1889,12 +2081,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_shoulder",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightshoulder",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1913,12 +2108,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_elbow",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftelbow",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1937,12 +2135,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_elbow",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightelbow",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1961,12 +2162,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_wrist",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftwrist",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -1985,12 +2189,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_wrist",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightwrist",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2009,12 +2216,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_hip",
         "docUrl": null,
+        "keyProof": null,
         "key": "lefthip",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2033,12 +2243,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_hip",
         "docUrl": null,
+        "keyProof": null,
         "key": "righthip",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2057,12 +2270,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_knee",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftknee",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2081,12 +2297,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_knee",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightknee",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2105,12 +2324,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ankle",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftankle",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2129,12 +2351,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ankle",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightankle",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2213,7 +2438,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
       "year": "2014",
       "homepage": "http://cocodataset.org/"
     },
-    "platforms": null
+    "platforms": null,
+    "keyRule": null
   },
   {
     "slug": "halpe-26",
@@ -2233,6 +2459,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "nose",
         "sharedWith": [
           "blazepose-33",
@@ -2253,12 +2480,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_eye",
         "docUrl": null,
+        "keyProof": null,
         "key": "lefteye",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -2271,12 +2501,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_eye",
         "docUrl": null,
+        "keyProof": null,
         "key": "righteye",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -2289,12 +2522,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ear",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftear",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -2307,12 +2543,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ear",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightear",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -2325,12 +2564,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_shoulder",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftshoulder",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2344,12 +2586,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_shoulder",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightshoulder",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2363,12 +2608,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_elbow",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftelbow",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2382,12 +2630,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_elbow",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightelbow",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2401,12 +2652,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_wrist",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftwrist",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2420,12 +2674,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_wrist",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightwrist",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2439,12 +2696,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_hip",
         "docUrl": null,
+        "keyProof": null,
         "key": "lefthip",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2458,12 +2718,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_hip",
         "docUrl": null,
+        "keyProof": null,
         "key": "righthip",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2477,12 +2740,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_knee",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftknee",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2496,12 +2762,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_knee",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightknee",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2515,12 +2784,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ankle",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftankle",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2534,12 +2806,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ankle",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightankle",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2553,6 +2828,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "head",
         "sharedWith": []
       },
@@ -2565,6 +2841,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "neck",
         "sharedWith": [
           "openpose-body-25",
@@ -2581,6 +2858,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "hip",
         "sharedWith": []
       },
@@ -2593,6 +2871,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_big_toe",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftbigtoe",
         "sharedWith": [
           "coco-wholebody-133"
@@ -2607,6 +2886,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_big_toe",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightbigtoe",
         "sharedWith": [
           "coco-wholebody-133"
@@ -2621,6 +2901,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_small_toe",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftsmalltoe",
         "sharedWith": [
           "coco-wholebody-133"
@@ -2635,6 +2916,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_small_toe",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightsmalltoe",
         "sharedWith": [
           "coco-wholebody-133"
@@ -2649,6 +2931,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_heel",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftheel",
         "sharedWith": [
           "blazepose-33",
@@ -2665,6 +2948,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_heel",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightheel",
         "sharedWith": [
           "blazepose-33",
@@ -2696,7 +2980,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
       "year": "2020",
       "homepage": "https://github.com/Fang-Haoshu/Halpe-FullBody/"
     },
-    "platforms": null
+    "platforms": null,
+    "keyRule": null
   },
   {
     "slug": "coco-wholebody-133",
@@ -2716,6 +3001,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "nose",
         "sharedWith": [
           "blazepose-33",
@@ -2736,12 +3022,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_eye",
         "docUrl": null,
+        "keyProof": null,
         "key": "lefteye",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -2754,12 +3043,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_eye",
         "docUrl": null,
+        "keyProof": null,
         "key": "righteye",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -2772,12 +3064,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ear",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftear",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -2790,12 +3085,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ear",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightear",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -2808,12 +3106,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_shoulder",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftshoulder",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2827,12 +3128,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_shoulder",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightshoulder",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2846,12 +3150,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_elbow",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftelbow",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2865,12 +3172,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_elbow",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightelbow",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2884,12 +3194,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_wrist",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftwrist",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2903,12 +3216,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_wrist",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightwrist",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2922,12 +3238,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_hip",
         "docUrl": null,
+        "keyProof": null,
         "key": "lefthip",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2941,12 +3260,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_hip",
         "docUrl": null,
+        "keyProof": null,
         "key": "righthip",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2960,12 +3282,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_knee",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftknee",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2979,12 +3304,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_knee",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightknee",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -2998,12 +3326,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ankle",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftankle",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -3017,12 +3348,15 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ankle",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightankle",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d",
           "apple-vision-3d"
         ]
@@ -3036,6 +3370,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_big_toe",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftbigtoe",
         "sharedWith": [
           "halpe-26"
@@ -3050,6 +3385,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_small_toe",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftsmalltoe",
         "sharedWith": [
           "halpe-26"
@@ -3064,6 +3400,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_heel",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftheel",
         "sharedWith": [
           "blazepose-33",
@@ -3080,6 +3417,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_big_toe",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightbigtoe",
         "sharedWith": [
           "halpe-26"
@@ -3094,6 +3432,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_small_toe",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightsmalltoe",
         "sharedWith": [
           "halpe-26"
@@ -3108,6 +3447,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_heel",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightheel",
         "sharedWith": [
           "blazepose-33",
@@ -3124,6 +3464,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-16",
         "docUrl": null,
+        "keyProof": null,
         "key": "face0",
         "sharedWith": []
       },
@@ -3136,6 +3477,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-15",
         "docUrl": null,
+        "keyProof": null,
         "key": "face1",
         "sharedWith": []
       },
@@ -3148,6 +3490,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-14",
         "docUrl": null,
+        "keyProof": null,
         "key": "face2",
         "sharedWith": []
       },
@@ -3160,6 +3503,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-13",
         "docUrl": null,
+        "keyProof": null,
         "key": "face3",
         "sharedWith": []
       },
@@ -3172,6 +3516,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-12",
         "docUrl": null,
+        "keyProof": null,
         "key": "face4",
         "sharedWith": []
       },
@@ -3184,6 +3529,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-11",
         "docUrl": null,
+        "keyProof": null,
         "key": "face5",
         "sharedWith": []
       },
@@ -3196,6 +3542,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-10",
         "docUrl": null,
+        "keyProof": null,
         "key": "face6",
         "sharedWith": []
       },
@@ -3208,6 +3555,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-9",
         "docUrl": null,
+        "keyProof": null,
         "key": "face7",
         "sharedWith": []
       },
@@ -3220,6 +3568,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face8",
         "sharedWith": []
       },
@@ -3232,6 +3581,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-7",
         "docUrl": null,
+        "keyProof": null,
         "key": "face9",
         "sharedWith": []
       },
@@ -3244,6 +3594,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-6",
         "docUrl": null,
+        "keyProof": null,
         "key": "face10",
         "sharedWith": []
       },
@@ -3256,6 +3607,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-5",
         "docUrl": null,
+        "keyProof": null,
         "key": "face11",
         "sharedWith": []
       },
@@ -3268,6 +3620,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-4",
         "docUrl": null,
+        "keyProof": null,
         "key": "face12",
         "sharedWith": []
       },
@@ -3280,6 +3633,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-3",
         "docUrl": null,
+        "keyProof": null,
         "key": "face13",
         "sharedWith": []
       },
@@ -3292,6 +3646,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-2",
         "docUrl": null,
+        "keyProof": null,
         "key": "face14",
         "sharedWith": []
       },
@@ -3304,6 +3659,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-1",
         "docUrl": null,
+        "keyProof": null,
         "key": "face15",
         "sharedWith": []
       },
@@ -3316,6 +3672,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-0",
         "docUrl": null,
+        "keyProof": null,
         "key": "face16",
         "sharedWith": []
       },
@@ -3328,6 +3685,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-26",
         "docUrl": null,
+        "keyProof": null,
         "key": "face17",
         "sharedWith": []
       },
@@ -3340,6 +3698,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-25",
         "docUrl": null,
+        "keyProof": null,
         "key": "face18",
         "sharedWith": []
       },
@@ -3352,6 +3711,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-24",
         "docUrl": null,
+        "keyProof": null,
         "key": "face19",
         "sharedWith": []
       },
@@ -3364,6 +3724,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-23",
         "docUrl": null,
+        "keyProof": null,
         "key": "face20",
         "sharedWith": []
       },
@@ -3376,6 +3737,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-22",
         "docUrl": null,
+        "keyProof": null,
         "key": "face21",
         "sharedWith": []
       },
@@ -3388,6 +3750,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-21",
         "docUrl": null,
+        "keyProof": null,
         "key": "face22",
         "sharedWith": []
       },
@@ -3400,6 +3763,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-20",
         "docUrl": null,
+        "keyProof": null,
         "key": "face23",
         "sharedWith": []
       },
@@ -3412,6 +3776,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-19",
         "docUrl": null,
+        "keyProof": null,
         "key": "face24",
         "sharedWith": []
       },
@@ -3424,6 +3789,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-18",
         "docUrl": null,
+        "keyProof": null,
         "key": "face25",
         "sharedWith": []
       },
@@ -3436,6 +3802,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-17",
         "docUrl": null,
+        "keyProof": null,
         "key": "face26",
         "sharedWith": []
       },
@@ -3448,6 +3815,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face27",
         "sharedWith": []
       },
@@ -3460,6 +3828,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face28",
         "sharedWith": []
       },
@@ -3472,6 +3841,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face29",
         "sharedWith": []
       },
@@ -3484,6 +3854,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face30",
         "sharedWith": []
       },
@@ -3496,6 +3867,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-35",
         "docUrl": null,
+        "keyProof": null,
         "key": "face31",
         "sharedWith": []
       },
@@ -3508,6 +3880,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-34",
         "docUrl": null,
+        "keyProof": null,
         "key": "face32",
         "sharedWith": []
       },
@@ -3520,6 +3893,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face33",
         "sharedWith": []
       },
@@ -3532,6 +3906,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-32",
         "docUrl": null,
+        "keyProof": null,
         "key": "face34",
         "sharedWith": []
       },
@@ -3544,6 +3919,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-31",
         "docUrl": null,
+        "keyProof": null,
         "key": "face35",
         "sharedWith": []
       },
@@ -3556,6 +3932,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-45",
         "docUrl": null,
+        "keyProof": null,
         "key": "face36",
         "sharedWith": []
       },
@@ -3568,6 +3945,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-44",
         "docUrl": null,
+        "keyProof": null,
         "key": "face37",
         "sharedWith": []
       },
@@ -3580,6 +3958,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-43",
         "docUrl": null,
+        "keyProof": null,
         "key": "face38",
         "sharedWith": []
       },
@@ -3592,6 +3971,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-42",
         "docUrl": null,
+        "keyProof": null,
         "key": "face39",
         "sharedWith": []
       },
@@ -3604,6 +3984,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-47",
         "docUrl": null,
+        "keyProof": null,
         "key": "face40",
         "sharedWith": []
       },
@@ -3616,6 +3997,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-46",
         "docUrl": null,
+        "keyProof": null,
         "key": "face41",
         "sharedWith": []
       },
@@ -3628,6 +4010,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-39",
         "docUrl": null,
+        "keyProof": null,
         "key": "face42",
         "sharedWith": []
       },
@@ -3640,6 +4023,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-38",
         "docUrl": null,
+        "keyProof": null,
         "key": "face43",
         "sharedWith": []
       },
@@ -3652,6 +4036,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-37",
         "docUrl": null,
+        "keyProof": null,
         "key": "face44",
         "sharedWith": []
       },
@@ -3664,6 +4049,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-36",
         "docUrl": null,
+        "keyProof": null,
         "key": "face45",
         "sharedWith": []
       },
@@ -3676,6 +4062,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-41",
         "docUrl": null,
+        "keyProof": null,
         "key": "face46",
         "sharedWith": []
       },
@@ -3688,6 +4075,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-40",
         "docUrl": null,
+        "keyProof": null,
         "key": "face47",
         "sharedWith": []
       },
@@ -3700,6 +4088,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-54",
         "docUrl": null,
+        "keyProof": null,
         "key": "face48",
         "sharedWith": []
       },
@@ -3712,6 +4101,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-53",
         "docUrl": null,
+        "keyProof": null,
         "key": "face49",
         "sharedWith": []
       },
@@ -3724,6 +4114,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-52",
         "docUrl": null,
+        "keyProof": null,
         "key": "face50",
         "sharedWith": []
       },
@@ -3736,6 +4127,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face51",
         "sharedWith": []
       },
@@ -3748,6 +4140,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-50",
         "docUrl": null,
+        "keyProof": null,
         "key": "face52",
         "sharedWith": []
       },
@@ -3760,6 +4153,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-49",
         "docUrl": null,
+        "keyProof": null,
         "key": "face53",
         "sharedWith": []
       },
@@ -3772,6 +4166,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-48",
         "docUrl": null,
+        "keyProof": null,
         "key": "face54",
         "sharedWith": []
       },
@@ -3784,6 +4179,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-59",
         "docUrl": null,
+        "keyProof": null,
         "key": "face55",
         "sharedWith": []
       },
@@ -3796,6 +4192,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-58",
         "docUrl": null,
+        "keyProof": null,
         "key": "face56",
         "sharedWith": []
       },
@@ -3808,6 +4205,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face57",
         "sharedWith": []
       },
@@ -3820,6 +4218,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-56",
         "docUrl": null,
+        "keyProof": null,
         "key": "face58",
         "sharedWith": []
       },
@@ -3832,6 +4231,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-55",
         "docUrl": null,
+        "keyProof": null,
         "key": "face59",
         "sharedWith": []
       },
@@ -3844,6 +4244,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-64",
         "docUrl": null,
+        "keyProof": null,
         "key": "face60",
         "sharedWith": []
       },
@@ -3856,6 +4257,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-63",
         "docUrl": null,
+        "keyProof": null,
         "key": "face61",
         "sharedWith": []
       },
@@ -3868,6 +4270,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face62",
         "sharedWith": []
       },
@@ -3880,6 +4283,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-61",
         "docUrl": null,
+        "keyProof": null,
         "key": "face63",
         "sharedWith": []
       },
@@ -3892,6 +4296,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-60",
         "docUrl": null,
+        "keyProof": null,
         "key": "face64",
         "sharedWith": []
       },
@@ -3904,6 +4309,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-67",
         "docUrl": null,
+        "keyProof": null,
         "key": "face65",
         "sharedWith": []
       },
@@ -3916,6 +4322,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "face66",
         "sharedWith": []
       },
@@ -3928,6 +4335,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "face-65",
         "docUrl": null,
+        "keyProof": null,
         "key": "face67",
         "sharedWith": []
       },
@@ -3940,6 +4348,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_hand_root",
         "docUrl": null,
+        "keyProof": null,
         "key": "lefthandroot",
         "sharedWith": []
       },
@@ -3952,6 +4361,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_thumb1",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftthumb1",
         "sharedWith": []
       },
@@ -3964,6 +4374,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_thumb2",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftthumb2",
         "sharedWith": []
       },
@@ -3976,6 +4387,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_thumb3",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftthumb3",
         "sharedWith": []
       },
@@ -3988,6 +4400,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_thumb4",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftthumb4",
         "sharedWith": []
       },
@@ -4000,6 +4413,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_forefinger1",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftforefinger1",
         "sharedWith": []
       },
@@ -4012,6 +4426,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_forefinger2",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftforefinger2",
         "sharedWith": []
       },
@@ -4024,6 +4439,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_forefinger3",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftforefinger3",
         "sharedWith": []
       },
@@ -4036,6 +4452,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_forefinger4",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftforefinger4",
         "sharedWith": []
       },
@@ -4048,6 +4465,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_middle_finger1",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftmiddlefinger1",
         "sharedWith": []
       },
@@ -4060,6 +4478,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_middle_finger2",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftmiddlefinger2",
         "sharedWith": []
       },
@@ -4072,6 +4491,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_middle_finger3",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftmiddlefinger3",
         "sharedWith": []
       },
@@ -4084,6 +4504,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_middle_finger4",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftmiddlefinger4",
         "sharedWith": []
       },
@@ -4096,6 +4517,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ring_finger1",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftringfinger1",
         "sharedWith": []
       },
@@ -4108,6 +4530,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ring_finger2",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftringfinger2",
         "sharedWith": []
       },
@@ -4120,6 +4543,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ring_finger3",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftringfinger3",
         "sharedWith": []
       },
@@ -4132,6 +4556,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_ring_finger4",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftringfinger4",
         "sharedWith": []
       },
@@ -4144,6 +4569,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_pinky_finger1",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftpinkyfinger1",
         "sharedWith": []
       },
@@ -4156,6 +4582,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_pinky_finger2",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftpinkyfinger2",
         "sharedWith": []
       },
@@ -4168,6 +4595,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_pinky_finger3",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftpinkyfinger3",
         "sharedWith": []
       },
@@ -4180,6 +4608,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "right_pinky_finger4",
         "docUrl": null,
+        "keyProof": null,
         "key": "leftpinkyfinger4",
         "sharedWith": []
       },
@@ -4192,6 +4621,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_hand_root",
         "docUrl": null,
+        "keyProof": null,
         "key": "righthandroot",
         "sharedWith": []
       },
@@ -4204,6 +4634,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_thumb1",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightthumb1",
         "sharedWith": []
       },
@@ -4216,6 +4647,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_thumb2",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightthumb2",
         "sharedWith": []
       },
@@ -4228,6 +4660,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_thumb3",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightthumb3",
         "sharedWith": []
       },
@@ -4240,6 +4673,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_thumb4",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightthumb4",
         "sharedWith": []
       },
@@ -4252,6 +4686,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_forefinger1",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightforefinger1",
         "sharedWith": []
       },
@@ -4264,6 +4699,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_forefinger2",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightforefinger2",
         "sharedWith": []
       },
@@ -4276,6 +4712,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_forefinger3",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightforefinger3",
         "sharedWith": []
       },
@@ -4288,6 +4725,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_forefinger4",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightforefinger4",
         "sharedWith": []
       },
@@ -4300,6 +4738,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_middle_finger1",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightmiddlefinger1",
         "sharedWith": []
       },
@@ -4312,6 +4751,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_middle_finger2",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightmiddlefinger2",
         "sharedWith": []
       },
@@ -4324,6 +4764,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_middle_finger3",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightmiddlefinger3",
         "sharedWith": []
       },
@@ -4336,6 +4777,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_middle_finger4",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightmiddlefinger4",
         "sharedWith": []
       },
@@ -4348,6 +4790,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ring_finger1",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightringfinger1",
         "sharedWith": []
       },
@@ -4360,6 +4803,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ring_finger2",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightringfinger2",
         "sharedWith": []
       },
@@ -4372,6 +4816,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ring_finger3",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightringfinger3",
         "sharedWith": []
       },
@@ -4384,6 +4829,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_ring_finger4",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightringfinger4",
         "sharedWith": []
       },
@@ -4396,6 +4842,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_pinky_finger1",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightpinkyfinger1",
         "sharedWith": []
       },
@@ -4408,6 +4855,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_pinky_finger2",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightpinkyfinger2",
         "sharedWith": []
       },
@@ -4420,6 +4868,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_pinky_finger3",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightpinkyfinger3",
         "sharedWith": []
       },
@@ -4432,6 +4881,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": "left_pinky_finger4",
         "docUrl": null,
+        "keyProof": null,
         "key": "rightpinkyfinger4",
         "sharedWith": []
       }
@@ -4459,7 +4909,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
       "year": "2020",
       "homepage": "https://github.com/jin-s13/COCO-WholeBody/"
     },
-    "platforms": null
+    "platforms": null,
+    "keyRule": null
   },
   {
     "slug": "openpose-body-25",
@@ -4479,6 +4930,10 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": {
+          "cocoIndex": 0,
+          "cocoName": "nose"
+        },
         "key": "nose",
         "sharedWith": [
           "blazepose-33",
@@ -4499,6 +4954,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "neck",
         "sharedWith": [
           "halpe-26",
@@ -4515,9 +4971,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rshoulder",
+        "keyProof": {
+          "cocoIndex": 6,
+          "cocoName": "right_shoulder"
+        },
+        "key": "rightshoulder",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4529,9 +4996,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "relbow",
+        "keyProof": {
+          "cocoIndex": 8,
+          "cocoName": "right_elbow"
+        },
+        "key": "rightelbow",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4543,9 +5021,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rwrist",
+        "keyProof": {
+          "cocoIndex": 10,
+          "cocoName": "right_wrist"
+        },
+        "key": "rightwrist",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4557,9 +5046,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lshoulder",
+        "keyProof": {
+          "cocoIndex": 5,
+          "cocoName": "left_shoulder"
+        },
+        "key": "leftshoulder",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4571,9 +5071,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lelbow",
+        "keyProof": {
+          "cocoIndex": 7,
+          "cocoName": "left_elbow"
+        },
+        "key": "leftelbow",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4585,9 +5096,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lwrist",
+        "keyProof": {
+          "cocoIndex": 9,
+          "cocoName": "left_wrist"
+        },
+        "key": "leftwrist",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4599,6 +5121,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "midhip",
         "sharedWith": []
       },
@@ -4611,9 +5134,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rhip",
+        "keyProof": {
+          "cocoIndex": 12,
+          "cocoName": "right_hip"
+        },
+        "key": "righthip",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4625,9 +5159,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rknee",
+        "keyProof": {
+          "cocoIndex": 14,
+          "cocoName": "right_knee"
+        },
+        "key": "rightknee",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4639,9 +5184,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rankle",
+        "keyProof": {
+          "cocoIndex": 16,
+          "cocoName": "right_ankle"
+        },
+        "key": "rightankle",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4653,9 +5209,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lhip",
+        "keyProof": {
+          "cocoIndex": 11,
+          "cocoName": "left_hip"
+        },
+        "key": "lefthip",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4667,9 +5234,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lknee",
+        "keyProof": {
+          "cocoIndex": 13,
+          "cocoName": "left_knee"
+        },
+        "key": "leftknee",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4681,9 +5259,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lankle",
+        "keyProof": {
+          "cocoIndex": 15,
+          "cocoName": "left_ankle"
+        },
+        "key": "leftankle",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4695,9 +5284,19 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "reye",
+        "keyProof": {
+          "cocoIndex": 2,
+          "cocoName": "right_eye"
+        },
+        "key": "righteye",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d"
         ]
       },
       {
@@ -4709,9 +5308,19 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "leye",
+        "keyProof": {
+          "cocoIndex": 1,
+          "cocoName": "left_eye"
+        },
+        "key": "lefteye",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d"
         ]
       },
       {
@@ -4723,9 +5332,19 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rear",
+        "keyProof": {
+          "cocoIndex": 4,
+          "cocoName": "right_ear"
+        },
+        "key": "rightear",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d"
         ]
       },
       {
@@ -4737,9 +5356,19 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lear",
+        "keyProof": {
+          "cocoIndex": 3,
+          "cocoName": "left_ear"
+        },
+        "key": "leftear",
         "sharedWith": [
-          "openpose-coco-18"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-coco-18",
+          "apple-vision-2d"
         ]
       },
       {
@@ -4751,6 +5380,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "lbigtoe",
         "sharedWith": []
       },
@@ -4763,6 +5393,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "lsmalltoe",
         "sharedWith": []
       },
@@ -4775,6 +5406,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "lheel",
         "sharedWith": []
       },
@@ -4787,6 +5419,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rbigtoe",
         "sharedWith": []
       },
@@ -4799,6 +5432,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rsmalltoe",
         "sharedWith": []
       },
@@ -4811,10 +5445,39 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "rheel",
         "sharedWith": []
       }
     ],
+    "keyRule": {
+      "rule": "A leading L or R before a capitalized word is read as left or right (LShoulder -> leftshoulder), for the body parts OpenPose's COCO JSON exporter writes into COCO 17's positions, and only those.",
+      "sourceId": "openposeCocoJson",
+      "url": "https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/5c5d96523ef917bd30301245fdc8343937cae48d/src/openpose/filestream/cocoJsonSaver.cpp",
+      "evidence": [
+        "if (cocoJsonFormat == CocoJsonFormat::Body)",
+        "else if (numberBodyParts == 19 || numberBodyParts == 25 || numberBodyParts == 59) indexesInCocoOrder = std::vector<int>{ 0, 16,15,18,17, 5,2,6,3,7, 4,12,9,13,10, 14,11};"
+      ],
+      "cocoOrder": [
+        0,
+        16,
+        15,
+        18,
+        17,
+        5,
+        2,
+        6,
+        3,
+        7,
+        4,
+        12,
+        9,
+        13,
+        10,
+        14,
+        11
+      ]
+    },
     "excluded": [
       {
         "index": 25,
@@ -4827,10 +5490,12 @@ export const POSE_SCHEMES: PoseScheme[] = [
       "the map's keys run 0 to N-1",
       "the map ends with {25, \"Background\"}, which the source excludes from the body-part count",
       "POSE_NUMBER_BODY_PARTS gives POSE_BODY_25_BODY_PARTS 25 body parts",
-      "doc/02_output.md prints the same BODY_25 list"
+      "doc/02_output.md prints the same BODY_25 list",
+      "OpenPose's COCO JSON exporter writes 17 of its 25 body parts into COCO 17's 17 positions, and at every position the part's key, with a leading L or R read as left or right, equals the COCO point's key"
     ],
     "checkSources": [
-      "openposeDoc"
+      "openposeDoc",
+      "openposeCocoJson"
     ],
     "usedBy": [
       {
@@ -4871,6 +5536,10 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": {
+          "cocoIndex": 0,
+          "cocoName": "nose"
+        },
         "key": "nose",
         "sharedWith": [
           "blazepose-33",
@@ -4891,6 +5560,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
+        "keyProof": null,
         "key": "neck",
         "sharedWith": [
           "halpe-26",
@@ -4907,9 +5577,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rshoulder",
+        "keyProof": {
+          "cocoIndex": 6,
+          "cocoName": "right_shoulder"
+        },
+        "key": "rightshoulder",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4921,9 +5602,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "relbow",
+        "keyProof": {
+          "cocoIndex": 8,
+          "cocoName": "right_elbow"
+        },
+        "key": "rightelbow",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4935,9 +5627,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rwrist",
+        "keyProof": {
+          "cocoIndex": 10,
+          "cocoName": "right_wrist"
+        },
+        "key": "rightwrist",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4949,9 +5652,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lshoulder",
+        "keyProof": {
+          "cocoIndex": 5,
+          "cocoName": "left_shoulder"
+        },
+        "key": "leftshoulder",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4963,9 +5677,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lelbow",
+        "keyProof": {
+          "cocoIndex": 7,
+          "cocoName": "left_elbow"
+        },
+        "key": "leftelbow",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4977,9 +5702,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lwrist",
+        "keyProof": {
+          "cocoIndex": 9,
+          "cocoName": "left_wrist"
+        },
+        "key": "leftwrist",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -4991,9 +5727,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rhip",
+        "keyProof": {
+          "cocoIndex": 12,
+          "cocoName": "right_hip"
+        },
+        "key": "righthip",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -5005,9 +5752,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rknee",
+        "keyProof": {
+          "cocoIndex": 14,
+          "cocoName": "right_knee"
+        },
+        "key": "rightknee",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -5019,9 +5777,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rankle",
+        "keyProof": {
+          "cocoIndex": 16,
+          "cocoName": "right_ankle"
+        },
+        "key": "rightankle",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -5033,9 +5802,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lhip",
+        "keyProof": {
+          "cocoIndex": 11,
+          "cocoName": "left_hip"
+        },
+        "key": "lefthip",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -5047,9 +5827,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lknee",
+        "keyProof": {
+          "cocoIndex": 13,
+          "cocoName": "left_knee"
+        },
+        "key": "leftknee",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -5061,9 +5852,20 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lankle",
+        "keyProof": {
+          "cocoIndex": 15,
+          "cocoName": "left_ankle"
+        },
+        "key": "leftankle",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d",
+          "apple-vision-3d"
         ]
       },
       {
@@ -5075,9 +5877,19 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "reye",
+        "keyProof": {
+          "cocoIndex": 2,
+          "cocoName": "right_eye"
+        },
+        "key": "righteye",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d"
         ]
       },
       {
@@ -5089,9 +5901,19 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "leye",
+        "keyProof": {
+          "cocoIndex": 1,
+          "cocoName": "left_eye"
+        },
+        "key": "lefteye",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d"
         ]
       },
       {
@@ -5103,9 +5925,19 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "rear",
+        "keyProof": {
+          "cocoIndex": 4,
+          "cocoName": "right_ear"
+        },
+        "key": "rightear",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d"
         ]
       },
       {
@@ -5117,12 +5949,50 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": null,
         "swap": null,
         "docUrl": null,
-        "key": "lear",
+        "keyProof": {
+          "cocoIndex": 3,
+          "cocoName": "left_ear"
+        },
+        "key": "leftear",
         "sharedWith": [
-          "openpose-body-25"
+          "blazepose-33",
+          "ml-kit",
+          "coco-17",
+          "halpe-26",
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "apple-vision-2d"
         ]
       }
     ],
+    "keyRule": {
+      "rule": "A leading L or R before a capitalized word is read as left or right (LShoulder -> leftshoulder), for the body parts OpenPose's COCO JSON exporter writes into COCO 17's positions, and only those.",
+      "sourceId": "openposeCocoJson",
+      "url": "https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/5c5d96523ef917bd30301245fdc8343937cae48d/src/openpose/filestream/cocoJsonSaver.cpp",
+      "evidence": [
+        "if (cocoJsonFormat == CocoJsonFormat::Body)",
+        "else if (numberBodyParts == 18) indexesInCocoOrder = std::vector<int>{ 0, 15,14,17,16, 5,2,6,3,7, 4,11,8,12, 9, 13,10};"
+      ],
+      "cocoOrder": [
+        0,
+        15,
+        14,
+        17,
+        16,
+        5,
+        2,
+        6,
+        3,
+        7,
+        4,
+        11,
+        8,
+        12,
+        9,
+        13,
+        10
+      ]
+    },
     "excluded": [
       {
         "index": 18,
@@ -5134,9 +6004,12 @@ export const POSE_SCHEMES: PoseScheme[] = [
     "crossChecks": [
       "the map's keys run 0 to N-1",
       "the map ends with {18, \"Background\"}, which the source excludes from the body-part count",
-      "POSE_NUMBER_BODY_PARTS gives POSE_COCO_BODY_PARTS 18 body parts"
+      "POSE_NUMBER_BODY_PARTS gives POSE_COCO_BODY_PARTS 18 body parts",
+      "OpenPose's COCO JSON exporter writes 17 of its 18 body parts into COCO 17's 17 positions, and at every position the part's key, with a leading L or R read as left or right, equals the COCO point's key"
     ],
-    "checkSources": [],
+    "checkSources": [
+      "openposeCocoJson"
+    ],
     "usedBy": [
       {
         "modelId": "openpose",
@@ -5176,13 +6049,16 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Head",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/leftear",
+        "keyProof": null,
         "key": "leftear",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
-          "coco-wholebody-133"
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18"
         ]
       },
       {
@@ -5194,13 +6070,16 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Head",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/lefteye",
+        "keyProof": null,
         "key": "lefteye",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
-          "coco-wholebody-133"
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18"
         ]
       },
       {
@@ -5212,13 +6091,16 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Head",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/rightear",
+        "keyProof": null,
         "key": "rightear",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
-          "coco-wholebody-133"
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18"
         ]
       },
       {
@@ -5230,13 +6112,16 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Head",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/righteye",
+        "keyProof": null,
         "key": "righteye",
         "sharedWith": [
           "blazepose-33",
           "ml-kit",
           "coco-17",
           "halpe-26",
-          "coco-wholebody-133"
+          "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18"
         ]
       },
       {
@@ -5248,6 +6133,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Head",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/neck",
+        "keyProof": null,
         "key": "neck",
         "sharedWith": [
           "halpe-26",
@@ -5264,6 +6150,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Head",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/nose",
+        "keyProof": null,
         "key": "nose",
         "sharedWith": [
           "blazepose-33",
@@ -5284,6 +6171,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Arms",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/leftshoulder",
+        "keyProof": null,
         "key": "leftshoulder",
         "sharedWith": [
           "blazepose-33",
@@ -5291,6 +6179,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5303,6 +6193,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Arms",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/leftelbow",
+        "keyProof": null,
         "key": "leftelbow",
         "sharedWith": [
           "blazepose-33",
@@ -5310,6 +6201,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5322,6 +6215,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Arms",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/leftwrist",
+        "keyProof": null,
         "key": "leftwrist",
         "sharedWith": [
           "blazepose-33",
@@ -5329,6 +6223,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5341,6 +6237,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Arms",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/rightshoulder",
+        "keyProof": null,
         "key": "rightshoulder",
         "sharedWith": [
           "blazepose-33",
@@ -5348,6 +6245,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5360,6 +6259,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Arms",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/rightelbow",
+        "keyProof": null,
         "key": "rightelbow",
         "sharedWith": [
           "blazepose-33",
@@ -5367,6 +6267,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5379,6 +6281,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Arms",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/rightwrist",
+        "keyProof": null,
         "key": "rightwrist",
         "sharedWith": [
           "blazepose-33",
@@ -5386,6 +6289,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5398,6 +6303,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Waist",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/root",
+        "keyProof": null,
         "key": "root",
         "sharedWith": [
           "apple-vision-3d"
@@ -5412,6 +6318,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Legs",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/lefthip",
+        "keyProof": null,
         "key": "lefthip",
         "sharedWith": [
           "blazepose-33",
@@ -5419,6 +6326,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5431,6 +6340,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Legs",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/leftknee",
+        "keyProof": null,
         "key": "leftknee",
         "sharedWith": [
           "blazepose-33",
@@ -5438,6 +6348,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5450,6 +6362,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Legs",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/leftankle",
+        "keyProof": null,
         "key": "leftankle",
         "sharedWith": [
           "blazepose-33",
@@ -5457,6 +6370,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5469,6 +6384,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Legs",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/righthip",
+        "keyProof": null,
         "key": "righthip",
         "sharedWith": [
           "blazepose-33",
@@ -5476,6 +6392,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5488,6 +6406,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Legs",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/rightknee",
+        "keyProof": null,
         "key": "rightknee",
         "sharedWith": [
           "blazepose-33",
@@ -5495,6 +6414,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       },
@@ -5507,6 +6428,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Legs",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname/rightankle",
+        "keyProof": null,
         "key": "rightankle",
         "sharedWith": [
           "blazepose-33",
@@ -5514,6 +6436,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-3d"
         ]
       }
@@ -5564,7 +6488,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "name": "visionOS",
         "introducedAt": "1.0"
       }
-    ]
+    ],
+    "keyRule": null
   },
   {
     "slug": "apple-vision-3d",
@@ -5584,6 +6509,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Head Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/tophead",
+        "keyProof": null,
         "key": "tophead",
         "sharedWith": []
       },
@@ -5596,6 +6522,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Head Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/centerhead",
+        "keyProof": null,
         "key": "centerhead",
         "sharedWith": []
       },
@@ -5608,6 +6535,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Arm Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/centershoulder",
+        "keyProof": null,
         "key": "centershoulder",
         "sharedWith": []
       },
@@ -5620,6 +6548,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Arm Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/leftshoulder",
+        "keyProof": null,
         "key": "leftshoulder",
         "sharedWith": [
           "blazepose-33",
@@ -5627,6 +6556,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5639,6 +6570,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Arm Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/rightshoulder",
+        "keyProof": null,
         "key": "rightshoulder",
         "sharedWith": [
           "blazepose-33",
@@ -5646,6 +6578,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5658,6 +6592,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Arm Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/leftelbow",
+        "keyProof": null,
         "key": "leftelbow",
         "sharedWith": [
           "blazepose-33",
@@ -5665,6 +6600,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5677,6 +6614,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Arm Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/rightelbow",
+        "keyProof": null,
         "key": "rightelbow",
         "sharedWith": [
           "blazepose-33",
@@ -5684,6 +6622,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5696,6 +6636,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Arm Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/leftwrist",
+        "keyProof": null,
         "key": "leftwrist",
         "sharedWith": [
           "blazepose-33",
@@ -5703,6 +6644,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5715,6 +6658,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Arm Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/rightwrist",
+        "keyProof": null,
         "key": "rightwrist",
         "sharedWith": [
           "blazepose-33",
@@ -5722,6 +6666,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5734,6 +6680,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Leg Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/lefthip",
+        "keyProof": null,
         "key": "lefthip",
         "sharedWith": [
           "blazepose-33",
@@ -5741,6 +6688,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5753,6 +6702,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Leg Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/righthip",
+        "keyProof": null,
         "key": "righthip",
         "sharedWith": [
           "blazepose-33",
@@ -5760,6 +6710,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5772,6 +6724,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Leg Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/leftknee",
+        "keyProof": null,
         "key": "leftknee",
         "sharedWith": [
           "blazepose-33",
@@ -5779,6 +6732,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5791,6 +6746,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Leg Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/rightknee",
+        "keyProof": null,
         "key": "rightknee",
         "sharedWith": [
           "blazepose-33",
@@ -5798,6 +6754,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5810,6 +6768,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Leg Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/leftankle",
+        "keyProof": null,
         "key": "leftankle",
         "sharedWith": [
           "blazepose-33",
@@ -5817,6 +6776,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5829,6 +6790,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Leg Joint Names",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/rightankle",
+        "keyProof": null,
         "key": "rightankle",
         "sharedWith": [
           "blazepose-33",
@@ -5836,6 +6798,8 @@ export const POSE_SCHEMES: PoseScheme[] = [
           "coco-17",
           "halpe-26",
           "coco-wholebody-133",
+          "openpose-body-25",
+          "openpose-coco-18",
           "apple-vision-2d"
         ]
       },
@@ -5848,6 +6812,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Root Joint Name",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/root",
+        "keyProof": null,
         "key": "root",
         "sharedWith": [
           "apple-vision-2d"
@@ -5862,6 +6827,7 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "group": "Getting the Spine",
         "swap": null,
         "docUrl": "https://developer.apple.com/documentation/vision/vnhumanbodypose3dobservation/jointname/spine",
+        "keyProof": null,
         "key": "spine",
         "sharedWith": []
       }
@@ -5932,12 +6898,13 @@ export const POSE_SCHEMES: PoseScheme[] = [
         "name": "visionOS",
         "introducedAt": "1.0"
       }
-    ]
+    ],
+    "keyRule": null
   }
 ];
 
 export type PoseCrosswalkRow = {
-  /** The shared key (name lowercased, separators removed). */
+  /** The shared key (name lowercased, separators removed; OpenPose's proven side letters read as left or right). */
   key: string;
   /** Display label: the first spelling found in a fixed order of schemes. */
   label: string;
@@ -6039,6 +7006,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "left_eye"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 16,
+        "name": "LEye"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 15,
+        "name": "LEye"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "leftEye"
@@ -6107,6 +7084,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "right_eye"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 15,
+        "name": "REye"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 14,
+        "name": "REye"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "rightEye"
@@ -6159,6 +7146,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "left_ear"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 18,
+        "name": "LEar"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 17,
+        "name": "LEar"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "leftEar"
@@ -6195,6 +7192,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "right_ear"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 17,
+        "name": "REar"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 16,
+        "name": "REar"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "rightEar"
@@ -6229,6 +7236,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "scheme": "coco-wholebody-133",
         "index": 5,
         "name": "left_shoulder"
+      },
+      {
+        "scheme": "openpose-body-25",
+        "index": 5,
+        "name": "LShoulder"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 5,
+        "name": "LShoulder"
       },
       {
         "scheme": "apple-vision-2d",
@@ -6272,6 +7289,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "right_shoulder"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 2,
+        "name": "RShoulder"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 2,
+        "name": "RShoulder"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "rightShoulder"
@@ -6311,6 +7338,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "scheme": "coco-wholebody-133",
         "index": 7,
         "name": "left_elbow"
+      },
+      {
+        "scheme": "openpose-body-25",
+        "index": 6,
+        "name": "LElbow"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 6,
+        "name": "LElbow"
       },
       {
         "scheme": "apple-vision-2d",
@@ -6354,6 +7391,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "right_elbow"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 3,
+        "name": "RElbow"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 3,
+        "name": "RElbow"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "rightElbow"
@@ -6395,6 +7442,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "left_wrist"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 7,
+        "name": "LWrist"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 7,
+        "name": "LWrist"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "leftWrist"
@@ -6434,6 +7491,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "scheme": "coco-wholebody-133",
         "index": 10,
         "name": "right_wrist"
+      },
+      {
+        "scheme": "openpose-body-25",
+        "index": 4,
+        "name": "RWrist"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 4,
+        "name": "RWrist"
       },
       {
         "scheme": "apple-vision-2d",
@@ -6573,6 +7640,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "left_hip"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 12,
+        "name": "LHip"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 11,
+        "name": "LHip"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "leftHip"
@@ -6612,6 +7689,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "scheme": "coco-wholebody-133",
         "index": 12,
         "name": "right_hip"
+      },
+      {
+        "scheme": "openpose-body-25",
+        "index": 9,
+        "name": "RHip"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 8,
+        "name": "RHip"
       },
       {
         "scheme": "apple-vision-2d",
@@ -6655,6 +7742,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "left_knee"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 13,
+        "name": "LKnee"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 12,
+        "name": "LKnee"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "leftKnee"
@@ -6694,6 +7791,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "scheme": "coco-wholebody-133",
         "index": 14,
         "name": "right_knee"
+      },
+      {
+        "scheme": "openpose-body-25",
+        "index": 10,
+        "name": "RKnee"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 9,
+        "name": "RKnee"
       },
       {
         "scheme": "apple-vision-2d",
@@ -6737,6 +7844,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "name": "left_ankle"
       },
       {
+        "scheme": "openpose-body-25",
+        "index": 14,
+        "name": "LAnkle"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 13,
+        "name": "LAnkle"
+      },
+      {
         "scheme": "apple-vision-2d",
         "index": null,
         "name": "leftAnkle"
@@ -6776,6 +7893,16 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "scheme": "coco-wholebody-133",
         "index": 16,
         "name": "right_ankle"
+      },
+      {
+        "scheme": "openpose-body-25",
+        "index": 11,
+        "name": "RAnkle"
+      },
+      {
+        "scheme": "openpose-coco-18",
+        "index": 10,
+        "name": "RAnkle"
       },
       {
         "scheme": "apple-vision-2d",
@@ -6960,262 +8087,6 @@ export const POSE_CROSSWALK: PoseCrosswalkRow[] = [
         "scheme": "coco-wholebody-133",
         "index": 21,
         "name": "right_small_toe"
-      }
-    ]
-  },
-  {
-    "key": "rshoulder",
-    "label": "RShoulder",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 2,
-        "name": "RShoulder"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 2,
-        "name": "RShoulder"
-      }
-    ]
-  },
-  {
-    "key": "relbow",
-    "label": "RElbow",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 3,
-        "name": "RElbow"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 3,
-        "name": "RElbow"
-      }
-    ]
-  },
-  {
-    "key": "rwrist",
-    "label": "RWrist",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 4,
-        "name": "RWrist"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 4,
-        "name": "RWrist"
-      }
-    ]
-  },
-  {
-    "key": "lshoulder",
-    "label": "LShoulder",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 5,
-        "name": "LShoulder"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 5,
-        "name": "LShoulder"
-      }
-    ]
-  },
-  {
-    "key": "lelbow",
-    "label": "LElbow",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 6,
-        "name": "LElbow"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 6,
-        "name": "LElbow"
-      }
-    ]
-  },
-  {
-    "key": "lwrist",
-    "label": "LWrist",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 7,
-        "name": "LWrist"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 7,
-        "name": "LWrist"
-      }
-    ]
-  },
-  {
-    "key": "rhip",
-    "label": "RHip",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 9,
-        "name": "RHip"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 8,
-        "name": "RHip"
-      }
-    ]
-  },
-  {
-    "key": "rknee",
-    "label": "RKnee",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 10,
-        "name": "RKnee"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 9,
-        "name": "RKnee"
-      }
-    ]
-  },
-  {
-    "key": "rankle",
-    "label": "RAnkle",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 11,
-        "name": "RAnkle"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 10,
-        "name": "RAnkle"
-      }
-    ]
-  },
-  {
-    "key": "lhip",
-    "label": "LHip",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 12,
-        "name": "LHip"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 11,
-        "name": "LHip"
-      }
-    ]
-  },
-  {
-    "key": "lknee",
-    "label": "LKnee",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 13,
-        "name": "LKnee"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 12,
-        "name": "LKnee"
-      }
-    ]
-  },
-  {
-    "key": "lankle",
-    "label": "LAnkle",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 14,
-        "name": "LAnkle"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 13,
-        "name": "LAnkle"
-      }
-    ]
-  },
-  {
-    "key": "reye",
-    "label": "REye",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 15,
-        "name": "REye"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 14,
-        "name": "REye"
-      }
-    ]
-  },
-  {
-    "key": "leye",
-    "label": "LEye",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 16,
-        "name": "LEye"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 15,
-        "name": "LEye"
-      }
-    ]
-  },
-  {
-    "key": "rear",
-    "label": "REar",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 17,
-        "name": "REar"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 16,
-        "name": "REar"
-      }
-    ]
-  },
-  {
-    "key": "lear",
-    "label": "LEar",
-    "cells": [
-      {
-        "scheme": "openpose-body-25",
-        "index": 18,
-        "name": "LEar"
-      },
-      {
-        "scheme": "openpose-coco-18",
-        "index": 17,
-        "name": "LEar"
       }
     ]
   },

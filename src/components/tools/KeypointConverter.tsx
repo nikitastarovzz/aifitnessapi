@@ -40,6 +40,8 @@ type Props = {
   rule: string;
   canonical: string;
   schemeHref: Record<string, string>;
+  /** OpenPose's COCO JSON exporter, which the side-letter joins are read from; null when the dataset has none. */
+  sideLetterSource: { url: string; file: string } | null;
 };
 
 type Example = "flat" | "rows" | "objects" | "coco" | "people";
@@ -98,7 +100,7 @@ function NameList({ points, max = 40 }: { points: KPoint[]; max?: number }) {
   );
 }
 
-export default function KeypointConverter({ schemes, crosswalk, meta, rule, canonical, schemeHref }: Props) {
+export default function KeypointConverter({ schemes, crosswalk, meta, rule, canonical, schemeHref, sideLetterSource }: Props) {
   const initial = parseConvertHash(schemes, crosswalk, `${HASH_PREFIX}?from=${CONVERT_DEFAULTS.from}`, CONVERT_DEFAULTS)!;
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);
@@ -223,6 +225,17 @@ export default function KeypointConverter({ schemes, crosswalk, meta, rule, cano
         and nothing else, so a target joint the source has no point of that name for stays empty: null, or 0, 0, 0 in a
         COCO annotation&rsquo;s x, y, v array. No joint is made up: no midpoint neck, no averaged pelvis. Nothing you
         paste leaves this browser; the link to this view holds only the two scheme names.
+        {sideLetterSource && (
+          <>
+            {" "}
+            OpenPose&rsquo;s L and R parts (LShoulder) are joined to left and right ones only as OpenPose&rsquo;s own COCO
+            exporter,{" "}
+            <a href={sideLetterSource.url} rel="nofollow" className={linkCls}>
+              {sideLetterSource.file}
+            </a>
+            , maps them.
+          </>
+        )}
       </p>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
@@ -267,7 +280,7 @@ export default function KeypointConverter({ schemes, crosswalk, meta, rule, cano
             {conv.pairs === 0
               ? ` The two schemes share no name, so every ${toScheme.shortName} joint stays empty.`
               : conv.pairs <= 2
-                ? " That is all the name rule finds: different spellings of a joint, such as RShoulder and right_shoulder, are never joined."
+                ? " That is all the name rule finds: different spellings of a joint, such as MOUTH_LEFT and LEFT_MOUTH, are never joined."
                 : ""}
           </p>
           <details>
