@@ -7,12 +7,10 @@ free tier (oss.exercisedb.dev) and aifitnessapi.com's static JSON copy of
 free-exercise-db (`/api/v1/exercises`). No API keys, no paid providers, no
 dependencies, TypeScript with ESM output.
 
-**npm.** The repository's publish workflow
-(`.github/workflows/publish-packages.yml`) builds, tests and publishes this
-package as `@aifitnessapi/exercise-adapter` once the owner's npm token is set;
-whether a release is out yet is on
-[npmjs.com](https://www.npmjs.com/package/@aifitnessapi/exercise-adapter).
-If none is, use it from a clone of this repository.
+**npm.** Published as `@aifitnessapi/exercise-adapter` by the repository's
+publish workflow (`.github/workflows/publish-packages.yml`); see
+[npmjs.com](https://www.npmjs.com/package/@aifitnessapi/exercise-adapter) for
+releases. It also works from a clone of this repository.
 
 ## Providers
 

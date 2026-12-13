@@ -43,7 +43,7 @@ Output: garmin-data/daily_stats.csv, sleep.csv and heart_rate.csv, one row per
 day. Columns are the response's own keys (nested keys joined with dots, lists
 kept as JSON text); re-running a day replaces that day's row.
 
-MIT License. Copyright (c) 2026 AIFitnessAPI.
+MIT License. Copyright (c) 2026 Nikita Starov (aifitnessapi.com).
 """
 
 import argparse
