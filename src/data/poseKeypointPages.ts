@@ -19,9 +19,21 @@ import {
 export const POSE_BASE = "/pose-keypoints";
 export const POSE_FETCHED = POSE_KEYPOINTS_FETCHED_ON;
 
+/** The OpenPose schemes whose side letters the generator proved from OpenPose's COCO JSON exporter. */
+const KEY_RULE_SCHEMES = POSE_SCHEMES.filter((s) => s.keyRule);
+const KEY_RULE_SOURCE = KEY_RULE_SCHEMES[0] ? POSE_SOURCES.find((x) => x.id === KEY_RULE_SCHEMES[0].keyRule!.sourceId) : undefined;
+/** The exporter file at the commit read, for a link wherever the exception is stated. */
+export const OPENPOSE_KEY_SOURCE = KEY_RULE_SOURCE ? { title: KEY_RULE_SOURCE.title, url: KEY_RULE_SOURCE.page, file: KEY_RULE_SOURCE.path?.split("/").pop() ?? KEY_RULE_SOURCE.title } : null;
+const provedCount = (s: PoseScheme) => s.points.filter((p) => p.keyProof).length;
+
 /** The crosswalk rule, stated once so the hub, the scheme pages and the FAQs agree. */
-export const CROSSWALK_RULE =
-  "Two points share a crosswalk row only when their names are identical after lowercasing and removing every character that is not a letter or a digit. left_knee, LEFT_KNEE and leftKnee all become leftknee and share a row; MOUTH_LEFT and LEFT_MOUTH, or RShoulder and right_shoulder, do not, and stay unmapped rather than guessed.";
+export const CROSSWALK_RULE = `Two points share a crosswalk row only when their names are identical after lowercasing and removing every character that is not a letter or a digit. left_knee, LEFT_KNEE and leftKnee all become leftknee and share a row; MOUTH_LEFT and LEFT_MOUTH do not, and stay unmapped rather than guessed.${
+  KEY_RULE_SCHEMES.length && OPENPOSE_KEY_SOURCE
+    ? ` One exception, taken from OpenPose's own code: OpenPose writes sides as L and R (RShoulder), and its COCO JSON exporter, ${OPENPOSE_KEY_SOURCE.file}, lists which body part it writes into each of COCO's 17 keypoints (${listOf(KEY_RULE_SCHEMES.map((s) => `${provedCount(s)} of ${s.shortName}'s ${s.points.length}`))}). For those parts alone, L and R are read as left and right, so RShoulder joins right_shoulder; OpenPose parts the exporter does not list keep their own spelling.`
+    : ""
+}`;
+/** Whether a scheme's keys use the OpenPose side-letter exception. */
+export const usesKeyRule = (s: PoseScheme) => Boolean(s.keyRule) && provedCount(s) > 0;
 
 export const schemePath = (s: { slug: string }) => `${POSE_BASE}/${s.slug}`;
 export const getScheme = (slug: string): PoseScheme | undefined => POSE_SCHEMES.find((s) => s.slug === slug);
@@ -202,10 +214,13 @@ export function schemeCapsule(s: PoseScheme): string {
   const order = s.indexed
     ? `${s.shortName} has ${n} ${unit}, numbered from ${first} to ${last}, as ${s.nameSource} defines them.`
     : `${s.shortName} has ${n} named joint constants, ${first} to ${last}, on ${s.nameSource.replace(/^the static joint-name constants of /, "")}; Apple gives them no numeric index.`;
+  const how = usesKeyRule(s)
+    ? `once lowercased with separators removed, L and R read as left and right where OpenPose's COCO exporter maps the part to a COCO keypoint`
+    : "once lowercased with separators removed";
   const xw =
     m === n
-      ? `All ${n} names match a point in another scheme once lowercased with separators removed.`
-      : `${m} of the ${n} names match a point in another scheme once lowercased with separators removed; the other ${n - m} stay unmapped.`;
+      ? `All ${n} names match a point in another scheme ${how}.`
+      : `${m} of the ${n} names match a point in another scheme ${how}; the other ${n - m} stay unmapped.`;
   return `${order} The sources tie it to ${users}. ${xw} Read from the sources on ${POSE_FETCHED}.`;
 }
 
@@ -253,9 +268,16 @@ export function schemeFaqs(s: PoseScheme): Faq[] {
   // 3. The crosswalk, for this scheme.
   const un = unmapped(s);
   const partners = [...new Set(mapped(s).flatMap((p) => p.sharedWith))].map(shortNameOf);
+  const proved = s.points.filter((p) => p.keyProof);
+  const example = proved.find((p) => /^[LR][A-Z]/.test(p.name));
+  const byName = usesKeyRule(s)
+    ? `By name, with one exception from OpenPose's own code. Its COCO JSON exporter (${OPENPOSE_KEY_SOURCE?.file}) writes ${proved.length} of these ${n} ${unit} into COCO 17's keypoints${
+        example ? ` (${example.name} into ${example.keyProof!.cocoName}, for one)` : ""
+      }, and for those ${proved.length} the L or R is read as left or right. On that reading ${mapped(s).length} of the ${n} share a name`
+    : `By name only. ${mapped(s).length} of the ${n} share an identical name`;
   faqs.push({
     q: `How do ${label} ${unit} map to other pose keypoint schemes?`,
-    a: `By name only. ${mapped(s).length} of the ${n} share an identical name, once lowercased with separators removed, with a point in ${listOf(partners)}${
+    a: `${byName}, once lowercased with separators removed, with a point in ${listOf(partners)}${
       un.length === 0
         ? ", so every one has a crosswalk row."
         : un.length <= 12

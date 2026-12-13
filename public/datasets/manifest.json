@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-13",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
@@ -225,15 +225,15 @@
     },
     {
       "file": "pose-keypoint-maps-2026.csv",
-      "bytes": 138592,
+      "bytes": 149183,
       "rows": 321,
-      "sha256": "0ed667aeae75090af66fcb87e5068c689b2d71dd1ea904e8856de17fef791cc5"
+      "sha256": "908fbe1cd311c314cfd94fafc33954f08d5423857b06bfbc25e2ab6d2fa92daf"
     },
     {
       "file": "pose-keypoint-maps-2026.json",
-      "bytes": 235064,
+      "bytes": 256757,
       "rows": 321,
-      "sha256": "61ab7223e9749b5aeac64a0fafe0cefb61fa5d0f358d640e9413d4bcd649fe00"
+      "sha256": "8b8d9501fb4035bf5da16e0fac9acfda977436912567b2f521643473682b19c2"
     },
     {
       "file": "wear-os-health-services-data-types-2026.csv",

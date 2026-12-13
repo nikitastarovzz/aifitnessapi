@@ -6,15 +6,17 @@
  * scripts/keypoint-mapping.test.mjs all run exactly this code on exactly that
  * data). Nothing here knows an anatomical fact. A pair between two schemes is
  * emitted only when the dataset's own crosswalk has a row holding a cell for
- * both schemes, which is the dataset's name-identity rule; every other point
- * is reported as unmapped, by name, instead of being guessed.
+ * both schemes, which is the dataset's name-identity rule (with OpenPose's L
+ * and R read as left and right where its own COCO exporter proves it, a rule
+ * the generator applies, not this module); every other point is reported as
+ * unmapped, by name, instead of being guessed.
  *
  * Plain .mjs (with keypointMapping.d.mts beside it) so `node --test` runs it
  * without a build step.
  */
 
 /** @typedef {{ index: number | null; name: string; key: string }} KPoint */
-/** @typedef {{ slug: string; shortName: string; indexed: boolean; points: KPoint[] }} KScheme */
+/** @typedef {{ slug: string; shortName: string; indexed: boolean; points: KPoint[]; keyRule?: { url: string } | null }} KScheme */
 /** @typedef {{ key: string; label: string; cells: { scheme: string; index: number | null; name: string }[] }} KRow */
 
 /** @param {KScheme[]} schemes @param {string} slug */
@@ -94,11 +96,28 @@ export function totalPairs(schemes, crosswalk) {
   return { ordered, unordered: ordered / 2, schemePairsWithAny: schemePairsWithAny / 2 };
 }
 
+/** A name lowercased with non-alphanumerics dropped: the key before any exception. */
+const plainKey = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+
 const constName = (s) => s.shortName.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "");
 const tsKey = (p) => (p.index !== null ? String(p.index) : JSON.stringify(p.name));
 const pyKey = tsKey; // JSON string quoting is valid Python for these ASCII names.
 const tsType = (s) => (s.indexed ? "number" : "string");
 const pyType = (s) => (s.indexed ? "int" : "str");
+
+/**
+ * Comment lines saying where OpenPose's side-letter keys come from, once per
+ * source, for a snippet or converter that involves an OpenPose scheme.
+ *
+ * @param {string} c the comment marker @param {...KScheme} schemes
+ */
+export function keyRuleLines(c, ...schemes) {
+  const urls = [...new Set(schemes.map((s) => s?.keyRule?.url).filter(Boolean))];
+  return urls.flatMap((u) => [
+    `${c} OpenPose's L and R are read as left and right, only for the body parts its own`,
+    `${c} COCO JSON exporter writes into COCO keypoints: ${u}`,
+  ]);
+}
 
 /** Wrap a list of labels into comment lines no wider than ~88 characters. */
 function wrapList(prefix, items) {
@@ -132,6 +151,7 @@ export function snippet(m, lang, meta) {
     `${c} ${m.from.shortName} -> ${m.to.shortName}: ${m.pairs.length} of ${m.from.points.length} ${m.from.shortName} points have a name match.`,
     `${c} From the aifitnessapi.com keypoint crosswalk (sources read ${meta.fetchedOn}): a pair exists`,
     `${c} only where both names match after lowercasing and dropping non-alphanumerics.`,
+    ...keyRuleLines(c, m.from, m.to),
     `${c} A name match is not a guarantee that two models place the point identically.`,
     `${c} ${meta.url}`,
   ];
@@ -167,8 +187,12 @@ export function parseState(schemes, search, defaults) {
   const from = pick(q.get("from"), defaults.from);
   let to = pick(q.get("to"), defaults.to);
   if (to === from) to = schemes.find((s) => s.slug !== from)?.slug ?? to;
-  const j = q.get("joint");
   const fromScheme = schemeOf(schemes, from);
+  // A link made before OpenPose's side letters were read through its COCO
+  // exporter names the joint by its plain key (lshoulder); it still selects
+  // the same point, whose key is now leftshoulder.
+  const raw = q.get("joint");
+  const j = raw && !fromScheme?.points.some((p) => p.key === raw) ? (fromScheme?.points.find((p) => plainKey(p.name) === raw)?.key ?? raw) : raw;
   const joint = j && fromScheme?.points.some((p) => p.key === j) ? j : fromScheme?.points.some((p) => p.key === defaults.joint) ? defaults.joint : fromScheme?.points[0]?.key ?? "";
   return { from, to, joint };
 }

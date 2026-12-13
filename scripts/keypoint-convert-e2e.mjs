@@ -10,7 +10,9 @@
  * style link (#convert?from=halpe-26), pastes a COCO annotation fixture,
  * checks the result against src/lib/keypointConvert.mjs, copies the Python,
  * checks the playground above still works and keeps the hash, follows the
- * pointer from /pose-keypoints/openpose-body-25, and fails on any console
+ * pointer from /pose-keypoints/openpose-body-25 (which now converts to COCO 17
+ * with all 17 joints filled), checks an old OpenPose row anchor on
+ * /pose-keypoints still resolves, and fails on any console
  * error or horizontal scroll at 390 px. Not part of `npm test`: it needs a
  * server.
  */
@@ -95,12 +97,16 @@ await noHScroll("/tools/keypoint-playground");
 // 6. The pointer on a scheme page lands on the converter with that scheme as source.
 await page.goto(`${BASE}/pose-keypoints/openpose-body-25`, { waitUntil: "networkidle" });
 const href = await page.$eval('[data-cta="keypoint-convert-pointer"]', (e) => e.getAttribute("href"));
-assert.equal(href, "/tools/keypoint-playground?from=openpose-body-25&to=openpose-coco-18#convert");
+assert.equal(href, "/tools/keypoint-playground?from=openpose-body-25&to=coco-17#convert");
 await noHScroll("/pose-keypoints/openpose-body-25");
 await page.click('[data-cta="keypoint-convert-pointer"]');
 await page.waitForFunction(() => document.querySelector("[data-kc-from]")?.value === "openpose-body-25");
-assert.equal(await page.$eval("[data-kc-to]", (e) => e.value), "openpose-coco-18");
+assert.equal(await page.$eval("[data-kc-to]", (e) => e.value), "coco-17");
+// OpenPose's side letters reach COCO 17 through its own COCO exporter: every COCO joint is filled.
+assert.match(await page.$eval("[data-kc-summary]", (e) => e.textContent), /17 of 17 COCO 17 joints/);
 await page.goto(`${BASE}/pose-keypoints`, { waitUntil: "networkidle" });
+// An anchor from before the side letters were read (#xw-lshoulder) still lands in the merged row.
+assert.equal(await page.$eval("#xw-lshoulder", (e) => e.closest("tr")?.id), "xw-leftshoulder");
 assert.equal(await page.$eval('[data-cta="keypoint-convert-pointer"]', (e) => e.getAttribute("href")), "/tools/keypoint-playground#convert");
 await noHScroll("/pose-keypoints");
 

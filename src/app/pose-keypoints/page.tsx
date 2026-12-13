@@ -9,6 +9,7 @@ import { POSE_CROSSWALK, POSE_SCHEMES, POSE_SOURCES } from "@/data/poseKeypoints
 import {
   CROSSWALK_RULE,
   MODEL_PAGES,
+  OPENPOSE_KEY_SOURCE,
   POSE_BASE,
   POSE_FETCHED,
   crosswalkId,
@@ -43,7 +44,7 @@ const T = hubTotals();
 const CLASH = indexClash();
 const DATASET = "pose-keypoint-maps-2026";
 
-const DESCRIPTION = `Every index of ${T.schemes} pose keypoint schemes (COCO 17, BlazePose 33, ML Kit, OpenPose, Apple Vision) read from source, with a name-only crosswalk.`;
+const DESCRIPTION = `Every index of ${T.schemes} pose keypoint schemes (COCO 17, BlazePose 33, ML Kit, OpenPose, Apple Vision) read from source, with a name crosswalk.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -55,6 +56,22 @@ export const metadata: Metadata = {
 
 const openpose = POSE_SCHEMES.filter((s) => s.family === "OpenPose");
 const openposeRows = POSE_CROSSWALK.filter((r) => r.cells.every((c) => openpose.some((s) => s.slug === c.scheme)));
+const openposeProved = openpose.filter((s) => s.keyRule).map((s) => ({ s, n: s.points.filter((p) => p.keyProof).length }));
+/**
+ * Row anchors this page used before OpenPose's side letters were read through
+ * its COCO exporter (#xw-lshoulder, now part of #xw-leftshoulder): the plain
+ * key of every OpenPose cell whose key the exporter rewrote, kept as an extra
+ * id on the row that now holds it so an old link still lands.
+ */
+const legacyIds = (r: (typeof POSE_CROSSWALK)[number]) => [
+  ...new Set(
+    r.cells
+      .map((c) => POSE_SCHEMES.find((s) => s.slug === c.scheme)?.points.find((p) => p.name === c.name && p.index === c.index))
+      .filter((p) => p?.keyProof)
+      .map((p) => p!.name.toLowerCase().replace(/[^a-z0-9]/g, ""))
+      .filter((k) => k !== r.key),
+  ),
+];
 const mlkit = getScheme("ml-kit");
 const blaze = getScheme("blazepose-33");
 const mouthPairs = mlkit && blaze ? unmapped(mlkit).map((p) => ({ ml: p, mp: blaze.points.find((q) => q.index === p.index) })) : [];
@@ -72,7 +89,11 @@ const FAQS: Faq[] = [
     q: "Can pose keypoints be converted between COCO, MediaPipe and OpenPose?",
     a: `Only where the names agree, and this site joins nothing else: ${CROSSWALK_RULE} That gives ${T.rows} shared rows across the ${T.schemes} schemes and leaves ${T.unmappedPoints} of ${T.points} points unmapped. ${
       sharingCoco.length ? `Every COCO 17 name appears in ${listOf(sharingCoco.map((s) => s.shortName))}. ` : ""
-    }OpenPose spells sides as L and R (RShoulder), so ${openposeRows.length} of its rows join only its own two models.`,
+    }${
+      openposeProved.length
+        ? `OpenPose spells sides as L and R (RShoulder); its own COCO exporter maps ${listOf(openposeProved.map(({ s, n }) => `${n} ${s.shortName} parts`))} onto COCO's 17 keypoints, which is what joins them${openposeRows.length ? `; ${openposeRows.length === 1 ? "1 row still joins" : `${openposeRows.length} rows still join`} only OpenPose's own two models` : ""}.`
+        : `OpenPose spells sides as L and R (RShoulder), so ${openposeRows.length} of its rows join only its own two models.`
+    }`,
   },
   {
     q: "Do ML Kit and MediaPipe use the same 33 pose landmarks?",
@@ -123,7 +144,8 @@ export default function PoseKeypointsHub() {
           A keypoint scheme is the fixed list of body points a pose model outputs, in a fixed order
           {CLASH ? `: index ${CLASH.index} is ${CLASH.a} but ${CLASH.b}` : ""}. This reference reads {T.schemes} schemes
           from their own source files and lists all {T.points} points exactly as those sources spell them. Its
-          crosswalk joins two points only when their names match once lowercased with separators removed, which gives{" "}
+          crosswalk joins two points only when their names match once lowercased with separators removed (OpenPose’s
+          L and R read as left and right where its own COCO exporter says so), which gives{" "}
           {T.rows} shared rows and leaves {T.unmappedPoints} points unmapped rather than guessed.
         </p>
 
@@ -205,7 +227,18 @@ export default function PoseKeypointsHub() {
           <p className="mt-3 leading-relaxed text-[var(--muted)]">{CROSSWALK_RULE}</p>
           <p className="mt-3 leading-relaxed text-[var(--muted)]">
             A shared row says the names match. It does not say two models put the point in the same place on the
-            body. Cells show the index (Apple’s joints have none, so their cells show the name) and the spelling the
+            body.
+            {OPENPOSE_KEY_SOURCE && (
+              <>
+                {" "}
+                OpenPose’s side letters are read from{" "}
+                <a href={OPENPOSE_KEY_SOURCE.url} rel="nofollow" className={LINK}>
+                  {OPENPOSE_KEY_SOURCE.file}
+                </a>
+                , the file that writes OpenPose output as COCO keypoints.
+              </>
+            )}{" "}
+            Cells show the index (Apple’s joints have none, so their cells show the name) and the spelling the
             source uses.
           </p>
           <div className="mt-5 overflow-x-auto" data-pose-crosswalk>
@@ -225,7 +258,12 @@ export default function PoseKeypointsHub() {
               <tbody>
                 {POSE_CROSSWALK.map((r) => (
                   <tr key={r.key} id={crosswalkId(r.key)} className="scroll-mt-24 border-b border-[var(--border)] align-top">
-                    <td className="py-2 pr-4 font-mono text-xs font-semibold text-[var(--fg)]">{r.label}</td>
+                    <td className="py-2 pr-4 font-mono text-xs font-semibold text-[var(--fg)]">
+                      {legacyIds(r).map((k) => (
+                        <span key={k} id={crosswalkId(k)} className="scroll-mt-24" aria-hidden="true" />
+                      ))}
+                      {r.label}
+                    </td>
                     {POSE_SCHEMES.map((s) => {
                       const c = r.cells.find((x) => x.scheme === s.slug);
                       if (!c) {
@@ -328,7 +366,7 @@ export default function PoseKeypointsHub() {
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
             Read by <code className="font-mono text-xs">scripts/fetch-pose-keypoints.mjs</code>, which refuses to
             publish when a count differs from the last verified read or two sources disagree about the same scheme.
-            GitHub files are read on the branch shown; the hash is SHA-256 of the bytes served.
+            GitHub files are read on the branch shown, or at the commit shown; the hash is SHA-256 of the bytes served.
           </p>
           <ul className="mt-4 space-y-2 text-sm text-[var(--muted)]">
             {POSE_SOURCES.map((src) => (
@@ -336,7 +374,7 @@ export default function PoseKeypointsHub() {
                 <a href={src.page} rel="nofollow" className={LINK}>
                   {src.title}
                 </a>
-                {src.branch ? ` · ${src.repo}, branch ${src.branch}` : ""} · read {src.fetchedOn}
+                {src.commit ? ` · ${src.repo}, commit ${src.commit.slice(0, 7)} on ${src.branch}` : src.branch ? ` · ${src.repo}, branch ${src.branch}` : ""} · read {src.fetchedOn}
                 {src.sourceUpdated ? ` · page last updated ${src.sourceUpdated}` : ""}
                 <span className="font-mono text-[11px]"> · sha256 {src.sha256.slice(0, 12)}</span>
               </li>

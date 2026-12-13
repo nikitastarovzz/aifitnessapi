@@ -10,6 +10,7 @@ import { POSE_SCHEMES } from "@/data/poseKeypoints";
 import { robotsFor } from "@/data/noindex";
 import {
   MODEL_PAGES,
+  OPENPOSE_KEY_SOURCE,
   SCHEME_ALTERNATIVES,
   POSE_BASE,
   POSE_FETCHED,
@@ -105,6 +106,18 @@ export default async function PoseSchemePage({ params }: { params: Promise<Param
   const hasGroup = s.points.some((p) => p.group);
   const hasSwap = s.points.some((p) => p.swap);
   const others = POSE_SCHEMES.filter((x) => x.slug !== s.slug);
+  // OpenPose only: the side-letter keys and the exporter lines that prove them.
+  const keyRule =
+    s.keyRule && OPENPOSE_KEY_SOURCE
+      ? {
+          url: s.keyRule.url,
+          file: OPENPOSE_KEY_SOURCE.file,
+          quote: s.keyRule.evidence.at(-1) ?? "",
+          proved: s.points.filter((p) => p.keyProof).length,
+          example: s.points.find((p) => p.keyProof && /^[LR][A-Z]/.test(p.name)) ?? null,
+          unproved: s.points.filter((p) => !p.keyProof && /^[LR][A-Z]/.test(p.name)),
+        }
+      : null;
 
   return (
     <Container className="py-14">
@@ -124,7 +137,7 @@ export default async function PoseSchemePage({ params }: { params: Promise<Param
         <h1 className="text-4xl font-bold leading-tight tracking-tight text-[var(--fg)] sm:text-5xl">{h1}</h1>
         <p className="mt-3 text-sm text-[var(--muted)]">
           {s.points.length} {unit} · from {main.title}
-          {main.branch ? ` (branch ${main.branch})` : ""}
+          {main.commit ? ` (commit ${main.commit.slice(0, 7)})` : main.branch ? ` (branch ${main.branch})` : ""}
           {main.sourceUpdated ? `, page last updated ${main.sourceUpdated}` : ""} · read {main.fetchedOn}
           <ContentAge date={main.fetchedOn} />
         </p>
@@ -189,6 +202,7 @@ export default async function PoseSchemePage({ params }: { params: Promise<Param
             <Link href={`${POSE_BASE}#crosswalk`} className={LINK}>
               crosswalk rule
             </Link>
+            {keyRule ? <>, with OpenPose’s L and R read as left and right where its own exporter says so (<a href="#side-letters" className={LINK}>below</a>)</> : ""}
             .
           </p>
           <div className="mt-5 overflow-x-auto">
@@ -245,6 +259,27 @@ export default async function PoseSchemePage({ params }: { params: Promise<Param
               from the constant’s own name. The descriptions are copied as printed; the name and index are what the
               source defines.
             </p>
+          )}
+          {keyRule && (
+            <div id="side-letters" className="mt-4 scroll-mt-24 rounded-xl border border-[var(--border)] p-4 text-sm leading-relaxed text-[var(--muted)]">
+              <p>
+                OpenPose writes sides as one letter, so under the plain rule {keyRule.example?.name} would never meet
+                COCO’s {keyRule.example?.keyProof?.cocoName}. OpenPose’s own COCO JSON exporter,{" "}
+                <a href={keyRule.url} rel="nofollow" className={LINK}>
+                  {keyRule.file}
+                </a>
+                , lists which of these {s.points.length} {unit} it writes into each of COCO 17’s {keyRule.proved}{" "}
+                keypoints:
+              </p>
+              <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs text-[var(--fg)]">{keyRule.quote}</pre>
+              <p className="mt-2">
+                At every one of those positions the part’s name, with L or R read as left or right, is the COCO
+                name, so the crosswalk joins those {keyRule.proved} on it.
+                {keyRule.unproved.length > 0
+                  ? ` The exporter does not list ${listOf(keyRule.unproved.map(pointLabel))}, so ${keyRule.unproved.length === 1 ? "it keeps its" : "they keep their"} own spelling.`
+                  : ""}
+              </p>
+            </div>
           )}
           {s.excluded.length > 0 && (
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
@@ -343,7 +378,7 @@ export default async function PoseSchemePage({ params }: { params: Promise<Param
                 <a href={src.page} rel="nofollow" className={LINK}>
                   {src.title}
                 </a>
-                {src.branch ? ` · ${src.repo}, branch ${src.branch}` : ""} · read {src.fetchedOn}
+                {src.commit ? ` · ${src.repo}, commit ${src.commit.slice(0, 7)} on ${src.branch}` : src.branch ? ` · ${src.repo}, branch ${src.branch}` : ""} · read {src.fetchedOn}
                 {src.sourceUpdated ? ` · page last updated ${src.sourceUpdated}` : ""}
                 <span className="font-mono text-[11px]"> · sha256 {src.sha256.slice(0, 12)}</span>
               </li>

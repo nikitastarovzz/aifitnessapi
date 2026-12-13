@@ -229,9 +229,48 @@ test("the address holds only the two schemes, and bad values fall back", () => {
     assert.notEqual(st.to, s);
     assert.equal(st.to, lib.defaultTarget(SCHEMES, XW, s));
   }
-  // OpenPose shares one name with COCO 17, so its preset is the other OpenPose scheme.
-  assert.equal(lib.defaultTarget(SCHEMES, XW, "openpose-body-25"), "openpose-coco-18");
+  // OpenPose's side letters reach COCO 17 through its own COCO exporter, so its preset is COCO 17.
+  assert.equal(lib.defaultTarget(SCHEMES, XW, "openpose-body-25"), "coco-17");
+  assert.equal(lib.defaultTarget(SCHEMES, XW, "openpose-coco-18"), "coco-17");
   assert.equal(lib.defaultTarget(SCHEMES, XW, "halpe-26"), "coco-17");
+});
+
+/** The vector quoted in a scheme's keyRule evidence, parsed from the quote itself. */
+const quotedVector = (s) => {
+  const q = s.keyRule.evidence.map((e) => /indexesInCocoOrder = std::vector<int>\{([^}]*)\}/.exec(e)?.[1]).find(Boolean);
+  assert.ok(q, `${s.slug} keyRule quotes no vector`);
+  return q.split(",").map((x) => Number(x.trim()));
+};
+
+test("OpenPose -> COCO 17 fills all 17 COCO points, in exactly the order OpenPose's cocoJsonSaver.cpp vector gives", () => {
+  for (const slug of ["openpose-body-25", "openpose-coco-18"]) {
+    const s = SCHEMES.find((x) => x.slug === slug);
+    const vector = quotedVector(s);
+    assert.deepEqual(s.keyRule.cocoOrder, vector, `${slug} cocoOrder is the quoted vector`);
+    assert.match(s.keyRule.url, /^https:\/\/github\.com\/CMU-Perceptual-Computing-Lab\/openpose\/blob\/[0-9a-f]{40}\/src\/openpose\/filestream\/cocoJsonSaver\.cpp$/);
+    const c = conv(slug, "coco-17");
+    assert.equal(c.pairs, 17, `${slug} -> COCO 17 pairs`);
+    assert.deepEqual(c.emptyTargets, [], `${slug} -> COCO 17 leaves no joint empty`);
+    // Target position k comes from source position vector[k]: the exporter's own order.
+    assert.deepEqual(c.map, vector, `${slug} -> COCO 17 index map`);
+    // And on data: COCO position k receives the OpenPose point at index vector[k].
+    const out = lib.convertValue(c, rows(n(slug))).output;
+    assert.deepEqual(out.map((r) => r[0]), vector);
+    // Back the other way, every one of those 17 OpenPose parts is filled from its COCO point.
+    const back = conv("coco-17", slug);
+    vector.forEach((opIndex, k) => assert.equal(back.map[opIndex], k, `${slug} ${opIndex} <- COCO ${k}`));
+    // Parts the exporter does not list (the neck, BODY_25's mid hip and feet) stay empty from COCO.
+    const listed = new Set(vector);
+    for (const p of s.points) if (!listed.has(p.index)) assert.equal(back.map[p.index], null, `${slug} ${p.name} must not be filled from COCO`);
+  }
+});
+
+test("generated code for an OpenPose pair says where its side letters come from", () => {
+  const s = SCHEMES.find((x) => x.slug === "openpose-body-25");
+  for (const code of [lib.pythonCode(conv("openpose-body-25", "coco-17"), META), lib.jsCode(conv("coco-17", "openpose-body-25"), META)]) {
+    assert.ok(code.includes(s.keyRule.url), "exporter link in the header");
+  }
+  assert.ok(!lib.pythonCode(conv("blazepose-33", "coco-17"), META).includes("cocoJsonSaver"), "no OpenPose note on a pair without OpenPose");
 });
 
 test("generated code names both schemes, the page and each order's source", () => {
