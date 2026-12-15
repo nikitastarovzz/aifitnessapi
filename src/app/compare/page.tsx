@@ -52,6 +52,7 @@ const GROUPS: { title: string; blurb: string; slugs: string[] }[] = [
       "strava-vs-garmin-connect",
       "fitbit-vs-oura",
       "whoop-vs-garmin",
+      "polar-vs-garmin",
     ],
   },
   {
