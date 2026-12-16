@@ -140,23 +140,23 @@ export type McpHealthServer = {
 };
 
 /** The date the registry was read for this file (UTC). */
-export const MCP_SERVERS_FETCHED_ON = "2026-12-09";
+export const MCP_SERVERS_FETCHED_ON = "2026-12-16";
 
 /** The generator's floor for the in-scope count; it refuses to write fewer. */
 export const MCP_SERVERS_EXPECTED_MIN = 158;
 
 /** What the run read and kept. */
 export const MCP_REGISTRY_SCAN = {
-  "pages": 872,
-  "entries": 87167,
-  "uniqueNames": 87167,
+  "pages": 951,
+  "entries": 95021,
+  "uniqueNames": 95021,
   "duplicateNames": 0,
-  "matched": 357,
+  "matched": 381,
   "excluded": 10,
-  "contextDropped": 26,
-  "inScope": 347,
-  "npmLookups": 63,
-  "pypiLookups": 46
+  "contextDropped": 31,
+  "inScope": 371,
+  "npmLookups": 65,
+  "pypiLookups": 50
 };
 
 /** This site's own server (mcp/package.json), looked up in the same run: registry entries naming it, and npm. */
@@ -694,6 +694,12 @@ export const MCP_SERVERS_CONTEXT_DROPPED: { name: string; term: string; field: s
     "text": "Polar"
   },
   {
+    "name": "app.feraterra/mcp-server-feraterra",
+    "term": "Terra",
+    "field": "title",
+    "text": "Terra"
+  },
+  {
     "name": "app.wishpool/digital-goods-mcp",
     "term": "Polar",
     "field": "title",
@@ -716,6 +722,12 @@ export const MCP_SERVERS_CONTEXT_DROPPED: { name: string; term: string; field: s
     "term": "Junction",
     "field": "name",
     "text": "junction"
+  },
+  {
+    "name": "com.joinpolarchefs/guide",
+    "term": "Polar",
+    "field": "title",
+    "text": "Polar"
   },
   {
     "name": "com.lsc-lab.terra/terra",
@@ -772,6 +784,12 @@ export const MCP_SERVERS_CONTEXT_DROPPED: { name: string; term: string; field: s
     "text": "vital"
   },
   {
+    "name": "io.github.ballostark-wq/mor-payout-tax-mcp",
+    "term": "Polar",
+    "field": "description",
+    "text": "Polar"
+  },
+  {
     "name": "io.github.charlie-morrison/indie-founder-mcp",
     "term": "Polar",
     "field": "description",
@@ -812,6 +830,18 @@ export const MCP_SERVERS_CONTEXT_DROPPED: { name: string; term: string; field: s
     "term": "Terra",
     "field": "name",
     "text": "terra"
+  },
+  {
+    "name": "io.github.savethepolarbears/cj-affiliate-mcp",
+    "term": "Junction",
+    "field": "description",
+    "text": "Junction"
+  },
+  {
+    "name": "io.github.shengsheng778/ark-lore",
+    "term": "Terra",
+    "field": "description",
+    "text": "Terra"
   },
   {
     "name": "io.usefulapi/polar-sh",
@@ -886,12 +916,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "ai.garmlink",
     "title": "garmlink",
     "description": "Garmin watch data for AI assistants: activities, sleep, HRV, recovery. Never writes to Garmin.",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-30",
-    "updatedOn": "2026-11-30",
+    "publishedOn": "2026-12-16",
+    "updatedOn": "2026-12-16",
     "packages": [],
     "remotes": [
       {
@@ -909,7 +939,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://garmlink.ai",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.garmlink%2Fgarmlink/versions/0.2.2",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.garmlink%2Fgarmlink/versions/0.3.0",
     "matches": [
       {
         "source": "garmin",
@@ -1137,13 +1167,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "name": "ai.sleepgenic/sleepgenic",
     "namespace": "ai.sleepgenic",
     "title": "Sleepgenic",
-    "description": "Puts wearable sleep scores and HRV in context, using a non-diagnostic sleep method.",
-    "version": "1.1.0",
+    "description": "Sleep tracking in context: compare wearable sleep scores and HRV with your baseline. No diagnosis.",
+    "version": "1.2.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-27",
-    "updatedOn": "2026-11-27",
+    "publishedOn": "2026-12-13",
+    "updatedOn": "2026-12-13",
     "packages": [],
     "remotes": [
       {
@@ -1161,13 +1191,20 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": null,
     "repositorySubfolder": null,
     "websiteUrl": "https://sleepgenic.ai",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.sleepgenic%2Fsleepgenic/versions/1.1.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.sleepgenic%2Fsleepgenic/versions/1.2.0",
     "matches": [
       {
         "source": "general",
         "term": "wearable",
         "field": "description",
         "text": "wearable",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "sleep tracking",
+        "field": "description",
+        "text": "Sleep tracking",
         "context": null
       },
       {
@@ -1553,6 +1590,56 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "source": "general",
         "term": "fitness",
         "field": "name",
+        "text": "fitness",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "app-apick-biz-search-beauty",
+    "name": "app.apick/biz-search-beauty",
+    "namespace": "app.apick",
+    "title": "APICK 뷰티·미용·헬스 사업자 검색",
+    "description": "Search Korean beauty, hair, nail, skin care and fitness businesses.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://apick.app/mcp/biz-search-beauty",
+        "headers": [
+          "Authorization"
+        ],
+        "secretHeaders": [
+          "Authorization"
+        ],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": "https://github.com/lead788/apick-mcp-servers",
+    "repositorySource": "github",
+    "repositorySubfolder": "features/biz-search-beauty",
+    "websiteUrl": "https://apick.app/dev_guide/mcp",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/app.apick%2Fbiz-search-beauty/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "fitness",
+        "field": "description",
         "text": "fitness",
         "context": null
       }
@@ -2415,12 +2502,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "app.liftchat",
     "title": "LiftChat",
     "description": "Workout tracker with a chat assistant: routines, live workouts, history and progress stats.",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-30",
-    "updatedOn": "2026-11-30",
+    "publishedOn": "2026-12-11",
+    "updatedOn": "2026-12-11",
     "packages": [],
     "remotes": [
       {
@@ -2438,7 +2525,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": null,
     "repositorySubfolder": null,
     "websiteUrl": "https://liftchat.app/features/mcp",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/app.liftchat%2Fliftchat/versions/1.4.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/app.liftchat%2Fliftchat/versions/1.5.0",
     "matches": [
       {
         "source": "general",
@@ -3231,8 +3318,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "registry": "npm",
           "url": "https://www.npmjs.com/package/@thenextrace/tnr",
           "found": true,
-          "latestVersion": "0.28.0",
-          "lastPublished": "2026-11-25",
+          "latestVersion": "0.29.0",
+          "lastPublished": "2026-12-10",
           "license": "MIT",
           "licenseEvidence": "package.json license",
           "deprecated": null
@@ -3777,6 +3864,67 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "ch-visin-mcp-garmin",
+    "name": "ch.visin.mcp/garmin",
+    "namespace": "ch.visin.mcp",
+    "title": "MCP for Garmin",
+    "description": "Independent, not by Garmin: read your Garmin workouts, sleep, stress, HRV and more. Read-only.",
+    "version": "0.1.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-11",
+    "updatedOn": "2026-12-11",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://garmin.mcp.visin.ch/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://garmin.mcp.visin.ch",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/ch.visin.mcp%2Fgarmin/versions/0.1.0",
+    "matches": [
+      {
+        "source": "garmin",
+        "term": "Garmin",
+        "field": "name",
+        "text": "garmin",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "HRV",
+        "field": "description",
+        "text": "HRV",
+        "context": null
+      }
+    ],
+    "sources": [
+      "garmin",
+      "general"
+    ],
+    "group": "garmin",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "ch-visin-mcp-suunto",
     "name": "ch.visin.mcp/suunto",
     "namespace": "ch.visin.mcp",
@@ -3827,6 +3975,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       "general"
     ],
     "group": "suunto",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "cloud-rufit-aluno",
+    "name": "cloud.rufit/aluno",
+    "namespace": "cloud.rufit",
+    "title": "Rufit (alunos de academia)",
+    "description": "Rufit gym members (Brazil): plan, class schedule, bookings and today's workout; book or cancel.",
+    "version": "1.0.1",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://rufit.cloud/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://rufit.cloud/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/cloud.rufit%2Faluno/versions/1.0.1",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workout",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
     "publisherIsVendor": false,
     "publisherEvidence": null
   },
@@ -4123,6 +4317,120 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "com-coachfed-coach",
+    "name": "com.coachfed/coach",
+    "namespace": "com.coachfed",
+    "title": "Coachfed",
+    "description": "Run your Coachfed coaching account from chat: clients, recipes, meal plans and workouts.",
+    "version": "1.0.1",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
+    "packages": [
+      {
+        "registryType": "npm",
+        "registryBaseUrl": null,
+        "identifier": "@coachfed/mcp",
+        "version": "1.0.1",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": null,
+        "environmentVariables": [
+          "COACHFED_API_TOKEN",
+          "COACHFED_API_URL"
+        ],
+        "secretEnvironmentVariables": [
+          "COACHFED_API_TOKEN"
+        ],
+        "requiredEnvironmentVariables": [
+          "COACHFED_API_TOKEN"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": {
+          "registry": "npm",
+          "url": "https://www.npmjs.com/package/@coachfed/mcp",
+          "found": true,
+          "latestVersion": "1.0.1",
+          "lastPublished": "2026-12-12",
+          "license": "MIT",
+          "licenseEvidence": "package.json license",
+          "deprecated": null
+        }
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://coachfed.com",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.coachfed%2Fcoach/versions/1.0.1",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "com-crossfitos-exercises",
+    "name": "com.crossfitos/exercises",
+    "namespace": "com.crossfitos",
+    "title": "CrossFitOS Exercises",
+    "description": "624 gym and home exercises in 3D in the chat: how to do each one, and workouts as cards.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-09",
+    "updatedOn": "2026-12-09",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://crossfitos.com/api/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://crossfitos.com/developers#ai-app",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.crossfitos%2Fexercises/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "com-cyclingcoachai-cycling-coach-ai",
     "name": "com.cyclingcoachai/cycling-coach-ai",
     "namespace": "com.cyclingcoachai",
@@ -4222,6 +4530,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySubfolder": null,
     "websiteUrl": "https://www.deekfit.com/mcp.html",
     "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.deekfit%2Fgym/versions/0.1.1",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "com-endorphinsrunning-endorphins",
+    "name": "com.endorphinsrunning/endorphins",
+    "namespace": "com.endorphinsrunning",
+    "title": "Endorphins Running",
+    "description": "Read your running plan, workouts, paces and recovery, and propose plan changes.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://app.endorphinsrunning.com/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://endorphinsrunning.com/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.endorphinsrunning%2Fendorphins/versions/1.0.0",
     "matches": [
       {
         "source": "general",
@@ -4373,6 +4727,60 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       "general"
     ],
     "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "com-fitfileforge-mcp",
+    "name": "com.fitfileforge/mcp",
+    "namespace": "com.fitfileforge",
+    "title": "Fit File Forge",
+    "description": "Ask about your Garmin training, build structured workouts, and send them to your watch.",
+    "version": "0.6.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.fitfileforge.com/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://www.fitfileforge.com/ai",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.fitfileforge%2Fmcp/versions/0.6.0",
+    "matches": [
+      {
+        "source": "garmin",
+        "term": "Garmin",
+        "field": "description",
+        "text": "Garmin",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "garmin",
+      "general"
+    ],
+    "group": "garmin",
     "publisherIsVendor": false,
     "publisherEvidence": null
   },
@@ -4943,6 +5351,56 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "com-isbookable-isbookable",
+    "name": "com.isbookable/isbookable",
+    "namespace": "com.isbookable",
+    "title": "Is Bookable",
+    "description": "Live bookable slots at saunas, escape rooms, massage and fitness, read from venues' booking systems",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://isbookable.com/mcp",
+        "headers": [
+          "Authorization"
+        ],
+        "secretHeaders": [
+          "Authorization"
+        ],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://isbookable.com/developers/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.isbookable%2Fisbookable/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "fitness",
+        "field": "description",
+        "text": "fitness",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "com-justgains-mcp-server",
     "name": "com.justgains/mcp-server",
     "namespace": "com.justgains",
@@ -5398,13 +5856,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "name": "com.misminiapps/mis-mini-apps",
     "namespace": "com.misminiapps",
     "title": "mis mini apps",
-    "description": "Recipes, workouts, bill splitting, scales and chords, flashcards and more from mis mini apps.",
-    "version": "1.0.0",
+    "description": "Habits, tasks, recipes, workouts, flashcards and more from mis mini apps; edits only if you allow.",
+    "version": "1.1.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-09",
-    "updatedOn": "2026-12-09",
+    "publishedOn": "2026-12-10",
+    "updatedOn": "2026-12-10",
     "packages": [],
     "remotes": [
       {
@@ -5422,7 +5880,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": null,
     "repositorySubfolder": null,
     "websiteUrl": "https://misminiapps.com/en/connectors",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.misminiapps%2Fmis-mini-apps/versions/1.0.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.misminiapps%2Fmis-mini-apps/versions/1.1.0",
     "matches": [
       {
         "source": "general",
@@ -5730,6 +6188,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySubfolder": null,
     "websiteUrl": "https://onyxcoach.com/en/connect-claude/",
     "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.onyxcoach%2Fmcp/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "com-openvalens-openvalens",
+    "name": "com.openvalens/openvalens",
+    "namespace": "com.openvalens",
+    "title": "OpenValens",
+    "description": "Labs, sleep, workouts, food and your watch, in one private health record.",
+    "version": "1.3.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-12",
+    "updatedOn": "2026-12-12",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://app.openvalens.com/api/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": "https://github.com/nip10/openvalens",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://openvalens.com",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.openvalens%2Fopenvalens/versions/1.3.0",
     "matches": [
       {
         "source": "general",
@@ -6474,6 +6978,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "com-stravastitch-stitch",
+    "name": "com.stravastitch/stitch",
+    "namespace": "com.stravastitch",
+    "title": "Stitch · Activity merging",
+    "description": "Check Strava merge compatibility, calculate gaps, choose GPX or FIT and preview a sample ride.",
+    "version": "1.1.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://stravastitch.com/api/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": "https://github.com/barclayd/strava-stitch",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://stravastitch.com/agents",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.stravastitch%2Fstitch/versions/1.1.0",
+    "matches": [
+      {
+        "source": "strava",
+        "term": "Strava",
+        "field": "description",
+        "text": "Strava",
+        "context": null
+      }
+    ],
+    "sources": [
+      "strava"
+    ],
+    "group": "strava",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "com-stridee-mcp",
     "name": "com.stridee/mcp",
     "namespace": "com.stridee",
@@ -6635,6 +7185,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "com-trailgenic-trailgenic",
+    "name": "com.trailgenic/trailgenic",
+    "namespace": "com.trailgenic",
+    "title": "TrailGenic",
+    "description": "Zone 2, VO2 max, HRV and fasted training, biological age calculator, rucking and hiking trail data.",
+    "version": "1.11.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-13",
+    "updatedOn": "2026-12-13",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.trailgenic.com/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://www.trailgenic.com",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.trailgenic%2Ftrailgenic/versions/1.11.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "HRV",
+        "field": "description",
+        "text": "HRV",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "com-tredict-mcp-server",
     "name": "com.tredict/mcp-server",
     "namespace": "com.tredict",
@@ -6733,6 +7329,55 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       "garmin"
     ],
     "group": "garmin",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "com-vital-today-news",
+    "name": "com.vital-today/news",
+    "namespace": "com.vital-today",
+    "title": "Vital Today news",
+    "description": "Free health research and prevention coverage for agents. Search stories and read linked sources.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://vital-today.com/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://vital-today.com/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.vital-today%2Fnews/versions/1.0.0",
+    "matches": [
+      {
+        "source": "junction",
+        "term": "Vital",
+        "field": "name",
+        "text": "vital",
+        "context": {
+          "field": "description",
+          "text": "health"
+        }
+      }
+    ],
+    "sources": [
+      "junction"
+    ],
+    "group": "junction",
     "publisherIsVendor": false,
     "publisherEvidence": null
   },
@@ -8097,17 +8742,163 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "es-fitnessencasa-catalogo",
+    "name": "es.fitnessencasa/catalogo",
+    "namespace": "es.fitnessencasa",
+    "title": "Fitness en Casa",
+    "description": "Home fitness equipment catalog for Spain: sourced specs, prices, where to buy and buying guides.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://fitnessencasa.es/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://fitnessencasa.es/agentes",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/es.fitnessencasa%2Fcatalogo/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "fitness",
+        "field": "title",
+        "text": "Fitness",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "eu-clubrides-clubrides",
+    "name": "eu.clubrides/clubrides",
+    "namespace": "eu.clubrides",
+    "title": "clubrides.eu",
+    "description": "Cycling club rides: find rides and weather, sign up, send routes to Garmin or Wahoo, create rides.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-10",
+    "updatedOn": "2026-12-10",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://app.clubrides.eu/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://clubrides.eu/en/ai-assistant-cycling-club",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/eu.clubrides%2Fclubrides/versions/1.0.0",
+    "matches": [
+      {
+        "source": "garmin",
+        "term": "Garmin",
+        "field": "description",
+        "text": "Garmin",
+        "context": null
+      },
+      {
+        "source": "wahoo",
+        "term": "Wahoo",
+        "field": "description",
+        "text": "Wahoo",
+        "context": null
+      }
+    ],
+    "sources": [
+      "garmin",
+      "wahoo"
+    ],
+    "group": "several",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "fit-hardly-hardly",
+    "name": "fit.hardly/hardly",
+    "namespace": "fit.hardly",
+    "title": "Hardly",
+    "description": "Strength training log: read workouts and progress, log a workout, build training plans.",
+    "version": "0.4.1",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-10",
+    "updatedOn": "2026-12-10",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.hardly.fit/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": "https://github.com/sysarttech/hardly-mcp",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://hardly.fit/ai",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/fit.hardly%2Fhardly/versions/0.4.1",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "fit-hornbeam-hornbeam",
     "name": "fit.hornbeam/hornbeam",
     "namespace": "fit.hornbeam",
     "title": "Hornbeam",
     "description": "Strength-training log: plan workouts from muscle readiness, log sets, track progress.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-06",
-    "updatedOn": "2026-12-06",
+    "publishedOn": "2026-12-12",
+    "updatedOn": "2026-12-12",
     "packages": [],
     "remotes": [
       {
@@ -8125,7 +8916,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": null,
     "repositorySubfolder": null,
     "websiteUrl": "https://hornbeam.fit",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/fit.hornbeam%2Fhornbeam/versions/1.0.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/fit.hornbeam%2Fhornbeam/versions/1.0.1",
     "matches": [
       {
         "source": "general",
@@ -8645,6 +9436,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "healthcare-crimson-mcp-crimson-health-mcp",
+    "name": "healthcare.crimson.mcp/crimson-health-mcp",
+    "namespace": "healthcare.crimson.mcp",
+    "title": "Crimson Health",
+    "description": "Connect your AI assistant to your Crimson Health record: medications, wearables, labs, goals",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-10",
+    "updatedOn": "2026-12-10",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.crimson.healthcare/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": null,
+    "repositorySource": null,
+    "repositorySubfolder": null,
+    "websiteUrl": "https://www.crimson.healthcare/mcp",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/healthcare.crimson.mcp%2Fcrimson-health-mcp/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "wearable",
+        "field": "description",
+        "text": "wearables",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "icu-icusync-garmin",
     "name": "icu.icusync/garmin",
     "namespace": "icu.icusync",
@@ -8891,17 +9728,17 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.aderaaij",
     "title": "Loopback Running Coach",
     "description": "Self-hosted running coach: reads Apple Health history, writes plans, sends workouts to Apple Watch.",
-    "version": "0.1.42",
+    "version": "0.1.48",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-09",
-    "updatedOn": "2026-12-09",
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
     "packages": [
       {
         "registryType": "oci",
         "registryBaseUrl": null,
-        "identifier": "ghcr.io/aderaaij/loopback-training-server:0.1.42",
+        "identifier": "ghcr.io/aderaaij/loopback-training-server:0.1.48",
         "version": null,
         "transport": "streamable-http",
         "transportUrl": "http://localhost:8001/mcp",
@@ -8942,7 +9779,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://loopback.ardenlab.dev/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.aderaaij%2Floopback-training-server/versions/0.1.42",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.aderaaij%2Floopback-training-server/versions/0.1.48",
     "matches": [
       {
         "source": "apple-health",
@@ -9072,12 +9909,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.akutishevsky",
     "title": "Withings Health Data",
     "description": "MCP server for Withings health data — sleep, activity, heart, and body metrics.",
-    "version": "1.3.0",
+    "version": "2.2.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-02-17",
-    "updatedOn": "2026-02-17",
+    "publishedOn": "2026-12-12",
+    "updatedOn": "2026-12-12",
     "packages": [],
     "remotes": [
       {
@@ -9095,7 +9932,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": null,
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.akutishevsky%2Fwithings/versions/1.3.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.akutishevsky%2Fwithings/versions/2.2.0",
     "matches": [
       {
         "source": "withings",
@@ -10035,18 +10872,18 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.bidulelabs",
     "title": "Garmin Connect (code mode)",
     "description": "Garmin Connect in code mode: the model writes a Python script, only its answer reaches the context",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-09",
-    "updatedOn": "2026-12-09",
+    "publishedOn": "2026-12-10",
+    "updatedOn": "2026-12-10",
     "packages": [
       {
         "registryType": "pypi",
         "registryBaseUrl": null,
         "identifier": "garmin-codemode-mcp",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "transport": "stdio",
         "transportUrl": null,
         "runtimeHint": "uvx",
@@ -10065,8 +10902,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "registry": "pypi",
           "url": "https://pypi.org/project/garmin-codemode-mcp/",
           "found": true,
-          "latestVersion": "0.1.1",
-          "lastPublished": "2026-12-09",
+          "latestVersion": "0.2.0",
+          "lastPublished": "2026-12-10",
           "license": "MIT",
           "licenseEvidence": "PyPI license_expression",
           "deprecated": null
@@ -10078,7 +10915,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": null,
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.bidulelabs%2Fgarmin-codemode/versions/0.1.1",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.bidulelabs%2Fgarmin-codemode/versions/0.2.0",
     "matches": [
       {
         "source": "garmin",
@@ -10293,20 +11130,20 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "slug": "io-github-chenhunghan-garmin-mcp-app",
     "name": "io.github.chenhunghan/garmin-mcp-app",
     "namespace": "io.github.chenhunghan",
-    "title": "Run Coach",
+    "title": "garmin-mcp-app",
     "description": "Garmin data with interactive charts: daily briefing, training trends, workout planning. Unofficial.",
-    "version": "0.13.0",
+    "version": "0.13.2",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-05",
-    "updatedOn": "2026-12-05",
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
     "packages": [
       {
         "registryType": "npm",
         "registryBaseUrl": null,
         "identifier": "garmin-mcp-app",
-        "version": "0.13.0",
+        "version": "0.13.2",
         "transport": "stdio",
         "transportUrl": null,
         "runtimeHint": null,
@@ -10320,8 +11157,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "registry": "npm",
           "url": "https://www.npmjs.com/package/garmin-mcp-app",
           "found": true,
-          "latestVersion": "0.13.0",
-          "lastPublished": "2026-12-05",
+          "latestVersion": "0.13.2",
+          "lastPublished": "2026-12-14",
           "license": "MIT",
           "licenseEvidence": "package.json license",
           "deprecated": null
@@ -10333,7 +11170,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://github.com/chenhunghan/garmin-mcp-app#readme",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.chenhunghan%2Fgarmin-mcp-app/versions/0.13.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.chenhunghan%2Fgarmin-mcp-app/versions/0.13.2",
     "matches": [
       {
         "source": "garmin",
@@ -10815,18 +11652,18 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.colincooperio",
     "title": null,
     "description": "Ask your AI assistant about your Garmin training, sleep and recovery data",
-    "version": "1.6.0",
+    "version": "2.0.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-29",
-    "updatedOn": "2026-11-29",
+    "publishedOn": "2026-12-11",
+    "updatedOn": "2026-12-11",
     "packages": [
       {
         "registryType": "npm",
         "registryBaseUrl": null,
         "identifier": "garmin-mcp",
-        "version": "1.6.0",
+        "version": "2.0.0",
         "transport": "stdio",
         "transportUrl": null,
         "runtimeHint": null,
@@ -10846,8 +11683,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "registry": "npm",
           "url": "https://www.npmjs.com/package/garmin-mcp",
           "found": true,
-          "latestVersion": "1.6.0",
-          "lastPublished": "2026-11-29",
+          "latestVersion": "2.0.0",
+          "lastPublished": "2026-12-11",
           "license": "MIT",
           "licenseEvidence": "package.json license",
           "deprecated": null
@@ -10859,7 +11696,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": null,
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.colincooperio%2Fgarmin-mcp/versions/1.6.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.colincooperio%2Fgarmin-mcp/versions/2.0.0",
     "matches": [
       {
         "source": "garmin",
@@ -11013,18 +11850,18 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.cphoskins",
     "title": null,
     "description": "MCP server for Cronometer — food logs, macros, fasting, biometrics, and recurring foods",
-    "version": "2.4.4",
+    "version": "2.5.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-06",
-    "updatedOn": "2026-12-06",
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
     "packages": [
       {
         "registryType": "pypi",
         "registryBaseUrl": null,
         "identifier": "cronometer-mcp",
-        "version": "2.4.4",
+        "version": "2.5.0",
         "transport": "stdio",
         "transportUrl": null,
         "runtimeHint": null,
@@ -11047,8 +11884,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "registry": "pypi",
           "url": "https://pypi.org/project/cronometer-mcp/",
           "found": true,
-          "latestVersion": "2.4.4",
-          "lastPublished": "2026-12-06",
+          "latestVersion": "2.5.0",
+          "lastPublished": "2026-12-14",
           "license": "MIT",
           "licenseEvidence": "PyPI license_expression",
           "deprecated": null
@@ -11060,7 +11897,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": null,
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cphoskins%2Fcronometer/versions/2.4.4",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cphoskins%2Fcronometer/versions/2.5.0",
     "matches": [
       {
         "source": "cronometer",
@@ -13342,6 +14179,59 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "io-github-fliclabs-pumpgym",
+    "name": "io.github.FlicLabs/pumpgym",
+    "namespace": "io.github.FlicLabs",
+    "title": "Pump Gym AI Fitness & Plans MCP",
+    "description": "Search Pump Gym AI workout and diet plan guides, gym finder pages, and Stripe memberships.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://rsio-portfolio-mcp.cuelayer.workers.dev/pumpgym/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": "https://github.com/FlicLabs/persist-portfolio-mcp",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://pumpgym.in",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.FlicLabs%2Fpumpgym/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "fitness",
+        "field": "title",
+        "text": "Fitness",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workout",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "io-github-fmp-projects-fitness-ai-connector",
     "name": "io.github.fmp-projects/fitness-ai-connector",
     "namespace": "io.github.fmp-projects",
@@ -13716,6 +14606,130 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       "general"
     ],
     "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "io-github-golden0voyager-auto-nutrition",
+    "name": "io.github.Golden0Voyager/auto-nutrition",
+    "namespace": "io.github.Golden0Voyager",
+    "title": "Auto Nutrition MCP",
+    "description": "MyFitnessPal nutrition MCP server: meal tracking, body metrics, and USDA lookup for athletes.",
+    "version": "1.3.1",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
+    "packages": [
+      {
+        "registryType": "pypi",
+        "registryBaseUrl": null,
+        "identifier": "auto-nutrition-mcp",
+        "version": "1.3.1",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": null,
+        "environmentVariables": [],
+        "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": {
+          "registry": "pypi",
+          "url": "https://pypi.org/project/auto-nutrition-mcp/",
+          "found": true,
+          "latestVersion": "1.3.1",
+          "lastPublished": "2026-12-15",
+          "license": "MIT",
+          "licenseEvidence": "PyPI license field",
+          "deprecated": null
+        }
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": "https://github.com/Golden0Voyager/auto-nutrition",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": null,
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Golden0Voyager%2Fauto-nutrition/versions/1.3.1",
+    "matches": [
+      {
+        "source": "myfitnesspal",
+        "term": "MyFitnessPal",
+        "field": "description",
+        "text": "MyFitnessPal",
+        "context": null
+      }
+    ],
+    "sources": [
+      "myfitnesspal"
+    ],
+    "group": "myfitnesspal",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "io-github-golden0voyager-garmin-mcp-lite",
+    "name": "io.github.Golden0Voyager/garmin-mcp-lite",
+    "namespace": "io.github.Golden0Voyager",
+    "title": "Garmin MCP Lite",
+    "description": "Token-frugal Garmin Connect MCP: 36 dense tools, a read-only mode, account-clock dates.",
+    "version": "0.1.16",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
+    "packages": [
+      {
+        "registryType": "pypi",
+        "registryBaseUrl": null,
+        "identifier": "garmin-mcp-lite",
+        "version": "0.1.16",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": null,
+        "environmentVariables": [
+          "GARMIN_TOKEN_DIR"
+        ],
+        "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": {
+          "registry": "pypi",
+          "url": "https://pypi.org/project/garmin-mcp-lite/",
+          "found": true,
+          "latestVersion": "0.1.16",
+          "lastPublished": "2026-12-15",
+          "license": "MIT License",
+          "licenseEvidence": "PyPI classifier \"License :: OSI Approved :: MIT License\"",
+          "deprecated": null
+        }
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": "https://github.com/Golden0Voyager/garmin-mcp-lite",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": null,
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Golden0Voyager%2Fgarmin-mcp-lite/versions/0.1.16",
+    "matches": [
+      {
+        "source": "garmin",
+        "term": "Garmin",
+        "field": "name",
+        "text": "garmin",
+        "context": null
+      }
+    ],
+    "sources": [
+      "garmin"
+    ],
+    "group": "garmin",
     "publisherIsVendor": false,
     "publisherEvidence": null
   },
@@ -14140,18 +15154,18 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.idoo",
     "title": "Connect IQ MCP",
     "description": "MCP server for Garmin Connect IQ developers: store portal, SDK builds, simulator. Read-only default.",
-    "version": "0.1.1",
+    "version": "0.1.3",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-10-27",
-    "updatedOn": "2026-10-27",
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
     "packages": [
       {
         "registryType": "mcpb",
         "registryBaseUrl": null,
-        "identifier": "https://github.com/idoo/connect-iq-mcp/releases/download/v0.1.1/connect-iq-mcp-0.1.1.mcpb",
-        "version": "0.1.1",
+        "identifier": "https://github.com/idoo/connect-iq-mcp/releases/download/v0.1.3/connect-iq-mcp-0.1.3.mcpb",
+        "version": "0.1.3",
         "transport": "stdio",
         "transportUrl": null,
         "runtimeHint": null,
@@ -14178,7 +15192,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://github.com/idoo/connect-iq-mcp",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.idoo%2Fconnect-iq-mcp/versions/0.1.1",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.idoo%2Fconnect-iq-mcp/versions/0.1.3",
     "matches": [
       {
         "source": "garmin",
@@ -14323,18 +15337,18 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "name": "io.github.ivgenich/coach-mcp-for-garmin",
     "namespace": "io.github.ivgenich",
     "title": "Coach MCP for Garmin",
-    "description": "Self-hosted MCP server: your Garmin Connect data and a rule-based training coach",
-    "version": "1.2.7",
+    "description": "A training coach for Claude on your Garmin data: verdicts by fixed rules, plans, morning check-ins",
+    "version": "1.4.2",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-07",
-    "updatedOn": "2026-12-07",
+    "publishedOn": "2026-12-13",
+    "updatedOn": "2026-12-13",
     "packages": [
       {
         "registryType": "oci",
         "registryBaseUrl": null,
-        "identifier": "ghcr.io/ivgenich/coach-mcp-for-garmin:1.2.7",
+        "identifier": "ghcr.io/ivgenich/coach-mcp-for-garmin:1.4.2",
         "version": null,
         "transport": "streamable-http",
         "transportUrl": "http://localhost:8080/mcp",
@@ -14383,6 +15397,32 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         ],
         "packageArguments": [],
         "facts": null
+      },
+      {
+        "registryType": "mcpb",
+        "registryBaseUrl": null,
+        "identifier": "https://github.com/ivgenich/coach-mcp-for-garmin/releases/download/v1.4.2/coach-mcp-for-garmin.mcpb",
+        "version": null,
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": null,
+        "environmentVariables": [
+          "GARMIN_AUTH",
+          "REPORT_TZ",
+          "GARMIN_PERSONAL_API_KEY",
+          "LOCAL_DB"
+        ],
+        "secretEnvironmentVariables": [
+          "GARMIN_PERSONAL_API_KEY"
+        ],
+        "requiredEnvironmentVariables": [
+          "GARMIN_AUTH",
+          "REPORT_TZ"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": null
       }
     ],
     "remotes": [],
@@ -14390,7 +15430,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://github.com/ivgenich/coach-mcp-for-garmin",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ivgenich%2Fcoach-mcp-for-garmin/versions/1.2.7",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ivgenich%2Fcoach-mcp-for-garmin/versions/1.4.2",
     "matches": [
       {
         "source": "garmin",
@@ -15429,12 +16469,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.lgda-technologies",
     "title": null,
     "description": "Calm music, focus music, music to calm down, HRV measured session: 27 tracks, RMSSD music.",
-    "version": "2.5.1",
+    "version": "2.5.5",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-28",
-    "updatedOn": "2026-11-28",
+    "publishedOn": "2026-12-10",
+    "updatedOn": "2026-12-10",
     "packages": [],
     "remotes": [
       {
@@ -15452,7 +16492,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://lgda-music.fly.dev",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lgda-technologies%2Flgda-autonomic-node/versions/2.5.1",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lgda-technologies%2Flgda-autonomic-node/versions/2.5.5",
     "matches": [
       {
         "source": "general",
@@ -15583,6 +16623,111 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       "general"
     ],
     "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "io-github-lokranjanp-garminmcp",
+    "name": "io.github.lokranjanp/garminmcp",
+    "namespace": "io.github.lokranjanp",
+    "title": "Garmin Connect MCP",
+    "description": "Read-only MCP server for Garmin Connect health, sleep, HRV, and activities via the Personal API.",
+    "version": "0.2.1",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-12",
+    "updatedOn": "2026-12-12",
+    "packages": [
+      {
+        "registryType": "pypi",
+        "registryBaseUrl": "https://pypi.org",
+        "identifier": "garminmcplocal",
+        "version": "0.2.1",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": "uvx",
+        "environmentVariables": [
+          "GARMIN_PERSONAL_API_KEY",
+          "GARMIN_PERSONAL_API_KEY_FILE",
+          "GARMIN_REDACT_PII"
+        ],
+        "secretEnvironmentVariables": [
+          "GARMIN_PERSONAL_API_KEY"
+        ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": {
+          "registry": "pypi",
+          "url": "https://pypi.org/project/garminmcplocal/",
+          "found": true,
+          "latestVersion": "0.2.1",
+          "lastPublished": "2026-12-12",
+          "license": "Apache-2.0",
+          "licenseEvidence": "PyPI license_expression",
+          "deprecated": null
+        }
+      },
+      {
+        "registryType": "oci",
+        "registryBaseUrl": null,
+        "identifier": "ghcr.io/lokranjanp/garminmcp:0.2.1",
+        "version": null,
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": "docker",
+        "environmentVariables": [
+          "MCP_TRANSPORT",
+          "GARMIN_PERSONAL_API_KEY",
+          "GARMIN_REDACT_PII"
+        ],
+        "secretEnvironmentVariables": [
+          "GARMIN_PERSONAL_API_KEY"
+        ],
+        "requiredEnvironmentVariables": [
+          "MCP_TRANSPORT",
+          "GARMIN_PERSONAL_API_KEY"
+        ],
+        "environmentValues": [
+          {
+            "name": "MCP_TRANSPORT",
+            "value": "stdio"
+          }
+        ],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": null
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": "https://github.com/lokranjanp/garminmcp",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://github.com/lokranjanp/garminmcp",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lokranjanp%2Fgarminmcp/versions/0.2.1",
+    "matches": [
+      {
+        "source": "garmin",
+        "term": "Garmin",
+        "field": "title",
+        "text": "Garmin",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "HRV",
+        "field": "description",
+        "text": "HRV",
+        "context": null
+      }
+    ],
+    "sources": [
+      "garmin",
+      "general"
+    ],
+    "group": "garmin",
     "publisherIsVendor": false,
     "publisherEvidence": null
   },
@@ -15960,14 +17105,14 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "slug": "io-github-mcp-dir-whoop-mcp",
     "name": "io.github.mcp-dir/whoop-mcp",
     "namespace": "io.github.mcp-dir",
-    "title": "WHOOP",
-    "description": "Your WHOOP data in the assistant, read-only: recovery, sleep, strain, workouts, cycles and body meas",
-    "version": "0.1.0",
+    "title": "WHOOP MCP Server",
+    "description": "Hosted WHOOP MCP: recovery, HRV, sleep, strain and workouts in Claude and ChatGPT. Read-only.",
+    "version": "0.2.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-08-21",
-    "updatedOn": "2026-08-21",
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
     "packages": [],
     "remotes": [
       {
@@ -15984,8 +17129,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositoryUrl": "https://github.com/mcp-dir/whoop-mcp",
     "repositorySource": "github",
     "repositorySubfolder": null,
-    "websiteUrl": null,
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mcp-dir%2Fwhoop-mcp/versions/0.1.0",
+    "websiteUrl": "https://mcp.ai/whoop",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mcp-dir%2Fwhoop-mcp/versions/0.2.0",
     "matches": [
       {
         "source": "whoop",
@@ -15999,6 +17144,13 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
         "term": "workout",
         "field": "description",
         "text": "workouts",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "HRV",
+        "field": "description",
+        "text": "HRV",
         "context": null
       }
     ],
@@ -16962,18 +18114,18 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.ouracli",
     "title": "Oura Ring (oura CLI)",
     "description": "Read Oura Ring data: sleep, readiness, activity, heart rate, stress, SpO2 and workouts.",
-    "version": "0.4.6",
+    "version": "0.5.2",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-04",
-    "updatedOn": "2026-12-04",
+    "publishedOn": "2026-12-13",
+    "updatedOn": "2026-12-13",
     "packages": [
       {
         "registryType": "mcpb",
         "registryBaseUrl": null,
-        "identifier": "https://github.com/ouracli/oura/releases/download/v0.4.6/oura_0.4.6.mcpb",
-        "version": "0.4.6",
+        "identifier": "https://github.com/ouracli/oura/releases/download/v0.5.2/oura_0.5.2.mcpb",
+        "version": "0.5.2",
         "transport": "stdio",
         "transportUrl": null,
         "runtimeHint": null,
@@ -16991,7 +18143,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://ouracli.com/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ouracli%2Foura/versions/0.4.6",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ouracli%2Foura/versions/0.5.2",
     "matches": [
       {
         "source": "oura",
@@ -18952,6 +20104,90 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "io-github-stasnowaczyk-google-health-mcp",
+    "name": "io.github.stasnowaczyk/google-health-mcp",
+    "namespace": "io.github.stasnowaczyk",
+    "title": "Google Health MCP",
+    "description": "Fitbit and Pixel Watch data from the Google Health API: sleep, HRV, heart rate, workouts and more.",
+    "version": "1.4.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-10",
+    "updatedOn": "2026-12-10",
+    "packages": [
+      {
+        "registryType": "npm",
+        "registryBaseUrl": null,
+        "identifier": "@stasnowaczyk/google-health-mcp",
+        "version": "1.4.0",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": null,
+        "environmentVariables": [],
+        "secretEnvironmentVariables": [],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": {
+          "registry": "npm",
+          "url": "https://www.npmjs.com/package/@stasnowaczyk/google-health-mcp",
+          "found": true,
+          "latestVersion": "1.4.0",
+          "lastPublished": "2026-12-10",
+          "license": "MIT",
+          "licenseEvidence": "package.json license",
+          "deprecated": null
+        }
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": "https://github.com/stasnowaczyk/google-health-mcp",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://stasnowaczyk.github.io/google-health-mcp/",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.stasnowaczyk%2Fgoogle-health-mcp/versions/1.4.0",
+    "matches": [
+      {
+        "source": "google-health",
+        "term": "Google Health",
+        "field": "name",
+        "text": "google health",
+        "context": null
+      },
+      {
+        "source": "fitbit",
+        "term": "Fitbit",
+        "field": "description",
+        "text": "Fitbit",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "HRV",
+        "field": "description",
+        "text": "HRV",
+        "context": null
+      }
+    ],
+    "sources": [
+      "google-health",
+      "fitbit",
+      "general"
+    ],
+    "group": "several",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "io-github-stumason-polar-flow-server",
     "name": "io.github.StuMason/polar-flow-server",
     "namespace": "io.github.StuMason",
@@ -19208,18 +20444,18 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.Thecimal",
     "title": "Quantified Self MCP",
     "description": "Local SQLite MCP server for health exports (Apple Health, Oura, Health Connect, WHOOP, CSV).",
-    "version": "0.9.0",
+    "version": "0.10.1",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-01",
-    "updatedOn": "2026-12-01",
+    "publishedOn": "2026-12-12",
+    "updatedOn": "2026-12-12",
     "packages": [
       {
         "registryType": "pypi",
         "registryBaseUrl": null,
         "identifier": "quantified-self-mcp",
-        "version": "0.9.0",
+        "version": "0.10.1",
         "transport": "stdio",
         "transportUrl": null,
         "runtimeHint": null,
@@ -19233,8 +20469,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "registry": "pypi",
           "url": "https://pypi.org/project/quantified-self-mcp/",
           "found": true,
-          "latestVersion": "0.9.0",
-          "lastPublished": "2026-12-01",
+          "latestVersion": "0.10.1",
+          "lastPublished": "2026-12-12",
           "license": null,
           "licenseEvidence": null,
           "deprecated": null
@@ -19246,7 +20482,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": null,
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Thecimal%2Fquantified-self-mcp/versions/0.9.0",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Thecimal%2Fquantified-self-mcp/versions/0.10.1",
     "matches": [
       {
         "source": "apple-health",
@@ -19293,12 +20529,12 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "io.github.theGeekist",
     "title": "Garmin by geekist.co",
     "description": "Explore Garmin activity and health data with your AI assistant.",
-    "version": "0.3.14",
+    "version": "0.4.1",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-11-21",
-    "updatedOn": "2026-11-21",
+    "publishedOn": "2026-12-12",
+    "updatedOn": "2026-12-12",
     "packages": [],
     "remotes": [
       {
@@ -19316,7 +20552,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": null,
     "repositorySubfolder": null,
     "websiteUrl": "https://garmin.geekist.co/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theGeekist%2Fgarmin-mcp/versions/0.3.14",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theGeekist%2Fgarmin-mcp/versions/0.4.1",
     "matches": [
       {
         "source": "garmin",
@@ -19470,6 +20706,52 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "io-github-watchletic-watchletic",
+    "name": "io.github.watchletic/watchletic",
+    "namespace": "io.github.watchletic",
+    "title": "Watchletic",
+    "description": "Analyze training history and plan and schedule structured workouts with Watchletic Club.",
+    "version": "1.0.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-14",
+    "updatedOn": "2026-12-14",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://api.watchletic.com/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": "https://github.com/watchletic/api",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://www.watchletic.com/mcp",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.watchletic%2Fwatchletic/versions/1.0.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "io-github-westvegh-tally-workout",
     "name": "io.github.westvegh/tally-workout",
     "namespace": "io.github.westvegh",
@@ -19597,23 +20879,93 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
+    "slug": "io-github-withinfocus-arketa",
+    "name": "io.github.withinfocus/arketa",
+    "namespace": "io.github.withinfocus",
+    "title": "Arketa Studio Reporting",
+    "description": "Self-hosted reporting MCP server for an Arketa fitness studio",
+    "version": "0.2.0",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-16",
+    "updatedOn": "2026-12-16",
+    "packages": [
+      {
+        "registryType": "npm",
+        "registryBaseUrl": null,
+        "identifier": "@withinfocus/arketa-mcp-server",
+        "version": "0.2.0",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": null,
+        "environmentVariables": [
+          "ARKETA_API_KEY",
+          "ARKETA_PARTNER_ID",
+          "ARKETA_MCP_WRITES"
+        ],
+        "secretEnvironmentVariables": [
+          "ARKETA_API_KEY"
+        ],
+        "requiredEnvironmentVariables": [
+          "ARKETA_API_KEY",
+          "ARKETA_PARTNER_ID"
+        ],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": {
+          "registry": "npm",
+          "url": "https://www.npmjs.com/package/@withinfocus/arketa-mcp-server",
+          "found": true,
+          "latestVersion": "0.2.0",
+          "lastPublished": "2026-12-16",
+          "license": "MIT",
+          "licenseEvidence": "package.json license",
+          "deprecated": null
+        }
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": "https://github.com/withinfocus/arketa-mcp-server",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://github.com/withinfocus/arketa-mcp-server",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.withinfocus%2Farketa/versions/0.2.0",
+    "matches": [
+      {
+        "source": "general",
+        "term": "fitness",
+        "field": "description",
+        "text": "fitness",
+        "context": null
+      }
+    ],
+    "sources": [
+      "general"
+    ],
+    "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
     "slug": "io-github-withingscli-wcli",
     "name": "io.github.withingscli/wcli",
     "namespace": "io.github.withingscli",
     "title": "Withings (wcli)",
     "description": "Read Withings health data: weight, body composition, blood pressure, sleep, activity and ECG.",
-    "version": "0.3.2",
+    "version": "0.4.0",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-04",
-    "updatedOn": "2026-12-04",
+    "publishedOn": "2026-12-13",
+    "updatedOn": "2026-12-13",
     "packages": [
       {
         "registryType": "mcpb",
         "registryBaseUrl": null,
-        "identifier": "https://github.com/withingscli/withings/releases/download/v0.3.2/wcli_0.3.2.mcpb",
-        "version": "0.3.2",
+        "identifier": "https://github.com/withingscli/withings/releases/download/v0.4.0/wcli_0.4.0.mcpb",
+        "version": "0.4.0",
         "transport": "stdio",
         "transportUrl": null,
         "runtimeHint": null,
@@ -19631,7 +20983,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://withingscli.com/",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.withingscli%2Fwcli/versions/0.3.2",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.withingscli%2Fwcli/versions/0.4.0",
     "matches": [
       {
         "source": "withings",
@@ -19724,6 +21076,87 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       "general"
     ],
     "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "io-github-workblock100-whoop-mcp",
+    "name": "io.github.workblock100/whoop-mcp",
+    "namespace": "io.github.workblock100",
+    "title": "WHOOP (unofficial)",
+    "description": "Read-only access to your own WHOOP recovery, HRV, sleep, strain and workouts, with 90-day trends.",
+    "version": "0.2.1",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-13",
+    "updatedOn": "2026-12-13",
+    "packages": [
+      {
+        "registryType": "pypi",
+        "registryBaseUrl": null,
+        "identifier": "mcp-whoop",
+        "version": "0.2.1",
+        "transport": "stdio",
+        "transportUrl": null,
+        "runtimeHint": "uvx",
+        "environmentVariables": [
+          "WHOOP_CLIENT_ID",
+          "WHOOP_CLIENT_SECRET"
+        ],
+        "secretEnvironmentVariables": [
+          "WHOOP_CLIENT_SECRET"
+        ],
+        "requiredEnvironmentVariables": [],
+        "environmentValues": [],
+        "runtimeArguments": [],
+        "packageArguments": [],
+        "facts": {
+          "registry": "pypi",
+          "url": "https://pypi.org/project/mcp-whoop/",
+          "found": true,
+          "latestVersion": "0.2.1",
+          "lastPublished": "2026-12-13",
+          "license": "MIT",
+          "licenseEvidence": "PyPI license_expression",
+          "deprecated": null
+        }
+      }
+    ],
+    "remotes": [],
+    "repositoryUrl": "https://github.com/workblock100/whoop-mcp",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": null,
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.workblock100%2Fwhoop-mcp/versions/0.2.1",
+    "matches": [
+      {
+        "source": "whoop",
+        "term": "WHOOP",
+        "field": "name",
+        "text": "whoop",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "HRV",
+        "field": "description",
+        "text": "HRV",
+        "context": null
+      }
+    ],
+    "sources": [
+      "whoop",
+      "general"
+    ],
+    "group": "whoop",
     "publisherIsVendor": false,
     "publisherEvidence": null
   },
@@ -20923,91 +22356,6 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "publisherEvidence": null
   },
   {
-    "slug": "no-sladd-mcp",
-    "name": "no.sladd/mcp",
-    "namespace": "no.sladd",
-    "title": null,
-    "description": "Detect and redact Norwegian PII (fodselsnummer, names, health data) in text and PDFs.",
-    "version": "0.1.0",
-    "versionRule": "registry isLatest",
-    "status": "active",
-    "statusMessage": null,
-    "publishedOn": "2026-07-10",
-    "updatedOn": "2026-07-10",
-    "packages": [
-      {
-        "registryType": "npm",
-        "registryBaseUrl": null,
-        "identifier": "@sladd-no/mcp",
-        "version": "0.1.0",
-        "transport": "stdio",
-        "transportUrl": null,
-        "runtimeHint": null,
-        "environmentVariables": [
-          "SLADD_API_KEY",
-          "SLADD_API_BASE"
-        ],
-        "secretEnvironmentVariables": [
-          "SLADD_API_KEY"
-        ],
-        "requiredEnvironmentVariables": [
-          "SLADD_API_KEY"
-        ],
-        "environmentValues": [],
-        "runtimeArguments": [],
-        "packageArguments": [],
-        "facts": {
-          "registry": "npm",
-          "url": "https://www.npmjs.com/package/@sladd-no/mcp",
-          "found": true,
-          "latestVersion": "0.1.0",
-          "lastPublished": "2026-07-10",
-          "license": "UNLICENSED",
-          "licenseEvidence": "package.json license",
-          "deprecated": null
-        }
-      }
-    ],
-    "remotes": [
-      {
-        "type": "streamable-http",
-        "url": "https://sladd.no/mcp",
-        "headers": [
-          "Authorization"
-        ],
-        "secretHeaders": [
-          "Authorization"
-        ],
-        "requiredHeaders": [
-          "Authorization"
-        ],
-        "headerValues": [],
-        "urlVariables": [],
-        "secretUrlVariables": []
-      }
-    ],
-    "repositoryUrl": null,
-    "repositorySource": null,
-    "repositorySubfolder": null,
-    "websiteUrl": "https://sladd.no/api",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/no.sladd%2Fmcp/versions/0.1.0",
-    "matches": [
-      {
-        "source": "general",
-        "term": "health data",
-        "field": "description",
-        "text": "health data",
-        "context": null
-      }
-    ],
-    "sources": [
-      "general"
-    ],
-    "group": "general",
-    "publisherIsVendor": false,
-    "publisherEvidence": null
-  },
-  {
     "slug": "online-liftbrain-liftbrain",
     "name": "online.liftbrain/liftbrain",
     "namespace": "online.liftbrain",
@@ -21588,18 +22936,18 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "namespace": "tech.skeletonarmy",
     "title": null,
     "description": "Marrow Health: your Apple Health data over MCP, from the free iOS app. Reads, and writes on demand.",
-    "version": "0.4.3",
+    "version": "0.4.5",
     "versionRule": "registry isLatest",
     "status": "active",
     "statusMessage": null,
-    "publishedOn": "2026-12-08",
-    "updatedOn": "2026-12-08",
+    "publishedOn": "2026-12-15",
+    "updatedOn": "2026-12-15",
     "packages": [
       {
         "registryType": "pypi",
         "registryBaseUrl": null,
         "identifier": "marrow-mcp",
-        "version": "0.4.3",
+        "version": "0.4.5",
         "transport": "streamable-http",
         "transportUrl": "http://localhost:8800/mcp",
         "runtimeHint": "python",
@@ -21613,8 +22961,8 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
           "registry": "pypi",
           "url": "https://pypi.org/project/marrow-mcp/",
           "found": true,
-          "latestVersion": "0.4.3",
-          "lastPublished": "2026-12-08",
+          "latestVersion": "0.4.5",
+          "lastPublished": "2026-12-15",
           "license": "MIT License",
           "licenseEvidence": "PyPI classifier \"License :: OSI Approved :: MIT License\"",
           "deprecated": null
@@ -21626,7 +22974,7 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
     "repositorySource": "github",
     "repositorySubfolder": null,
     "websiteUrl": "https://marrowhealthapp.com/mcp",
-    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/tech.skeletonarmy%2Fmarrow/versions/0.4.3",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/tech.skeletonarmy%2Fmarrow/versions/0.4.5",
     "matches": [
       {
         "source": "apple-health",
@@ -21830,6 +23178,60 @@ export const MCP_HEALTH_SERVERS: McpHealthServer[] = [
       "general"
     ],
     "group": "general",
+    "publisherIsVendor": false,
+    "publisherEvidence": null
+  },
+  {
+    "slug": "uk-org-tunnel-personal-sport-mcp",
+    "name": "uk.org.tunnel/personal-sport-mcp",
+    "namespace": "uk.org.tunnel",
+    "title": "Sport Adviser",
+    "description": "Garmin MCP server: workouts, sleep and recovery for ChatGPT, Claude, Gemini; workouts to your watch",
+    "version": "1.0.3",
+    "versionRule": "registry isLatest",
+    "status": "active",
+    "statusMessage": null,
+    "publishedOn": "2026-12-16",
+    "updatedOn": "2026-12-16",
+    "packages": [],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://sportadviser.co.uk/mcp",
+        "headers": [],
+        "secretHeaders": [],
+        "requiredHeaders": [],
+        "headerValues": [],
+        "urlVariables": [],
+        "secretUrlVariables": []
+      }
+    ],
+    "repositoryUrl": "https://github.com/yurievyuri/garmin-mcp-server",
+    "repositorySource": "github",
+    "repositorySubfolder": null,
+    "websiteUrl": "https://sportadviser.co.uk/en",
+    "registryEntryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/uk.org.tunnel%2Fpersonal-sport-mcp/versions/1.0.3",
+    "matches": [
+      {
+        "source": "garmin",
+        "term": "Garmin",
+        "field": "description",
+        "text": "Garmin",
+        "context": null
+      },
+      {
+        "source": "general",
+        "term": "workout",
+        "field": "description",
+        "text": "workouts",
+        "context": null
+      }
+    ],
+    "sources": [
+      "garmin",
+      "general"
+    ],
+    "group": "garmin",
     "publisherIsVendor": false,
     "publisherEvidence": null
   },
