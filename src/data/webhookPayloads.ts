@@ -3,7 +3,9 @@
  * notification examples, the fields its documentation describes, its
  * signature scheme, response rule and retry behavior.
  *
- * Hand-written from the vendors' own pages, read on 2026-11-05: Google's
+ * Hand-written from the vendors' own pages, read on 2026-11-05 (Google's
+ * entry re-read on 2026-12-05, after Google moved the notification format
+ * to its Notifications page): Google's
  * directly, the rest through .github/workflows/source-snapshot.yml (runs
  * 42082473757, 42082830391, 42082835603, 42082840471, 42083099437,
  * 42083448613 and 42083466915) because those hosts are blocked here. Each
@@ -42,6 +44,7 @@ export type WebhookSourceId =
   | "terraEvents"
   | "terraDelivery"
   | "googleWebhooks"
+  | "googleNotifications"
   | "suuntoFaq";
 
 export type WebhookSource = { url: string; label: string; via: "snapshot" | "direct" };
@@ -66,6 +69,7 @@ export const WEBHOOK_SOURCES: Record<WebhookSourceId, WebhookSource> = {
   terraDelivery: { url: "https://docs.tryterra.co/destinations/events", label: "Terra docs, “Event delivery”", via: "snapshot" },
   terraEvents: { url: "https://docs.tryterra.co/reference/health-and-fitness-api/event-types.md", label: "Terra API reference, “Event Types”", via: "snapshot" },
   googleWebhooks: { url: "https://developers.google.com/health/webhooks", label: "Google Health API, “Webhook subscriptions”", via: "direct" },
+  googleNotifications: { url: "https://developers.google.com/health/notifications", label: "Google Health API, “Notifications”", via: "direct" },
   suuntoFaq: { url: "https://apizone.suunto.com/faq", label: "Suunto API Zone, “FAQ”", via: "snapshot" },
 };
 
@@ -232,22 +236,24 @@ function googleData(extra: PayloadField[] = []): PayloadField[] {
 
 const googleCivil = (y: number, m: number, d: number, h: number, min: number) => ({ date: { year: y, month: m, day: d }, time: { hours: h, minutes: min } });
 
-const GOOGLE_UPSERT = {
-  data: {
-    version: "1",
-    clientProvidedSubscriptionName: "subscription-name",
-    healthUserId: "health-user-id",
-    operation: "UPSERT",
-    dataType: "steps",
-    intervals: [
-      {
-        physicalTimeInterval: { startTime: "2026-03-08T01:29:00Z", endTime: "2026-03-08T01:34:00Z" },
-        civilDateTimeInterval: { startDateTime: googleCivil(2026, 3, 7, 17, 29), endDateTime: googleCivil(2026, 3, 7, 17, 34) },
-        civilIso8601TimeInterval: { startTime: "2026-03-07T17:29:00", endTime: "2026-03-07T17:34:00" },
-      },
-    ],
+const GOOGLE_UPSERT = [
+  {
+    data: {
+      version: "1",
+      clientProvidedSubscriptionName: "subscription-name",
+      healthUserId: "health-user-id",
+      operation: "UPSERT",
+      dataType: "steps",
+      intervals: [
+        {
+          physicalTimeInterval: { startTime: "2026-03-08T01:29:00Z", endTime: "2026-03-08T01:34:00Z" },
+          civilDateTimeInterval: { startDateTime: googleCivil(2026, 3, 7, 17, 29), endDateTime: googleCivil(2026, 3, 7, 17, 34) },
+          civilIso8601TimeInterval: { startTime: "2026-03-07T17:29:00", endTime: "2026-03-07T17:34:00" },
+        },
+      ],
+    },
   },
-};
+];
 const GOOGLE_DELETE_SERIES = [
   {
     data: {
@@ -265,37 +271,41 @@ const GOOGLE_DELETE_SERIES = [
     },
   },
 ];
-const GOOGLE_DELETE_RECORD = {
-  data: {
-    version: "1",
-    clientProvidedSubscriptionName: "subscription-name",
-    healthUserId: "health-user-id",
-    operation: "DELETE",
-    dataType: "sleep",
-    intervals: [
-      {
-        physicalTimeInterval: { startTime: "2026-08-12T22:00:00Z", endTime: "2026-08-13T06:00:00Z" },
-        civilIso8601TimeInterval: { startTime: "2026-08-12T22:00:00", endTime: "2026-08-13T06:00:00" },
-      },
-    ],
-    recordId: "9875412",
+const GOOGLE_DELETE_RECORD = [
+  {
+    data: {
+      version: "1",
+      clientProvidedSubscriptionName: "subscription-name",
+      healthUserId: "health-user-id",
+      operation: "DELETE",
+      dataType: "sleep",
+      intervals: [
+        {
+          physicalTimeInterval: { startTime: "2026-08-12T22:00:00Z", endTime: "2026-08-13T06:00:00Z" },
+          civilIso8601TimeInterval: { startTime: "2026-08-12T22:00:00", endTime: "2026-08-13T06:00:00" },
+        },
+      ],
+      recordId: "9875412",
+    },
   },
-};
-const GOOGLE_FULL_DAY = {
-  data: {
-    version: "1",
-    clientProvidedSubscriptionName: "auto-503461148219-lindasubscriber-WEBHOOK_DATA_TYPE_STEPS",
-    healthUserId: "343864966078399341",
-    operation: "UPSERT",
-    dataType: "steps",
-    intervals: [
-      {
-        civilDateTimeInterval: { startDateTime: { date: { year: 2026, month: 7, day: 14 }, time: {} }, endDateTime: { date: { year: 2026, month: 7, day: 15 }, time: {} } },
-        civilIso8601TimeInterval: { startTime: "2026-07-14T00:00:00", endTime: "2026-07-15T00:00:00" },
-      },
-    ],
+];
+const GOOGLE_FULL_DAY = [
+  {
+    data: {
+      version: "1",
+      clientProvidedSubscriptionName: "auto-503461148219-lindasubscriber-WEBHOOK_DATA_TYPE_STEPS",
+      healthUserId: "343864966078399341",
+      operation: "UPSERT",
+      dataType: "steps",
+      intervals: [
+        {
+          civilDateTimeInterval: { startDateTime: { date: { year: 2026, month: 7, day: 14 }, time: {} }, endDateTime: { date: { year: 2026, month: 7, day: 15 }, time: {} } },
+          civilIso8601TimeInterval: { startTime: "2026-07-14T00:00:00", endTime: "2026-07-15T00:00:00" },
+        },
+      ],
+    },
   },
-};
+];
 
 const json = (v: unknown) => JSON.stringify(v, null, 2);
 
@@ -735,22 +745,22 @@ export const WEBHOOK_VENDORS: WebhookVendorDoc[] = [
     signature: {
       text: "Google sends the endpointAuthorization secret you configured in the Authorization header. It also signs the raw JSON with Tink (ECDSA P-256, SHA-256), base64 in GOOGLE-HEALTH-API-SIGNATURE, keys rotated every 30 days and published as a JSON keyset.",
       quote: "the raw JSON payload of every outgoing webhook notification is signed with a private key using Tink's PublicKeySign",
-      source: "googleWebhooks",
+      source: "googleNotifications",
     },
     respond: {
-      text: "Validate the Authorization header and respond 204 No Content immediately; process asynchronously. On subscriber create or endpoint change, two POSTs with {\"type\": \"verification\"}: answer the authorized one with 200 or 201 and the unauthenticated one with 401 or 403.",
-      quote: "respond to data change notifications with an HTTP 204 No Content status code immediately",
-      source: "googleWebhooks",
+      text: "Validate the Authorization header and acknowledge immediately with any status below 400 (Google's example is 204 No Content); process asynchronously. On subscriber create or endpoint change, two POSTs with {\"type\": \"verification\"}: answer the authorized one with 200 or 201 and the unauthenticated one with 401 or 403.",
+      quote: "acknowledge data change notifications immediately (for example, with an HTTP 204 No Content status code)",
+      source: "googleNotifications",
     },
     retries: {
-      text: "Anything other than 204, or a timeout, is retried later. Pending notifications are stored for up to 7 days and retried with exponential backoff; older ones are discarded.",
-      quote: "the Google Health API stores pending notifications for up to 7 days and retries delivery with exponential backoff",
+      text: "408, 429, 5xx, a timeout or an unreachable endpoint is retried with exponential backoff; any other 4xx discards the batch without retry. Pending notifications are kept for up to 24 hours; older ones expire and cannot be recovered.",
+      quote: "the Google Health API retains pending notifications in the delivery queue for up to 24 hours and retries delivery with exponential backoff",
       source: "googleWebhooks",
     },
     notes: [
-      { text: "Updates are batched as a JSON array, up to 99 messages per batch, possibly across users and data types.", quote: "The system is configured to send out a maximum of 99 messages per batch", source: "googleWebhooks" },
-      { text: "Retries can duplicate notifications: make handling idempotent.", quote: "We recommend making your notification handling logic idempotent", source: "googleWebhooks" },
-      { text: "No notification is sent for revoked permissions or deleted accounts.", quote: "Webhook notifications are not sent for system-level deletion events", source: "googleWebhooks" },
+      { text: "Every delivery is a JSON array of 1 to 99 notification objects, even for a single notification, possibly across users and data types.", quote: "containing 1 to 99 notification objects, even when a delivery contains a single notification", source: "googleNotifications" },
+      { text: "Retries can duplicate notifications: make handling idempotent.", quote: "We recommend making your notification handling logic idempotent", source: "googleNotifications" },
+      { text: "No notification is sent for revoked permissions or deleted accounts.", quote: "Webhook notifications are not sent for system-level deletion events", source: "googleNotifications" },
     ],
     payloads: [
       {
@@ -761,20 +771,20 @@ export const WEBHOOK_VENDORS: WebhookVendorDoc[] = [
         sample: GOOGLE_UPSERT,
         headers: { Authorization: "Bearer example-secret-token", "GOOGLE-HEALTH-API-SIGNATURE": "signature-value", "Content-Type": "application/json" },
         encoding: "json",
-        topLevel: "object",
+        topLevel: "array",
         fields: googleData(),
-        evidence: { text: "Google's notification format.", quote: "When a webhook notification is triggered, the Google Health API sends an HTTPS POST request to your subscriber endpoint with the following format:", source: "googleWebhooks" },
+        evidence: { text: "Google's notification format.", quote: "When a webhook notification is triggered, the Google Health API sends an HTTPS POST request to your subscriber endpoint with the following format:", source: "googleNotifications" },
       },
       {
         id: "delete-time-series",
         title: "Delete (time-series data)",
-        trigger: "Sent when a user explicitly deletes data. Google's example arrives as an array.",
+        trigger: "Sent when a user explicitly deletes data.",
         example: json(GOOGLE_DELETE_SERIES),
         sample: GOOGLE_DELETE_SERIES,
         encoding: "json",
         topLevel: "array",
         fields: googleData(),
-        evidence: { text: "DELETE is sent when a user explicitly deletes data.", quote: "Sent when a user explicitly deletes data", source: "googleWebhooks" },
+        evidence: { text: "DELETE is sent when a user explicitly deletes data.", quote: "Sent when a user explicitly deletes data", source: "googleNotifications" },
       },
       {
         id: "delete-identifiable",
@@ -783,9 +793,9 @@ export const WEBHOOK_VENDORS: WebhookVendorDoc[] = [
         example: json(GOOGLE_DELETE_RECORD),
         sample: GOOGLE_DELETE_RECORD,
         encoding: "json",
-        topLevel: "object",
+        topLevel: "array",
         fields: googleData([str("recordId", null, "example")]),
-        evidence: { text: "Google's identifiable-data delete example.", quote: "Delete (identifiable data)", source: "googleWebhooks" },
+        evidence: { text: "Google's identifiable-data delete example.", quote: "Delete (identifiable data)", source: "googleNotifications" },
       },
       {
         id: "full-day",
@@ -794,9 +804,9 @@ export const WEBHOOK_VENDORS: WebhookVendorDoc[] = [
         example: json(GOOGLE_FULL_DAY),
         sample: GOOGLE_FULL_DAY,
         encoding: "json",
-        topLevel: "object",
+        topLevel: "array",
         fields: googleData(),
-        evidence: { text: "Google's full-day example omits physicalTimeInterval.", quote: "For full-day activities and daily aggregates, the physicalTimeInterval field is intentionally omitted from the notification payload.", source: "googleWebhooks" },
+        evidence: { text: "Google's full-day example omits physicalTimeInterval.", quote: "For full-day activities and daily aggregates, the physicalTimeInterval field is intentionally omitted from the notification payload.", source: "googleNotifications" },
       },
       {
         id: "verification",
