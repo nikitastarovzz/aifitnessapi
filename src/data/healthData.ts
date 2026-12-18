@@ -49,6 +49,7 @@ export const RELEASED_DATA = new Set<string>([
   "swimming-data-api",
   // ops/EXPANSION-MAP.md Tier 1 /data, daily search loop 2026-12-11.
   "hydration-api",
+  "mindfulness-sessions-api",
 ]);
 
 export const allData: ClusterEntry[] = dataEntries;
