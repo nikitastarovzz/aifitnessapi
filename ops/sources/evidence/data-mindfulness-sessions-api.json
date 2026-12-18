@@ -1,0 +1,127 @@
+[
+ {
+  "claim": "Apple describes mindfulSession as a category sample type for a mindful session.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkcategorytypeidentifier/mindfulsession.json",
+  "quote": "A category sample type for recording a mindful session."
+ },
+ {
+  "claim": "Apple says to use a notApplicable value.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkcategorytypeidentifier/mindfulsession.json",
+  "quote": "value with these samples."
+ },
+ {
+  "claim": "notApplicable is for types without a defined value.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkcategoryvalue.json",
+  "quote": "A category value for types that don’t have a defined value."
+ },
+ {
+  "claim": "A HealthKit sample has a start and end time.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hksample.json",
+  "quote": "A HealthKit sample represents a piece of data associated with a start and end time."
+ },
+ {
+  "claim": "Google describes MindfulnessSessionRecord.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Captures any mindfulness session a user does. This can be mindfulness sessions like meditation, breathing."
+ },
+ {
+  "claim": "Records need a start and end time and may have gaps between them.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Each record needs a start time and end time. Records don't need to be back-to-back or directly after each other, there can be gaps in between."
+ },
+ {
+  "claim": "Availability depends on the installed Health Connect version.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "The ability to insert or read this record type is dependent on the version of HealthConnect installed on the device."
+ },
+ {
+  "claim": "UNKNOWN covers generic sessions.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Can be used to represent any generic mindfulness session that does not fall into a specific category."
+ },
+ {
+  "claim": "New values fall into UNKNOWN.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Any unknown new value definition will also fall automatically into"
+ },
+ {
+  "claim": "Meditation type.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Meditation mindfulness session."
+ },
+ {
+  "claim": "Breathing type.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Guided breathing mindfulness session."
+ },
+ {
+  "claim": "Music type.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Music/soundscapes mindfulness session."
+ },
+ {
+  "claim": "Movement type.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Stretches/movement mindfulness session."
+ },
+ {
+  "claim": "Unguided type.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Unguided mindfulness session."
+ },
+ {
+  "claim": "The aggregate is a total duration.",
+  "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/MindfulnessSessionRecord?hl=en",
+  "quote": "Metric identifier to retrieve the total mindfulness session duration from"
+ },
+ {
+  "claim": "The data-types table lists the read permission.",
+  "url": "https://developer.android.com/health-and-fitness/health-connect/data-types?hl=en",
+  "quote": "android.permission.health.READ_MINDFULNESS"
+ },
+ {
+  "claim": "The data-types table lists the write permission.",
+  "url": "https://developer.android.com/health-and-fitness/health-connect/data-types?hl=en",
+  "quote": "android.permission.health.WRITE_MINDFULNESS"
+ },
+ {
+  "claim": "The v4beta discovery document describes MindfulnessSession.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4beta",
+  "quote": "A mindfulness session, such as a meditation or a guided breathing exercise."
+ },
+ {
+  "claim": "Pause intervals, in Google's words.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4beta",
+  "quote": "Optional. Time intervals during which the user paused the session. `start_time` is always set. `end_time` is unset if the session ended while paused."
+ },
+ {
+  "claim": "The rollup returns a session count.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4beta",
+  "quote": "Number of mindfulness sessions in the interval."
+ },
+ {
+  "claim": "The writeonly scope's description.",
+  "url": "https://health.googleapis.com/$discovery/rest?version=v4beta",
+  "quote": "Add mindfulness data to Google Health, and edit or delete the data it adds"
+ },
+ {
+  "claim": "Users can view and delete sessions in the Google Health app.",
+  "url": "https://developers.google.com/health/data-types/mindfulness?hl=en",
+  "quote": "Users can view and delete sessions on the Mindfulness page in the Google Health app."
+ },
+ {
+  "claim": "Without the health metrics scope the heart rate summary is omitted entirely.",
+  "url": "https://developers.google.com/health/data-types/mindfulness?hl=en",
+  "quote": "the API omits the heartRateSummary field from the response entirely and returns only the remaining session fields."
+ },
+ {
+  "claim": "The field is not returned as null or an empty object.",
+  "url": "https://developers.google.com/health/data-types/mindfulness?hl=en",
+  "quote": "The response doesn't include heartRateSummary as null or an empty object."
+ },
+ {
+  "claim": "Google's data-types page names the mindfulness_session filter parameter.",
+  "url": "https://developers.google.com/health/data-types?hl=en",
+  "quote": "filter parameter: mindfulness_session"
+ }
+]

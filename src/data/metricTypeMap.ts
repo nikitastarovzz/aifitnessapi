@@ -1163,6 +1163,22 @@ export const METRIC_TYPE_MAP: MetricGuideMap[] = [
         "quote": "Captures how much water a user drank in a single drink."
       }
     ]
+  },
+  {
+    "guide": "mindfulness-sessions-api",
+    "metric": "Mindfulness sessions",
+    "types": [
+      {
+        "family": "google-health-api",
+        "id": "mindfulness-session",
+        "quote": "Optional. Data for points in the `mindfulness-session` session data type collection."
+      },
+      {
+        "family": "health-connect",
+        "id": "MindfulnessSessionRecord",
+        "quote": "Captures any mindfulness session a user does. This can be mindfulness sessions like meditation, breathing."
+      }
+    ]
   }
 ];
 

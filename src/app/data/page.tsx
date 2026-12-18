@@ -84,9 +84,10 @@ const GROUPS: { title: string; blurb: string; slugs: string[] }[] = [
   },
   {
     title: "Mental health, medications & medical records",
-    blurb: "Self-reported moods, screening answers, medication logs and FHIR records, with what each platform documents.",
+    blurb: "Self-reported moods, mindfulness sessions, screening answers, medication logs and FHIR records, with what each platform documents.",
     slugs: [
       "state-of-mind-api",
+      "mindfulness-sessions-api",
       "mental-health-assessments-api",
       "medications-api",
       "clinical-records-api",

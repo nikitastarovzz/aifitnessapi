@@ -8,7 +8,7 @@
  * posts and translations: the commit that added the file; generated
  * sections: the commit that added the route, or the item to the data file if
  * that came later). Keyed by URL path without the leading slash.
- * 617 rows.
+ * 618 rows.
  *
  * This is datePublished; an entry's `updated` stamp is dateModified. A key
  * missing here means the page postdates the last regeneration — rerun the
@@ -241,6 +241,7 @@ export const PUBLISHED: Record<string, string> = {
   "data/medications-api": "2026-10-04",
   "data/menstrual-cycle-api": "2026-08-12",
   "data/mental-health-assessments-api": "2026-10-04",
+  "data/mindfulness-sessions-api": "2026-12-18",
   "data/respiratory-rate-api": "2026-08-12",
   "data/resting-heart-rate-api": "2026-10-04",
   "data/running-metrics-api": "2026-10-18",
