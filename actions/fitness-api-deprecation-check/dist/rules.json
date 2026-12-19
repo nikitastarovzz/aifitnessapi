@@ -1,11 +1,11 @@
 {
   "generatedBy": "scripts/build-deprecation-rules.mjs",
   "site": "https://aifitnessapi.com",
-  "updated": "2026-12-16",
+  "updated": "2026-12-19",
   "inputs": {
     "graveyard": "2026-11-16",
     "fitbitWebApi": "2026-11-05",
-    "googleHealthApi": "2026-12-04",
+    "googleHealthApi": "2026-12-19",
     "libraries": "2026-12-16",
     "signatures": "2026-11-14"
   },

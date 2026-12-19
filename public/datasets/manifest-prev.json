@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-16",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
       "bytes": 203249,
       "rows": 378,
-      "sha256": "f595205f00ca721e9c4a50cfcc863cb9a55213e24e55ecdc2cc7f2d46d34b726"
+      "sha256": "2587c9f8ec5d8279cc0d09f48b4ccd927b99ca239096fe28c8888d6d28b51f3b"
     },
     {
       "file": "bluetooth-fitness-gatt-2026.json",
       "bytes": 384778,
       "rows": 378,
-      "sha256": "6d07b3817f9e0491814d3b13e322ea9e06f41a8b5f81d1f4e6c506a77787f3a0"
+      "sha256": "55dd15c0a5d7ccca48bfeb0153402e05d72e7fa1820858e447b27ed45659de49"
     },
     {
       "file": "exercise-form-rules-2026.csv",
@@ -171,15 +171,15 @@
     },
     {
       "file": "health-mcp-servers-2026.csv",
-      "bytes": 219549,
-      "rows": 347,
-      "sha256": "3d26ae21cc85cff6e78f6a9d0c925f23285b2b8214a769f987d7770b835f6a86"
+      "bytes": 234743,
+      "rows": 371,
+      "sha256": "0f693ee2a4a1add38d6a033ce3b9c3789e3e6b65acd6e3f6d3837ed3e24d52a0"
     },
     {
       "file": "health-mcp-servers-2026.json",
-      "bytes": 416744,
-      "rows": 347,
-      "sha256": "b74adef6d7a466ac738c2163842cf8fab707969a00da96df5e5502c13cbde765"
+      "bytes": 445362,
+      "rows": 371,
+      "sha256": "227c59041437e11cc4049028e548c4d1062c3a9bed7430205b60804a7317040d"
     },
     {
       "file": "healthkit-metadata-keys-2026.csv",
