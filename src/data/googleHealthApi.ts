@@ -8,23 +8,23 @@
  *   NODE_USE_ENV_PROXY=1 node scripts/fetch-google-health-api.mjs
  *
  * Sources:
- *   https://health.googleapis.com/$discovery/rest?version=v4 (revision 20261203) — fetched 2026-12-04
- *   https://health.googleapis.com/$discovery/rest?version=v4beta (revision 20261203) — fetched 2026-12-04
- *   https://developers.google.com/health/data-types (Last updated 2026-11-06) — fetched 2026-12-04
- *   https://developers.google.com/health/scopes (Last updated 2026-11-10) — fetched 2026-12-04
- *   https://developers.google.com/health/migration/api-specifications (Last updated 2026-10-29) — fetched 2026-12-04
- *   https://developers.google.com/health/about (Last updated 2026-11-26) — fetched 2026-12-04
- *   https://developers.google.com/health/migration (Last updated 2026-10-28) — fetched 2026-12-04
- *   https://developers.google.com/health/rate-limits (Last updated 2026-11-16) — fetched 2026-12-04
- *   https://developers.google.com/health/app-verification (Last updated 2026-11-04) — fetched 2026-12-04
- *   https://developers.google.com/health/webhooks (Last updated 2026-12-01) — fetched 2026-12-04
- *   https://developers.google.com/health/notifications (Last updated 2026-12-01) — fetched 2026-12-04
- *   https://developers.google.com/health/reference/rest/v4/errors (Last updated 2026-10-01) — fetched 2026-12-04
- *   https://developers.google.com/health/troubleshooting (Last updated 2026-11-09) — fetched 2026-12-04
- *   https://developers.google.com/health/release-notes (Last updated 2026-12-03) — fetched 2026-12-04
- *   https://developers.google.com/health/endpoints (Last updated 2026-10-05) — fetched 2026-12-04
- *   https://developers.google.com/health/aggregate-data (Last updated 2026-12-01) — fetched 2026-12-04
- * Fetched: 2026-12-04
+ *   https://health.googleapis.com/$discovery/rest?version=v4 (revision 20261217) — fetched 2026-12-19
+ *   https://health.googleapis.com/$discovery/rest?version=v4beta (revision 20261217) — fetched 2026-12-19
+ *   https://developers.google.com/health/data-types (Last updated 2026-12-17) — fetched 2026-12-19
+ *   https://developers.google.com/health/scopes (Last updated 2026-11-10) — fetched 2026-12-19
+ *   https://developers.google.com/health/migration/api-specifications (Last updated 2026-10-29) — fetched 2026-12-19
+ *   https://developers.google.com/health/about (Last updated 2026-12-17) — fetched 2026-12-19
+ *   https://developers.google.com/health/migration (Last updated 2026-10-28) — fetched 2026-12-19
+ *   https://developers.google.com/health/rate-limits (Last updated 2026-11-16) — fetched 2026-12-19
+ *   https://developers.google.com/health/app-verification (Last updated 2026-11-04) — fetched 2026-12-19
+ *   https://developers.google.com/health/webhooks (Last updated 2026-12-01) — fetched 2026-12-19
+ *   https://developers.google.com/health/notifications (Last updated 2026-12-01) — fetched 2026-12-19
+ *   https://developers.google.com/health/reference/rest/v4/errors (Last updated 2026-10-01) — fetched 2026-12-19
+ *   https://developers.google.com/health/troubleshooting (Last updated 2026-12-02) — fetched 2026-12-19
+ *   https://developers.google.com/health/release-notes (Last updated 2026-12-16) — fetched 2026-12-19
+ *   https://developers.google.com/health/endpoints (Last updated 2026-10-05) — fetched 2026-12-19
+ *   https://developers.google.com/health/aggregate-data (Last updated 2026-12-01) — fetched 2026-12-19
+ * Fetched: 2026-12-19
  *
  * Copied verbatim: names, ids, filter parameters, record types, storage
  * resolutions, badges, devices, operations, scope strings and consent text,
@@ -203,7 +203,7 @@ export type GhapiMethod = {
 };
 
 /** The date the generator fetched Google's data-types page. */
-export const GHAPI_FETCHED_ON = "2026-12-04";
+export const GHAPI_FETCHED_ON = "2026-12-19";
 
 /** Every source read, with its fetch date and Google's own "Last updated". */
 export const GHAPI_SOURCES: GhapiSource[] = [
@@ -211,26 +211,26 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "discoveryV4",
     "title": "Google Health API discovery document (v4)",
     "url": "https://health.googleapis.com/$discovery/rest?version=v4",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": null,
-    "revision": "20261203",
+    "revision": "20261217",
     "license": null
   },
   {
     "key": "discoveryV4beta",
     "title": "Google Health API discovery document (v4beta)",
     "url": "https://health.googleapis.com/$discovery/rest?version=v4beta",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": null,
-    "revision": "20261203",
+    "revision": "20261217",
     "license": null
   },
   {
     "key": "dataTypes",
     "title": "Google Health API data types",
     "url": "https://developers.google.com/health/data-types",
-    "fetchedOn": "2026-12-04",
-    "lastUpdated": "2026-11-06",
+    "fetchedOn": "2026-12-19",
+    "lastUpdated": "2026-12-17",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -238,7 +238,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "scopes",
     "title": "Scopes",
     "url": "https://developers.google.com/health/scopes",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-11-10",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -247,7 +247,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "apiSpecifications",
     "title": "API specifications",
     "url": "https://developers.google.com/health/migration/api-specifications",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-10-29",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -256,8 +256,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "about",
     "title": "About the Google Health API",
     "url": "https://developers.google.com/health/about",
-    "fetchedOn": "2026-12-04",
-    "lastUpdated": "2026-11-26",
+    "fetchedOn": "2026-12-19",
+    "lastUpdated": "2026-12-17",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -265,7 +265,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "migration",
     "title": "Overview",
     "url": "https://developers.google.com/health/migration",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-10-28",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -274,7 +274,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "rateLimits",
     "title": "Quotas and Rate Limits",
     "url": "https://developers.google.com/health/rate-limits",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-11-16",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -283,7 +283,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "appVerification",
     "title": "App verification",
     "url": "https://developers.google.com/health/app-verification",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-11-04",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -292,7 +292,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "webhooks",
     "title": "Webhook subscriptions",
     "url": "https://developers.google.com/health/webhooks",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-12-01",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -301,7 +301,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "notifications",
     "title": "Notifications",
     "url": "https://developers.google.com/health/notifications",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-12-01",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -310,7 +310,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "errors",
     "title": "Google Health API Version v4: Error Catalog",
     "url": "https://developers.google.com/health/reference/rest/v4/errors",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-10-01",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -319,8 +319,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "troubleshooting",
     "title": "Troubleshooting",
     "url": "https://developers.google.com/health/troubleshooting",
-    "fetchedOn": "2026-12-04",
-    "lastUpdated": "2026-11-09",
+    "fetchedOn": "2026-12-19",
+    "lastUpdated": "2026-12-02",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -328,8 +328,8 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "releaseNotes",
     "title": "Release notes",
     "url": "https://developers.google.com/health/release-notes",
-    "fetchedOn": "2026-12-04",
-    "lastUpdated": "2026-12-03",
+    "fetchedOn": "2026-12-19",
+    "lastUpdated": "2026-12-16",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
   },
@@ -337,7 +337,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "endpoints",
     "title": "Endpoints",
     "url": "https://developers.google.com/health/endpoints",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-10-05",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -346,7 +346,7 @@ export const GHAPI_SOURCES: GhapiSource[] = [
     "key": "aggregateData",
     "title": "Aggregate data",
     "url": "https://developers.google.com/health/aggregate-data",
-    "fetchedOn": "2026-12-04",
+    "fetchedOn": "2026-12-19",
     "lastUpdated": "2026-12-01",
     "revision": null,
     "license": "Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
@@ -360,29 +360,29 @@ export const GHAPI_DISCOVERY = {
   "title": "Google Health API",
   "description": "The Google Health API lets you view and manage health and fitness metrics and measurement data.",
   "version": "v4",
-  "revision": "20261203",
-  "betaRevision": "20261203",
+  "revision": "20261217",
+  "betaRevision": "20261217",
   "rootUrl": "https://health.googleapis.com/",
   "documentationLink": "https://developers.google.com/health",
   "schemaCount": 151,
   "betaSchemaCount": 166,
   "dataPointPropertyCount": 44,
   "betaOnlySchemas": [
-    "SkinTemperatureSensors",
-    "SensorData",
-    "RunningVerticalOscillationRollupValue",
-    "StepCadenceRollupValue",
-    "SensorMetadata",
-    "SpeedRollupValue",
-    "MindfulnessSession",
-    "MindfulnessSessionRollupValue",
-    "HeartRateSummary",
-    "Speed",
     "StepCadence",
-    "HeartRateNotification",
-    "RunningVerticalOscillation",
+    "SensorData",
+    "MindfulnessSession",
+    "StepCadenceRollupValue",
+    "SkinTemperatureSensors",
     "StrideLengthRollupValue",
-    "StrideLength"
+    "StrideLength",
+    "Speed",
+    "MindfulnessSessionRollupValue",
+    "RunningVerticalOscillation",
+    "RunningVerticalOscillationRollupValue",
+    "HeartRateSummary",
+    "SensorMetadata",
+    "HeartRateNotification",
+    "SpeedRollupValue"
   ],
   "methodCount": 27
 };
@@ -1429,7 +1429,10 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "dailyRollup": null,
     "webhookOnWebhooksPage": true,
     "webhookToken": "WEBHOOK_DATA_TYPE_DAILY_HEART_RATE_VARIABILITY",
-    "fitbit": {"fitbitDataType":"HRV summary","description":null},
+    "fitbit": {
+      "fitbitDataType": "HRV summary",
+      "description": "A daily summary of heart rate variability (HRV) stored in averageHeartRateVariabilityMilliseconds. Uses the median of 5-minute main sleep measurements for Fitbit and Pixel Watch devices, or a simple average for Health Connect and HealthKit data."
+    },
     "fitbitScopes": ["blood_glucose","heartrate","oxygen_saturation","respiratory_rate","temperature","weight"],
     "flags": [
       {
@@ -2719,7 +2722,7 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "filterParam": "heart_rate_variability",
     "recordType": "Sample",
     "recordTypeDefinition": "Represents instantaneous measurements.",
-    "storageResolution": null,
+    "storageResolution": "5 minutes (Fitbit and Pixel Watch)",
     "webhookSupport": true,
     "trueZerosSupport": false,
     "channel": "v4",
@@ -2802,7 +2805,10 @@ export const GHAPI_DATA_TYPES: GhapiDataType[] = [
     "dailyRollup": null,
     "webhookOnWebhooksPage": true,
     "webhookToken": "WEBHOOK_DATA_TYPE_HEART_RATE_VARIABILITY",
-    "fitbit": {"fitbitDataType":"HRV Intraday","description":null},
+    "fitbit": {
+      "fitbitDataType": "HRV Intraday",
+      "description": "Heart rate variability (HRV) measurements computed in 5-minute windows during qualifying sleep sessions for Fitbit and Pixel Watch devices, or synced at any time from Health Connect and HealthKit."
+    },
     "fitbitScopes": ["blood_glucose","heartrate","oxygen_saturation","respiratory_rate","temperature","weight"],
     "flags": []
   },
@@ -5654,82 +5660,10 @@ export const GHAPI_DOCUMENTED_SCOPES: {
 /** Every scope the v4 discovery document defines. */
 export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; googleHealth: boolean; shorthand: string | null; onScopesPage: boolean; inV4beta: boolean }[] = [
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.location.readonly",
-    "description": "See exercise GPS location data in Google Health",
+    "url": "https://www.googleapis.com/auth/googlehealth.settings.readonly",
+    "description": "See your Google Health settings",
     "googleHealth": true,
-    "shorthand": ".location.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
-    "description": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
-    "googleHealth": true,
-    "shorthand": ".activity_and_fitness.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
-    "description": "See your Google Health health metrics and measurement data",
-    "googleHealth": true,
-    "shorthand": ".health_metrics_and_measurements.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.ecg.readonly",
-    "description": "See your Google Health ECG data",
-    "googleHealth": true,
-    "shorthand": ".ecg.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/cloud-platform",
-    "description": "See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.",
-    "googleHealth": false,
-    "shorthand": null,
-    "onScopesPage": false,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
-    "description": "See your Google Health mindfulness data",
-    "googleHealth": true,
-    "shorthand": ".mindfulness.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
-    "description": "See your Google Health sleep data",
-    "googleHealth": true,
-    "shorthand": ".sleep.readonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.profile.writeonly",
-    "description": "Add profile data to Google Health, and edit or delete the data it adds.",
-    "googleHealth": true,
-    "shorthand": ".profile.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
-    "description": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
-    "googleHealth": true,
-    "shorthand": ".health_metrics_and_measurements.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
-    "description": "Add nutrition data to Google Health, and edit or delete the data it adds.",
-    "googleHealth": true,
-    "shorthand": ".nutrition.writeonly",
+    "shorthand": ".settings.readonly",
     "onScopesPage": true,
     "inV4beta": true
   },
@@ -5742,26 +5676,18 @@ export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; 
     "inV4beta": true
   },
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
-    "description": "Add mindfulness data to Google Health, and edit or delete the data it adds",
+    "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
+    "description": "Add health metric and measurements data to Google Health, and edit or delete the data it adds.",
     "googleHealth": true,
-    "shorthand": ".mindfulness.writeonly",
+    "shorthand": ".health_metrics_and_measurements.writeonly",
     "onScopesPage": true,
     "inV4beta": true
   },
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
-    "description": "Add reproductive health data to Google Health, and edit or delete the data it adds",
+    "url": "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
+    "description": "See your Google Health sleep data",
     "googleHealth": true,
-    "shorthand": ".reproductive_health.writeonly",
-    "onScopesPage": true,
-    "inV4beta": true
-  },
-  {
-    "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
-    "description": "See your Google Health activity and fitness data",
-    "googleHealth": true,
-    "shorthand": ".activity_and_fitness.readonly",
+    "shorthand": ".sleep.readonly",
     "onScopesPage": true,
     "inV4beta": true
   },
@@ -5774,26 +5700,58 @@ export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; 
     "inV4beta": true
   },
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.irn.readonly",
-    "description": "See your Google Health Irregular Rhythm Notifications data",
+    "url": "https://www.googleapis.com/auth/googlehealth.ecg.readonly",
+    "description": "See your Google Health ECG data",
     "googleHealth": true,
-    "shorthand": ".irn.readonly",
+    "shorthand": ".ecg.readonly",
     "onScopesPage": true,
     "inV4beta": true
   },
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
-    "description": "See your Google Health reproductive health data",
+    "url": "https://www.googleapis.com/auth/googlehealth.location.readonly",
+    "description": "See exercise GPS location data in Google Health",
     "googleHealth": true,
-    "shorthand": ".reproductive_health.readonly",
-    "onScopesPage": false,
+    "shorthand": ".location.readonly",
+    "onScopesPage": true,
     "inV4beta": true
   },
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.settings.writeonly",
-    "description": "Add settings data to Google Health, and edit or delete the data it adds.",
+    "url": "https://www.googleapis.com/auth/googlehealth.profile.writeonly",
+    "description": "Add profile data to Google Health, and edit or delete the data it adds.",
     "googleHealth": true,
-    "shorthand": ".settings.writeonly",
+    "shorthand": ".profile.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+    "description": "See your Google Health activity and fitness data",
+    "googleHealth": true,
+    "shorthand": ".activity_and_fitness.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
+    "description": "Add mindfulness data to Google Health, and edit or delete the data it adds",
+    "googleHealth": true,
+    "shorthand": ".mindfulness.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+    "description": "Add nutrition data to Google Health, and edit or delete the data it adds.",
+    "googleHealth": true,
+    "shorthand": ".nutrition.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.irn.readonly",
+    "description": "See your Google Health Irregular Rhythm Notifications data",
+    "googleHealth": true,
+    "shorthand": ".irn.readonly",
     "onScopesPage": true,
     "inV4beta": true
   },
@@ -5806,6 +5764,46 @@ export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; 
     "inV4beta": true
   },
   {
+    "url": "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+    "description": "See your Google Health pregnancy data",
+    "googleHealth": true,
+    "shorthand": ".pregnancy.readonly",
+    "onScopesPage": false,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.settings.writeonly",
+    "description": "Add settings data to Google Health, and edit or delete the data it adds.",
+    "googleHealth": true,
+    "shorthand": ".settings.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
+    "description": "See your Google Health mindfulness data",
+    "googleHealth": true,
+    "shorthand": ".mindfulness.readonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/cloud-platform",
+    "description": "See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.",
+    "googleHealth": false,
+    "shorthand": null,
+    "onScopesPage": false,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
+    "description": "Add pregnancy data to Google Health, and edit or delete the data it adds",
+    "googleHealth": true,
+    "shorthand": ".pregnancy.writeonly",
+    "onScopesPage": false,
+    "inV4beta": true
+  },
+  {
     "url": "https://www.googleapis.com/auth/googlehealth.sleep.writeonly",
     "description": "Add sleep data to Google Health, and edit or delete the data it adds.",
     "googleHealth": true,
@@ -5814,11 +5812,51 @@ export const GHAPI_DISCOVERY_SCOPES: { url: string; description: string | null; 
     "inV4beta": true
   },
   {
-    "url": "https://www.googleapis.com/auth/googlehealth.settings.readonly",
-    "description": "See your Google Health settings",
+    "url": "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+    "description": "See your Google Health health metrics and measurement data",
     "googleHealth": true,
-    "shorthand": ".settings.readonly",
+    "shorthand": ".health_metrics_and_measurements.readonly",
     "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
+    "description": "Add activity and fitness data to Google Health, and edit or delete the data it adds.",
+    "googleHealth": true,
+    "shorthand": ".activity_and_fitness.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+    "description": "Add reproductive health data to Google Health, and edit or delete the data it adds",
+    "googleHealth": true,
+    "shorthand": ".reproductive_health.writeonly",
+    "onScopesPage": true,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
+    "description": "Add sexual health data to Google Health, and edit or delete the data it adds",
+    "googleHealth": true,
+    "shorthand": ".sexual_health.writeonly",
+    "onScopesPage": false,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
+    "description": "See your Google Health reproductive health data",
+    "googleHealth": true,
+    "shorthand": ".reproductive_health.readonly",
+    "onScopesPage": false,
+    "inV4beta": true
+  },
+  {
+    "url": "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+    "description": "See your Google Health sexual health data",
+    "googleHealth": true,
+    "shorthand": ".sexual_health.readonly",
+    "onScopesPage": false,
     "inV4beta": true
   }
 ];
@@ -5836,18 +5874,18 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "scopes": ["https://www.googleapis.com/auth/cloud-platform"],
     "parameters": [
       {
-        "name": "subscriberId",
-        "location": "query",
-        "required": false,
-        "type": "string",
-        "description": "Optional. The ID to use for the subscriber, which will become the final component of the subscriber's resource name. This value should be 4-36 characters, and valid characters are /[a-z]([a-z0-9-]{2,34}[a-z0-9])/."
-      },
-      {
         "name": "parent",
         "location": "path",
         "required": true,
         "type": "string",
         "description": "Required. The parent resource where this subscriber will be created. Format: projects/{project_number} Example: projects/1234567890"
+      },
+      {
+        "name": "subscriberId",
+        "location": "query",
+        "required": false,
+        "type": "string",
+        "description": "Optional. The ID to use for the subscriber, which will become the final component of the subscriber's resource name. This value should be 4-36 characters, and valid characters are /[a-z]([a-z0-9-]{2,34}[a-z0-9])/."
       }
     ],
     "request": "CreateSubscriberPayload",
@@ -5864,18 +5902,18 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "scopes": ["https://www.googleapis.com/auth/cloud-platform"],
     "parameters": [
       {
-        "name": "name",
-        "location": "path",
-        "required": true,
-        "type": "string",
-        "description": "Required. The name of the subscriber to delete. Format: projects/{project}/subscribers/{subscriber} Example: projects/my-project/subscribers/my-subscriber-123 The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated if not provided during creation."
-      },
-      {
         "name": "force",
         "location": "query",
         "required": false,
         "type": "boolean",
         "description": "Optional. If set to true, any child resources (e.g., subscriptions) will also be deleted. If false (default) and child resources exist, the request will fail."
+      },
+      {
+        "name": "name",
+        "location": "path",
+        "required": true,
+        "type": "string",
+        "description": "Required. The name of the subscriber to delete. Format: projects/{project}/subscribers/{subscriber} Example: projects/my-project/subscribers/my-subscriber-123 The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated if not provided during creation."
       }
     ],
     "request": null,
@@ -5892,11 +5930,11 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "scopes": ["https://www.googleapis.com/auth/cloud-platform"],
     "parameters": [
       {
-        "name": "pageSize",
+        "name": "pageToken",
         "location": "query",
         "required": false,
-        "type": "integer",
-        "description": "Optional. The maximum number of subscribers to return. The service may return fewer than this value. If unspecified, at most 50 subscribers will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000."
+        "type": "string",
+        "description": "Optional. A page token, received from a previous `ListSubscribers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscribers` must match the call that provided the page token."
       },
       {
         "name": "parent",
@@ -5906,11 +5944,11 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "description": "Required. The parent, which owns this collection of subscribers. Format: projects/{project}"
       },
       {
-        "name": "pageToken",
+        "name": "pageSize",
         "location": "query",
         "required": false,
-        "type": "string",
-        "description": "Optional. A page token, received from a previous `ListSubscribers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscribers` must match the call that provided the page token."
+        "type": "integer",
+        "description": "Optional. The maximum number of subscribers to return. The service may return fewer than this value. If unspecified, at most 50 subscribers will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000."
       }
     ],
     "request": null,
@@ -5955,18 +5993,18 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "scopes": ["https://www.googleapis.com/auth/cloud-platform"],
     "parameters": [
       {
-        "name": "subscriptionId",
-        "location": "query",
-        "required": false,
-        "type": "string",
-        "description": "Optional. The {subscription_id} is user-settable (4-36 chars, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated otherwise. If provided, the ID must be unique within the parent subscriber."
-      },
-      {
         "name": "parent",
         "location": "path",
         "required": true,
         "type": "string",
         "description": "Required. The parent subscriber. Format: projects/{project}/subscribers/{subscriber} The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise."
+      },
+      {
+        "name": "subscriptionId",
+        "location": "query",
+        "required": false,
+        "type": "string",
+        "description": "Optional. The {subscription_id} is user-settable (4-36 chars, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated otherwise. If provided, the ID must be unique within the parent subscriber."
       }
     ],
     "request": "CreateSubscriptionPayload",
@@ -6045,14 +6083,14 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "description": "Updates the data types for an existing user subscription.",
     "scopes": ["https://www.googleapis.com/auth/cloud-platform"],
     "parameters": [
+      {"name":"updateMask","location":"query","required":false,"type":"string","description":"Optional. The list of fields to update."},
       {
         "name": "name",
         "location": "path",
         "required": true,
         "type": "string",
         "description": "Identifier. The resource name of the Subscription. Format: `projects/{project}/subscribers/{subscriber}/subscriptions/{subscription}` Example: `projects/my-project/subscribers/my-subscriber-123/subscriptions/my-subscription-456` The {project} ID is mandatory (6-30 characters, matching /a-z{6,30}/) The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise. The {subscription} ID is user-settable (4-36 chars, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated otherwise."
-      },
-      {"name":"updateMask","location":"query","required":false,"type":"string","description":"Optional. The list of fields to update."}
+      }
     ],
     "request": "Subscription",
     "response": "Subscription"
@@ -6072,7 +6110,7 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "location": "path",
         "required": true,
         "type": "string",
-        "description": "Required. External ID mapping to a ShlSharedLinkCapabilityToken object See https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q"
+        "description": "Required. External ID mapping to a URL token that resolves to a SMART Health Link."
       }
     ],
     "request": "ManifestParams",
@@ -6093,7 +6131,7 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "location": "path",
         "required": true,
         "type": "string",
-        "description": "Required. External ID mapping to a ShlSharedLinkCapabilityToken object See https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q"
+        "description": "Required. External ID mapping to a URL token that resolves to a SMART Health Link."
       },
       {
         "name": "resourceToken",
@@ -6127,12 +6165,16 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.profile.readonly",
       "https://www.googleapis.com/auth/googlehealth.profile.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.settings.readonly",
       "https://www.googleapis.com/auth/googlehealth.settings.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
@@ -6219,14 +6261,14 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "description": "Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and returns an `INVALID_ARGUMENT` error.",
     "scopes": ["https://www.googleapis.com/auth/googlehealth.settings.writeonly"],
     "parameters": [
-      {"name":"updateMask","location":"query","required":false,"type":"string","description":"Optional. The list of fields to be updated."},
       {
         "name": "name",
         "location": "path",
         "required": true,
         "type": "string",
         "description": "Identifier. The resource name of this Settings resource. Format: `users/{user}/settings` Example: `users/1234567890/settings` or `users/me/settings` The {user} ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only."
-      }
+      },
+      {"name":"updateMask","location":"query","required":false,"type":"string","description":"Optional. The list of fields to be updated."}
     ],
     "request": "Settings",
     "response": "Settings"
@@ -6245,7 +6287,9 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
     "parameters": [
@@ -6274,7 +6318,9 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
     "parameters": [
@@ -6310,8 +6356,12 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
@@ -6338,18 +6388,18 @@ export const GHAPI_METHODS: GhapiMethod[] = [
     "scopes": ["https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly","https://www.googleapis.com/auth/googlehealth.location.readonly"],
     "parameters": [
       {
-        "name": "name",
-        "location": "path",
-        "required": true,
-        "type": "string",
-        "description": "Required. The resource name of the exercise data point to export. Format: `users/{user}/dataTypes/exercise/dataPoints/{data_point}` Examples: - `users/me/dataTypes/exercise/dataPoints/2026443605080188808` - `users/1234567890/dataTypes/exercise/dataPoints/2026443605080188808` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). The `{data_point}` ID maps to the exercise ID, which is a long integer."
-      },
-      {
         "name": "partialData",
         "location": "query",
         "required": false,
         "type": "boolean",
         "description": "Optional. Indicates whether to include the TCX data points when the GPS data is not available. If not specified, defaults to `false` and partial data will not be included."
+      },
+      {
+        "name": "name",
+        "location": "path",
+        "required": true,
+        "type": "string",
+        "description": "Required. The resource name of the exercise data point to export. Format: `users/{user}/dataTypes/exercise/dataPoints/{data_point}` Examples: - `users/me/dataTypes/exercise/dataPoints/2026443605080188808` - `users/1234567890/dataTypes/exercise/dataPoints/2026443605080188808` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). The `{data_point}` ID maps to the exercise ID, which is a long integer."
       }
     ],
     "request": null,
@@ -6376,8 +6426,12 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
@@ -6414,19 +6468,22 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
     "parameters": [
-      {"name":"pageToken","location":"query","required":false,"type":"string","description":"Optional. The `next_page_token` from a previous request, if any."},
       {
-        "name": "pageSize",
-        "location": "query",
-        "required": false,
-        "type": "integer",
-        "description": "Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. For `exercise` and `sleep` the default page size is 25. The maximum page size for `exercise` and `sleep` is 25."
+        "name": "parent",
+        "location": "path",
+        "required": true,
+        "type": "string",
+        "description": "Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/weight` - `users/1234567890/dataTypes/weight` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field."
       },
       {
         "name": "filter",
@@ -6436,19 +6493,20 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "description": "Optional. Filter expression following https://google.aip.dev/160. A time range (either physical or civil) can be specified. The supported filter fields are: - Interval start time: - Pattern: `{interval_data_type}.interval.start_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND` - Example: - `steps.interval.start_time >= \"2023-11-24T00:00:00Z\" AND steps.interval.start_time < \"2023-11-25T00:00:00Z\"` - `distance.interval.start_time >= \"2024-08-14T12:34:56Z\"` - Interval civil start time: - Pattern: `{interval_data_type}.interval.civil_start_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `steps.interval.civil_start_time >= \"2023-11-24\" AND steps.interval.civil_start_time < \"2023-11-25\"` - `distance.interval.civil_start_time >= \"2024-08-14T12:34:56\"` - Sample observation physical time: - Pattern: `{sample_data_type}.sample_time.physical_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND` - Example: - `weight.sample_time.physical_time >= \"2023-11-24T00:00:00Z\" AND weight.sample_time.physical_time < \"2023-11-25T00:00:00Z\"` - `weight.sample_time.physical_time >= \"2024-08-14T12:34:56Z\"` - Sample observation civil time: - Pattern: `{sample_data_type}.sample_time.civil_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `weight.sample_time.civil_time >= \"2023-11-24\" AND weight.sample_time.civil_time < \"2023-11-25\"` - `weight.sample_time.civil_time >= \"2024-08-14T12:34:56\"` - Daily summary date: - Pattern: `{daily_summary_data_type}.date` - Supported comparison operators: `>=`, `<` - Date literal expected in ISO 8601 `YYYY-MM-DD` format - Supported logical operators: `AND` - Example: - `daily_heart_rate_variability.date < \"2024-08-15\"` - Session civil start time (**Excluding Sleep and ECG**): - Pattern: `{session_data_type}.interval.civil_start_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `exercise.interval.civil_start_time >= \"2023-11-24\" AND exercise.interval.civil_start_time < \"2023-11-25\"` - `exercise.interval.civil_start_time >= \"2024-08-14T12:34:56\"` - Session start time (**ECG specific**): - Pattern: `electrocardiogram.interval.start_time` - Supported comparison operators: `>=` - Timestamp literal expected in RFC-3339 format - Example: - `electrocardiogram.interval.start_time >= \"2024-08-14T12:34:56Z\"` - Note: Only filtering by start time is supported for ECG. Filtering by end time (e.g., `electrocardiogram.interval.end_time`) is not supported. - Session end time (**Sleep specific**): - Pattern: `sleep.interval.end_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND`, `OR` - Example: - `sleep.interval.end_time >= \"2023-11-24T00:00:00Z\" AND sleep.interval.end_time < \"2023-11-25T00:00:00Z\"` - Session civil end time (**Sleep specific**): - Pattern: `sleep.interval.civil_end_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND`, `OR` - Example: - `sleep.interval.civil_end_time >= \"2023-11-24\" AND sleep.interval.civil_end_time < \"2023-11-25\"` Data points in the response will be ordered by the interval start time in descending order."
       },
       {
+        "name": "pageSize",
+        "location": "query",
+        "required": false,
+        "type": "integer",
+        "description": "Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. For `exercise` and `sleep` the default page size is 25. The maximum page size for `exercise` and `sleep` is 25."
+      },
+      {
         "name": "dataSourceFamily",
         "location": "query",
         "required": false,
         "type": "string",
         "description": "Optional. The data source family name to filter by. If empty, data points from all available data sources will be returned. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data types may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error. Filtering by data source family is not supported for the `sleep`, `food` and `food-measurement-unit` data types, because the underlying listing implementation cannot restrict results by data source. Such requests fail with `INVALID_ARGUMENT` when the data source family is set explicitly, and with `PERMISSION_DENIED` when the restriction is only implied by the caller's scopes. For `sleep`, use ReconcileDataPoints instead."
       },
-      {
-        "name": "parent",
-        "location": "path",
-        "required": true,
-        "type": "string",
-        "description": "Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/weight` - `users/1234567890/dataTypes/weight` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field."
-      }
+      {"name":"pageToken","location":"query","required":false,"type":"string","description":"Optional. The `next_page_token` from a previous request, if any."}
     ],
     "request": null,
     "response": "ListDataPointsResponse"
@@ -6467,7 +6525,9 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
     "parameters": [
@@ -6503,12 +6563,23 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
     "parameters": [
+      {
+        "name": "parent",
+        "location": "path",
+        "required": true,
+        "type": "string",
+        "description": "Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/heart-rate` - `users/1234567890/dataTypes/heart-rate` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field."
+      },
       {
         "name": "filter",
         "location": "query",
@@ -6524,20 +6595,13 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "description": "Optional. The data source family name to reconcile. If empty, data points from all data sources will be reconciled. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data type may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error."
       },
       {
-        "name": "parent",
-        "location": "path",
-        "required": true,
-        "type": "string",
-        "description": "Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/heart-rate` - `users/1234567890/dataTypes/heart-rate` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field."
-      },
-      {"name":"pageToken","location":"query","required":false,"type":"string","description":"Optional. The `next_page_token` from a previous request, if any."},
-      {
         "name": "pageSize",
         "location": "query",
         "required": false,
         "type": "integer",
         "description": "Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. For `exercise` and `sleep` the default page size is 25. The maximum page size for `exercise` and `sleep` is 25."
-      }
+      },
+      {"name":"pageToken","location":"query","required":false,"type":"string","description":"Optional. The `next_page_token` from a previous request, if any."}
     ],
     "request": null,
     "response": "ReconcileDataPointsResponse"
@@ -6563,8 +6627,12 @@ export const GHAPI_METHODS: GhapiMethod[] = [
       "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
       "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
       "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
       "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
     ],
@@ -6619,18 +6687,18 @@ export const GHAPI_METHODS: GhapiMethod[] = [
         "description": "Required. The parent, which owns this collection of devices. Format: users/{user}"
       },
       {
-        "name": "pageToken",
-        "location": "query",
-        "required": false,
-        "type": "string",
-        "description": "Optional. A page token, received from a previous `ListPairedDevices` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPairedDevices` must match the call that provided the page token."
-      },
-      {
         "name": "pageSize",
         "location": "query",
         "required": false,
         "type": "integer",
         "description": "Optional. The maximum number of devices to return. The service may return fewer than this value. If unspecified, at most 5 devices will be returned. The maximum value is 100. values above 100 will be coerced to 100."
+      },
+      {
+        "name": "pageToken",
+        "location": "query",
+        "required": false,
+        "type": "string",
+        "description": "Optional. A page token, received from a previous `ListPairedDevices` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPairedDevices` must match the call that provided the page token."
       }
     ],
     "request": null,
@@ -11918,7 +11986,8 @@ export const GHAPI_SCHEMAS: Record<string, GhapiSchema> = {
           {"value":"VOMITING","description":"Vomiting."},
           {"value":"LIMBS_SWELLING","description":"Swelling of the arms or legs."},
           {"value":"FACE_SWELLING","description":"Swelling of the face."},
-          {"value":"NASAL_CONGESTION","description":"Nasal congestion."}
+          {"value":"NASAL_CONGESTION","description":"Nasal congestion."},
+          {"value":"PAINFUL_SEX","description":"Pain during sex."}
         ]
       }
     ]
@@ -12462,7 +12531,7 @@ export const GHAPI_DATA_TYPE_MAPPING: { fitbitDataType: string; googleName: stri
     "fitbitDataType": "HRV summary",
     "googleName": "Daily Heart Rate Variability",
     "googleDataType": "daily-heart-rate-variability",
-    "description": null,
+    "description": "A daily summary of heart rate variability (HRV) stored in averageHeartRateVariabilityMilliseconds. Uses the median of 5-minute main sleep measurements for Fitbit and Pixel Watch devices, or a simple average for Health Connect and HealthKit data.",
     "referenceUrl": "https://developers.google.com/health/reference/rest/v4/users.dataTypes.dataPoints#dailyheartratevariability"
   },
   {
@@ -12539,7 +12608,7 @@ export const GHAPI_DATA_TYPE_MAPPING: { fitbitDataType: string; googleName: stri
     "fitbitDataType": "HRV Intraday",
     "googleName": "Heart Rate Variability",
     "googleDataType": "heart-rate-variability",
-    "description": null,
+    "description": "Heart rate variability (HRV) measurements computed in 5-minute windows during qualifying sleep sessions for Fitbit and Pixel Watch devices, or synced at any time from Health Connect and HealthKit.",
     "referenceUrl": "https://developers.google.com/health/reference/rest/v4/users.dataTypes.dataPoints#heartratevariability"
   },
   {
@@ -12877,6 +12946,48 @@ export const GHAPI_WEBHOOK_TOKENS: { token: string; dataType: string; systemEven
 /** Dated release-note entries, newest first, as Google prints them. */
 export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string | null; intro: GhapiBlock[]; sections: { heading: string | null; id: string | null; blocks: GhapiBlock[] }[] }[] = [
   {
+    "date": "2026-12-16",
+    "dateText": "December 16, 2026",
+    "id": "december_16_2026",
+    "intro": [],
+    "sections": [
+      {
+        "heading": "Highlighted Documentation Updates",
+        "id": "highlighted_documentation_updates",
+        "blocks": [
+          {
+            "kind": "list",
+            "ordered": false,
+            "items": [
+              {
+                "text": "Updated the Sleep and recovery guide with instructions and examples for querying daily (`date`) versus non-daily (`sample_time.physical_time`) sleep physiological metrics, including minimum sleep duration rules, multi-sleep selection behavior, and UTC date handling for `daily-oxygen-saturation`."
+              },
+              {"text":"Updated the Filter data and Data types guides to align daily versus non-daily terminology and link to the sleep querying walkthrough."}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "dateText": "December 10, 2026",
+    "id": "december_10_2026",
+    "intro": [],
+    "sections": [
+      {
+        "heading": "Sync with local datastores guide",
+        "id": "sync-local-datastores",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Added the Sync with local datastores guide explaining how the Google Health mobile app syncs the Google Health cloud datastore with local mobile datastores such as Android Health Connect and Apple HealthKit."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-03",
     "dateText": "December 3, 2026",
     "id": "december_3_2026",
@@ -12926,7 +13037,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "Highlighted Documentation Updates",
-        "id": "highlighted_documentation_updates",
+        "id": "highlighted_documentation_updates_2",
         "blocks": [
           {
             "kind": "list",
@@ -12972,7 +13083,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "Highlighted Documentation Updates",
-        "id": "highlighted_documentation_updates_2",
+        "id": "highlighted_documentation_updates_3",
         "blocks": [
           {
             "kind": "list",
@@ -13036,7 +13147,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "Highlighted Documentation Updates",
-        "id": "highlighted_documentation_updates_3",
+        "id": "highlighted_documentation_updates_4",
         "blocks": [
           {
             "kind": "list",
@@ -13115,7 +13226,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "Highlighted Documentation Updates",
-        "id": "highlighted_documentation_updates_4",
+        "id": "highlighted_documentation_updates_5",
         "blocks": [
           {
             "kind": "list",
@@ -13264,7 +13375,7 @@ export const GHAPI_RELEASE_NOTES: { date: string; dateText: string; id: string |
       },
       {
         "heading": "Highlighted Documentation Updates",
-        "id": "highlighted_documentation_updates_5",
+        "id": "highlighted_documentation_updates_6",
         "blocks": [
           {
             "kind": "list",
@@ -13568,6 +13679,14 @@ export const GHAPI_MENTIONS: Record<string, { source: GhapiSourceKey; section: s
       "section": "Oxygen saturation filtering",
       "sectionId": "oxygen-saturation-filtering",
       "text": "Because the Google Health API removes all invalid measurements rather than only the 50% sentinel value, it returns fewer `oxygen-saturation` data points than the Fitbit Web API for the same time range, and gaps in minute-by-minute coverage are expected. The returned minute-level readings align with the validated data points used to compute the user's `daily-oxygen-saturation` sleep summary. For more information, see Minute-level SpO2 filtering and data validity."
+    }
+  ],
+  "heart-rate-variability": [
+    {
+      "source": "dataTypes",
+      "section": "Data quality and validity filtering",
+      "sectionId": "data-quality-and-validity-filtering",
+      "text": "For Fitbit and Pixel Watch heart rate variability (`heart-rate-variability`), backend processing computes 5-minute readings only during sleep sessions lasting at least 3 hours with sleep stages and excludes 5-minute windows before storing the data when movement or insufficient inter-beat interval coverage affects signal quality. As a result, intraday coverage can be sparse with timestamp gaps. Partner data from Health Connect and Apple Health (HealthKit) can arrive at any time without these sleep-window rules. For details, see HRV recording interval and data validity."
     }
   ],
   "daily-oxygen-saturation": [
@@ -13950,6 +14069,46 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
   {
     "dataType": null,
     "kind": "scope-not-on-scopes-page",
+    "scope": "https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly",
+    "summary": "The v4 discovery document defines .logged_symptoms.readonly (\"See your Google Health logged symptoms data\"); the Scopes page does not list it.",
+    "evidence": [
+      {"source":"discoveryV4","text":"https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly"},
+      {"source":"discoveryV4","text":"See your Google Health logged symptoms data"}
+    ]
+  },
+  {
+    "dataType": null,
+    "kind": "scope-not-on-scopes-page",
+    "scope": "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+    "summary": "The v4 discovery document defines .pregnancy.readonly (\"See your Google Health pregnancy data\"); the Scopes page does not list it.",
+    "evidence": [
+      {"source":"discoveryV4","text":"https://www.googleapis.com/auth/googlehealth.pregnancy.readonly"},
+      {"source":"discoveryV4","text":"See your Google Health pregnancy data"}
+    ]
+  },
+  {
+    "dataType": null,
+    "kind": "scope-not-on-scopes-page",
+    "scope": "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
+    "summary": "The v4 discovery document defines .pregnancy.writeonly (\"Add pregnancy data to Google Health, and edit or delete the data it adds\"); the Scopes page does not list it.",
+    "evidence": [
+      {"source":"discoveryV4","text":"https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly"},
+      {"source":"discoveryV4","text":"Add pregnancy data to Google Health, and edit or delete the data it adds"}
+    ]
+  },
+  {
+    "dataType": null,
+    "kind": "scope-not-on-scopes-page",
+    "scope": "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
+    "summary": "The v4 discovery document defines .sexual_health.writeonly (\"Add sexual health data to Google Health, and edit or delete the data it adds\"); the Scopes page does not list it.",
+    "evidence": [
+      {"source":"discoveryV4","text":"https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly"},
+      {"source":"discoveryV4","text":"Add sexual health data to Google Health, and edit or delete the data it adds"}
+    ]
+  },
+  {
+    "dataType": null,
+    "kind": "scope-not-on-scopes-page",
     "scope": "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
     "summary": "The v4 discovery document defines .reproductive_health.readonly (\"See your Google Health reproductive health data\"); the Scopes page does not list it.",
     "evidence": [
@@ -13960,11 +14119,11 @@ export const GHAPI_FLAGS: GhapiFlag[] = [
   {
     "dataType": null,
     "kind": "scope-not-on-scopes-page",
-    "scope": "https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly",
-    "summary": "The v4 discovery document defines .logged_symptoms.readonly (\"See your Google Health logged symptoms data\"); the Scopes page does not list it.",
+    "scope": "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+    "summary": "The v4 discovery document defines .sexual_health.readonly (\"See your Google Health sexual health data\"); the Scopes page does not list it.",
     "evidence": [
-      {"source":"discoveryV4","text":"https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly"},
-      {"source":"discoveryV4","text":"See your Google Health logged symptoms data"}
+      {"source":"discoveryV4","text":"https://www.googleapis.com/auth/googlehealth.sexual_health.readonly"},
+      {"source":"discoveryV4","text":"See your Google Health sexual health data"}
     ]
   },
   {
@@ -14066,22 +14225,26 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
       },
       {
         "id": "daily-versus-interval-data-types",
-        "heading": "Daily versus Interval data types",
+        "heading": "Daily versus non-daily data types",
         "level": 3,
         "blocks": [
           {
             "kind": "p",
-            "text": "For certain physiological metrics, such as Heart Rate Variability (HRV) or Oxygen Saturation (SpO2), the Google Health API provides two distinct data types: a Daily version and an Interval version. Understanding the difference is key to choosing the right metric for your use case:"
+            "text": "For certain physiological metrics, such as Heart Rate Variability (HRV), respiratory rate, or Oxygen Saturation (SpO2), the Google Health API provides both a `Daily` summary data type and a non-daily (`Sample` or `Interval`) data type. Understanding the difference helps you choose the right metric and filter syntax for your use case:"
           },
           {
             "kind": "list",
             "ordered": false,
             "items": [
-              {"text":"Daily: A single, pre-aggregated summary for the entire day. Use this for high-level trends and daily dashboards to save on processing."},
+              {"text":"Daily data types return a single pre-aggregated summary per calendar day, filtered by `date`. Use them for high-level trends and daily dashboards."},
               {
-                "text": "Interval: Granular, high-resolution measurements taken throughout the day. Use this for charting intraday fluctuations or performing deep, hour-by-hour analysis."
+                "text": "Non-daily data types (`Sample` or `Interval`) return granular timestamped measurements or session-level summaries, filtered by `sample_time` or `interval`. Use them for charting intraday fluctuations or detailed analysis."
               }
             ]
+          },
+          {
+            "kind": "p",
+            "text": "For step-by-step instructions on querying daily versus non-daily sleep metrics (including HRV, respiratory rate, skin temperature derivations, and SpO2), see Query daily and non-daily sleep metrics."
           }
         ]
       },
@@ -14126,6 +14289,9 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
             "items": [
               {
                 "text": "For minute-level blood oxygen saturation (`oxygen-saturation`), the API returns only validated readings and removes minutes marked invalid due to arm movement, a loose wrist fit, or a sensor confidence score under 50%, as well as the 3 minutes before and after an invalid reading and isolated valid stretches shorter than 4 minutes. As a result, minute-level coverage can be sparse and gaps are expected. For details, see Minute-level SpO2 filtering and data validity."
+              },
+              {
+                "text": "For Fitbit and Pixel Watch heart rate variability (`heart-rate-variability`), backend processing computes 5-minute readings only during sleep sessions lasting at least 3 hours with sleep stages and excludes 5-minute windows before storing the data when movement or insufficient inter-beat interval coverage affects signal quality. As a result, intraday coverage can be sparse with timestamp gaps. Partner data from Health Connect and Apple Health (HealthKit) can arrive at any time without these sleep-window rules. For details, see HRV recording interval and data validity."
               },
               {
                 "text": "For activity and movement data types that support on-wrist detection, the API excludes off-wrist noise and explicitly records stationary on-wrist intervals as true zeros. For details, see Data presence and true zeros."
@@ -14302,7 +14468,11 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
               ["Body fat","Body Fat\n`body-fat`",""],
               ["`caloriesOut` in each heart rate zone","Calories In Heart Rate Zone\n`calories-in-heart-rate-zone`",""],
               ["Temperature (Core)","Core Body Temperature\n`core-body-temperature`",""],
-              ["HRV summary","Daily Heart Rate Variability\n`daily-heart-rate-variability`",""],
+              [
+                "HRV summary",
+                "Daily Heart Rate Variability\n`daily-heart-rate-variability`",
+                "A daily summary of heart rate variability (HRV) stored in averageHeartRateVariabilityMilliseconds. Uses the median of 5-minute main sleep measurements for Fitbit and Pixel Watch devices, or a simple average for Health Connect and HealthKit data."
+              ],
               [
                 "SpO2 summary",
                 "Daily Oxygen Saturation\n`daily-oxygen-saturation`",
@@ -14317,7 +14487,11 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
               ["Food","Food\n`food`",""],
               ["Food Measurement Unit","Food Measurement Unit\n`food-measurement-unit`",""],
               ["Heart Rate","Heart Rate\n`heart-rate`",""],
-              ["HRV Intraday","Heart Rate Variability\n`heart-rate-variability`",""],
+              [
+                "HRV Intraday",
+                "Heart Rate Variability\n`heart-rate-variability`",
+                "Heart rate variability (HRV) measurements computed in 5-minute windows during qualifying sleep sessions for Fitbit and Pixel Watch devices, or synced at any time from Health Connect and HealthKit."
+              ],
               ["Irregular Rhythm Notifications (IRN)","Irregular Rhythm Notification\n`irregular-rhythm-notification`",""],
               ["Food Log","Nutrition Log\n`nutrition-log`",""],
               [
@@ -16025,6 +16199,10 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
               {"text":"`deviceVersion`: The product name or model of the device (for example, \"Charge 6\")."},
               {"text":"`lastSyncTime`: The timestamp of the last successful synchronization."}
             ]
+          },
+          {
+            "kind": "p",
+            "text": "The `users.pairedDevices.list` endpoint returns paired first-party Google and Fitbit hardware (trackers, smartwatches, and supported scales), not local mobile datastores such as Android Health Connect or Apple Health (HealthKit). If delayed data originates from a connected local datastore, the Google Health mobile app might still be waiting for its next background sync. Ask the user to pull down on the Today tab or trigger a sync from Partner apps settings in the Google Health app. On Android, the Sync icon in Partner apps settings requires at least one granted write permission. To learn more about default sync intervals and manual sync steps, see Sync with local datastores."
           }
         ]
       }
@@ -16420,7 +16598,11 @@ export const GHAPI_PAGES: Record<Exclude<GhapiSourceKey, "discoveryV4" | "discov
         "blocks": [
           {
             "kind": "p",
-            "text": "One of the core benefits of the Google Health API is the ability to track a user's performance and monitor their health vitals over long periods of time. You can query a user's data as far back as it has been recorded; the API imposes no limitations or restrictions on the amount of historical data your application can consume."
+            "text": "The Google Health API lets your application read a user's entire recorded history, including data captured before the user connected your app, for every data category where the user granted the corresponding `.readonly` OAuth scope. The API imposes no lookback limit on the amount of historical data your application can consume."
+          },
+          {
+            "kind": "p",
+            "text": "If your application also writes data to the Google Health API, backfilling historical records creates a better user experience by giving users a complete, uninterrupted timeline in their health record when they first connect to your app. For implementation details, see Backfill historical data when writing."
           },
           {
             "kind": "p",

@@ -96,13 +96,30 @@ jobs:
             printf '%s\n' "$meaningful"
           fi
 
-          # The dataset and its manifest are generated from the file above;
-          # committing one without the other would publish two versions.
+          # Everything generated from the file above ships with it, or the
+          # pull request parks red: #160 and #175 (2026-12-10 and 12-16)
+          # carried the reference and its dataset only, and `npm test` failed
+          # on "the Action ships the same rules and engine the site runs",
+          # because the deprecation rules are built from Google's migration
+          # tables in this module. In dependency order, none needs a network
+          # or an install:
+          #   - the Fitbit map's `kind` column, reclassified only when Google
+          #     renames or splits a row of its endpoint table (it fails on any
+          #     other change, which then needs a person);
+          #   - the deprecation rules and the Action's copy of them;
+          #   - the Postman and Bruno collections;
+          #   - the dataset, its manifest and CITATION.cff.
+          node scripts/build-fitbit-web-api.mjs --rekind
+          node scripts/build-deprecation-rules.mjs
+          node scripts/build-collections.mjs
           npm run datasets
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/googleHealthApi.ts public/datasets
+          git add src/data/googleHealthApi.ts src/data/fitbitWebApi.ts \
+            src/data/deprecationRules.json actions/fitness-api-deprecation-check/dist \
+            ops/sources/evidence/tools-deprecation-scanner.json \
+            public/collections public/datasets CITATION.cff
           git commit -m "Refresh Google Health API reference"
 
           # Via a PR with auto-merge, not a direct push: main requires a pull
