@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-19",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -203,6 +203,7 @@
     "/compare/ml-kit-vs-mediapipe": "2026-12-03",
     "/compare/nutritionix-vs-edamam": "2026-07-26",
     "/compare/oura-vs-whoop": "2026-07-25",
+    "/compare/polar-vs-garmin": "2026-12-18",
     "/compare/quickpose-vs-sency": "2026-10-22",
     "/compare/rook-vs-spike": "2026-08-16",
     "/compare/terra-vs-open-wearables": "2026-10-20",
