@@ -1,8 +1,8 @@
 {
-  "exportedAt": "2026-12-13T03:19:04.152Z",
+  "exportedAt": "2026-12-20T03:18:26.344Z",
   "range": {
-    "start": "2026-11-13",
-    "end": "2026-12-10"
+    "start": "2026-11-20",
+    "end": "2026-12-17"
   },
   "source": "scripts/search-pull.mjs (Bing GetPageStats, GetQueryStats, GetQueryPageStats)",
   "byPage": [
@@ -10,154 +10,145 @@
       "keys": [
         "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
       ],
-      "clicks": 9,
-      "impressions": 233,
-      "ctr": 0.03862660944206009,
-      "position": 6.738197424892704
+      "clicks": 11,
+      "impressions": 248,
+      "ctr": 0.04435483870967742,
+      "position": 6.495967741935484
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/compliance/app-store-health-data-rules"
+      ],
+      "clicks": 0,
+      "impressions": 90,
+      "ctr": 0,
+      "position": 4.455555555555556
     },
     {
       "keys": [
         "https://aifitnessapi.com/integrate/samsung-health-api"
       ],
       "clicks": 1,
-      "impressions": 107,
-      "ctr": 0.009345794392523364,
+      "impressions": 79,
+      "ctr": 0.012658227848101266,
       "position": 6
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/integrate/garmin-api"
-      ],
-      "clicks": 1,
-      "impressions": 101,
-      "ctr": 0.009900990099009901,
-      "position": 7.514851485148514
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/compliance/app-store-health-data-rules"
-      ],
-      "clicks": 1,
-      "impressions": 94,
-      "ctr": 0.010638297872340425,
-      "position": 4.4361702127659575
     },
     {
       "keys": [
         "https://aifitnessapi.com/motion/rtmpose-models"
       ],
       "clicks": 1,
-      "impressions": 82,
-      "ctr": 0.012195121951219513,
-      "position": 7.719512195121951
+      "impressions": 70,
+      "ctr": 0.014285714285714285,
+      "position": 7.685714285714286
     },
     {
       "keys": [
         "https://aifitnessapi.com/integrate/google-health-connect"
       ],
-      "clicks": 3,
-      "impressions": 79,
-      "ctr": 0.0379746835443038,
-      "position": 6.0886075949367084
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/integrate/whoop-api"
-      ],
-      "clicks": 0,
-      "impressions": 58,
-      "ctr": 0,
-      "position": 7
+      "clicks": 2,
+      "impressions": 69,
+      "ctr": 0.028985507246376812,
+      "position": 5.086956521739131
     },
     {
       "keys": [
         "https://aifitnessapi.com/engagement/gta-6-fitness-system"
       ],
       "clicks": 0,
-      "impressions": 51,
+      "impressions": 61,
       "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/migrate/fitbit-web-api-to-google-health"
-      ],
-      "clicks": 0,
-      "impressions": 41,
-      "ctr": 0,
-      "position": 11.195121951219512
+      "position": 6.836065573770492
     },
     {
       "keys": [
         "https://aifitnessapi.com/integrate/coros-api"
       ],
       "clicks": 1,
-      "impressions": 39,
-      "ctr": 0.02564102564102564,
-      "position": 5.461538461538462
+      "impressions": 50,
+      "ctr": 0.02,
+      "position": 5.5
     },
     {
       "keys": [
-        "https://aifitnessapi.com/integrate/polar-api"
+        "https://aifitnessapi.com/integrate/garmin-api"
       ],
       "clicks": 0,
-      "impressions": 33,
+      "impressions": 47,
       "ctr": 0,
-      "position": 6.242424242424242
+      "position": 8.23404255319149
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/learn/what-is-a-health-data-aggregator"
+      ],
+      "clicks": 3,
+      "impressions": 41,
+      "ctr": 0.07317073170731707,
+      "position": 27.951219512195124
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/integrate/whoop-api"
+      ],
+      "clicks": 0,
+      "impressions": 40,
+      "ctr": 0,
+      "position": 7
     },
     {
       "keys": [
         "https://aifitnessapi.com/devices/ftms-fitness-machine-service"
       ],
       "clicks": 1,
-      "impressions": 33,
-      "ctr": 0.030303030303030304,
-      "position": 6.393939393939394
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/integrate/healthkit"
-      ],
-      "clicks": 0,
-      "impressions": 32,
-      "ctr": 0,
-      "position": 6.09375
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/motion/movenet-models"
-      ],
-      "clicks": 2,
-      "impressions": 28,
-      "ctr": 0.07142857142857142,
-      "position": 6.785714285714286
+      "impressions": 37,
+      "ctr": 0.02702702702702703,
+      "position": 6.135135135135135
     },
     {
       "keys": [
         "https://aifitnessapi.com/own-your-data/oura-export"
       ],
       "clicks": 0,
-      "impressions": 28,
+      "impressions": 35,
       "ctr": 0,
-      "position": 6.178571428571429
+      "position": 6.3428571428571425
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/migrate/fitbit-web-api-to-google-health"
+      ],
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "position": 7.411764705882353
     },
     {
       "keys": [
         "https://aifitnessapi.com/libraries/garminconnect"
       ],
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 29,
       "ctr": 0,
-      "position": 7.16
+      "position": 7.275862068965517
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/learn/what-is-a-health-data-aggregator"
+        "https://aifitnessapi.com/motion/movenet-models"
       ],
       "clicks": 2,
+      "impressions": 27,
+      "ctr": 0.07407407407407407,
+      "position": 6.7407407407407405
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/integrate/polar-api"
+      ],
+      "clicks": 0,
       "impressions": 24,
-      "ctr": 0.08333333333333333,
-      "position": 32.041666666666664
+      "ctr": 0,
+      "position": 7.166666666666667
     },
     {
       "keys": [
@@ -166,70 +157,79 @@
       "clicks": 0,
       "impressions": 22,
       "ctr": 0,
-      "position": 5.590909090909091
+      "position": 6
     },
     {
       "keys": [
         "https://aifitnessapi.com/fitness-apis/free-fitness-apis"
       ],
-      "clicks": 4,
-      "impressions": 21,
-      "ctr": 0.19047619047619047,
-      "position": 4.714285714285714
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/pt-br/integrate/garmin-api"
-      ],
-      "clicks": 0,
-      "impressions": 19,
-      "ctr": 0,
-      "position": 7.526315789473684
+      "clicks": 6,
+      "impressions": 20,
+      "ctr": 0.3,
+      "position": 3.9
     },
     {
       "keys": [
         "https://aifitnessapi.com/integrate/withings-api"
       ],
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 17,
       "ctr": 0,
-      "position": 7.526315789473684
+      "position": 7.823529411764706
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/fitness-apis/health-data-aggregator-apis"
+      ],
+      "clicks": 1,
+      "impressions": 16,
+      "ctr": 0.0625,
+      "position": 48.8125
     },
     {
       "keys": [
         "https://www.aifitnessapi.com/fitness-apis/nutrition-apis"
       ],
       "clicks": 0,
-      "impressions": 18,
+      "impressions": 16,
       "ctr": 0,
-      "position": 6
+      "position": 7.125
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/pricing/strava-api-pricing"
+        "https://www.aifitnessapi.com/integrate/healthkit"
       ],
       "clicks": 0,
       "impressions": 15,
       "ctr": 0,
-      "position": 5.066666666666666
+      "position": 6.2
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/fitness-apis"
+        "https://aifitnessapi.com/pt-br/integrate/garmin-api"
       ],
-      "clicks": 2,
-      "impressions": 13,
-      "ctr": 0.15384615384615385,
-      "position": 4
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 7.666666666666667
     },
     {
       "keys": [
-        "https://aifitnessapi.com/pt-br/integrate/strava-api"
+        "https://aifitnessapi.com/fitbit-api-shutdown"
       ],
       "clicks": 1,
       "impressions": 13,
       "ctr": 0.07692307692307693,
-      "position": 5
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/motion/pose-estimation-models-compared"
+      ],
+      "clicks": 1,
+      "impressions": 13,
+      "ctr": 0.07692307692307693,
+      "position": 6
     },
     {
       "keys": [
@@ -242,12 +242,21 @@
     },
     {
       "keys": [
+        "https://aifitnessapi.com/own-your-data/polar-flow-export"
+      ],
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 7.153846153846154
+    },
+    {
+      "keys": [
         "https://aifitnessapi.com/compare/mediapipe-vs-yolo-pose"
       ],
-      "clicks": 3,
+      "clicks": 2,
       "impressions": 12,
-      "ctr": 0.25,
-      "position": 4.583333333333333
+      "ctr": 0.16666666666666666,
+      "position": 5.25
     },
     {
       "keys": [
@@ -260,120 +269,84 @@
     },
     {
       "keys": [
+        "https://aifitnessapi.com/pt-br/integrate/strava-api"
+      ],
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 5.181818181818182
+    },
+    {
+      "keys": [
         "https://www.aifitnessapi.com/integrate/oura-api"
       ],
       "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 6.363636363636363
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/own-your-data/polar-flow-export"
-      ],
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/pricing/garmin-api-pricing"
-      ],
-      "clicks": 1,
       "impressions": 10,
-      "ctr": 0.1,
-      "position": 3.7
+      "ctr": 0,
+      "position": 6.4
     },
     {
       "keys": [
-        "https://aifitnessapi.com/healthkit-queries/hkobserverquery-background-delivery"
+        "https://www.aifitnessapi.com/pricing/strava-api-pricing"
       ],
       "clicks": 0,
       "impressions": 10,
       "ctr": 0,
-      "position": 5.4
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/fix/garmin-api-personal-use"
-      ],
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 8.2
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/motion/pose-estimation-models-compared"
-      ],
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 5.4
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/fitbit-api-shutdown"
-      ],
-      "clicks": 1,
-      "impressions": 10,
-      "ctr": 0.1,
-      "position": 3.4
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/integrate/fitbit-api"
-      ],
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 5.666666666666667
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/motion/ml-kit-pose-detection"
-      ],
-      "clicks": 1,
-      "impressions": 9,
-      "ctr": 0.1111111111111111,
-      "position": 5.555555555555555
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/fitness-apis/health-data-aggregator-apis"
-      ],
-      "clicks": 1,
-      "impressions": 9,
-      "ctr": 0.1111111111111111,
-      "position": 53.333333333333336
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/healthkit-identifiers"
-      ],
-      "clicks": 1,
-      "impressions": 8,
-      "ctr": 0.125,
-      "position": 5.75
+      "position": 5.1
     },
     {
       "keys": [
         "https://aifitnessapi.com/own-your-data/coros-export"
       ],
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 9,
       "ctr": 0,
-      "position": 6
+      "position": 6.333333333333333
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/pricing/exercise-database-api-pricing"
+        "https://aifitnessapi.com/motion/ml-kit-pose-detection"
+      ],
+      "clicks": 1,
+      "impressions": 8,
+      "ctr": 0.125,
+      "position": 5.875
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/pricing/oura-api-pricing"
+      ],
+      "clicks": 2,
+      "impressions": 8,
+      "ctr": 0.25,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/integrate/fitbit-api"
       ],
       "clicks": 0,
       "impressions": 7,
       "ctr": 0,
-      "position": 3.2857142857142856
+      "position": 5.285714285714286
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/pose-keypoints/openpose-coco-18"
+      ],
+      "clicks": 1,
+      "impressions": 7,
+      "ctr": 0.14285714285714285,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/integrate/suunto-api"
+      ],
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 5.714285714285714
     },
     {
       "keys": [
@@ -382,16 +355,34 @@
       "clicks": 0,
       "impressions": 7,
       "ctr": 0,
-      "position": 5
+      "position": 6.428571428571429
     },
     {
       "keys": [
-        "https://aifitnessapi.com/integrate/suunto-api"
+        "https://aifitnessapi.com/compliance/app-store-guideline-5-1-3-health-research"
+      ],
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/healthkit-queries/hkobserverquery-background-delivery"
       ],
       "clicks": 0,
       "impressions": 6,
       "ctr": 0,
-      "position": 6
+      "position": 3.6666666666666665
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/integrate/wahoo-api"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.833333333333333
     },
     {
       "keys": [
@@ -404,21 +395,39 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/pricing/nutritionix-api-pricing"
+        "https://aifitnessapi.com/phone-sensors/cmheadphonemotionmanager"
       ],
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 6,
       "ctr": 0,
-      "position": 5.4
+      "position": 7
     },
     {
       "keys": [
-        "https://aifitnessapi.com/integrate/wahoo-api"
+        "https://aifitnessapi.com/devices/heart-rate-overlay-for-streaming"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/pricing/garmin-api-pricing"
       ],
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 8
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/healthkit-identifiers/heart-rate-variability-sdnn"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4
     },
     {
       "keys": [
@@ -431,12 +440,39 @@
     },
     {
       "keys": [
+        "https://aifitnessapi.com/pose-keypoints/openpose-body-25"
+      ],
+      "clicks": 1,
+      "impressions": 5,
+      "ctr": 0.2,
+      "position": 3.4
+    },
+    {
+      "keys": [
         "https://aifitnessapi.com/integrate/strava-api"
       ],
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
       "position": 5.4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/motion/openpose-models"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.8
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/bluetooth-fitness/heart-rate-measurement"
+      ],
+      "clicks": 1,
+      "impressions": 5,
+      "ctr": 0.2,
+      "position": 2.6
     },
     {
       "keys": [
@@ -449,39 +485,39 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/pricing/oura-api-pricing"
-      ],
-      "clicks": 2,
-      "impressions": 5,
-      "ctr": 0.4,
-      "position": 4
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/phone-sensors/cmheadphonemotionmanager"
+        "https://aifitnessapi.com/alternatives/mediapipe-alternatives"
       ],
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 7
+      "position": 6.4
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/integrate/terra-api"
+        "https://aifitnessapi.com/compliance/app-store-health-data-rules.md"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/fix/oura-personal-access-token-deprecated"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/fix/garmin-api-personal-use"
       ],
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/data/medications-api"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 4.5
+      "position": 8.5
     },
     {
       "keys": [
@@ -494,52 +530,7 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/pose-keypoints/openpose-coco-18"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/healthkit-identifiers/heart-rate-variability-sdnn"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
         "https://aifitnessapi.com/libraries/react-native-health-connect"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/pose-keypoints/openpose-body-25"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/bluetooth-fitness/heart-rate-measurement"
-      ],
-      "clicks": 1,
-      "impressions": 4,
-      "ctr": 0.25,
-      "position": 3
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/alternatives/mediapipe-alternatives"
       ],
       "clicks": 0,
       "impressions": 4,
@@ -557,70 +548,34 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/pt-br"
+        "https://aifitnessapi.com/own-your-data/suunto-export"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
-      "position": 1
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/alternatives/terra-alternatives"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/cookbook/ble-heart-rate-parser"
-      ],
-      "clicks": 1,
-      "impressions": 3,
-      "ctr": 0.3333333333333333,
-      "position": 3
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/compare/usda-fooddata-central-vs-open-food-facts"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/google-fit-shutdown"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 5.666666666666667
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/pricing/whoop-api-pricing"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 2.3333333333333335
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/pricing"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 5.666666666666667
+      "position": 6
     },
     {
       "keys": [
         "https://aifitnessapi.com/tools/gym-software-api-matrix"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/tools/ftms-lab"
+      ],
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333333333333333,
+      "position": 2.3333333333333335
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/integrate/your-move-exercise-api"
       ],
       "clicks": 0,
       "impressions": 3,
@@ -635,15 +590,6 @@
       "impressions": 3,
       "ctr": 0,
       "position": 4.333333333333333
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/motion/openpose-models"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 4
     },
     {
       "keys": [
@@ -674,6 +620,15 @@
     },
     {
       "keys": [
+        "https://aifitnessapi.com/pricing/nutritionix-api-pricing"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
         "https://aifitnessapi.com/pricing/thryve-api-pricing"
       ],
       "clicks": 0,
@@ -683,84 +638,39 @@
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/compliance/health-app-privacy-policy"
-      ],
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 1
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/compliance/google-play-health-data-policy"
+        "https://www.aifitnessapi.com/pricing"
       ],
       "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/fix/garmin-api-approval"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/integrate/concept2-api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/audio-coaching"
-      ],
-      "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
       "position": 5
     },
     {
       "keys": [
-        "https://aifitnessapi.com/compare/apple-vision-vs-mediapipe"
+        "https://aifitnessapi.com/compliance/google-play-health-connect-publishing-requirements"
       ],
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 5
+      "position": 9
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/fix/health-connect-no-data"
+        "https://aifitnessapi.com/devices/treadmill-app-integration"
       ],
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 7
+      "position": 8
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/motion/pose-estimation-accuracy"
+        "https://aifitnessapi.com/compare/ml-kit-vs-mediapipe"
       ],
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/tools/pose-benchmark"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5
+      "position": 9
     },
     {
       "keys": [
@@ -800,21 +710,21 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/motion/yolo-pose-models"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
         "https://aifitnessapi.com/health-connect-api/metadata-recording-method"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/motion/yolo-pose-models"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
     },
     {
       "keys": [
@@ -827,7 +737,16 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/integrate/your-move-exercise-api"
+        "https://aifitnessapi.com/health-connect/active-calories-burned-record"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/google-fit-shutdown"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -836,12 +755,21 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/health-connect/active-calories-burned-record"
+        "https://www.aifitnessapi.com/pricing/whoop-api-pricing"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 5.5
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/google-health-api/scopes"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
     },
     {
       "keys": [
@@ -863,12 +791,21 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/google-health-api/scopes"
+        "https://www.aifitnessapi.com/fitness-apis/terra-vs-vital"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 6
+      "position": 2.5
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/cookbook/ble-heart-rate-parser"
+      ],
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 3.5
     },
     {
       "keys": [
@@ -926,75 +863,66 @@
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/pricing/health-data-aggregator-pricing"
+        "https://aifitnessapi.com/watch-apps/mirroring-workouts-to-iphone"
       ],
       "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
+      "impressions": 2,
+      "ctr": 0.5,
       "position": 3
     },
     {
       "keys": [
-        "https://aifitnessapi.com/alternatives/rook-alternatives"
+        "https://aifitnessapi.com/alternatives/openpose-alternatives"
       ],
       "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 1
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 5
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/"
+        "https://aifitnessapi.com/motion/jumping-jack-counter-pose-estimation"
       ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/compliance/app-store-guideline-5-1-1-data-collection-storage"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/phone-sensors/foreground-service-type-health"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
       "position": 7
     },
     {
       "keys": [
-        "https://aifitnessapi.com/compare/exercisedb-vs-free-exercise-db"
+        "https://aifitnessapi.com/alternatives/wger-alternatives"
+      ],
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/alternatives/thryve-alternatives"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/data/clinical-records-api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
       "ctr": 0,
       "position": 10
     },
     {
       "keys": [
-        "https://aifitnessapi.com/fix/health-connect-not-available"
+        "https://aifitnessapi.com/devices/bluetooth-heart-rate-monitor"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 1
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/pose-keypoints/coco-wholebody-133"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
+      "position": 4
     },
     {
       "keys": [
@@ -1012,33 +940,6 @@
       "clicks": 1,
       "impressions": 1,
       "ctr": 1,
-      "position": 4
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/learn/what-is-a-fitness-api"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "https://www.aifitnessapi.com/fitness-apis/apple-healthkit-vs-google-health-connect"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/google-health-api/webhooks"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
       "position": 4
     },
     {
@@ -1061,21 +962,57 @@
     },
     {
       "keys": [
+        "https://aifitnessapi.com/learn/what-is-a-fitness-api"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/fitness-apis/apple-healthkit-vs-google-health-connect"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/motion/pose-estimation-accuracy"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/google-health-api/webhooks"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/healthkit-identifiers"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
         "https://aifitnessapi.com/healthkit/activity"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/tools/ftms-lab"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
     },
     {
       "keys": [
@@ -1097,16 +1034,7 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/audio-coaching/android-audio-focus-may-duck"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/health-connect/floors-climbed-record"
+        "https://aifitnessapi.com/libraries/flutter-health-connect"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -1115,12 +1043,12 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/healthkit-identifiers/step-count"
+        "https://aifitnessapi.com/audio-coaching/android-audio-focus-may-duck"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 3
+      "position": 6
     },
     {
       "keys": [
@@ -1133,6 +1061,15 @@
     },
     {
       "keys": [
+        "https://aifitnessapi.com/healthkit-identifiers/step-count"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
         "https://aifitnessapi.com/libraries/health-connector"
       ],
       "clicks": 0,
@@ -1142,7 +1079,7 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/libraries/flutter-health-connect"
+        "https://aifitnessapi.com/health-connect/floors-climbed-record"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -1169,12 +1106,12 @@
     },
     {
       "keys": [
-        "https://www.aifitnessapi.com/fitness-apis/terra-vs-vital"
+        "https://aifitnessapi.com/data/medications-api"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 1
+      "position": 3
     },
     {
       "keys": [
@@ -1184,15 +1121,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 7
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/data/resting-heart-rate-api"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
     },
     {
       "keys": [
@@ -1214,6 +1142,15 @@
     },
     {
       "keys": [
+        "https://aifitnessapi.com/data/resting-heart-rate-api"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
         "https://aifitnessapi.com/pose-keypoints/blazepose-33"
       ],
       "clicks": 1,
@@ -1223,16 +1160,16 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/apis/garmin"
+        "https://www.aifitnessapi.com/pricing/exercise-database-api-pricing"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 7
+      "position": 5
     },
     {
       "keys": [
-        "https://aifitnessapi.com/compliance/google-play-health-connect-publishing-requirements"
+        "https://aifitnessapi.com/apis/garmin"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -1259,70 +1196,25 @@
     },
     {
       "keys": [
-        "https://aifitnessapi.com/devices/heart-rate-overlay-for-streaming"
+        "https://aifitnessapi.com/compare/usda-fooddata-central-vs-open-food-facts"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 9
+      "position": 1
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/tools/pose-benchmark"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
     },
     {
       "keys": [
         "https://aifitnessapi.com/watch-apps/wear-os-passive-monitoring-measureclient"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/wear-os-data-types/heart-rate-bpm"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/health-connect-releases"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/wear-os-data-types/calories"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/libraries/oura-python"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/health-connect/total-calories-burned-record"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
-        "https://aifitnessapi.com/integrate/mariana-tek-api"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -1340,7 +1232,52 @@
     },
     {
       "keys": [
+        "https://aifitnessapi.com/wear-os-data-types/calories"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/health-connect-releases"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
         "https://aifitnessapi.com/fitness-apis/corporate-wellness-wearable-apis"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/integrate/mariana-tek-api"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/wear-os-data-types/heart-rate-bpm"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/health-connect/total-calories-burned-record"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -1355,71 +1292,251 @@
       "impressions": 1,
       "ctr": 0,
       "position": 9
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/libraries/oura-python"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/google-health-api/floors"
+      ],
+      "clicks": 2,
+      "impressions": 1,
+      "ctr": 2,
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/bluetooth-fitness/treadmill-data"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 1
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/alternatives/whoop-api-alternatives"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/alternatives/healthkit-alternatives"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/integrate"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/integrate/terra-api"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 24
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/matrix"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "https://www.aifitnessapi.com/compliance/health-app-privacy-policy"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/ai"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/integrate/concept2-api"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/health-connect"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/motion/overhead-press-pose-estimation"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/libraries/oura-ring"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/ai/llm-safety-fitness-advice"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/engagement/app-intents-start-workout"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/motion/how-form-feedback-works"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/health-connect/vo2-max-record"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/google-health-api/fitbit-web-api-mapping"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://aifitnessapi.com/healthkit-identifiers/basal-energy-burned"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
     }
   ],
   "byQuery": [
     {
       "keys": [
-        "whoop api"
-      ],
-      "clicks": 0,
-      "impressions": 30,
-      "ctr": 0,
-      "position": 6.866666666666666
-    },
-    {
-      "keys": [
         "google health data aggregator"
       ],
-      "clicks": 2,
-      "impressions": 28,
-      "ctr": 0.07142857142857142,
-      "position": 37.285714285714285
+      "clicks": 3,
+      "impressions": 50,
+      "ctr": 0.06,
+      "position": 34.96
     },
     {
       "keys": [
         "mediapipe pose landmarker"
       ],
       "clicks": 2,
-      "impressions": 25,
-      "ctr": 0.08,
-      "position": 8.52
+      "impressions": 34,
+      "ctr": 0.058823529411764705,
+      "position": 8.264705882352942
+    },
+    {
+      "keys": [
+        "whoop api"
+      ],
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 6.7894736842105265
     },
     {
       "keys": [
         "rtmpose"
       ],
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 15,
       "ctr": 0,
       "position": 9
-    },
-    {
-      "keys": [
-        "garmin api"
-      ],
-      "clicks": 0,
-      "impressions": 20,
-      "ctr": 0,
-      "position": 9.4
-    },
-    {
-      "keys": [
-        "samsung health data sdk"
-      ],
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 5.846153846153846
     },
     {
       "keys": [
         "pose_landmarker_lite.task"
       ],
       "clicks": 1,
-      "impressions": 8,
-      "ctr": 0.125,
+      "impressions": 11,
+      "ctr": 0.09090909090909091,
       "position": 6
+    },
+    {
+      "keys": [
+        "garmin api"
+      ],
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 10.8
+    },
+    {
+      "keys": [
+        "coros api"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 6.625
     },
     {
       "keys": [
@@ -1441,30 +1558,12 @@
     },
     {
       "keys": [
-        "fitness api"
+        "samsung health data sdk"
       ],
-      "clicks": 2,
+      "clicks": 0,
       "impressions": 7,
-      "ctr": 0.2857142857142857,
-      "position": 2.4285714285714284
-    },
-    {
-      "keys": [
-        "terra api competitors spike junction wearable health api"
-      ],
-      "clicks": 0,
-      "impressions": 6,
       "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "api garmin"
-      ],
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 8
+      "position": 6.571428571428571
     },
     {
       "keys": [
@@ -1477,21 +1576,21 @@
     },
     {
       "keys": [
-        "mediapipe heavy"
-      ],
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 8.333333333333334
-    },
-    {
-      "keys": [
         "blazepose_3d vs yolo"
       ],
       "clicks": 0,
       "impressions": 6,
       "ctr": 0,
       "position": 2
+    },
+    {
+      "keys": [
+        "in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule? if a client enters their personal data into the app or tracker if a behavioral healthcare provider asks a client to find a sleep tracker app to use to monitor the client's sleep patterns if a client orders a tracker from their healthcare insurance provider to monitor blood pressure if a treatment program developed the app to collect, use, and store client information"
+      ],
+      "clicks": 1,
+      "impressions": 6,
+      "ctr": 0.16666666666666666,
+      "position": 8.333333333333334
     },
     {
       "keys": [
@@ -1504,30 +1603,21 @@
     },
     {
       "keys": [
-        "in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule?"
+        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "keys": [
+        "mediapipe heavy"
       ],
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "mediapipe pose landmarker lite"
-      ],
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 7.2
-    },
-    {
-      "keys": [
-        "health connect api"
-      ],
-      "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 3.8
+      "position": 8
     },
     {
       "keys": [
@@ -1540,120 +1630,21 @@
     },
     {
       "keys": [
-        "google health api endpoints"
-      ],
-      "clicks": 1,
-      "impressions": 4,
-      "ctr": 0.25,
-      "position": 62
-    },
-    {
-      "keys": [
-        "garmin charges for api"
-      ],
-      "clicks": 1,
-      "impressions": 4,
-      "ctr": 0.25,
-      "position": 2
-    },
-    {
-      "keys": [
-        "garmin for developers como gerar chave api key"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "aifitness api demo"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "yolo pose key points vs mediapipe"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "fitness connect api"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "oura api v2 changelog november 2026"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "api garmin é paga?"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "garmin api for personal use"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 8.25
-    },
-    {
-      "keys": [
-        "pose landmarker"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "free gym exercise api"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
-        "pose_landmarker.task"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
-      "keys": [
         "api garmin connect"
       ],
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
       "position": 8
+    },
+    {
+      "keys": [
+        "mediapipe pose landmarker lite"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7
     },
     {
       "keys": [
@@ -1666,16 +1657,25 @@
     },
     {
       "keys": [
-        "app review guidelines 5.1.3 health and health research \"may not store personal health information in icloud\""
+        "pose_landmarker_heavy.task"
       ],
-      "clicks": 0,
+      "clicks": 1,
       "impressions": 4,
-      "ctr": 0,
-      "position": 2
+      "ctr": 0.25,
+      "position": 6.75
     },
     {
       "keys": [
-        "openpose key pose points index 25 points format"
+        "health connect api"
+      ],
+      "clicks": 1,
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 3.75
+    },
+    {
+      "keys": [
+        "fitness api"
       ],
       "clicks": 0,
       "impressions": 4,
@@ -1693,12 +1693,39 @@
     },
     {
       "keys": [
+        "openpose key pose points index 25 points format"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "app review guidelines 5.1.3 health and health research \"may not store personal health information in icloud\""
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
         "is data in a fitness app phi"
       ],
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
       "position": 2
+    },
+    {
+      "keys": [
+        "python-garminconnect"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8
     },
     {
       "keys": [
@@ -1729,66 +1756,57 @@
     },
     {
       "keys": [
-        "apple health kit developer data use terms of service"
+        "openfitness api"
       ],
-      "clicks": 1,
-      "impressions": 3,
-      "ctr": 0.3333333333333333,
-      "position": 4
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4.5
     },
     {
       "keys": [
-        "strava api pricing"
+        "flutter healthconnect"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
       "position": 5
     },
     {
       "keys": [
-        "terra for wearable integration managed service"
+        "openpose alternative"
+      ],
+      "clicks": 2,
+      "impressions": 4,
+      "ctr": 0.5,
+      "position": 7
+    },
+    {
+      "keys": [
+        "reading ftms data flags"
+      ],
+      "clicks": 1,
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 3
+    },
+    {
+      "keys": [
+        "health connect policy google play developer"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "apple app store review guidelines 5.1.3 health data medical app hipaa compliance requirements"
+      ],
+      "clicks": 0,
+      "impressions": 4,
       "ctr": 0,
       "position": 6
-    },
-    {
-      "keys": [
-        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "wave zones at 15:57:41api healthliveauthconnected"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "garmin watch api"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "fitbit get the current running pace api"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8.333333333333334
     },
     {
       "keys": [
@@ -1801,21 +1819,21 @@
     },
     {
       "keys": [
-        "coros api"
+        "api garmin"
       ],
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 6
+      "position": 8
     },
     {
       "keys": [
-        "cancyou export data to coros"
+        "in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule?"
       ],
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 3
+      "position": 9
     },
     {
       "keys": [
@@ -1837,15 +1855,6 @@
     },
     {
       "keys": [
-        "google health apis connections"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
         "api claud coros"
       ],
       "clicks": 0,
@@ -1864,6 +1873,15 @@
     },
     {
       "keys": [
+        "cancyou export data to coros"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
         "exercise api free"
       ],
       "clicks": 0,
@@ -1873,12 +1891,12 @@
     },
     {
       "keys": [
-        "samsung health api"
+        "google health apis connections"
       ],
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 4.666666666666667
+      "position": 5
     },
     {
       "keys": [
@@ -1891,15 +1909,6 @@
     },
     {
       "keys": [
-        "in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule? if a client enters their personal data into the app or tracker if a behavioral healthcare provider asks a client to find a sleep tracker app to use to monitor the client's sleep patterns if a client orders a tracker from their healthcare insurance provider to monitor blood pressure if a treatment program developed the app to collect, use, and store client information"
-      ],
-      "clicks": 1,
-      "impressions": 3,
-      "ctr": 0.3333333333333333,
-      "position": 7.666666666666667
-    },
-    {
-      "keys": [
         "garmin terra"
       ],
       "clicks": 0,
@@ -1909,588 +1918,30 @@
     },
     {
       "keys": [
-        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+        "pose_landmarker_lite"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "pulsoid và hyperate"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "ios healthkit background delivery workout observer query"
       ],
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
       "position": 4
-    },
-    {
-      "keys": [
-        "rook vs junction health vs other options"
-      ],
-      "clicks": 2,
-      "impressions": 2,
-      "ctr": 1,
-      "position": 2
-    },
-    {
-      "keys": [
-        "anyone succeeded with garmin starter api"
-      ],
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 5
-    },
-    {
-      "keys": [
-        "blaze pose vs mediapipe pose vs yolo pose"
-      ],
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 2
-    },
-    {
-      "keys": [
-        "what consent do you need for fitness app"
-      ],
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 2
-    },
-    {
-      "keys": [
-        "apple healthkit / androd health values or data dictonary for fields"
-      ],
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 6
-    },
-    {
-      "keys": [
-        "feature_read_health_data_history healthconnectfeatures getfeaturestatus permission_read_health_data_history manifest"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "apple app review guidelines health fitness subscriptions privacy account deletion"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "mediapipe ml kit"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "mmpose rtmpose coco 17 keypoints order documentation"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "yolo compared to mediapipe pose estimation"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "oura api cost"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "fitbit web api shutdown november 2 2026 developer complaints migration"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "apple healthkit opt out health regulations"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "apple vision, google ml kit o mediapipe"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
-        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker/float16/latest/pose_landmarker.task"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "apple app store review guidelines healthkit advertising health data 5.1.3"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "concept2 app developer api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "free nutrition exercise api alternatives exercisedb api ninjas pricing 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "wearable data aggregation alternatives terra vital"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "healthkit number of alcoholic beverages data type"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "apple app review guidelines healthkit medical accuracy background services"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "apple health nutrition data types list dietary energy protein carbohydrates fat caffeine water healthkit"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "garmin new api slow onboarding security review"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 26
-    },
-    {
-      "keys": [
-        "oura api v2 changelog 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "healthconnect error codes"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "terra api competitors health data api terra validic human api hiring sales 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "bluetooth ftms  keresztul lehet wattot vezerelni ?"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "garmin api push workout"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "health connect read heart rate records android kotlin read_heart_rate permission"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "yolo compared to mediapipe"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "google health api fitbit air data types documentation 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "国外常用的usda fooddata central和open food facts都是开放数据，接口友好、条目量大，但以欧美食品为主，中餐菜品和家常做法的匹配度低，直接拿来用会放大误差。这也是国内工具普遍以成分表为底、自建食物库的原因。"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "galaxy watch ultra 2 samsung health sensor sdk developer"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "healthkit api health age longevity vo2 max new data type ios 27.3 developers"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "exercisedb api pricing free plan official 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "garmin richiesta api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "\"stepcount\" historical queries ios 27 beta intermittent healthkit incomplete statistics"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "do apple healthkit, google health connect and samsung health restrict resale and advertising"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "what units is vo2 max measured in ai"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "https://hf-mirror.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/resolve/main/pose_landmarker_lite.task"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "coros api access"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "fitness conect api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "does samsung wearables has health sdk"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "withings api rate limit"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "item , fitness desk api integration"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "healthconnectfeatures feature_read_health_data_history getfeaturestatus"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "site.developer.apple.com healthkit \"device\" \"permission\" \"app\""
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "android bluetoothgatt heart rate measurement 0x2a37 subscribe notifications example"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "pose_landmarker_lite.task。"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "oura api changelog november 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "healthkit quantity types dashboard useful metrics"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "google health api fit rest api deprecated replacement 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "exercisedb api pricing ascendapi gif license terms"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "bluetooth heart rate measurement 0x2a37 flags uint8 uint16 notification official"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "pip garminconnect repo"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "healthkit background delivery not reliable observer query not called developer forums"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "oura api v2 usercollection sync oauth2 retry-after"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "how to build your own triathlon training app"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "accesslink free charge api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "pose landmarker heavy mode"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "app store review guidelines health fitness data accuracy requirements"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "mediapipe pose landmarker model card apache license pose_landmarker lite"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "exercisedb api gif license free commercial"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "bluetooth heart rate measurement 0x2a37 rr interval flags bleak start_notify"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
     },
     {
       "keys": [
@@ -2530,6 +1981,33 @@
     },
     {
       "keys": [
+        "pose_landmarker.task"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "pose landmarker"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "ml kit pose detection android base accurate sdk size latency pixel 3 33 landmarks"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
         "openpose alternatives"
       ],
       "clicks": 0,
@@ -2539,7 +2017,34 @@
     },
     {
       "keys": [
-        "using google api to read fitbit device orientation and its changes, is it possible to deduce a fall  event?"
+        "api blood glucose"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "fitswitch ftms"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "capacitorhealthkit"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "polar accesslink limited license agreement"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -2548,16 +2053,25 @@
     },
     {
       "keys": [
-        "google health connect data format and metadata"
+        "rtmpose halpe26 foot keypoints heel big toe"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 4
+      "position": 3
     },
     {
       "keys": [
-        "what is floors in google health"
+        "apple developer healthkit"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "healthkit 2026"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -2602,7 +2116,34 @@
     },
     {
       "keys": [
-        "keypoint flip pairs coco wholebody 133 wrong swap indices evaluation"
+        "ttps://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "mediapipe pose movenet rtmpose yolo-pose license agpl webgpu mobile fps benchmark github"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "what is the equivalent to andriod health connect for ios"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "flutter and google health connect"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -2611,12 +2152,12 @@
     },
     {
       "keys": [
-        "site.developer.apple.com/documentation/healthkit hkquantitytypeidentifier heartratevariabilitysdnn respiratoryrate oxygensaturation"
+        "google's pose landmarker lite model"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 6
+      "position": 3
     },
     {
       "keys": [
@@ -2656,7 +2197,7 @@
     },
     {
       "keys": [
-        "health data aggregator api alternatives thryve terra junction rook sahha spike features comparison"
+        "how many points on body does mediapipe provide compared to yolo"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -2665,12 +2206,30 @@
     },
     {
       "keys": [
-        "how many points on body does mediapipe provide compared to yolo"
+        "google health connect data format and metadata"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 2
+      "position": 4
+    },
+    {
+      "keys": [
+        "what is floors in google health"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "apple healthkit data usage restrictions third party sdk cannot use for advertising analytics app store guidelines health data"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
     },
     {
       "keys": [
@@ -2683,93 +2242,12 @@
     },
     {
       "keys": [
-        "pose landmarker lite.task download"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "watchos wear os design differences cross-platform smartwatch app"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task"
+        "using google api to read fitbit device orientation and its changes, is it possible to deduce a fall  event?"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 6
-    },
-    {
-      "keys": [
-        "api do garmin para inteligencia artificial"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
-        "yolo pose keypoint size"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "ftms indoor bike data 0x2ad2 \"resistance level\" sint16 unitless resolution 1 flags bit 5"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "polar accesslink limited license agreement"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "rtmpose halpe26 foot keypoints heel big toe"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "aumentar quantidade de acessos api strava"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "what is the equivalent to andriod health connect for ios"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
     },
     {
       "keys": [
@@ -2791,7 +2269,7 @@
     },
     {
       "keys": [
-        "flutter and google health connect"
+        "keypoint flip pairs coco wholebody 133 wrong swap indices evaluation"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -2800,7 +2278,7 @@
     },
     {
       "keys": [
-        "ftms indoor bike data 0x2ad2 flags field bit 0 \"more data\" instantaneous speed present bit2 cadence bit6 power"
+        "ftms indoor bike data 0x2ad2 \"resistance level\" sint16 unitless resolution 1 flags bit 5"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -2809,7 +2287,16 @@
     },
     {
       "keys": [
-        "ble gatt explorer"
+        "watchos wear os design differences cross-platform smartwatch app"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "api do garmin para inteligencia artificial"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -2818,57 +2305,12 @@
     },
     {
       "keys": [
-        "healthkit 2026"
+        "yolo pose keypoint size"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 6
-    },
-    {
-      "keys": [
-        "mediapipe pose movenet rtmpose yolo-pose license agpl webgpu mobile fps benchmark github"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
-        "google's pose landmarker lite model"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "apple developer healthkit"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "apple healthkit data usage restrictions third party sdk cannot use for advertising analytics app store guidelines health data"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "ml kit pose detection android base accurate sdk size latency pixel 3 33 landmarks"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
     },
     {
       "keys": [
@@ -2890,33 +2332,6 @@
     },
     {
       "keys": [
-        "capacitorhealthkit"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "ttps://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "api blood glucose"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
         "hkcategorytypeidentifiersleepanalysis"
       ],
       "clicks": 0,
@@ -2926,12 +2341,75 @@
     },
     {
       "keys": [
-        "fitswitch ftms"
+        "pose landmarker lite.task download"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 8
+      "position": 4
+    },
+    {
+      "keys": [
+        "health data aggregator api alternatives thryve terra junction rook sahha spike features comparison"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "ftms indoor bike data 0x2ad2 flags field bit 0 \"more data\" instantaneous speed present bit2 cadence bit6 power"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "ble gatt explorer"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "site.developer.apple.com/documentation/healthkit hkquantitytypeidentifier heartratevariabilitysdnn respiratoryrate oxygensaturation"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "aumentar quantidade de acessos api strava"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "coros api ai"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
     },
     {
       "keys": [
@@ -2962,102 +2440,12 @@
     },
     {
       "keys": [
-        "fitness app privacy law"
+        "openpose key pose points indices"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 4
-    },
-    {
-      "keys": [
-        "rtmo.onnx : openmmlab"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "app review guidelines 5.1.3 health and health research \"may not store personal health information in icloud\" \"human subject research\" consent"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "is fitnet completely deprecated?"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "home assistant fitbit integration api alternatives -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "urevo treadmill ftms bluetooth api export health data"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "mmpose model zoo rtmpose-m simcc coco-body 256x192 checkpoint download.openmmlab.com"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "fitness app data retention deletion privacy policy requirements -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "free open source fitness tracking api usable with apple and samsung"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "hkqueryanchor"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "healthkit sample query predicates date source type -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
     },
     {
       "keys": [
@@ -3070,52 +2458,7 @@
     },
     {
       "keys": [
-        "health fitness capacitor plugin api apple healthkit health connect"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "apple health energy consumed nutrition dietary energy official healthkit"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "fitness machine services ftms treadmill app control requirements -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "bluetooth sig heart rate service 2a37 rr interval bleak discover gatt services notifications garmin hrm 600"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "google health api scopes verification"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "do fitness mobile apps require terms and conditions and private policy"
+        "fitness app data retention deletion privacy policy requirements -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3124,79 +2467,7 @@
     },
     {
       "keys": [
-        "oura personal access token discontinued december 2025 personal use oauth localhost api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "openpose key pose points indices 25 ponts format"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "unterschied mediapipe pose und blazepose"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "python garminconnect library cyberjunky 2026 login garth deprecated"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "openpose key pose points indices"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "business fitness api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "python-garminconnect(garminconnect)"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "api strava tipos de atividade"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "apple healthkit body weight sample"
+        "which distance and stair metrics can cmpedometer report alongside steps -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3205,7 +2476,16 @@
     },
     {
       "keys": [
-        "oura user data download"
+        "google health api nutrition writeonly access developer"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "withings enterprise api access"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3214,16 +2494,79 @@
     },
     {
       "keys": [
-        "fitbit oauth2/token 410 gone home assistant november 2026"
+        "treadmill bluetooth fitness machine service ble official specification"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 6
     },
     {
       "keys": [
-        "health connect api developer guide sleep session android python"
+        "health connect changes token valid 30 days expire getchanges"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "free gym exercise api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "app store review guidelines 5.1.3 health and health research personal health information icloud"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "fitbit google health server status november 2026 api -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "mediapipe openpose commercial licensing terms"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "google health api fitbit web api migration health connect"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "what has changed recently with nutrition api pricing and data limits -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "apple healthkit guidelines may not use health data for insurance"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3241,12 +2584,84 @@
     },
     {
       "keys": [
-        "expo-health-connect"
+        "apple health energy consumed nutrition dietary energy official healthkit"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "mediapipe vs yolo"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "home assistant fitbit integration api alternatives -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "app review guidelines 5.1.3 health and health research \"may not store personal health information in icloud\" \"human subject research\" consent"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "garmin health api commercial license fitbit developer api withings api pricing"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "is fitnet completely deprecated?"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 8
+    },
+    {
+      "keys": [
+        "android health connect data types permissions official developers"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "fitness app privacy law"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "google health api scopes verification"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
     },
     {
       "keys": [
@@ -3277,7 +2692,7 @@
     },
     {
       "keys": [
-        "fitness app privacy data access deletion policy"
+        "número de atletas api strava que podem se conectar como aumentar strava"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3286,16 +2701,25 @@
     },
     {
       "keys": [
-        "app store review guideline 5.1.3 health medical apps personal health information hipaa not required disclaimer"
+        "apple healthkit body weight sample"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 4
+      "position": 5
     },
     {
       "keys": [
-        "fitz api deprecated"
+        "media pipe pose alternative"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "media pose landmarker"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3304,12 +2728,48 @@
     },
     {
       "keys": [
-        "android health connect data types permissions official developers"
+        "api strava tipos de atividade"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 6
+      "position": 8
+    },
+    {
+      "keys": [
+        "ant+ vs ble"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "fitness machine services ftms treadmill app control requirements -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "healthkit available ipados third-party apps health app ipad 2026"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "hkstatisticsquery overlaps boundary prorated sumquantity hkstatisticscollectionquery"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
     },
     {
       "keys": [
@@ -3322,12 +2782,129 @@
     },
     {
       "keys": [
-        "garmin health api commercial license fitbit developer api withings api pricing"
+        "(mediapipe, movenet"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "fitbit web api shutdown october 2026 app gallery -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "business fitness api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "python-garminconnect(garminconnect)"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "openpose 25 what are the 25 points"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "oura user data download"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "whoop api terms of service change developer access 2026"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "app store review guideline 5.1.3 health medical apps personal health information hipaa not required disclaimer"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 4
+    },
+    {
+      "keys": [
+        "hkqueryanchor"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "rtmo.onnx : openmmlab"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "health fitness capacitor plugin api apple healthkit health connect"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "fitbit oauth2/token 410 gone home assistant november 2026"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "do fitness mobile apps require terms and conditions and private policy"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "fitz api deprecated"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
     },
     {
       "keys": [
@@ -3337,6 +2914,105 @@
       "impressions": 2,
       "ctr": 0,
       "position": 6
+    },
+    {
+      "keys": [
+        "expo-health-connect"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "urevo treadmill ftms bluetooth api export health data"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "mmpose model zoo rtmpose-m simcc coco-body 256x192 checkpoint download.openmmlab.com"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "fitness app privacy data access deletion policy"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "google fit deprecated status 2026 health connect"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "oura personal access token discontinued december 2025 personal use oauth localhost api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "healthkit enablebackgrounddelivery hkobserverquery watchos limits"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "free open source fitness tracking api usable with apple and samsung"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "unterschied mediapipe pose und blazepose"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "can apps mix spoken coaching cues over music -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "samsung health data sdk download"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
     },
     {
       "keys": [
@@ -3367,120 +3043,12 @@
     },
     {
       "keys": [
-        "google health api fitbit web api migration health connect"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "whoop api terms of service change developer access 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "treadmill bluetooth fitness machine service ble official specification"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "health connect changes token valid 30 days expire getchanges"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "app store review guidelines 5.1.3 health and health research personal health information icloud"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "número de atletas api strava que podem se conectar como aumentar strava"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "mediapipe vs yolo"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "healthkit enablebackgrounddelivery hkobserverquery watchos limits"
+        "bluetooth sig heart rate service 2a37 rr interval bleak discover gatt services notifications garmin hrm 600"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "keys": [
-        "media pipe pose alternative"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "media pose landmarker"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "fitbit google health server status november 2026 api -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "mediapipe openpose commercial licensing terms"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
-        "which distance and stair metrics can cmpedometer report alongside steps -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5
     },
     {
       "keys": [
@@ -3493,111 +3061,21 @@
     },
     {
       "keys": [
+        "health connect api developer guide sleep session android python"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
         "usda fooddata central api vs edamam nutritionix"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 10
-    },
-    {
-      "keys": [
-        "google health api nutrition writeonly access developer"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "withings enterprise api access"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "health connect getchangestoken changestokenrequest getchanges kotlin hasmore changestokenexpired upsertionchange deletionchange"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "can apps mix spoken coaching cues over music -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "samsung health data sdk download"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "ant+ vs ble"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "what has changed recently with nutrition api pricing and data limits -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "apple healthkit guidelines may not use health data for insurance"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "healthkit available ipados third-party apps health app ipad 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "hkstatisticsquery overlaps boundary prorated sumquantity hkstatisticscollectionquery"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "openpose 25 what are the 25 points"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
     },
     {
       "keys": [
@@ -3628,7 +3106,16 @@
     },
     {
       "keys": [
-        "pose_landmarker_lite.task download"
+        "gta 6 workout app"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "nutritionnix cost"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3637,12 +3124,129 @@
     },
     {
       "keys": [
-        "python-garminconnect"
+        "mediapipe pose landmarker model card accuracy benchmark full lite heavy"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 7
+      "position": 2
+    },
+    {
+      "keys": [
+        "google health api electrocardiogram voltagesamples waveform electrocardiogram data point"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "android health connect developer requirements google play permission declaration"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "best capacitor plugin for health connect"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "oura api v2 personal access token deprecated oauth2 sleep readiness endpoints"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "bluetooth gatt assigned numbers heart rate service 0x180d weight scale 0x181d body composition 0x181b"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "\"thryve\" pricing euro wearable api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "wear os health services api data types"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "liftmanual exercise images license commercial use api pricing"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "suunto api zone latest partner api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "bluetooth heart rate measurement 0x2a37 rr interval uint16 units 10^-3 seconds millisecond specification"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "movenet ライセンス"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "health connect total calories burned aggregation prorated time range interval android end time overlap"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "aumentar número de atletas que podem se conectar na minha api strava"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
     },
     {
       "keys": [
@@ -3673,52 +3277,7 @@
     },
     {
       "keys": [
-        "movenet ライセンス"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "nutritionnix cost"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
-        "garmin api for personal use topull activities"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "polar flow data export"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "is capgo health connect plugin safe"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "bluetooth heart rate measurement 0x2a37 rr interval uint16 units 10^-3 seconds millisecond specification"
+        "what fits api snd wenhook mean on my coaching fitness platform"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3727,16 +3286,7 @@
     },
     {
       "keys": [
-        "mediapipe pose landmarker model card accuracy benchmark full lite heavy"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "keys": [
-        "appel vision on ios pose estimation"
+        "when did v2 start for oura api"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3745,12 +3295,75 @@
     },
     {
       "keys": [
-        "pose landmarker descarga"
+        "movenet pose keypoints"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 10
+      "position": 4
+    },
+    {
+      "keys": [
+        "healthkit aggregates"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "google health api dailyheartratevariability date \"daily-resting-heart-rate\" when computed available"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "coros api instead of mcp"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "\"google health api\" data types sleep weight third-party devices eufy scale readable scopes"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "3. in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule? if a client enters their personal data into the app or tracker if a behavioral healthcare provider asks a client to find a sleep tracker app to use to monitor the client's sleep patterns if a client orders a tracker from their healthcare insurance provider to monitor blood pressure if a treatment program developed the app to collect, use, and store client information"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "site.developer.garmin.com health api pricing approval business"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "health connect api下载"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
     },
     {
       "keys": [
@@ -3772,12 +3385,12 @@
     },
     {
       "keys": [
-        "garmin api and whopo api difference"
+        "flutter health_kit_foreground health connect plugin official"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 4
     },
     {
       "keys": [
@@ -3787,6 +3400,15 @@
       "impressions": 2,
       "ctr": 0,
       "position": 6
+    },
+    {
+      "keys": [
+        "garmin api for personal use topull activities"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
     },
     {
       "keys": [
@@ -3808,133 +3430,7 @@
     },
     {
       "keys": [
-        "google health api electrocardiogram voltagesamples waveform electrocardiogram data point"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "ftms rower data characteristic flags bit 0 bit 1 bit 2 bit 3 bit 4 bit 5"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "can i export continuous heart rate data from the polar flow 360"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "is there a computer vision device that could track how well you do your push up?"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "garmin connect chave api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "movenet lightning vs yolo11n-pose cpu latency ms hand raise gesture detection mediapipe maintenance 2026"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "gta 6 workout app"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "site.developer.garmin.com health api pricing approval business"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
         "fitbit whoop oura france prix 2026 abonnement api developer real time data"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "coros api instead of mcp"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "acceso api reloj coros"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "\"google health api\" data types sleep weight third-party devices eufy scale readable scopes"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "openfitness api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "flutter healthconnect"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "healthkit aggregates"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3952,7 +3448,16 @@
     },
     {
       "keys": [
-        "samsung health api third party access 2026 health connect"
+        "acceso api reloj coros"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "google health api fitbit data types read only scopes official"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -3961,39 +3466,21 @@
     },
     {
       "keys": [
-        "movenet pose keypoints"
+        "polar flow data export"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 4
+      "position": 8
     },
     {
       "keys": [
-        "google health api dailyheartratevariability date \"daily-resting-heart-rate\" when computed available"
+        "is capgo health connect plugin safe"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "3. in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule? if a client enters their personal data into the app or tracker if a behavioral healthcare provider asks a client to find a sleep tracker app to use to monitor the client's sleep patterns if a client orders a tracker from their healthcare insurance provider to monitor blood pressure if a treatment program developed the app to collect, use, and store client information"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "keys": [
-        "apple healthkit available data types"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
+      "position": 8
     },
     {
       "keys": [
@@ -4015,124 +3502,7 @@
     },
     {
       "keys": [
-        "bluetooth gatt assigned numbers heart rate service 0x180d weight scale 0x181d body composition 0x181b"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "\"thryve\" pricing euro wearable api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "aumentar número de atletas que podem se conectar na minha api strava"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "flutter health_kit_foreground health connect plugin official"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "android health connect developer requirements google play permission declaration"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "health connect api下载"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "suunto api zone latest partner api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "google health api fitbit data types read only scopes official"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "strava api rate limits single player mode new apps"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "what fits api snd wenhook mean on my coaching fitness platform"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "when did v2 start for oura api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "samsung health sensor api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "apple app review guideline 5.1.3 health research ethics review board"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "criar app garmin api"
+        "apple healthkit available data types"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -4141,12 +3511,21 @@
     },
     {
       "keys": [
-        "health connect total calories burned aggregation prorated time range interval android end time overlap"
+        "is there a computer vision device that could track how well you do your push up?"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 5
+      "position": 3
+    },
+    {
+      "keys": [
+        "garmin connect chave api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
     },
     {
       "keys": [
@@ -4159,30 +3538,30 @@
     },
     {
       "keys": [
-        "wear os health services api data types"
+        "ios health activity data type if data_type = 7"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 5
     },
     {
       "keys": [
-        "best capacitor plugin for health connect"
+        "ftms rower data characteristic flags bit 0 bit 1 bit 2 bit 3 bit 4 bit 5"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 8
+      "position": 4
     },
     {
       "keys": [
-        "oura api v2 personal access token deprecated oauth2 sleep readiness endpoints"
+        "can i export continuous heart rate data from the polar flow 360"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 6
+      "position": 9
     },
     {
       "keys": [
@@ -4204,16 +3583,43 @@
     },
     {
       "keys": [
-        "liftmanual exercise images license commercial use api pricing"
+        "strava api rate limits single player mode new apps"
       ],
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 6
+      "position": 4
     },
     {
       "keys": [
-        "ios health activity data type if data_type = 7"
+        "samsung health api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "garmin api and whopo api difference"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "samsung health sensor api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "pose_landmarker_lite.task download"
       ],
       "clicks": 0,
       "impressions": 2,
@@ -4222,106 +3628,520 @@
     },
     {
       "keys": [
-        "número de atletas que podem se conectar strava api"
-      ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 1
-    },
-    {
-      "keys": [
-        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+        "appel vision on ios pose estimation"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
       "position": 8
     },
     {
       "keys": [
-        "apple developer healthkit hkobserverquery live updates background delivery"
+        "pose landmarker descarga"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 10
     },
     {
       "keys": [
-        "strava api fees"
+        "movenet lightning vs yolo11n-pose cpu latency ms hand raise gesture detection mediapipe maintenance 2026"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 4
     },
     {
       "keys": [
-        "terra wearable api integrations oura garmin apple health sdk official"
+        "samsung health api third party access 2026 health connect"
       ],
       "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "types of nutrition facts database"
-      ],
-      "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
       "position": 6
     },
     {
       "keys": [
-        "is whoop dev key free"
+        "apple app review guideline 5.1.3 health research ethics review board"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 6
     },
     {
       "keys": [
-        "android health connect payloads"
+        "criar app garmin api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "fitness api free"
       ],
       "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 1
+    },
+    {
+      "keys": [
+        "treadmilldatabytemessage"
+      ],
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 2
+    },
+    {
+      "keys": [
+        "jumping jack counter"
+      ],
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 7
+    },
+    {
+      "keys": [
+        "openpose coco 18 meaning"
+      ],
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "suunto api zone"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "flutter healthkit health connect platform differences"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "google health api supported data types list"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
       "position": 5
     },
     {
       "keys": [
-        "fda approval for an exercise app"
+        "+cms hte app library"
       ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "nutrition facts database solutions"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "apple app review guidelines 5.1.3 health and health research \"may not store personal health information in icloud\""
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
       "position": 2
     },
     {
       "keys": [
-        "zegarki udostepnianiajace hrv przez api"
+        "garmin connect developer program data access app distribution vs health api"
       ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "personal access token deprecated"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "how long are the workout rest periods in gta 6"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "fitbit api shutdown 2026 alternative health connect"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "open source exercise database api wger free-exercise-db"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "apple health records supported institutions limitations third-party app read clinical records healthkit"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "apple healthkit no advertising data minimization policy"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "openpose keypoints alternatives"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "rtmpose-halpe26"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "free-exercise-db wger exercise images license"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "terra thryve rook spike wellness api pricing"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
       "position": 2
     },
     {
       "keys": [
-        "does coros have an api"
+        "app store review guidelines 5.1.3 health data healthkit privacy nutrition label medical apps"
       ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "movenet mediapipe pose similarity cosine angle comparison two videos"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "0x2a37"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "uuid heart rate devices"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "apple app store review guideline 5.1.3 health medical apps privacy"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "mediapipe pose landmarker heavy performance m1 mac cpu fps"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
       "position": 3
     },
     {
       "keys": [
-        "google's pose landmarker lite model download for windows 11"
+        "rtmpose 133"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "(withheld: the query carried a URL parameter, an email address or an identifier)"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "google health api data types weight body mass index fitbit personal health api"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "coros data api pulling"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "apple healthkit app review guidelines 5.1.3 health data restrictions apps can't use for advertising store in icloud"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "fittness api tool correct name"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "health connect distancerecord speedrecord exerciseroute running session data types"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "google fit rest api deprecated fitbit web api 2026"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "app review guidelines 5.1.3 health and health research \"store personal health information in icloud\""
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "polar accesslink api developer registration free"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "api fites"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "yolo pose mediapipe 違い"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "app review guidelines 5.1.3 health and health research \"may not store personal health information in icloud\" \"independent ethics review board\""
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "app store review guidelines 5.1.1 health data apps hipaa requirements 2026"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "ftms treadmill addon"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "bluetooth heart rate measurement rr interval 1/1024 flags uint16 timestamp"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "how to download polar flow data"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "open source exercise database api with images license wger fitness"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "\"hkquantitytypeidentifierrestingheartrate\" or \"resting heart rate\" apple health export record type"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "terra api rook spike wearable data aggregator pricing"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "mediapipe pose landmarker heavy"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "google health api bad request"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "wearable health data aggregator api terra vital rook"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "android health connect payloads"
       ],
       "clicks": 1,
       "impressions": 1,
@@ -4339,12 +4159,12 @@
     },
     {
       "keys": [
-        "free unlimited fitness workout apis"
+        "does coros have an api"
       ],
       "clicks": 1,
       "impressions": 1,
       "ctr": 1,
-      "position": 1
+      "position": 3
     },
     {
       "keys": [
@@ -4357,7 +4177,88 @@
     },
     {
       "keys": [
-        "apple health kit api key"
+        "google's pose landmarker lite model download for windows 11"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 5
+    },
+    {
+      "keys": [
+        "zegarki udostepnianiajace hrv przez api"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 2
+    },
+    {
+      "keys": [
+        "fda approval for an exercise app"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 2
+    },
+    {
+      "keys": [
+        "free unlimited fitness workout apis"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 1
+    },
+    {
+      "keys": [
+        "whoop api login"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "fit files coros"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "which ai api key is free smart band fitness tracker"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "apple health sdk  hrv"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "withings api free webhook body weight scale developer"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "apple healthkit vs google healthkit"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -4366,12 +4267,57 @@
     },
     {
       "keys": [
-        "apple health kit api"
+        "what does setwillpausewhenducked(true) mean?"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 4
+      "position": 10
+    },
+    {
+      "keys": [
+        "como se solicita la api a garmin?"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "rtmpose model"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "movenet singlepose lightning"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "\"whoop\" developer \"10\" approval"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "how to integrate garmin api into ai tools"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
     },
     {
       "keys": [
@@ -4393,7 +4339,16 @@
     },
     {
       "keys": [
-        "webbluetooth gatt explorer"
+        "apple health kit api key"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "health connect wear os permissions body_sensors android developers"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -4402,52 +4357,7 @@
     },
     {
       "keys": [
-        "whoop api v2 developer platform endpoints 2026 recovery sleep workout"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "[https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task)"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "garmin business api access cost"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "rest api et garmin"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "health connect exercisesessionrecord active exercise time documentation android"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "movenet/mediapipe"
+        "buetooth ftms プロファイル"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -4456,39 +4366,12 @@
     },
     {
       "keys": [
-        "pose_landmarker_lite.task>下载"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "what is planet fitness api"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "bluetooth ftms"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "movenet_multi benchmark performance"
+        "halpe-26"
       ],
       "clicks": 1,
       "impressions": 1,
       "ctr": 1,
-      "position": 7
+      "position": 3
     },
     {
       "keys": [
@@ -4501,25 +4384,7 @@
     },
     {
       "keys": [
-        "google mediapipe pose_landmarker_lite.task"
-      ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 5
-    },
-    {
-      "keys": [
-        "pose_landmarker_lite.task (versão lite"
-      ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 1
-    },
-    {
-      "keys": [
-        "halpe-26"
+        "rtmpose halpe26"
       ],
       "clicks": 1,
       "impressions": 1,
@@ -4537,7 +4402,43 @@
     },
     {
       "keys": [
-        "rtmpose halpe26"
+        "google mediapipe pose_landmarker_lite.task"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 5
+    },
+    {
+      "keys": [
+        "movenet_multi benchmark performance"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 7
+    },
+    {
+      "keys": [
+        "pose_landmarker_lite.task (versão lite"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 1
+    },
+    {
+      "keys": [
+        "api gym free"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 7
+    },
+    {
+      "keys": [
+        "oura ring third party dev api price"
       ],
       "clicks": 1,
       "impressions": 1,
@@ -4564,39 +4465,30 @@
     },
     {
       "keys": [
-        "oura ring third party dev api price"
-      ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 3
-    },
-    {
-      "keys": [
-        "api gym free"
-      ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 7
-    },
-    {
-      "keys": [
-        "pose_landmarker_heavy.task"
-      ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 6
-    },
-    {
-      "keys": [
-        "apple watchos healthkit sleepanalysis asleep samples available when wakes up tracking real time sleep apple watch hkobserverquery sleep focus watchos api sleep focus detection third party apple developer"
+        "pose landmarker full"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 10
+      "position": 5
+    },
+    {
+      "keys": [
+        "garmin connect developer program activity api access requirements"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "gta 6 what happens if workout window closes"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
     },
     {
       "keys": [
@@ -4618,7 +4510,7 @@
     },
     {
       "keys": [
-        "https://www.polar api"
+        ". mediapipe pose landmarker"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -4627,16 +4519,142 @@
     },
     {
       "keys": [
-        "samsung health sdk registration"
+        "google movenet"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "google health what is floors"
+      ],
+      "clicks": 2,
+      "impressions": 1,
+      "ctr": 2,
+      "position": 2
+    },
+    {
+      "keys": [
+        "openpose body_25"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 9
+    },
+    {
+      "keys": [
+        "what is mediapipe pose landmarker heavy"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 2
+    },
+    {
+      "keys": [
+        "exercise api for ladies 50ees for fitness fo free"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
       "position": 3
     },
     {
       "keys": [
-        "suunto cloud api"
+        "wger exercies superman alternativess"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 1
+    },
+    {
+      "keys": [
+        "workout on apple watch does not mirror to iphone"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 4
+    },
+    {
+      "keys": [
+        "[https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task)"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 4
+    },
+    {
+      "keys": [
+        "standing dumbbell overhead press ai form analysis two camera angles claude opus 5.5 marta byczek"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "health connect fitbit web api deprecation december 2026"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "strava bulk export format"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "apple cmheadphonemotionmanager supported models airpods pro 3 airpods 4 5 max beats isdevicemotionavailable authorizationstatus delegate"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "oura ring sdk"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "samsung health data sdk partner approval requirements"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "screenless fitness tracker raw data api whoop alternative 2026"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "open pose format"
       ],
       "clicks": 0,
       "impressions": 1,
@@ -4645,34 +4663,159 @@
     },
     {
       "keys": [
-        "android health connect totalcaloriesburnedrecord aggregate permission garmin"
+        "rtmlib rtmpose onnx apache 2.0 body keypoints python"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "apple app store guidelines health fitness apps 1.4.1 5.1.3 medical advice"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "in workout mirror watch on iphonr"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "ai fitness coaching app architecture llm api function calling structured outputs workout plan generation"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 5
+    },
+    {
+      "keys": [
+        "use google health api to retrieve fitbit daa"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "documentation healthkit hkheartbeatseriessample heartratevariabilitysdnn backgrounddelivery"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "pose model landmark"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "can you download coros trainin data onto your laptop"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "what is the android equivalent to apple health"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "open food facts usda fooddata central app lookup"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "halpe26"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "llm fitness coach safety guardrails injury exercise recommendations study"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "polar accesslink api rate limits oauth webhooks official"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "react-native-health-connect"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "live activity update frequency limits background activitykit 8 hours budget"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "what can i get from garmin's api"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
     }
   ],
   "byQueryPage": [
     {
       "keys": [
-        "whoop api",
-        "https://www.aifitnessapi.com/integrate/whoop-api"
-      ],
-      "clicks": 0,
-      "impressions": 24,
-      "ctr": 0,
-      "position": 6.416666666666667
-    },
-    {
-      "keys": [
         "google health data aggregator",
         "https://aifitnessapi.com/learn/what-is-a-health-data-aggregator"
       ],
-      "clicks": 2,
-      "impressions": 24,
-      "ctr": 0.08333333333333333,
-      "position": 32.666666666666664
+      "clicks": 3,
+      "impressions": 40,
+      "ctr": 0.075,
+      "position": 28.4
     },
     {
       "keys": [
@@ -4680,9 +4823,9 @@
         "https://aifitnessapi.com/fitness-apis/health-data-aggregator-apis"
       ],
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 9,
       "ctr": 0,
-      "position": 66
+      "position": 63.77777777777778
     },
     {
       "keys": [
@@ -4690,9 +4833,19 @@
         "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
       ],
       "clicks": 1,
-      "impressions": 19,
-      "ctr": 0.05263157894736842,
-      "position": 7.842105263157895
+      "impressions": 26,
+      "ctr": 0.038461538461538464,
+      "position": 7.730769230769231
+    },
+    {
+      "keys": [
+        "whoop api",
+        "https://www.aifitnessapi.com/integrate/whoop-api"
+      ],
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 6
     },
     {
       "keys": [
@@ -4700,39 +4853,9 @@
         "https://aifitnessapi.com/motion/rtmpose-models"
       ],
       "clicks": 0,
-      "impressions": 22,
+      "impressions": 16,
       "ctr": 0,
       "position": 9
-    },
-    {
-      "keys": [
-        "garmin api",
-        "https://aifitnessapi.com/integrate/garmin-api"
-      ],
-      "clicks": 0,
-      "impressions": 15,
-      "ctr": 0,
-      "position": 9.866666666666667
-    },
-    {
-      "keys": [
-        "garmin api",
-        "https://aifitnessapi.com/pt-br/integrate/garmin-api"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "samsung health data sdk",
-        "https://aifitnessapi.com/integrate/samsung-health-api"
-      ],
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 5.846153846153846
     },
     {
       "keys": [
@@ -4740,9 +4863,39 @@
         "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
       ],
       "clicks": 1,
-      "impressions": 8,
-      "ctr": 0.125,
+      "impressions": 11,
+      "ctr": 0.09090909090909091,
       "position": 6
+    },
+    {
+      "keys": [
+        "garmin api",
+        "https://aifitnessapi.com/integrate/garmin-api"
+      ],
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "keys": [
+        "garmin api",
+        "https://aifitnessapi.com/pt-br/integrate/garmin-api"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.666666666666666
+    },
+    {
+      "keys": [
+        "coros api",
+        "https://aifitnessapi.com/integrate/coros-api"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 6.625
     },
     {
       "keys": [
@@ -4750,9 +4903,9 @@
         "https://aifitnessapi.com/integrate/polar-api"
       ],
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 8,
       "ctr": 0,
-      "position": 5.857142857142857
+      "position": 6.25
     },
     {
       "keys": [
@@ -4766,33 +4919,13 @@
     },
     {
       "keys": [
-        "fitness api",
-        "https://aifitnessapi.com/fitness-apis"
-      ],
-      "clicks": 2,
-      "impressions": 2,
-      "ctr": 1,
-      "position": 1
-    },
-    {
-      "keys": [
-        "fitness api",
-        "https://aifitnessapi.com/"
+        "samsung health data sdk",
+        "https://aifitnessapi.com/integrate/samsung-health-api"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 7,
       "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "api garmin",
-        "https://aifitnessapi.com/integrate/garmin-api"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8
+      "position": 6.571428571428571
     },
     {
       "keys": [
@@ -4806,6 +4939,26 @@
     },
     {
       "keys": [
+        "in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule? if a client enters their personal data into the app or tracker if a behavioral healthcare provider asks a client to find a sleep tracker app to use to monitor the client's sleep patterns if a client orders a tracker from their healthcare insurance provider to monitor blood pressure if a treatment program developed the app to collect, use, and store client information",
+        "https://aifitnessapi.com/compliance/hipaa-compliance-fitness-app"
+      ],
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333333333333333,
+      "position": 7.666666666666667
+    },
+    {
+      "keys": [
+        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "keys": [
         "mediapipe heavy",
         "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
       ],
@@ -4816,83 +4969,13 @@
     },
     {
       "keys": [
-        "in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule?",
-        "https://aifitnessapi.com/compliance/hipaa-compliance-fitness-app"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "mediapipe pose landmarker lite",
-        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
-        "health connect api",
-        "https://aifitnessapi.com/integrate/google-health-connect"
-      ],
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 3.5
-    },
-    {
-      "keys": [
-        "garmin api for personal use",
-        "https://aifitnessapi.com/fix/garmin-api-personal-use"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "pose landmarker",
-        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "free gym exercise api",
-        "https://aifitnessapi.com/fitness-apis/free-fitness-apis"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "keys": [
-        "pose_landmarker.task",
-        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "keys": [
         "api garmin connect",
         "https://aifitnessapi.com/pt-br/integrate/garmin-api"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
-      "position": 7
+      "position": 7.25
     },
     {
       "keys": [
@@ -4906,6 +4989,16 @@
     },
     {
       "keys": [
+        "mediapipe pose landmarker lite",
+        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
         "samsung health sensor sdk",
         "https://aifitnessapi.com/integrate/samsung-health-api"
       ],
@@ -4913,6 +5006,26 @@
       "impressions": 2,
       "ctr": 0,
       "position": 8
+    },
+    {
+      "keys": [
+        "pose_landmarker_heavy.task",
+        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
+      ],
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "health connect api",
+        "https://aifitnessapi.com/integrate/google-health-connect"
+      ],
+      "clicks": 1,
+      "impressions": 5,
+      "ctr": 0.2,
+      "position": 3.8
     },
     {
       "keys": [
@@ -4933,96 +5046,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "keys": [
-        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
-        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "keys": [
-        "coros api",
-        "https://aifitnessapi.com/integrate/coros-api"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "rtmpose-m",
-        "https://aifitnessapi.com/motion/rtmpose-models"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "keys": [
-        "samsung health api",
-        "https://aifitnessapi.com/integrate/samsung-health-api"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "keys": [
-        "in what situation would a health app or fitness tracker be considered a covered entity under the hipaa privacy rule? if a client enters their personal data into the app or tracker if a behavioral healthcare provider asks a client to find a sleep tracker app to use to monitor the client's sleep patterns if a client orders a tracker from their healthcare insurance provider to monitor blood pressure if a treatment program developed the app to collect, use, and store client information",
-        "https://aifitnessapi.com/compliance/hipaa-compliance-fitness-app"
-      ],
-      "clicks": 1,
-      "impressions": 3,
-      "ctr": 0.3333333333333333,
-      "position": 7.666666666666667
-    },
-    {
-      "keys": [
-        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "keys": [
-        "yolo vs mediapipe",
-        "https://aifitnessapi.com/compare/mediapipe-vs-yolo-pose"
-      ],
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 4
-    },
-    {
-      "keys": [
-        "mediapipe vs yolo",
-        "https://aifitnessapi.com/compare/mediapipe-vs-yolo-pose"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "keys": [
-        "pose_landmarker_lite.task download",
-        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
     },
     {
       "keys": [
@@ -5057,6 +5080,16 @@
     {
       "keys": [
         "flutter healthconnect",
+        "https://aifitnessapi.com/libraries/flutter-health-connect"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "flutter healthconnect",
         "https://aifitnessapi.com/libraries/health-connector"
       ],
       "clicks": 0,
@@ -5066,13 +5099,163 @@
     },
     {
       "keys": [
-        "flutter healthconnect",
-        "https://aifitnessapi.com/libraries/flutter-health-connect"
+        "pose_landmarker_lite",
+        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "yolo vs mediapipe",
+        "https://aifitnessapi.com/compare/mediapipe-vs-yolo-pose"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 4
+    },
+    {
+      "keys": [
+        "pose landmarker lite.task download",
+        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "coros api ai",
+        "https://aifitnessapi.com/integrate/coros-api"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "google health data aggregator github",
+        "https://aifitnessapi.com/fitness-apis/health-data-aggregator-apis"
+      ],
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 74
+    },
+    {
+      "keys": [
+        "free gym exercise api",
+        "https://aifitnessapi.com/fitness-apis/free-fitness-apis"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3.6666666666666665
+    },
+    {
+      "keys": [
+        "mediapipe vs yolo",
+        "https://aifitnessapi.com/motion/pose-estimation-models-compared"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "mediapipe vs yolo",
+        "https://aifitnessapi.com/compare/mediapipe-vs-yolo-pose"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "mediapipe pose landmarker heavy ダウンロード",
+        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "samsung health api",
+        "https://aifitnessapi.com/integrate/samsung-health-api"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.666666666666667
+    },
+    {
+      "keys": [
+        "garmin api and whopo api difference",
+        "https://aifitnessapi.com/compare/whoop-vs-garmin"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "garmin api and whopo api difference",
+        "https://aifitnessapi.com/compare/whoop-vs-garmin.md"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "pose_landmarker_lite.task download",
+        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
       ],
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 6
+    },
+    {
+      "keys": [
+        "jumping jack counter",
+        "https://aifitnessapi.com/motion/jumping-jack-counter-pose-estimation"
+      ],
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 7
+    },
+    {
+      "keys": [
+        "rtmpose 133",
+        "https://aifitnessapi.com/motion/rtmpose-models"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "mediapipe pose landmarker heavy",
+        "https://aifitnessapi.com/motion/mediapipe-pose-landmarker-models"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
     }
   ]
 }
