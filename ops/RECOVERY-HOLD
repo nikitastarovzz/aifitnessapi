@@ -1,0 +1,12 @@
+November and December 2026 core updates: no new pages and no retitles until the owner lifts the hold (ops/GSC-DROP-2026-12-21.md)
+#
+# While this file exists on main:
+#   - scripts/index-governor.mjs sets the new-page allowance to 0 whatever
+#     its verdict (scripts/lib/index-governor.mjs, budget and readHold);
+#   - the daily search loop (ops/DAILY-CONTENT.md, "Recovery hold") ships no
+#     new page and no retitle; it may still re-verify and correct pages,
+#     merge the weekly pull and run the index-demand rule.
+#
+# The first line that is not blank or a comment is the reason the governor
+# prints in ops/INDEX.md. Lift the hold by deleting this file, after the
+# re-assessment in ops/GSC-DROP-2026-12-21.md ("When to lift the hold").

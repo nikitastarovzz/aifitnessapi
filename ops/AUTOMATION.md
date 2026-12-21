@@ -156,6 +156,11 @@ Read from the sessions' own records, the run history and Search Console.
   every scheduled session at its preflight. Create it from the GitHub web
   UI with one line saying why; delete it to resume. The tracker workflows
   are paused by commenting out their `schedule:` blocks, as before.
+- **Recovery hold.** A file named `ops/RECOVERY-HOLD` on `main` keeps the
+  loops running but stops new pages and retitles: the governor's allowance
+  is 0 while it exists, and ops/DAILY-CONTENT.md §0 lists what loop 1 may
+  still do. Set on 2026-12-21 after the November and December 2026 core
+  updates (ops/GSC-DROP-2026-12-21.md). Only the owner deletes it.
 - **One pull request per run**, auto-merge (squash), gates green. Red parks
   as an open pull request; the next run reports it and does not pile a
   second one on the same files.

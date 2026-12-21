@@ -18,6 +18,7 @@ import {
   requestList,
   recovered,
   buildState,
+  readHold,
   stateJson,
   renderMarkdown,
 } from "./lib/index-governor.mjs";
@@ -293,7 +294,7 @@ test("buildState and renderMarkdown are deterministic with a fixed key order", (
   assert.equal(renderMarkdown(a), renderMarkdown(b));
   assert.deepEqual(Object.keys(a), [
     "generatedOn", "asOf", "verdict", "reason", "share", "sample", "shownWithin7", "window", "baseline", "allowance",
-    "publishedLast7", "budget", "newPagesToday", "requestIndexing", "listed", "recovered", "previousAsOf", "neverSeenCount", "cohorts",
+    "publishedLast7", "budget", "newPagesToday", "hold", "requestIndexing", "listed", "recovered", "previousAsOf", "neverSeenCount", "cohorts",
   ]);
   assert.equal(a.verdict, "closed");
   const md = renderMarkdown(a);
@@ -365,4 +366,22 @@ test("serviceAccountToken throws, without the key, on a bad key or a refused tok
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test("recovery hold: readHold parses ops/RECOVERY-HOLD and the hold zeroes the allowance whatever the verdict", () => {
+  assert.equal(readHold(null), null);
+  assert.equal(readHold(undefined), null);
+  assert.deepEqual(readHold("# comment\n\nDecember 2026 core update\nmore\n"), { reason: "December 2026 core update" });
+  assert.deepEqual(readHold(""), { reason: "no reason given" });
+  const T = "2026-11-15";
+  const pub = (ds) => new Map(ds.map((d, i) => [`/compare/h${i}`, d]));
+  assert.deepEqual(budget({ verdict: "open", published: pub([]), today: T, hold: { reason: "x" } }), { allowance: 0, publishedLast7: 0, budget: 0, newPagesToday: 0 });
+  const c = cohort("compare", addDays(ASOF, -10), 20, 15);
+  const s = buildState({ published: new Map(c.published), ledger: { asOf: ASOF, firstSeen: { ...c.firstSeen } }, today: ASOF, previous: null, hold: { reason: "core update" } });
+  assert.equal(s.verdict, "open");
+  assert.equal(s.newPagesToday, 0);
+  assert.equal(s.hold, "core update");
+  assert.match(renderMarkdown(s), /New pages today: \*\*0\*\*\. Why: a recovery hold is in place \(ops\/RECOVERY-HOLD: core update\)/);
+  const free = buildState({ published: new Map(c.published), ledger: { asOf: ASOF, firstSeen: { ...c.firstSeen } }, today: ASOF, previous: null });
+  assert.equal(free.hold, null);
 });

@@ -29,6 +29,24 @@ sets the day's allowance; you do not override it.
 here: report that the automation is paused and what the file says. Change
 nothing.
 
+**Recovery hold.** If the file `ops/RECOVERY-HOLD` exists on `main`, the
+site is being reassessed by Google after a core update
+(ops/GSC-DROP-2026-12-21.md). The run still happens, with these limits:
+
+- **No new page.** No rung (c), no §2c spoke, no new tool, dataset page or
+  section, whatever the governor's verdict. The governor already reports
+  `newPagesToday: 0` while the file exists.
+- **No retitle.** No metaTitle, metaDescription or h1 rewrite under rung (a).
+  Google's core-update guidance advises against changing content that is
+  performing well, and a retitle in this window cannot be judged anyway,
+  because the update moves every page's position at once.
+- **What the run may do:** re-verify the oldest stamps (`npm run stale`) and
+  correct what the sources now say; rung (b) on a page that lost a large
+  amount of position (from the top 10 to past 20) in the report's list,
+  when the answer is missing from the page; internal links into pages that
+  lost position; the weekly pull and the index-demand rule as usual.
+- Say in the run's report that the hold is in place, and quote its first line.
+
 **History.** A cloud session starts from a shallow clone, and
 `scripts/backfill-published.mjs` reads first-published dates from the whole
 commit history. Run `git rev-parse --is-shallow-repository`; if it prints

@@ -27,6 +27,8 @@
  *   src/data/published.ts        first-published date per page
  *   data/gsc/first-seen.json     the ledger, when it exists
  *   data/gsc/index-state.json    the last run, for `listed` and `recovered`
+ *   ops/RECOVERY-HOLD            when it exists, a recovery hold: 0 new pages
+ *                                whatever the verdict, until the owner deletes it
  *   the sitemap, for the indexable set: the build's (.next/server/app) when
  *     there is one, else --sitemap-url (an index, so each child is fetched)
  *
@@ -61,7 +63,7 @@ import fs from "node:fs";
 import { normalisePath, parsePublished, parseSitemap } from "./lib/gsc-sections.mjs";
 import { readBuiltSitemap, SITE as SITE_ORIGIN } from "./lib/sitemap-files.mjs";
 import { serviceAccountToken } from "./lib/gsc-auth.mjs";
-import { START_DATE, addDays, firstSeenFromRows, mergeLedger, buildState, stateJson, ledgerJson, renderMarkdown } from "./lib/index-governor.mjs";
+import { START_DATE, addDays, firstSeenFromRows, mergeLedger, buildState, stateJson, ledgerJson, renderMarkdown, readHold } from "./lib/index-governor.mjs";
 
 const SITE = "sc-domain:aifitnessapi.com";
 const GSC = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE)}/searchAnalytics/query`;
@@ -189,7 +191,9 @@ if (built.index && built.xml) {
 }
 
 // ── Verdict and output ───────────────────────────────────────────────────
-const state = buildState({ published, ledger, today, indexable, previous });
+const HOLD_FILE = "ops/RECOVERY-HOLD";
+const hold = readHold(fs.existsSync(HOLD_FILE) ? fs.readFileSync(HOLD_FILE, "utf8") : null);
+const state = buildState({ published, ledger, today, indexable, previous, hold });
 const md = renderMarkdown(state, { site: SITE_ORIGIN, indexableFrom });
 
 if (has("--json")) process.stdout.write(stateJson(state));

@@ -8,17 +8,16 @@ Search Console data runs to 2026-12-20; this file was generated on 2026-12-21. T
 
 ## What the automation may do today
 
-New pages today: **0**. Why: the closed allowance is 1 new page a week and 1 was already published in the 7 days ending 2026-12-21. Never more than one new page per run.
+New pages today: **0**. Why: a recovery hold is in place (ops/RECOVERY-HOLD: November and December 2026 core updates: no new pages and no retitles until the owner lifts the hold (ops/GSC-DROP-2026-12-21.md)), so the allowance is 0 whatever the verdict until the owner deletes that file. Never more than one new page per run.
 
 Under `closed` the one page a week is a probe: if Google shows it within a week, the next cohorts can reopen the index.
 
 ## Request indexing
 
-10 of 112 pages published at least 7 days before 2026-12-20 with no Google impression ever. Paste each into Search Console's URL Inspection and choose "Request indexing". Filtered to the sitemap at the build (.next/server/app).
+10 of 87 pages published at least 7 days before 2026-12-20 with no Google impression ever. Paste each into Search Console's URL Inspection and choose "Request indexing". Filtered to the sitemap at the build (.next/server/app).
 
 ```
 https://aifitnessapi.com/alternatives/mediapipe-alternatives
-https://aifitnessapi.com/alternatives/quickpose-alternatives
 https://aifitnessapi.com/alternatives/openpose-alternatives
 https://aifitnessapi.com/alternatives/wger-alternatives
 https://aifitnessapi.com/alternatives/dexcom-api-alternatives
@@ -27,12 +26,12 @@ https://aifitnessapi.com/alternatives/rook-alternatives
 https://aifitnessapi.com/alternatives/sahha-alternatives
 https://aifitnessapi.com/alternatives/polar-api-alternatives
 https://aifitnessapi.com/alternatives/spike-api-alternatives
+https://aifitnessapi.com/alternatives/thryve-alternatives
 ```
 
 | Page | Published | Age (days) |
 |---|---|---|
 | `/alternatives/mediapipe-alternatives` | 2026-10-18 | 63 |
-| `/alternatives/quickpose-alternatives` | 2026-10-18 | 63 |
 | `/alternatives/openpose-alternatives` | 2026-10-22 | 59 |
 | `/alternatives/wger-alternatives` | 2026-10-22 | 59 |
 | `/alternatives/dexcom-api-alternatives` | 2026-10-27 | 54 |
@@ -41,6 +40,7 @@ https://aifitnessapi.com/alternatives/spike-api-alternatives
 | `/alternatives/sahha-alternatives` | 2026-11-02 | 48 |
 | `/alternatives/polar-api-alternatives` | 2026-11-04 | 46 |
 | `/alternatives/spike-api-alternatives` | 2026-11-04 | 46 |
+| `/alternatives/thryve-alternatives` | 2026-11-18 | 32 |
 
 ## Recovered
 
