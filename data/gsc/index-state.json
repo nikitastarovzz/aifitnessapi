@@ -14,18 +14,14 @@
     "share": 0.5013,
     "sample": 395
   },
-  "allowance": 1,
+  "allowance": 0,
   "publishedLast7": 1,
   "budget": 0,
   "newPagesToday": 0,
+  "hold": "November and December 2026 core updates: no new pages and no retitles until the owner lifts the hold (ops/GSC-DROP-2026-12-21.md)",
   "requestIndexing": [
     {
       "path": "/alternatives/mediapipe-alternatives",
-      "published": "2026-10-18",
-      "ageDays": 63
-    },
-    {
-      "path": "/alternatives/quickpose-alternatives",
       "published": "2026-10-18",
       "ageDays": 63
     },
@@ -68,6 +64,11 @@
       "path": "/alternatives/spike-api-alternatives",
       "published": "2026-11-04",
       "ageDays": 46
+    },
+    {
+      "path": "/alternatives/thryve-alternatives",
+      "published": "2026-11-18",
+      "ageDays": 32
     }
   ],
   "listed": {
@@ -170,7 +171,7 @@
   },
   "recovered": [],
   "previousAsOf": "2026-12-19",
-  "neverSeenCount": 112,
+  "neverSeenCount": 87,
   "cohorts": [
     {
       "date": "2026-07-08",

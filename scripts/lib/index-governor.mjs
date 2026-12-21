@@ -135,10 +135,13 @@ export function baseline({ published, firstSeen, asOf }) {
 
 /**
  * Weekly allowance minus the pages published in the seven days ending today,
- * floored at 0. At most one new page per run.
+ * floored at 0. At most one new page per run. A recovery hold (ops/RECOVERY-HOLD,
+ * read by the CLI with readHold) sets the allowance to 0 whatever the verdict:
+ * after a core update the site is reassessed as a whole, and new pages wait
+ * until the owner lifts the hold (ops/GSC-DROP-2026-12-21.md).
  */
-export function budget({ verdict, published, today }) {
-  const allowance = ALLOWANCE[verdict];
+export function budget({ verdict, published, today, hold = null }) {
+  const allowance = hold ? 0 : ALLOWANCE[verdict];
   const from = addDays(today, -6);
   const publishedLast7 = [...published.values()].filter((d) => d >= from && d <= today).length;
   const left = Math.max(0, allowance - publishedLast7);
@@ -220,10 +223,10 @@ export function recovered({ published, firstSeen, previousAsOf }) {
  * asOf is the comparison point for `recovered`, and a rerun on the same asOf
  * keeps comparing against the point the first run used.
  */
-export function buildState({ published, ledger, today, indexable = null, previous = null }) {
+export function buildState({ published, ledger, today, indexable = null, previous = null, hold = null }) {
   const { asOf, firstSeen } = ledger;
   const j = judge({ published, firstSeen, asOf });
-  const b = budget({ verdict: j.verdict, published, today });
+  const b = budget({ verdict: j.verdict, published, today, hold });
   const r = requestList({ published, firstSeen, asOf, today, indexable, listed: previous?.listed ?? {} });
   const previousAsOf = previous?.asOf && previous.asOf < asOf ? previous.asOf : (previous?.previousAsOf ?? null);
   return {
@@ -240,6 +243,7 @@ export function buildState({ published, ledger, today, indexable = null, previou
     publishedLast7: b.publishedLast7,
     budget: b.budget,
     newPagesToday: b.newPagesToday,
+    hold: hold ? hold.reason : null,
     requestIndexing: r.requestIndexing.map(({ path, published: d, ageDays }) => ({ path, published: d, ageDays })),
     listed: r.listed,
     recovered: recovered({ published, firstSeen, previousAsOf }),
@@ -247,6 +251,17 @@ export function buildState({ published, ledger, today, indexable = null, previou
     neverSeenCount: r.neverSeenCount,
     cohorts: cohorts({ published, firstSeen, asOf }),
   };
+}
+
+/**
+ * The recovery hold from the text of ops/RECOVERY-HOLD: the first line that is
+ * neither blank nor a # comment is the reason. No file (null or undefined
+ * text) means no hold; a file with no reason line is still a hold.
+ */
+export function readHold(text) {
+  if (text === null || text === undefined) return null;
+  const line = text.split("\n").map((l) => l.trim()).find((l) => l && !l.startsWith("#"));
+  return { reason: line ?? "no reason given" };
 }
 
 export const stateJson = (state) => JSON.stringify(state, null, 2) + "\n";
@@ -283,8 +298,9 @@ export function renderMarkdown(state, { site = "https://aifitnessapi.com", index
   L.push("");
   L.push("## What the automation may do today");
   L.push("");
-  const why =
-    s.newPagesToday === 1
+  const why = s.hold
+    ? `a recovery hold is in place (ops/RECOVERY-HOLD: ${s.hold}), so the allowance is 0 whatever the verdict until the owner deletes that file`
+    : s.newPagesToday === 1
       ? `the ${s.verdict} allowance is ${plural(s.allowance, "new page")} a week and ${s.publishedLast7} ${s.publishedLast7 === 1 ? "was" : "were"} published in the 7 days ending ${s.generatedOn}, so ${s.budget} remain`
       : `the ${s.verdict} allowance is ${plural(s.allowance, "new page")} a week and ${s.publishedLast7} ${s.publishedLast7 === 1 ? "was" : "were"} already published in the 7 days ending ${s.generatedOn}`;
   L.push(`New pages today: **${s.newPagesToday}**. Why: ${why}. Never more than one new page per run.`);
