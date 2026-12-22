@@ -1,0 +1,97 @@
+[
+ {
+  "claim": "Apple's abstract for WKExtendedRuntimeSession.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/wkextendedruntimesession.json",
+  "quote": "A session that continues to run your app after the user has stopped interacting."
+ },
+ {
+  "claim": "What an app keeps during an extended runtime session.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/wkextendedruntimesession.json",
+  "quote": "The app can continue to communicate with Bluetooth devices, process data, or play sounds or haptics, even after the watch’s screen turns off."
+ },
+ {
+  "claim": "One extended runtime type per app, from four.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/wkextendedruntimesession.json",
+  "quote": "Each app can support a single type of extended runtime session: self care, mindfulness, physical therapy, or smart alarm. Select the session by enabling the appropriate Background Modes capability."
+ },
+ {
+  "claim": "Select a type by intended use.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "Select a session type based on the app’s intended use—not based on the features that the session provides."
+ },
+ {
+  "claim": "Other background modes can be combined with extended runtime.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "Each app can only support one type of extended runtime session, although it’s possible to support other background modes in combination with extended runtime."
+ },
+ {
+  "claim": "The session stops when its time expires.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "The session automatically stops when its allotted time expires."
+ },
+ {
+  "claim": "High CPU usage can get a session cancelled.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "the system may cancel the session"
+ },
+ {
+  "claim": "Apple suggests a workout session for strenuous physical therapy.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "If the physical therapy activity is strenuous—for example, riding an exercise bike—consider using an"
+ },
+ {
+  "claim": "Apple suggests a workout session for walking meditation.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "For walking meditation, consider using"
+ },
+ {
+  "claim": "Background audio gives runtime while audio plays.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "The background audio mode provides additional runtime as long as the audio plays."
+ },
+ {
+  "claim": "Frontmost sessions end when the user leaves the app.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "The session continues until the time limit expires, your app invalidates the session, or the user explicitly leaves your app"
+ },
+ {
+  "claim": "Background sessions survive the user opening another app.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "continue to run in the background, even if the user dismisses the app or launches another app."
+ },
+ {
+  "claim": "Schedulable sessions can start within 36 hours.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/watchkit/using-extended-runtime-sessions.json",
+  "quote": "sessions can start any time within the next 36 hours."
+ },
+ {
+  "claim": "Apps with an active workout session can run in the background.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "Apps with an active workout session can run in the background, so you need to add the background modes capability to your WatchKit App Extension."
+ },
+ {
+  "claim": "Workout sessions require the Workout processing mode.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "Workout sessions require the Workout processing background mode. If your app plays audio or provides haptic feedback during the workout session, you must also add the Audio background mode."
+ },
+ {
+  "claim": "One workout session at a time.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "Apple Watch runs one workout session at a time. If a second workout starts while your workout is running, your"
+ },
+ {
+  "claim": "Live Activities on the Lock Screen.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "You can then display Live Activities on the Lock Screen, providing health metrics without requiring the person to unlock their phone."
+ },
+ {
+  "claim": "Siri control on the Lock Screen.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "Siri support extends to the Lock Screen, allowing people to start, pause, resume, or cancel workouts hands-free."
+ },
+ {
+  "claim": "Mirroring to the companion iOS device.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "Starts mirroring the workout session to the companion iOS device."
+ }
+]
