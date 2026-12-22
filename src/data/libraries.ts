@@ -63,7 +63,7 @@ export type Library = {
 };
 
 /** The date this file was last written from a successful run. */
-export const LIBRARIES_FETCHED_ON = "2026-12-16";
+export const LIBRARIES_FETCHED_ON = "2026-12-22";
 
 /** Rows the generator expects; it refuses to write fewer. */
 export const LIBRARIES_EXPECTED_ROWS = 20;
@@ -103,16 +103,16 @@ export const LIBRARIES: Library[] = [
     "repo": "agencyenterprise/react-native-healthkit",
     "repoFullName": "agencyenterprise/react-native-health",
     "repoStats": {
-      "stars": 1163,
+      "stars": 1164,
       "openIssues": 157,
       "pushedAt": "2026-04-27",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2024-10-15",
       "sha": "84d946aad6f2",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -151,16 +151,16 @@ export const LIBRARIES: Library[] = [
     "repo": "kingstinct/react-native-healthkit",
     "repoFullName": "kingstinct/react-native-healthkit",
     "repoStats": {
-      "stars": 722,
-      "openIssues": 22,
+      "stars": 723,
+      "openIssues": 24,
       "pushedAt": "2026-12-03",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-12-03",
       "sha": "8a7196fbb830",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -174,7 +174,7 @@ export const LIBRARIES: Library[] = [
     "latestVersion": "6.0.0",
     "latestPublished": "2026-12-11",
     "firstPublished": "2022-05-11",
-    "versionCount": 96,
+    "versionCount": 97,
     "license": "MIT",
     "licenseEvidence": "package.json license",
     "repositoryUrl": "git+https://github.com/matinzd/react-native-health-connect.git",
@@ -194,7 +194,7 @@ export const LIBRARIES: Library[] = [
     "registryStatus": null,
     "distTags": {
       "latest": "6.0.0",
-      "next": "6.0.0-next.ga2d2342"
+      "next": "6.1.0-next.gb3d9d23"
     },
     "wraps": [
       "Health Connect"
@@ -203,16 +203,16 @@ export const LIBRARIES: Library[] = [
     "repo": "matinzd/react-native-health-connect",
     "repoFullName": "matinzd/react-native-health-connect",
     "repoStats": {
-      "stars": 427,
-      "openIssues": 8,
-      "pushedAt": "2026-12-13",
+      "stars": 428,
+      "openIssues": 9,
+      "pushedAt": "2026-12-18",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
-      "date": "2026-12-13",
-      "sha": "9323ed8fc122",
-      "checkedOn": "2026-12-16"
+      "date": "2026-12-18",
+      "sha": "b3d9d23698d1",
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -256,12 +256,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 1,
       "pushedAt": "2026-08-01",
       "archived": true,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-08-01",
       "sha": "36856dff8cfc",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -303,12 +303,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 6,
       "pushedAt": "2026-11-13",
       "archived": true,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-13",
       "sha": "244504d70390",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -353,12 +353,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 6,
       "pushedAt": "2026-09-23",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-09-23",
       "sha": "7666a54bf3a2",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -401,14 +401,14 @@ export const LIBRARIES: Library[] = [
     "repoStats": {
       "stars": 35,
       "openIssues": 4,
-      "pushedAt": "2026-12-15",
+      "pushedAt": "2026-12-22",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
-      "date": "2026-12-13",
-      "sha": "07dd0e0b145a",
-      "checkedOn": "2026-12-16"
+      "date": "2026-12-22",
+      "sha": "a479f7ef0f9f",
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -453,12 +453,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 13,
       "pushedAt": "2025-02-13",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2025-02-13",
       "sha": "59a6dedd4158",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -505,12 +505,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 19,
       "pushedAt": "2026-11-12",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-12",
       "sha": "eb85a7a76be6",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -550,16 +550,16 @@ export const LIBRARIES: Library[] = [
     "repo": "carp-dk/carp-health-flutter",
     "repoFullName": "carp-dk/carp-health-flutter",
     "repoStats": {
-      "stars": 43,
-      "openIssues": 188,
+      "stars": 45,
+      "openIssues": 189,
       "pushedAt": "2026-11-20",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-20",
       "sha": "3c9bb3bc6541",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -570,10 +570,10 @@ export const LIBRARIES: Library[] = [
     "why": "A newer Flutter SDK over HealthKit and Health Connect, first published in November 2025 — the alternative to `health`.",
     "registryUrl": "https://pub.dev/packages/health_connector",
     "description": "The most comprehensive Flutter health SDK for seamless iOS HealthKit and Android Health Connect integration.",
-    "latestVersion": "3.15.0",
-    "latestPublished": "2026-11-23",
+    "latestVersion": "3.16.0",
+    "latestPublished": "2026-12-21",
     "firstPublished": "2025-11-23",
-    "versionCount": 44,
+    "versionCount": 45,
     "license": "MIT",
     "licenseEvidence": "pub.dev tags: license:mit",
     "repositoryUrl": "https://github.com/fam-tung-lam/health_connector/tree/main/packages/health_connector",
@@ -600,15 +600,15 @@ export const LIBRARIES: Library[] = [
     "repoFullName": "fam-tung-lam/health_connector",
     "repoStats": {
       "stars": 16,
-      "openIssues": 12,
-      "pushedAt": "2026-11-23",
+      "openIssues": 8,
+      "pushedAt": "2026-12-21",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
-      "date": "2026-11-23",
-      "sha": "d99789e29461",
-      "checkedOn": "2026-12-16"
+      "date": "2026-12-21",
+      "sha": "f6bce9e47018",
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -650,12 +650,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 2,
       "pushedAt": "2026-10-10",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-10-10",
       "sha": "6dba9c5af44e",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -698,12 +698,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 18,
       "pushedAt": "2024-07-29",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2023-07-04",
       "sha": "d35ff4c4b0d6",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -738,16 +738,16 @@ export const LIBRARIES: Library[] = [
     "repo": "cyberjunky/python-garminconnect",
     "repoFullName": "cyberjunky/python-garminconnect",
     "repoStats": {
-      "stars": 3330,
+      "stars": 3351,
       "openIssues": 8,
       "pushedAt": "2026-12-06",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-12-06",
       "sha": "453af0623179",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -782,16 +782,16 @@ export const LIBRARIES: Library[] = [
     "repo": "matin/garth",
     "repoFullName": "matin/garth",
     "repoStats": {
-      "stars": 820,
+      "stars": 822,
       "openIssues": 12,
       "pushedAt": "2026-06-09",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-03-28",
       "sha": "f99159a15c4c",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -826,16 +826,16 @@ export const LIBRARIES: Library[] = [
     "repo": "stravalib/stravalib",
     "repoFullName": "stravalib/stravalib",
     "repoStats": {
-      "stars": 1003,
+      "stars": 1002,
       "openIssues": 20,
       "pushedAt": "2026-12-12",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-12-12",
       "sha": "47fc767c8b9d",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -874,12 +874,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 2,
       "pushedAt": "2026-11-14",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-09",
       "sha": "50ecd2499f6a",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -918,12 +918,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 7,
       "pushedAt": "2024-04-23",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2024-04-23",
       "sha": "35fd39c1b1ad",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -960,12 +960,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 61,
       "pushedAt": "2024-07-23",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2019-08-12",
       "sha": "6a0a7cba26c2",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   },
   {
@@ -1004,12 +1004,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 10,
       "pushedAt": "2022-04-22",
       "archived": false,
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2022-03-05",
       "sha": "69c21c32449b",
-      "checkedOn": "2026-12-16"
+      "checkedOn": "2026-12-22"
     }
   }
 ];
