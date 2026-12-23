@@ -6,10 +6,10 @@
  * GENERATED — do not hand-edit; regenerate with NODE_USE_ENV_PROXY=1 node scripts/fetch-bluetooth-gatt.mjs
  *
  * Source: https://bitbucket.org/bluetooth-SIG/public (branch main)
- *   commit d546b61975b5aef754cece64eae4579c9c79410c (committed 2026-12-16), read as https://bitbucket.org/bluetooth-SIG/public/get/d546b61975b5aef754cece64eae4579c9c79410c.tar.gz
+ *   commit 5f77b4b24eb9b33e9d63f4be54d43f153cc87f30 (committed 2026-12-18), read as https://bitbucket.org/bluetooth-SIG/public/get/5f77b4b24eb9b33e9d63f4be54d43f153cc87f30.tar.gz
  *   assigned_numbers/uuids/service_uuids.yaml, assigned_numbers/uuids/characteristic_uuids.yaml, assigned_numbers/uuids/units.yaml,
  *   assigned_numbers/profiles_and_services/<x>/<x>_permitted_characteristics.yaml, gss/*.yaml
- * Fetched: 2026-12-16
+ * Fetched: 2026-12-23
  *
  * Terms. The repository has no README or licence file. Every file read
  * (286) carries the same notice, kept verbatim in BT_GATT_TERMS. It says:
@@ -29,15 +29,15 @@
  */
 
 /** The date the generator last read the repository. */
-export const BT_GATT_FETCHED_ON = "2026-12-16";
+export const BT_GATT_FETCHED_ON = "2026-12-23";
 
 /** Where this file was read from: repository, branch, the commit at its head, and the archive. */
 export const BT_GATT_SOURCE = {
   "repository": "https://bitbucket.org/bluetooth-SIG/public",
   "branch": "main",
-  "commit": "d546b61975b5aef754cece64eae4579c9c79410c",
-  "commitDate": "2026-12-16",
-  "archive": "https://bitbucket.org/bluetooth-SIG/public/get/d546b61975b5aef754cece64eae4579c9c79410c.tar.gz",
+  "commit": "5f77b4b24eb9b33e9d63f4be54d43f153cc87f30",
+  "commitDate": "2026-12-18",
+  "archive": "https://bitbucket.org/bluetooth-SIG/public/get/5f77b4b24eb9b33e9d63f4be54d43f153cc87f30.tar.gz",
   "description": "Public YAML files for Bluetooth SIG Assigned Numbers, GATT Specification Supplement, and Device Properties",
   "files": {
     "serviceUuids": "assigned_numbers/uuids/service_uuids.yaml",
