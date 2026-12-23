@@ -171,15 +171,15 @@
     },
     {
       "file": "health-mcp-servers-2026.csv",
-      "bytes": 234743,
-      "rows": 371,
-      "sha256": "0f693ee2a4a1add38d6a033ce3b9c3789e3e6b65acd6e3f6d3837ed3e24d52a0"
+      "bytes": 256961,
+      "rows": 407,
+      "sha256": "fbd6a843266809b3a5ad40c51968db7fef97ee2a4accfdbda41b80c030a7341c"
     },
     {
       "file": "health-mcp-servers-2026.json",
-      "bytes": 445362,
-      "rows": 371,
-      "sha256": "227c59041437e11cc4049028e548c4d1062c3a9bed7430205b60804a7317040d"
+      "bytes": 487864,
+      "rows": 407,
+      "sha256": "0e7f72d449c087e0e6d36351d22fab67d3e90d9de577ae3809a0b800978887e1"
     },
     {
       "file": "healthkit-metadata-keys-2026.csv",
