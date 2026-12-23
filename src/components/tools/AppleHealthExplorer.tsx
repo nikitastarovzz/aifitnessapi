@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AppleHealthOutputs, { type DailyData } from "./AppleHealthOutputs";
 
 /**
  * The Apple Health export explorer.
@@ -12,6 +13,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
  * Nothing is uploaded: there is no server code behind this page, and the only
  * network request it can make is fetching the site's own synthetic sample
  * when the reader asks for it.
+ *
+ * The year poster and the AI-ready file (AppleHealthOutputs.tsx) are built in
+ * the tab from the one-source-per-day values the same pass produces.
  *
  * If the browser cannot start a module worker, the same modules run on the
  * main thread instead (slower, and the page may stutter on a large file).
@@ -43,6 +47,7 @@ type Summary = {
   elements: number;
   leftover: number;
   entryName: string;
+  daily: DailyData;
 };
 
 type Metric = "sum" | "mean" | "count" | "minutes" | "max";
@@ -55,20 +60,23 @@ const METRIC_LABEL: Record<Metric, string> = {
 };
 
 const SAMPLE_URL = "/samples/apple-health-export-synthetic.zip";
+const EXAMPLE_POSTER = "/samples/apple-health-year-poster-synthetic.svg";
 
 type Msg = { cmd: "scan" | "csv"; file: File; type?: string; kind?: string };
 type Job = { msg: Msg; resolve: (v: Record<string, unknown>) => void; reject: (e: Error) => void; onProgress: (f: number) => void };
 
 /** The same work on the main thread: the fallback when no worker runs. */
 async function runOnMainThread(msg: Msg, onProgress: (f: number) => void): Promise<Record<string, unknown>> {
-  const [{ createAggregator, createCsvCollector }, { scanExport }] = await Promise.all([
+  const [{ createAggregator, createCsvCollector }, { createDailyAggregator }, { scanExport }] = await Promise.all([
     import("@/lib/appleHealthExport.mjs"),
+    import("@/lib/appleHealthDaily.mjs"),
     import("@/lib/appleHealthRead.mjs"),
   ]);
   if (msg.cmd === "scan") {
     const agg = createAggregator();
-    const stats = await scanExport(msg.file, [agg], onProgress);
-    return { summary: { ...agg.result(), ...stats } };
+    const daily = createDailyAggregator();
+    const stats = await scanExport(msg.file, [agg, daily], onProgress);
+    return { summary: { ...agg.result(), ...stats, daily: daily.result() } };
   }
   const col = createCsvCollector(msg.type ?? "", msg.kind ?? "record");
   await scanExport(msg.file, [col], onProgress);
@@ -366,6 +374,26 @@ export default function AppleHealthExplorer({ lookup }: { lookup: HkLookup }) {
         </div>
       )}
 
+      {(status === "idle" || status === "error") && (
+        <figure className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center" data-explorer-example>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={EXAMPLE_POSTER}
+            width={1800}
+            height={2400}
+            loading="lazy"
+            alt="Example year poster drawn from the synthetic sample: 365 rays around a circle, one per day of 2025, longer and lighter for days with more steps, with a ring of dots marking workout days."
+            className="h-auto w-full max-w-[17rem] rounded-lg shadow-lg"
+          />
+          <figcaption className="text-sm leading-relaxed text-[var(--muted)]">
+            <strong className="block text-base text-[var(--fg)]">One mark for every day of your year</strong>
+            Open an export and you get this poster from your own numbers, as a PNG large enough to print, a social
+            card or an SVG. Below it: a summary file for an AI assistant, then every record type with a chart and a
+            CSV. The example uses generated data.
+          </figcaption>
+        </figure>
+      )}
+
       {summary && (
         <div className="mt-6" data-explorer-summary>
           {isSample && (
@@ -373,7 +401,9 @@ export default function AppleHealthExplorer({ lookup }: { lookup: HkLookup }) {
               Synthetic sample: generated data from a fixed seed, not anyone&rsquo;s health record.
             </p>
           )}
-          <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+          <AppleHealthOutputs daily={summary.daily} synthetic={isSample} />
+          <h3 className="mt-10 text-lg font-semibold text-[var(--fg)]">What is in the file</h3>
+          <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             {[
               ["Records", fmt(summary.records)],
               ["Workouts", fmt(summary.workouts)],
@@ -430,7 +460,7 @@ export default function AppleHealthExplorer({ lookup }: { lookup: HkLookup }) {
                   Apple describes this type as {lookup[current.type]!.aggregation}, so the default view is the daily{" "}
                   {lookup[current.type]!.aggregation === "cumulative" ? "total" : "mean"}.
                   {lookup[current.type]!.aggregation === "cumulative" &&
-                    " A daily total adds every source, so if a phone and a watch both counted the same walk, both counts are in it."}
+                    " This chart adds every source, so if a phone and a watch both counted the same walk, both counts are in it. The poster keeps one source per day instead."}
                 </p>
               )}
             </section>

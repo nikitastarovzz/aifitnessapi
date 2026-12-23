@@ -269,7 +269,7 @@ export const TOOL_PLANNERS: Tool[] = [
     path: "/tools/apple-health-explorer",
     name: "Apple Health export explorer",
     blurb:
-      "Open your iPhone Health export.zip in the browser: record types with counts and dates, sources, a daily chart and a CSV per type. Nothing is uploaded.",
+      "Open your iPhone Health export.zip in the browser: a printable poster of your year, a summary file for an AI assistant, charts and a CSV per type. No upload.",
   },
   {
     path: "/tools/gym-software-api-matrix",
