@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "files": [
     {
       "file": "bluetooth-fitness-gatt-2026.csv",
@@ -51,15 +51,15 @@
     },
     {
       "file": "fitness-api-docs-drift-2026.csv",
-      "bytes": 199779,
-      "rows": 1673,
-      "sha256": "25dca72aece4ea51383b636c800fb50f8513144d0312f2108fba1ed54c99ab18"
+      "bytes": 206306,
+      "rows": 1732,
+      "sha256": "c3b6d6e6e077680305718508c40a1faf95afe799203cf212a94782c3d8711ff6"
     },
     {
       "file": "fitness-api-docs-drift-2026.json",
-      "bytes": 585570,
-      "rows": 1673,
-      "sha256": "b5f39a10296f604e3c1afec078c64e5439b5df8b5ddc1e75cfd52e87f7c6f902"
+      "bytes": 605423,
+      "rows": 1732,
+      "sha256": "b5a2acac1d6c09e05d9fdf2afe0d561babbc2d58d685f7abd2888126f2a59fbc"
     },
     {
       "file": "fitness-api-glossary-2026.csv",
@@ -87,15 +87,15 @@
     },
     {
       "file": "fitness-api-shutdown-notice-2026.csv",
-      "bytes": 8018,
-      "rows": 15,
-      "sha256": "376e33a462e603d3704a0a6fba0219279d07c3504a1b8977b23c03de371ed9af"
+      "bytes": 8770,
+      "rows": 16,
+      "sha256": "9b54bd7f1162cf97ef1f1ca95c6d64f7431e30a90417f16a3ff27061c16a40b5"
     },
     {
       "file": "fitness-api-shutdown-notice-2026.json",
-      "bytes": 16908,
-      "rows": 15,
-      "sha256": "cc493311b8c7f629f45c2bf2d7256741dffd5b0cdf3b02b6d07591a03a4da045"
+      "bytes": 18092,
+      "rows": 16,
+      "sha256": "5cdd37b4e856286e4302998fb3a875b2ebc39f1a0f8b4a44b75990e4e82004a3"
     },
     {
       "file": "fitness-apis-2026.csv",

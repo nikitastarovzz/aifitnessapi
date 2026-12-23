@@ -1,20 +1,22 @@
 /**
- * The deprecation scanner's engine: find references to shut-down, dying or
- * deprecated fitness APIs and SDKs in text (ops/VIRAL-20-2026-11-06.md items
- * 14 and 15).
+ * The deprecation scanner's engine: find references to shut-down, dying,
+ * deprecated or moving fitness APIs and SDKs in text
+ * (ops/VIRAL-20-2026-11-06.md items 14 and 15).
  *
  * One file, no imports, no Node or DOM APIs, so it runs unchanged in three
  * places:
  *   - the browser, on /tools/deprecation-scanner (src/components/tools/DeprecationScanner.tsx);
- *   - the GitHub Action, which ships a byte-for-byte copy of this file as
- *     actions/fitness-api-deprecation-check/dist/scan.mjs;
+ *   - the one-file command-line checker, which carries this source before its
+ *     runner (src/lib/deprecationCli.mjs): public/kit/deprecation-check.mjs,
+ *     the npm package in packages/deprecation-check and the GitHub Action's
+ *     dist/, all the same bytes;
  *   - node --test (scripts/deprecation-scan.test.mjs).
  *
  * It knows nothing about any vendor. The rules come from the generated bundle
- * (src/data/deprecationRules.json, the same bytes as the action's
- * dist/rules.json), written by scripts/build-deprecation-rules.mjs from the
- * site's sourced data. qa's DEPRECATION-RULES-STALE fails when either copy, or
- * this file's copy, differs from what the generator would write.
+ * (src/data/deprecationRules.json), written by
+ * scripts/build-deprecation-rules.mjs from the site's sourced data. qa's
+ * DEPRECATION-RULES-STALE fails when a copy differs from what the generator
+ * would write.
  */
 
 /** A line carrying this marker is skipped (for a reference you keep on purpose). */
@@ -112,12 +114,13 @@ export function scanText(text, { compiled, filename, context } = {}) {
 }
 
 /**
- * How serious a hit is, from the graveyard entry it belongs to:
+ * How serious a hit is, from the entry it belongs to:
  *   "error"   — the vendor says it is gone (dead), or it is dying and the end
  *               date the vendor gave has passed;
  *   "warning" — dying with the end still ahead, or deprecated (the vendor says
  *               deprecated or unsupported; a date there is when that happened,
- *               not an end).
+ *               not an end), or moving (the vendor is changing the address and
+ *               gives no end for the old one), whatever the date.
  * `today` is YYYY-MM-DD. A fuzzy end ("2026") counts as passed only after its
  * last day, so the scanner never claims an end the source does not state.
  */
@@ -142,15 +145,23 @@ export function describeHits(hits, bundle, today = todayUtc()) {
   });
 }
 
-/** Counts by severity and by entry. */
+/** Counts by severity and by entry. `moving` is the part of `warnings` on an address that is changing, not ending. */
 export function summarize(described) {
-  const out = { total: described.length, errors: 0, warnings: 0, entries: {} };
+  const out = { total: described.length, errors: 0, warnings: 0, moving: 0, entries: {} };
   for (const d of described) {
     if (d.severity.level === "error") out.errors++;
     else out.warnings++;
+    if (d.entry.status === "moving") out.moving++;
     out.entries[d.entry.id] = (out.entries[d.entry.id] ?? 0) + 1;
   }
   return out;
+}
+
+/** The counts in words, shared by the page and the job summary. `total` must not be 0. */
+export function countsText(sum) {
+  const parts = [`${sum.errors} to APIs that are gone or past the date their vendor gave`, `${sum.warnings - sum.moving} to deprecated or dying ones`];
+  if (sum.moving) parts.push(`${sum.moving} to an address that is moving, with no end date for the old one`);
+  return parts.join(", ");
 }
 
 /** One plain-text sentence for a hit: what happened and what replaces it. */

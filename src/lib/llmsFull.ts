@@ -1,6 +1,6 @@
 import { schemaCapsule } from "@/lib/unifiedSchemaView";
 import { converterCapsule, fitbitToolCapsule } from "@/lib/schemaToolsText";
-import { DS_PATH, DS_PRIMARY_QUERY, dsActionText, dsCapsule } from "@/lib/deprecationScannerText";
+import { DS_PATH, DS_PRIMARY_QUERY, dsActionText, dsCapsule, dsCliCommands, dsCliText } from "@/lib/deprecationScannerText";
 import { site, absoluteUrl } from "@/lib/site";
 import { COVERAGE_PATH, RATE_LIMIT_PATH, coverageCapsule, rateLimitCapsule } from "@/lib/coverageView";
 import { MOVENET_VERIFIED_ON, POSE_DETECTION_VERSION, TASKS_VISION_VERSION, TFJS_VERSION } from "@/lib/poseBenchmark";
@@ -430,7 +430,7 @@ function toolLines(): string[] {
   out.push(`## Fitness API deprecation scanner (runs on your device) — ${absoluteUrl(DS_PATH)}`);
   out.push(`Primary query: ${DS_PRIMARY_QUERY}`);
   out.push("");
-  out.push(`${dsCapsule()} ${dsActionText()}`);
+  out.push(`${dsCapsule()} ${dsActionText()} Command line: ${dsCliCommands().replace("\n", " && ")}. ${dsCliText()}`);
   out.push("");
   out.push(`## Bluetooth heart-rate lab (runs on your device) — ${absoluteUrl("/tools/heart-rate-lab")}`);
   out.push("Primary query: does my heart rate strap send rr intervals");
@@ -539,7 +539,7 @@ function toolLines(): string[] {
   out.push("Primary query: apple health export.xml viewer");
   out.push("");
   out.push(
-    "A client-side tool that opens the file the iPhone Health app makes with Export All Health Data (Apple's iPhone User Guide, read 2026-11-05: \"all of your health and fitness data from Health in XML format\"). The reader picks export.zip or export.xml; a Web Worker streams it in chunks (ZIP central directory read, only export.xml inflated with the browser's DecompressionStream) and keeps per-type summaries, so a file of hundreds of megabytes does not have to fit in memory. It lists every record type with count, first and last date, units and sources, the devices named in the file, a daily chart for a chosen type (daily total for types Apple describes as cumulative, daily mean for discrete ones, grouped by the calendar day written on each record) and a CSV per type built by a second pass over the local file. Types link to the site's HealthKit identifier pages. Nothing is uploaded; the page has no server code. Apple publishes no schema for export.xml that the site could find, so the page describes the elements and attributes the tool reads (Record, Workout, ActivitySummary, ExportDate) as its own behavior, not as Apple's format. A synthetic, labeled sample ZIP is provided.",
+    "A client-side tool that opens the file the iPhone Health app makes with Export All Health Data (Apple's iPhone User Guide, read 2026-12-23: \"all of your health and fitness data from Health in XML format\"). The reader picks export.zip or export.xml; a Web Worker streams it in chunks (ZIP central directory read, only export.xml inflated with the browser's DecompressionStream) and keeps per-type summaries, so a file of hundreds of megabytes does not have to fit in memory. It lists every record type with count, first and last date, units and sources, the devices named in the file, a daily chart for a chosen type (daily total for types Apple describes as cumulative, daily mean for discrete ones, grouped by the calendar day written on each record) and a CSV per type built by a second pass over the local file. From the same pass it draws a poster of one calendar year or of all years, one mark per day with workout days marked, saved in the browser as a print-size PNG, a 1200 by 630 card or an SVG, and writes a Markdown summary of under 200 KB for an AI assistant (daily rows for the last year, weekly and monthly before, units, definitions, gaps, no source or device names, an instruction not to diagnose). Both keep one source per day, the one with the highest total, so a phone and a watch that counted the same walk are not added together; the page says the result can differ from the Health app, and days without records are no data, not zero. Types link to the site's HealthKit identifier pages. Nothing is uploaded; the page has no server code. Apple publishes no schema for export.xml that the site could find, so the page describes the elements and attributes the tool reads (Record, Workout, ActivitySummary, ExportDate) as its own behavior, not as Apple's format. A synthetic, labeled sample ZIP is provided.",
   );
   out.push("");
   out.push(`## My stack: deadlines and changes for the APIs you use — ${absoluteUrl("/my-stack")}`);

@@ -93,7 +93,7 @@ jobs:
             echo "Only counters / activity dates / check stamps moved:"
             printf '%s\n' "$changed"
             echo "Holding this back until the month's first run so it does not redeploy the site."
-            git checkout -- src/data/libraries.ts AWESOME.md src/data/deprecationRules.json actions/fitness-api-deprecation-check/dist ops/sources/evidence/tools-deprecation-scanner.json
+            git checkout -- src/data/libraries.ts AWESOME.md src/data/deprecationRules.json actions/fitness-api-deprecation-check/dist public/kit/deprecation-check.mjs packages/deprecation-check/deprecation-check.mjs ops/sources/evidence/tools-deprecation-scanner.json
             exit 0
           fi
           if [ -z "$meaningful" ]; then
@@ -105,7 +105,7 @@ jobs:
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/libraries.ts AWESOME.md src/data/deprecationRules.json actions/fitness-api-deprecation-check/dist ops/sources/evidence/tools-deprecation-scanner.json
+          git add src/data/libraries.ts AWESOME.md src/data/deprecationRules.json actions/fitness-api-deprecation-check/dist public/kit/deprecation-check.mjs packages/deprecation-check/deprecation-check.mjs ops/sources/evidence/tools-deprecation-scanner.json
           git commit -m "Refresh open-source library tracker"
 
           # Via a PR with auto-merge, not a direct push: main requires a pull

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Build the deprecation scanner's rules (ops/VIRAL-20-2026-11-06.md items 14
- * and 15): one bundle that /tools/deprecation-scanner and the GitHub Action
- * actions/fitness-api-deprecation-check both run, so they cannot disagree.
+ * and 15): one bundle that /tools/deprecation-scanner, the GitHub Action
+ * actions/fitness-api-deprecation-check and the one-file command-line checker
+ * all run, so they cannot disagree.
  *
  *   node scripts/build-deprecation-rules.mjs          write
  *   node scripts/build-deprecation-rules.mjs --check  exit 1 if any output is stale (qa's DEPRECATION-RULES-STALE)
@@ -12,13 +13,16 @@
  *   src/lib/fitbitGoogleMap.ts       every Fitbit Web API endpoint (src/data/fitbitWebApi.ts, read through
  *                                    source snapshots) and what Google's migration tables put in its place
  *   src/data/libraries.ts            registry packages whose registry description names a dead API
- *   src/data/deprecationSignatures.ts  hand-sourced patterns for the other graveyard entries
- *   src/lib/deprecationScan.mjs      the engine, copied into the Action
+ *   src/data/deprecationSignatures.ts  hand-sourced patterns for the other graveyard entries, and
+ *                                    MOVING_ENTRIES: addresses a vendor is changing without ending the old one
+ *   src/lib/deprecationCli.mjs       the command-line runner
+ *   src/lib/deprecationScan.mjs      the engine
  *
  * Writes:
  *   src/data/deprecationRules.json                              the bundle the page imports
- *   actions/fitness-api-deprecation-check/dist/rules.json       the same bytes, for the Action
- *   actions/fitness-api-deprecation-check/dist/scan.mjs         the engine, byte for byte
+ *   public/kit/deprecation-check.mjs                            engine + runner + rules in one file, served by the site
+ *   packages/deprecation-check/deprecation-check.mjs            the same bytes, for the npm package
+ *   actions/fitness-api-deprecation-check/dist/deprecation-check.mjs  the same bytes, for the Action
  *   ops/sources/evidence/tools-deprecation-scanner.json         every hand-sourced quote, for source-quotes.yml
  *
  * Rules the build enforces (exit non-zero rather than publish a weaker set):
@@ -27,6 +31,8 @@
  *   - every rule's example, scanned by the engine, is claimed by that rule
  *     (no rule shadows another on its own example);
  *   - every graveyard entry has a rule or a NOT_SCANNED reason;
+ *   - a moving entry is not in the graveyard, has a rule, and its notice says
+ *     the vendor gives no end date for the old address;
  *   - every Fitbit endpoint row is covered, and the rule count is not short.
  */
 import fs from "node:fs";
@@ -38,11 +44,15 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const CHECK = process.argv.includes("--check");
 const OUT = {
   site: "src/data/deprecationRules.json",
-  actionRules: "actions/fitness-api-deprecation-check/dist/rules.json",
-  actionScan: "actions/fitness-api-deprecation-check/dist/scan.mjs",
+  cli: [
+    "public/kit/deprecation-check.mjs",
+    "packages/deprecation-check/deprecation-check.mjs",
+    "actions/fitness-api-deprecation-check/dist/deprecation-check.mjs",
+  ],
   evidence: "ops/sources/evidence/tools-deprecation-scanner.json",
 };
 const ENGINE = "src/lib/deprecationScan.mjs";
+const RUNNER = "src/lib/deprecationCli.mjs";
 /** Fewer than this many rules means a parse came up short. */
 const EXPECTED_MIN_RULES = 120;
 
@@ -83,6 +93,31 @@ for (const e of GRAVEYARD) {
     replacedBy: e.replacedBy,
     graveyard: `/graveyard#${e.id}`,
     migrate: sig.MIGRATION_PAGES[e.id] ?? e.page ?? null,
+  };
+}
+// Moving, not retired: no end, no graveyard link, never counted with the graves.
+const movingById = new Map(sig.MOVING_ENTRIES.map((e) => [e.id, e]));
+for (const e of sig.MOVING_ENTRIES) {
+  if (graveById.has(e.id)) fail(`moving entry ${e.id} is also a graveyard entry`);
+  if (!/\bno end date\b/.test(e.notice)) fail(`moving entry ${e.id}: its notice must say there is no end date for the old address`);
+  entries[e.id] = {
+    id: e.id,
+    name: e.name,
+    vendor: e.vendor,
+    kind: e.kind,
+    status: "moving",
+    statusLabel: "Moving",
+    end: null,
+    endText: fmtGraveDate(null),
+    endLast: null,
+    endLabel: e.notice,
+    quote: e.source.quote,
+    url: e.source.url,
+    publisher: e.source.publisher,
+    checkedOn: e.source.checkedOn,
+    replacedBy: e.replacedBy,
+    graveyard: null,
+    migrate: e.migrate,
   };
 }
 
@@ -220,7 +255,7 @@ const fitbitFallbacks = [
 const sigRules = [];
 const evidence = [];
 for (const s of sig.DEPRECATION_SIGNATURES) {
-  const entry = graveById.get(s.entry) ?? fail(`${s.id}: no graveyard entry ${s.entry}`);
+  const entry = graveById.get(s.entry) ?? movingById.get(s.entry) ?? fail(`${s.id}: no graveyard or moving entry ${s.entry}`);
   if (!s.source.quote.includes(s.literal)) fail(`${s.id}: literal ${JSON.stringify(s.literal)} is not in its quote`);
   for (const x of s.extraSources ?? []) if (!x.quote.includes(x.literal)) fail(`${s.id}: extra literal ${JSON.stringify(x.literal)} is not in its quote`);
   let rx;
@@ -251,7 +286,8 @@ for (const s of sig.DEPRECATION_SIGNATURES) {
     patterns: [{ re: s.pattern, ...(s.flags ? { flags: s.flags } : {}) }],
     ...(s.contexts ? { contexts: s.contexts } : {}),
     ...(s.fallback ? { fallback: true } : {}),
-    specificity: 100 + s.literal.length,
+    // A fallback sorts below every specific signature, however long its literal.
+    specificity: s.fallback ? s.literal.length : 100 + s.literal.length,
     replacement: s.replacement ?? entry.replacedBy,
     replacementNote: null,
     replacementQuotes: (s.replacementQuotes ?? []).map((q) => ({ url: q.url, quote: q.quote })),
@@ -322,6 +358,7 @@ for (const e of GRAVEYARD) {
   if (!why) fail(`graveyard entry ${e.id} has no rule and no NOT_SCANNED reason`);
   notScanned.push({ entry: e.id, name: e.name, reason: why });
 }
+for (const id of movingById.keys()) if (!scanned.delete(id)) fail(`moving entry ${id} has no rule`);
 const partial = Object.entries(sig.NOT_SCANNED)
   .filter(([k]) => k.includes("#"))
   .map(([k, reason]) => ({ entry: k.split("#")[0], name: graveById.get(k.split("#")[0])?.name ?? fail(`NOT_SCANNED ${k}: no entry`), reason }));
@@ -336,6 +373,7 @@ const bundle = {
     LIBRARIES_FETCHED_ON,
     ...GRAVEYARD.map((e) => e.source.checkedOn),
     ...sig.DEPRECATION_SIGNATURES.map((s) => s.source.checkedOn),
+    ...sig.MOVING_ENTRIES.map((e) => e.source.checkedOn),
   ]),
   inputs: {
     graveyard: newest(GRAVEYARD.map((e) => e.source.checkedOn)),
@@ -348,7 +386,9 @@ const bundle = {
     rules: rules.length,
     fitbitEndpointRules: fitbitRules.length,
     fitbitEndpoints: fg.FG_ROWS.length,
+    // Graveyard entries with a rule; a moving address is not a retired API.
     entries: scanned.size,
+    moving: movingById.size,
   },
   entries,
   rules,
@@ -366,15 +406,76 @@ void fileContext;
 
 // ------------------------------------------------------------------ write / check
 const json = `${JSON.stringify(bundle, null, 2)}\n`;
-const engine = fs.readFileSync(path.join(ROOT, ENGINE), "utf8");
-const scanCopy = `// GENERATED by scripts/build-deprecation-rules.mjs: a byte-for-byte copy of ${ENGINE} below this line. Do not edit.\n${engine}`;
+const cli = singleFile();
+
+/**
+ * The one-file checker: the runner, the engine and the rules. The runner's
+ * import of the engine is dropped because the engine precedes it in the same
+ * module; everything else is the source as written.
+ */
+function singleFile() {
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+  const importRe = /^import \{[^}]*\} from "\.\/deprecationScan\.mjs";\n/m;
+  const runner = read(RUNNER);
+  if (!importRe.test(runner)) fail(`${RUNNER} no longer imports ./deprecationScan.mjs in the form this build removes`);
+  // What a scan needs: the evidence behind each pattern stays on the site.
+  const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+  const line = (o) => JSON.stringify(o);
+  const ruleKeys = ["id", "entry", "label", "patterns", "contexts", "requiresFile", "fallback", "specificity", "replacement", "replacementNote"];
+  const entryKeys = ["id", "name", "vendor", "status", "statusLabel", "end", "endText", "endLast", "endLabel", "quote", "url", "publisher", "checkedOn", "migrate"];
+  const used = new Set(rules.map((r) => r.entry));
+  return [
+    "#!/usr/bin/env node",
+    "/**",
+    " * fitness-api-deprecation-check, one file: finds references to shut-down,",
+    " * dying, deprecated or moving fitness APIs and SDKs in source code.",
+    " *",
+    " *   node deprecation-check.mjs [paths...]     (--help lists the options)",
+    " *",
+    " * Node 18 or newer, no dependencies. It reads files under the paths you give",
+    " * it, makes no network request and uploads nothing.",
+    " *",
+    ` * GENERATED by scripts/build-deprecation-rules.mjs from ${RUNNER},`,
+    ` * ${ENGINE} and src/data/deprecationRules.json in`,
+    " * https://github.com/nikitastarovzz/aifitnessapi. Do not edit.",
+    ` * Rules built ${bundle.updated}. Every pattern's source is quoted on`,
+    ` * ${site.url}/tools/deprecation-scanner.`,
+    " *",
+    " * MIT License. Copyright (c) 2026 Nikita Starov. Quoted vendor text belongs to",
+    " * its publisher.",
+    " */",
+    "",
+    // The engine first: the runner reads its constants as it loads.
+    "// ===== engine =====",
+    read(ENGINE).trimEnd(),
+    "",
+    "// ===== runner =====",
+    runner.replace(importRe, "").trimEnd(),
+    "",
+    "// ===== rules =====",
+    "export const BUNDLE = {",
+    `  site: ${line(bundle.site)},`,
+    `  updated: ${line(bundle.updated)},`,
+    `  counts: ${line(bundle.counts)},`,
+    "  entries: {",
+    ...Object.values(entries).filter((e) => used.has(e.id)).map((e) => `    ${line(e.id)}: ${line(pick(e, entryKeys))},`),
+    "  },",
+    "  rules: [",
+    ...rules.map((r) => `    ${line(pick(r, ruleKeys))},`),
+    "  ],",
+    "};",
+    "",
+    "if (isMain(import.meta.url)) process.exitCode = main(BUNDLE);",
+    "",
+  ].join("\n");
+}
+
 // One row per passage: a shared source (Strava's basePath) is checked once.
 const evidenceRows = evidence.filter((r, i) => evidence.findIndex((x) => x.url === r.url && x.quote === r.quote) === i);
 const evidenceJson = `${JSON.stringify(evidenceRows, null, 2)}\n`;
 const outputs = [
   [OUT.site, json],
-  [OUT.actionRules, json],
-  [OUT.actionScan, scanCopy],
+  ...OUT.cli.map((f) => [f, cli]),
   [OUT.evidence, evidenceJson],
 ];
 if (CHECK) {
@@ -390,6 +491,6 @@ if (CHECK) {
     fs.writeFileSync(path.join(ROOT, f), body);
   }
   console.log(
-    `build-deprecation-rules: ${rules.length} rules (${fitbitRules.length} Fitbit endpoint paths covering ${fg.FG_ROWS.length} endpoints, ${sigRules.length} signatures, ${libRules.length} packages) over ${scanned.size} graveyard entries; ${notScanned.length} not scanned; ${evidenceRows.length} evidence rows`,
+    `build-deprecation-rules: ${rules.length} rules (${fitbitRules.length} Fitbit endpoint paths covering ${fg.FG_ROWS.length} endpoints, ${sigRules.length} signatures, ${libRules.length} packages) over ${scanned.size} graveyard entries and ${movingById.size} moving; ${notScanned.length} not scanned; ${evidenceRows.length} evidence rows`,
   );
 }

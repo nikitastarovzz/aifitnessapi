@@ -1,8 +1,8 @@
 ---
 path: "/integrate/strava-api"
-translatedOn: "2026-11-04"
+translatedOn: "2026-12-23"
 sourceUpdated: "2026-10-17"
-sourceHash: "ec657c66bd6b0521"
+sourceHash: "1e3db8293b935f75"
 metaTitle: "API do Strava (2026): single-player, 10 atletas, revisão"
 metaDescription: >-
   Apps novos da API do Strava começam em single-player; um upgrade autosserviço libera 10 atletas, mais pede revisão. 200 requisições/15 min, OAuth, webhook.
@@ -10,7 +10,7 @@ h1: "Guia de integração da API do Strava (2026)"
 answer: >-
   A API do Strava dá ao seu app as atividades, rotas, equipamentos e o perfil de um atleta via OAuth 2.0: você leva o atleta à tela de consentimento do Strava, troca o code devolvido por um access token de seis horas e um refresh token que pode mudar a cada renovação, e chama a API REST v3 com um token Bearer. O acesso tem um portão antes de qualquer código rodar: o Strava diz que uma assinatura é pré-requisito para criar um app, todo app novo começa no modo single-player, em que só a sua própria conta pode se conectar, um upgrade autosserviço eleva isso a 10 atletas, e mais de 10 exige a revisão do Strava. Use a única assinatura de webhook que cada app pode ter em vez de fazer polling, e leia os headers de limite de requisições geral e de não upload em toda resposta.
 cta: >-
-  Relemos a documentação e os termos de desenvolvedor do Strava periodicamente, então você fica sabendo de mudanças de nível de acesso, de limite de requisições e de endpoint, como a troca de URL base em 2027, antes que elas quebrem a sua sincronização.
+  Relemos a documentação e os termos de desenvolvedor do Strava periodicamente, então você fica sabendo de mudanças de nível de acesso, de limite de requisições e de endpoint, como a troca de URL base em 2027, a tempo de se planejar para elas.
 faqs:
   - q: "A API do Strava exige aprovação para uso?"
     a: >-
@@ -208,7 +208,7 @@ Se a sua integração atual é anterior a esses termos, [como se adaptar às mud
 | 21 de maio de 2026 | Mensagens de séries do FIT ingeridas para treino de força; uploads em JSON para treino com pesos |
 | 1º de junho de 2026 | Novos API Agreement e API Policy; endpoint de revogação introduzido; nível da aplicação mostrado no painel; acesso ampliado autosserviço para desenvolvedores em modo single-player |
 | 1º de setembro de 2026 | Endpoints Club Activities, Club Members e Club Admins removidos; Explore Segments restrito a desenvolvedores aprovados no Extended Access Tier |
-| 4 de janeiro de 2027 | A nova URL base `https://api-v3.strava.com` passa a estar disponível, substituindo `https://www.strava.com/api/v3` |
+| 4 de janeiro de 2027 | A nova URL base `https://api-v3.strava.com` passa a estar disponível. A URL base está mudando de `https://www.strava.com/api/v3`, e o changelog não informa data de fim para a antiga |
 | 1º de junho de 2027 | `oauth/revoke` passa a ser o único endpoint de desautorização suportado |
 
 Planeje já a troca de URL base: faça do host um valor de configuração, e não um literal em cada chamada.

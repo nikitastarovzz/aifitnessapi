@@ -4,10 +4,11 @@
  * runs the streaming scan off the main thread so a large export does not
  * freeze the page.
  *
- *   { id, cmd: "scan", file }              → progress…, then { id, ok, summary }
+ *   { id, cmd: "scan", file }              → progress…, then { id, ok, summary } (summary.daily feeds the poster and the AI-ready file)
  *   { id, cmd: "csv", file, type, kind }   → progress…, then { id, ok, rows, blob }
  */
 import { createAggregator, createCsvCollector } from "./appleHealthExport.mjs";
+import { createDailyAggregator } from "./appleHealthDaily.mjs";
 import { scanExport } from "./appleHealthRead.mjs";
 
 self.onmessage = async (ev) => {
@@ -16,8 +17,9 @@ self.onmessage = async (ev) => {
   try {
     if (cmd === "scan") {
       const agg = createAggregator();
-      const stats = await scanExport(file, [agg], progress);
-      self.postMessage({ id, ok: true, summary: { ...agg.result(), ...stats } });
+      const daily = createDailyAggregator();
+      const stats = await scanExport(file, [agg, daily], progress);
+      self.postMessage({ id, ok: true, summary: { ...agg.result(), ...stats, daily: daily.result() } });
     } else if (cmd === "csv") {
       const col = createCsvCollector(ev.data.type, ev.data.kind);
       await scanExport(file, [col], progress);

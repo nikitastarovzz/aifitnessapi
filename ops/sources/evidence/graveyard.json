@@ -20,6 +20,11 @@
     "quote": "The get running race and list races endpoints will start to return empty values starting October 15th, 2021, and will be removed completely by November 1st, 2021."
   },
   {
+    "claim": "Strava's revoke endpoint is the recommended deauthorization method and the only one supported from June 1, 2027, which ends support for POST /oauth/deauthorize.",
+    "url": "https://developers.strava.com/docs/authentication/",
+    "quote": "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke . This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027."
+  },
+  {
     "claim": "Samsung Health SDK for Android is deprecated as of July 31, 2025, and Samsung points to the Samsung Health Data SDK.",
     "url": "https://developer.samsung.com/health/android/overview.html",
     "quote": "Samsung Health SDK for Android has been depricated as of 31 July, 2025. Please use Samsung Health Data SDK to access Samsung Health data to integrate with Samsung Health."

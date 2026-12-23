@@ -106,7 +106,8 @@ jobs:
           #   - the Fitbit map's `kind` column, reclassified only when Google
           #     renames or splits a row of its endpoint table (it fails on any
           #     other change, which then needs a person);
-          #   - the deprecation rules and the Action's copy of them;
+          #   - the deprecation rules and the one-file checker in its three places
+          #     (the Action's dist/, public/kit/ and packages/deprecation-check/);
           #   - the Postman and Bruno collections;
           #   - the dataset, its manifest and CITATION.cff.
           node scripts/build-fitbit-web-api.mjs --rekind
@@ -118,6 +119,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/googleHealthApi.ts src/data/fitbitWebApi.ts \
             src/data/deprecationRules.json actions/fitness-api-deprecation-check/dist \
+            public/kit/deprecation-check.mjs packages/deprecation-check/deprecation-check.mjs \
             ops/sources/evidence/tools-deprecation-scanner.json \
             public/collections public/datasets CITATION.cff
           git commit -m "Refresh Google Health API reference"

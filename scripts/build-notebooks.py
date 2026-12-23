@@ -60,7 +60,7 @@ def apple():
 
 Reads the file the iPhone Health app writes with **Export All Health Data** (Apple's iPhone User Guide: "You can export all of your health and fitness data from Health in XML format"), streams its `Record` and `Workout` elements into pandas DataFrames, and charts three things: daily steps, resting heart rate and nightly sleep.
 
-**The input here is synthetic.** It is `apple-health-export-synthetic.zip` from [{SITE}/own-your-data]({SITE}/own-your-data#notebooks): 120 made-up days from a "Synthetic Watch", a "Synthetic Phone" and a "Synthetic Scale App", generated from a fixed seed. Point `EXPORT` at your own `export.zip` (or the `export.xml` inside it) to run it on your data, which never leaves your machine.
+**The input here is synthetic.** It is `apple-health-export-synthetic.zip` from [{SITE}/own-your-data]({SITE}/own-your-data#notebooks): the made-up year 2025 from a "Synthetic Watch", a "Synthetic Phone" and a "Synthetic Scale App", generated from a fixed seed. Point `EXPORT` at your own `export.zip` (or the `export.xml` inside it) to run it on your data, which never leaves your machine.
 
 Apple publishes no schema for `export.xml` that we could find, so this notebook reads elements and attributes by the names the file uses (`Record`, `type`, `sourceName`, `unit`, `startDate`, `endDate`, `value`). Only pandas, matplotlib and the standard library are used.
 """),
@@ -103,7 +103,7 @@ print(f"{len(df):,} records, {len(wo):,} workouts")'''),
         md("""
 ## Dates: keep the day where it happened
 
-Each timestamp is written with its UTC offset, for example `2026-06-01 07:13:00 -0700`. The first ten characters are the local calendar day, which is the day a person means by "Monday's steps". Converting to UTC first would push late-evening samples into the next day, so the day comes straight from the string.
+Each timestamp is written with its UTC offset, for example `2025-06-01 07:13:00 -0700`. The first ten characters are the local calendar day, which is the day a person means by "Monday's steps". Converting to UTC first would push late-evening samples into the next day, so the day comes straight from the string.
 """),
         code('''for frame in (df, wo):
     frame["start"] = pd.to_datetime(frame["startDate"], format="%Y-%m-%d %H:%M:%S %z", utc=True)
@@ -121,12 +121,15 @@ summary'''),
         md("""
 ## Daily steps, and the double-count trap
 
-Steps can arrive from more than one source. When a phone in a pocket and a watch on the wrist both count the same walk, summing every row adds the two counts together. HealthKit's statistics queries are built to merge overlapping sources; a raw export is not, so look at the sources side by side before trusting a sum. In this synthetic file the phone and watch rows cover different hours, so the sum happens to be right; check your own file the same way.
+Steps can arrive from more than one source. When a phone in a pocket and a watch on the wrist both count the same walk, summing every row adds the two counts together. HealthKit's statistics queries are built to merge overlapping sources; a raw export is not, so look at the sources side by side before trusting a sum. In this synthetic file both devices counted most walks, so the summed line is far too high. The last column keeps, for each day, the one source with the highest total: it never counts a walk twice, and it can fall short on a day when two devices each caught a different part. The export explorer on this site draws its year poster from the same rule.
 """),
         code(STYLE + '''
 steps = df[df["type"] == "HKQuantityTypeIdentifierStepCount"]
 by_source = steps.pivot_table(index="day", columns="sourceName", values="num", aggfunc="sum").fillna(0)
-by_source["all sources summed"] = by_source.sum(axis=1)
+sources = list(by_source.columns)
+by_source["all sources summed"] = by_source[sources].sum(axis=1)
+by_source["highest single source"] = by_source[sources].max(axis=1)
+print(f"summed: {by_source['all sources summed'].sum():,.0f} steps; one source per day: {by_source['highest single source'].sum():,.0f}")
 ax = by_source.plot(title="Steps per day (synthetic)", lw=1)
 ax.set_ylabel("steps"); ax.set_xlabel("")
 plt.show()
@@ -149,8 +152,8 @@ sleep["hours"] = (sleep["end"] - sleep["start"]).dt.total_seconds() / 3600
 sleep["night"] = (pd.to_datetime(sleep["startDate"].str[:19]) + pd.Timedelta(hours=12)).dt.normalize()
 per_night = sleep.groupby("night")["hours"].sum()
 ax = per_night.plot(kind="bar", width=0.9, title="Hours asleep per night (synthetic)")
-ax.set_xticks(range(0, len(per_night), 14))
-ax.set_xticklabels([d.strftime("%b %d") for d in per_night.index[::14]], rotation=0)
+ax.set_xticks(range(0, len(per_night), 30))
+ax.set_xticklabels([d.strftime("%b %d") for d in per_night.index[::30]], rotation=0)
 ax.set_ylabel("hours"); ax.set_xlabel("")
 plt.show()
 per_night.describe().round(2)'''),

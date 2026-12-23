@@ -1,0 +1,14 @@
+{
+  "name": "@aifitnessapi/deprecation-check",
+  "version": "0.1.0",
+  "description": "Find references to shut-down, dying, deprecated or moving fitness APIs and SDKs (Fitbit Web API, Google Fit, Strava and more) in source code. One file, no dependencies, no network.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "deprecation-check": "deprecation-check.mjs" },
+  "files": ["deprecation-check.mjs", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/run.mjs" },
+  "keywords": ["fitness-api", "fitbit-web-api", "google-fit", "strava-api", "deprecation"],
+  "homepage": "https://aifitnessapi.com/tools/deprecation-scanner",
+  "repository": { "type": "git", "url": "git+https://github.com/nikitastarovzz/aifitnessapi.git", "directory": "packages/deprecation-check" }
+}

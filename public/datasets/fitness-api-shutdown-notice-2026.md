@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Version | 2026.1 |
-| Rows | 15 |
+| Rows | 16 |
 | Columns | 18 |
 | Publisher | AIFitnessAPI (aifitnessapi.com) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -23,6 +23,7 @@ CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): reuse and redistribute
 - https://docs.tryterra.co/unified-api/user-authentication/implementation-terra-widget
 - https://developer.android.com/health-and-fitness/health-connect/migration/fit
 - https://developers.strava.com/docs/changelog/
+- https://developers.strava.com/docs/authentication/
 - https://developer.samsung.com/health/android/overview.html
 - https://cloud.ouraring.com/docs/
 - https://cloud.ouraring.com/v2/static/json/openapi-1.43.json
@@ -38,24 +39,24 @@ One row per entry of the Fitness API Graveyard (src/data/graveyard.ts). end, its
 
 | Field | Description | JSON types | Null in |
 |---|---|---|---|
-| `id` | The graveyard entry's id (/graveyard#<id>) | string | 0 of 15 rows |
-| `name` | What was shut down or deprecated | string | 0 of 15 rows |
-| `vendor` | Who did it | string | 0 of 15 rows |
-| `status` | dead, dying or deprecated, as the graveyard records it | string | 0 of 15 rows |
-| `end` | The end date at the source's precision; null where the vendor gives none | null, string | 2 of 15 rows |
-| `endPrecision` | day, month or year; null with no end date | null, string | 2 of 15 rows |
-| `endLabel` | What happens on the end date, in the vendor's terms | string | 0 of 15 rows |
-| `announced` | The day the vendor published the notice, where a page read dates it; null otherwise | null, string | 12 of 15 rows |
-| `noticeDays` | Whole days from announced to end; null unless both are dates to the day | integer, null | 12 of 15 rows |
-| `exclusion` | Why noticeDays is null; null when it is computed | null, string | 3 of 15 rows |
-| `note` | What the pages read say instead of an announcement date | null, string | 3 of 15 rows |
-| `how` | How the page read dates the announcement | null, string | 12 of 15 rows |
-| `announcementUrl` | The page that dates the announcement | null, string | 12 of 15 rows |
-| `announcementQuote` | Verbatim from that page | null, string | 12 of 15 rows |
-| `endUrl` | The graveyard's source for the end | string | 0 of 15 rows |
-| `endQuote` | The graveyard's quote for the end | string | 0 of 15 rows |
-| `changesEntries` | Titles of changes-tracker entries on the same page and the same date as the end | null, string | 12 of 15 rows |
-| `page` | This site's row | string | 0 of 15 rows |
+| `id` | The graveyard entry's id (/graveyard#<id>) | string | 0 of 16 rows |
+| `name` | What was shut down or deprecated | string | 0 of 16 rows |
+| `vendor` | Who did it | string | 0 of 16 rows |
+| `status` | dead, dying or deprecated, as the graveyard records it | string | 0 of 16 rows |
+| `end` | The end date at the source's precision; null where the vendor gives none | null, string | 2 of 16 rows |
+| `endPrecision` | day, month or year; null with no end date | null, string | 2 of 16 rows |
+| `endLabel` | What happens on the end date, in the vendor's terms | string | 0 of 16 rows |
+| `announced` | The day the vendor published the notice, where a page read dates it; null otherwise | null, string | 13 of 16 rows |
+| `noticeDays` | Whole days from announced to end; null unless both are dates to the day | integer, null | 13 of 16 rows |
+| `exclusion` | Why noticeDays is null; null when it is computed | null, string | 3 of 16 rows |
+| `note` | What the pages read say instead of an announcement date | null, string | 3 of 16 rows |
+| `how` | How the page read dates the announcement | null, string | 13 of 16 rows |
+| `announcementUrl` | The page that dates the announcement | null, string | 13 of 16 rows |
+| `announcementQuote` | Verbatim from that page | null, string | 13 of 16 rows |
+| `endUrl` | The graveyard's source for the end | string | 0 of 16 rows |
+| `endQuote` | The graveyard's quote for the end | string | 0 of 16 rows |
+| `changesEntries` | Titles of changes-tracker entries on the same page and the same date as the end | null, string | 13 of 16 rows |
+| `page` | This site's row | string | 0 of 16 rows |
 
 A null means the source does not state the value or it could not be verified. It never means zero, and it is never a guess. In the CSV a null is an empty unquoted field.
 

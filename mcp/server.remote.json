@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nikitastarovzz/aifitnessapi",
+  "title": "AI Fitness API (aifitnessapi.com)",
+  "description": "Verified fitness and health API data: HealthKit types, Health Connect mapping, changes, glossary.",
+  "version": "0.1.0",
+  "websiteUrl": "https://aifitnessapi.com/developers",
+  "repository": {
+    "url": "https://github.com/nikitastarovzz/aifitnessapi",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aifitnessapi.com/mcp"
+    }
+  ]
+}
