@@ -1,0 +1,87 @@
+[
+ {
+  "claim": "startMirroringToCompanionDevice, in Apple's words.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession/startmirroringtocompaniondevice(completion:).json",
+  "quote": "Starts mirroring the workout session to the companion iOS device."
+ },
+ {
+  "claim": "The system launches the iOS app in the background.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession/startmirroringtocompaniondevice(completion:).json",
+  "quote": "If your iOS app isn’t running, the system launches it in the background."
+ },
+ {
+  "claim": "The iOS app must assign the mirroring start handler.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession/startmirroringtocompaniondevice(completion:).json",
+  "quote": "The iOS companion app must assign a completion handler to its HealthKit Store’s"
+ },
+ {
+  "claim": "Starting to mirror fails on an ended session.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession/startmirroringtocompaniondevice(completion:).json",
+  "quote": "This method fails if you call it on a workout session that ended."
+ },
+ {
+  "claim": "After mirroring stops the system calls the disconnect method.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession/stopmirroringtocompaniondevice(completion:).json",
+  "quote": "After the mirroring stops, the system calls the"
+ },
+ {
+  "claim": "Data can be sent from either session.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession/sendtoremoteworkoutsession(data:completion:).json",
+  "quote": "You can send data from either the"
+ },
+ {
+  "claim": "The completion handler reports whether data was sent.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession/sendtoremoteworkoutsession(data:completion:).json",
+  "quote": "A Boolean value that indicates whether the system successfully sent the data."
+ },
+ {
+  "claim": "Assign the handler at launch.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/workoutsessionmirroringstarthandler.json",
+  "quote": "To ensure that your app can always catch incoming mirrored workout sessions, assign this property as soon as your app launches."
+ },
+ {
+  "claim": "Apple Watch reconnects automatically.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/workoutsessionmirroringstarthandler.json",
+  "quote": "If iPhone and Apple Watch lose their connection in the middle of a workout session, Apple Watch automatically tries to reconnect."
+ },
+ {
+  "claim": "Each handler call has its own session instance.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/workoutsessionmirroringstarthandler.json",
+  "quote": "Each call has its own"
+ },
+ {
+  "claim": "The primary session runs on watchOS.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsessiontype.json",
+  "quote": "A primary session running on watchOS."
+ },
+ {
+  "claim": "The mirrored session runs on the companion iOS device.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsessiontype.json",
+  "quote": "A mirrored session, running on the companion iOS device."
+ },
+ {
+  "claim": "The disconnect delegate method.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsessiondelegate.json",
+  "quote": "Tells the delegate that the mirrored workout session disconnected from the primary session."
+ },
+ {
+  "claim": "One workout session at a time.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "Apple Watch runs one workout session at a time."
+ },
+ {
+  "claim": "Siri control.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "allowing people to start, pause, resume, or cancel workouts hands-free."
+ },
+ {
+  "claim": "Live Activities on the Lock Screen.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "You can then display Live Activities on the Lock Screen"
+ },
+ {
+  "claim": "The mirroring sample needs physical devices.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/building-a-multidevice-workout-app.json",
+  "quote": "This sample code project needs to run on physical devices."
+ }
+]
