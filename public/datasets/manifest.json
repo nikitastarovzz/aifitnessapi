@@ -5,13 +5,13 @@
       "file": "bluetooth-fitness-gatt-2026.csv",
       "bytes": 203249,
       "rows": 378,
-      "sha256": "2587c9f8ec5d8279cc0d09f48b4ccd927b99ca239096fe28c8888d6d28b51f3b"
+      "sha256": "04806550a130933d650f5d5085559bc5c6943d28933c1becdaf1a5ed5ca5cda9"
     },
     {
       "file": "bluetooth-fitness-gatt-2026.json",
       "bytes": 384778,
       "rows": 378,
-      "sha256": "55dd15c0a5d7ccca48bfeb0153402e05d72e7fa1820858e447b27ed45659de49"
+      "sha256": "8aa6578d8bd892b151771eacf105b85d2b906f69af829545d4bc41052827451a"
     },
     {
       "file": "exercise-form-rules-2026.csv",
