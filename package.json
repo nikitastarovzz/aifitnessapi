@@ -49,7 +49,7 @@
     "test:publish": "node --test scripts/publish-package.test.mjs",
     "test:mirror": "node --test scripts/mirror-datasets.test.mjs",
     "test:measure": "node --test scripts/measure.test.mjs",
-    "test:health-export": "node --test scripts/apple-health-export.test.mjs",
+    "test:health-export": "node --test scripts/apple-health-export.test.mjs scripts/apple-health-poster.test.mjs",
     "test:my-stack": "node --test scripts/my-stack.test.mjs",
     "test:wearable-quiz": "node --test scripts/wearable-quiz.test.mjs",
     "test:answer-search": "node --test scripts/answer-search.test.mjs",
