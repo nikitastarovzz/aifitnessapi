@@ -17,16 +17,29 @@ const DOC_NAME = /(^|\/)(readme|changelog|license|notes)[^/]*$/i;
 /** A page about an API rather than a program that calls it. */
 export const isDoc = (p) => DOC_EXT.test(p) || DOC_NAME.test(p);
 
+const VENDORED = /(^|\/)(node_modules|bower_components|vendor|vendors|third_party|thirdparty|site-packages|dist-packages|Pods|venv|\.venv|env|lib\/python[\d.]+|discovery_cache|social_core|allauth)\//i;
+/** Google's machine-readable API description, bundled by its client libraries. */
+const DISCOVERY = /(^|\/)fitness[-._]?(v1|api)?\.json$/i;
+
+/** A dependency installed into the repository, not the repository's own code. */
+export const isVendored = (p) => VENDORED.test(p) || DISCOVERY.test(p);
+
+/** The same matched excerpt in this many repositories is a copied library or template. */
+export const COPY_MIN = 5;
+
 /** Public, non-fork files whose match fragment holds the literal, once each. */
 export function collectFiles(items, literal) {
   const want = literal.toLowerCase();
   const seen = new Map();
+  const reposBy = new Map(); // excerpt → repositories holding it
   for (const i of items) {
     if (i.private || i.fork) continue;
-    if (!i.fragments.some((f) => f.toLowerCase().includes(want))) continue;
-    seen.set(`${i.repo}\n${i.path}`, { repo: i.repo, path: i.path });
+    const hits = i.fragments.filter((f) => f.toLowerCase().includes(want)).map((f) => f.replace(/\s+/g, " ").trim());
+    if (!hits.length) continue;
+    for (const h of hits) reposBy.set(h, (reposBy.get(h) ?? new Set()).add(i.repo));
+    seen.set(`${i.repo}\n${i.path}`, { repo: i.repo, path: i.path, hits });
   }
-  return [...seen.values()];
+  return [...seen.values()].map(({ repo, path, hits }) => ({ repo, path, copied: hits.every((h) => reposBy.get(h).size >= COPY_MIN) }));
 }
 
 /** The day 365 days before the read. */
@@ -41,7 +54,7 @@ export function summarizeTarget(target, files, meta, cutoff) {
     return m && !m.private && !m.fork;
   });
   const all = new Set(kept.map((f) => f.repo));
-  const code = [...new Set(kept.filter((f) => !isDoc(f.path)).map((f) => f.repo))];
+  const code = [...new Set(kept.filter((f) => !isDoc(f.path) && !isVendored(f.path) && !f.copied).map((f) => f.repo))];
   const pushed = (r) => meta.get(r.toLowerCase()).pushedAt.slice(0, 10);
   const live = code.filter((r) => !meta.get(r.toLowerCase()).archived);
   return {

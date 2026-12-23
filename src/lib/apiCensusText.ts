@@ -18,7 +18,7 @@ const ENTRY: Record<string, string> = {
 };
 
 export const CENSUS_TITLE = "How much public code still calls them";
-export const CENSUS_HEAD = ["Address searched", "State", "Repositories with it in code", "Of those, active in the last year"];
+export const CENSUS_HEAD = ["Address searched", "State", "Repositories with it in their own code", "Of those, active in the last year"];
 
 const atLeast = (r: ApiCensusRow) => (r.truncated ? "at least " : "");
 const row = (id: string) => {
@@ -31,7 +31,7 @@ export function censusLead(): string {
   const f = row("fitbit-web-api");
   const s = row("strava-api-v3");
   const since = f.since ? ` ${n(f.since.codeRepos)} of them have been pushed to since ${day(f.since.date)}, the turn-off date Google gave.` : "";
-  return `On ${day(API_CENSUS_READ_ON)}, ${atLeast(f)}${n(f.codeRepos)} public GitHub repositories had api.fitbit.com, the address of the retired Fitbit Web API, in a code file.${since} ${atLeast(s) ? "At least " : ""}${n(s.codeRepos)} had Strava’s www.strava.com/api/v3, the base URL Strava is moving.`;
+  return `On ${day(API_CENSUS_READ_ON)}, ${atLeast(f)}${n(f.codeRepos)} public GitHub repositories had api.fitbit.com, the address of the retired Fitbit Web API, in their own code.${since} ${atLeast(s) ? "At least " : ""}${n(s.codeRepos)} had Strava’s www.strava.com/api/v3, the base URL Strava is moving.`;
 }
 
 export function censusRows(): { id: string; name: string; entry: string; cells: string[] }[] {
@@ -44,4 +44,4 @@ export function censusRows(): { id: string; name: string; entry: string; cells: 
 }
 
 export const CENSUS_METHOD =
-  "Counted with GitHub’s code search, split by file size because one query returns at most 1,000 results. A repository counts once, when it is public, not a fork, and has the address in a file that is not documentation, confirmed in the matching text GitHub returned. Active means not archived and pushed to in the 365 days before the count; the push can be to any file. The search covers default branches only and skips large files, misses an address assembled from pieces, and cannot tell whether the code still runs, so read these as repositories that hold the address, not as broken apps. No repository is named here.";
+  "Counted with GitHub’s code search, split by file size because one query returns at most 1,000 results. A repository counts once, when it is public, not a fork, and has the address in its own code or configuration, confirmed in the matching text GitHub returned. Documentation, installed dependencies, and excerpts that appear word for word in five or more repositories (copied libraries and templates) are left out. Active means not archived and pushed to in the 365 days before the count; the push can be to any file. The search covers default branches only and skips large files, misses an address assembled from pieces, and cannot tell whether the code still runs, so read these as repositories that hold the address, not as broken apps. No repository is named here.";

@@ -16,7 +16,10 @@
  * What is counted:
  *   - a file only when GitHub's own match fragment contains the literal;
  *   - a repository when it is public and not a fork;
- *   - "code" when at least one confirmed file is not documentation (DOC_EXT);
+ *   - "code" when at least one confirmed file is its own code: not
+ *     documentation (isDoc), not an installed dependency (isVendored), and
+ *     not an excerpt found word for word in 5 or more repositories (a copied
+ *     library or template);
  *   - "active" when it is not archived and was pushed to within 365 days of
  *     the read.
  * What that leaves out, and the page says so: GitHub indexes default branches
@@ -140,7 +143,7 @@ export type ApiCensusRow = {
   files: number;
   /** Public, non-fork repositories with a confirmed file. */
   repos: number;
-  /** ...of those, with the address in a file that is not documentation. */
+  /** ...of those, with the address in their own code: documentation, installed dependencies and excerpts shared by 5+ repositories left out. */
   codeRepos: number;
   /** ...of those, not archived and pushed to in the 365 days before the read. */
   activeCodeRepos: number;
