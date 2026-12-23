@@ -172,7 +172,7 @@ export function atlasSvg(model, { site = "aifitnessapi.com" } = {}) {
   push(text(M, y, "2 · Shutdowns, deprecations and deadlines", { size: 20, weight: 700 }));
   y += 10;
   for (const g of model.shutdowns) {
-    y += 22;
+    y += 21;
     push(text(M, y, fmtDate(g.end), { size: 12, weight: 600 }));
     push(`<circle cx="${M + 132}" cy="${y - 4}" r="5" fill="${STATUS_COLOR[g.status] ?? MUTED}"/>`);
     push(text(M + 146, y, g.name, { size: 12.5, weight: 600 }));

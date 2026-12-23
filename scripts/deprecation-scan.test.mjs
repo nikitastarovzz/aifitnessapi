@@ -1,17 +1,20 @@
 // Tests for the deprecation scanner (ops/VIRAL-20-2026-11-06.md items 14–15):
-// the engine src/lib/deprecationScan.mjs, the generated rule bundle, and the
-// GitHub Action's runner over its fixtures.
+// the engine src/lib/deprecationScan.mjs, the generated rule bundle, the
+// GitHub Action's runner over its fixtures, and the one-file checker run as a
+// child process on a temporary folder.
 //
 //   npm run test:deprecation-scan
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import os from "node:os";
+import { execFileSync, spawnSync } from "node:child_process";
 import {
   IGNORE_MARKER,
   annotation,
   compileRules,
+  countsText,
   describeHits,
   escapeData,
   escapeProperty,
@@ -25,16 +28,21 @@ import {
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ACTION = path.join(ROOT, "actions/fitness-api-deprecation-check");
+const CLI_FILES = ["public/kit/deprecation-check.mjs", "packages/deprecation-check/deprecation-check.mjs", "actions/fitness-api-deprecation-check/dist/deprecation-check.mjs"];
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const bundle = JSON.parse(read("src/data/deprecationRules.json"));
 const compiled = compileRules(bundle);
 const ids = (text, opts = {}) => scanText(text, { compiled, ...opts }).map((h) => h.ruleId);
 const rule = (id) => bundle.rules.find((r) => r.id === id);
 
-test("the Action ships the same rules and engine the site runs", () => {
-  assert.equal(fs.readFileSync(path.join(ACTION, "dist/rules.json"), "utf8"), read("src/data/deprecationRules.json"));
-  const copy = fs.readFileSync(path.join(ACTION, "dist/scan.mjs"), "utf8");
-  assert.ok(copy.endsWith(read("src/lib/deprecationScan.mjs")), "dist/scan.mjs is not a copy of src/lib/deprecationScan.mjs");
+test("the Action, the download and the npm package ship the same file, with the rules and engine the site runs", async () => {
+  const file = read(CLI_FILES[0]);
+  for (const f of CLI_FILES.slice(1)) assert.equal(read(f), file, `${f} differs from ${CLI_FILES[0]}`);
+  assert.ok(file.includes(read("src/lib/deprecationScan.mjs").trimEnd()), "the engine in the file is not src/lib/deprecationScan.mjs");
+  const { BUNDLE } = await import(path.join(ROOT, CLI_FILES[0]));
+  assert.deepEqual(BUNDLE.counts, bundle.counts);
+  assert.deepEqual(BUNDLE.rules.map((r) => [r.id, r.patterns, r.specificity]), bundle.rules.map((r) => [r.id, r.patterns, r.specificity]));
+  for (const [id, e] of Object.entries(BUNDLE.entries)) for (const k of Object.keys(e)) assert.deepEqual(e[k], bundle.entries[id][k], `${id}.${k}`);
   execFileSync(process.execPath, ["scripts/build-deprecation-rules.mjs", "--check"], { cwd: ROOT, stdio: "pipe" });
 });
 
@@ -45,12 +53,12 @@ test("every rule finds its own example, and the example is claimed by that rule"
   }
 });
 
-test("every rule points at a graveyard entry and states where its pattern comes from", () => {
+test("every rule points at a graveyard or moving entry and states where its pattern comes from", () => {
   const grave = read("src/data/graveyard.ts");
   for (const r of bundle.rules) {
     const e = bundle.entries[r.entry];
     assert.ok(e, `${r.id}: no entry ${r.entry}`);
-    assert.ok(grave.includes(`id: "${r.entry}"`), `${r.entry} is not a graveyard id`);
+    assert.equal(grave.includes(`id: "${r.entry}"`), e.status !== "moving", `${r.entry}: a retired entry is in the graveyard, a moving one is not`);
     assert.ok(r.basis.length > 0, `${r.id}: no basis`);
     for (const b of r.basis) {
       assert.match(b.url, /^https:\/\//, `${r.id}: basis url`);
@@ -107,7 +115,6 @@ test("look-alikes that are not deprecated are not reported", () => {
     "https://api.ouraring.com/v2/usercollection/sleep",
     "https://api.prod.whoop.com/developer/v2/activity/sleep",
     "https://api.prod.whoop.com/developer/v1/activity-mapping/123",
-    "https://www.strava.com/api/v3/clubs/42",
     "https://access.tryterra.co/api/widget/session",
     "https://health.googleapis.com/v4/users/me/dataTypes/steps/dataPoints",
     'implementation("androidx.health.connect:connect-client:1.1.0")',
@@ -162,6 +169,83 @@ test("severity keeps the source's precision", () => {
   assert.equal(bundle.entries["google-fit-apis"].endText, "2026");
 });
 
+const STRAVA_LINES = {
+  "strava-api-base-url": [
+    'r = requests.get("https://www.strava.com/api/v3/athlete/activities", headers=h)',
+    'STRAVA = "https://www.strava.com/api/v3"',
+    'url = f"https://www.strava.com/api/v3/activities/{activity_id}"',
+    "const res = await fetch(`https://www.strava.com/api/v3/activities/${id}`, { headers });",
+    "const BASE = 'https://strava.com/api/v3/';",
+    'curl -X GET "https://www.strava.com/api/v3/athlete" -H "Authorization: Bearer $TOKEN"',
+    "curl https://www.strava.com/api/v3",
+    "host: www.strava.com/api/v3",
+    "https://www.strava.com/api/v3/clubs/42", // only three club endpoints were removed
+  ],
+  "strava-oauth-deauthorize": [
+    'requests.post("https://www.strava.com/oauth/deauthorize", params={"access_token": token})',
+    "await fetch('https://www.strava.com/oauth/deauthorize?access_token=' + token, { method: 'POST' });",
+    "curl -X POST https://www.strava.com/oauth/deauthorize -d access_token=$TOKEN",
+    "REVOKE_URL = 'strava.com/oauth/deauthorize'",
+  ],
+};
+
+test("Strava: the base URL and the deauthorize endpoint are found in Python, JavaScript and curl", () => {
+  for (const [id, lines] of Object.entries(STRAVA_LINES)) for (const line of lines) assert.deepEqual(ids(line, { context: "code" }), [id], line);
+});
+
+test("Strava: a removed endpoint beats the base URL it sits on, and only there", () => {
+  assert.deepEqual(ids('get(f"https://www.strava.com/api/v3/clubs/{club_id}/members")'), ["strava-club-members"]);
+  assert.deepEqual(ids("curl https://www.strava.com/api/v3/running_races/1"), ["strava-running-races"]);
+  // Two URLs on one line: the other URL still reports.
+  assert.deepEqual(ids("a('https://www.strava.com/api/v3/clubs/1/admins'); b('https://www.strava.com/api/v3/athlete')"), ["strava-club-admins", "strava-api-base-url"]);
+});
+
+test("Strava: the new addresses and other strava.com URLs are not reported", () => {
+  for (const line of [
+    "https://api-v3.strava.com",
+    'BASE = "https://api-v3.strava.com/athlete/activities"',
+    "https://www.strava.com/oauth/revoke",
+    "https://www.strava.com/oauth/token",
+    "https://www.strava.com/oauth/authorize?client_id=1",
+    "https://www.strava.com/activities/123",
+    "https://www.strava.com/settings/api",
+    "https://www.strava.com/api/v30/athlete",
+    "https://www.strava.com/oauth/deauthorized",
+    "https://developers.strava.com/docs/reference/",
+    "https://notstrava.com/api/v3",
+    "https://my-strava.com/api/v3",
+    "https://example.com/api/v3",
+  ])
+    assert.deepEqual(ids(line, { context: "code" }), [], line);
+});
+
+test("Strava: deauthorize turns from warning to error after June 1, 2027; the base URL is a warning on every date", () => {
+  const level = (id, today) => severityOf(bundle.entries[id], today).level;
+  for (const day of ["2026-12-23", "2027-05-31", "2027-06-01"]) assert.equal(level("strava-oauth-deauthorize", day), "warning", day);
+  assert.equal(level("strava-oauth-deauthorize", "2027-06-02"), "error");
+  for (const day of ["2026-12-23", "2027-01-03", "2027-01-04", "2027-06-02", "2035-01-01"]) assert.deepEqual(severityOf(bundle.entries["strava-api-base-url"], day), { level: "warning", passed: false }, day);
+});
+
+test("a moving entry is never called retired, and says both halves on every date", () => {
+  const moving = Object.values(bundle.entries).filter((e) => e.status === "moving");
+  assert.deepEqual(moving.map((e) => e.id), ["strava-api-base-url"]);
+  assert.equal(bundle.counts.moving, 1);
+  assert.equal(bundle.counts.entries, new Set(bundle.rules.map((r) => r.entry)).size - 1);
+  const [e] = moving;
+  assert.deepEqual([e.end, e.endLast, e.graveyard], [null, null, null]);
+  for (const day of ["2026-12-23", "2027-01-04", "2028-01-01"]) {
+    const [d] = describeHits(scanText(STRAVA_LINES["strava-api-base-url"][0], { compiled }), bundle, day);
+    const msg = hitMessage(d);
+    assert.match(msg, /is moving\. New base URL available from January 4, 2027; Strava has published no end date for the old one/);
+    assert.match(msg, /Replacement: https:\/\/api-v3\.strava\.com/);
+    assert.doesNotMatch(msg, /dead|deprecated|dying|shut|broken|retired|removed|passed/i);
+    assert.match(annotation(d, "a.py", "https://aifitnessapi.com"), /^::warning .*title=Strava API base URL%3A moving::/);
+    const sum = summarize([d]);
+    assert.deepEqual([sum.errors, sum.warnings, sum.moving], [0, 1, 1]);
+    assert.match(countsText(sum), /0 to deprecated or dying ones, 1 to an address that is moving, with no end date for the old one$/);
+  }
+});
+
 test("messages and annotations", () => {
   const [d] = describeHits(scanText("Fitness.getGoalsClient(ctx, acct)", { compiled }), bundle, "2026-11-06");
   const msg = hitMessage(d);
@@ -173,7 +257,7 @@ test("messages and annotations", () => {
   assert.ok(!/\n/.test(a));
   assert.equal(escapeData("50%\nx"), "50%25%0Ax");
   assert.equal(escapeProperty("a:b,c"), "a%3Ab%2Cc");
-  assert.deepEqual(summarize([d]), { total: 1, errors: 0, warnings: 1, entries: { "google-fit-goals-api": 1 } });
+  assert.deepEqual(summarize([d]), { total: 1, errors: 0, warnings: 1, moving: 0, entries: { "google-fit-goals-api": 1 } });
 });
 
 test("every replacement and migration link is a page this site serves", () => {
@@ -244,4 +328,83 @@ test("the job summary and outputs are written in GitHub Actions", () => {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// The file a reader downloads, copied alone into a temporary folder.
+function withDownload(fn) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fadc-"));
+  try {
+    fs.copyFileSync(path.join(ROOT, CLI_FILES[0]), path.join(dir, "deprecation-check.mjs"));
+    const write = (f, text) => {
+      fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
+      fs.writeFileSync(path.join(dir, f), text);
+    };
+    const run = (args, env = {}) =>
+      spawnSync(process.execPath, ["deprecation-check.mjs", ...args], { cwd: dir, encoding: "utf8", env: { PATH: process.env.PATH, FADC_TODAY: "2026-12-23", ...env } });
+    fn({ dir, write, run });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("the one-file checker: scans a project from a folder with nothing else in it", () => {
+  withDownload(({ write, run }) => {
+    write("src/strava.py", `${STRAVA_LINES["strava-api-base-url"][0]}\n${STRAVA_LINES["strava-oauth-deauthorize"][0]}\n`);
+    write("legacy/fitbit.js", 'fetch("https://api.fitbit.com/1/user/-/profile.json");\n');
+    write("node_modules/x/index.js", 'fetch("https://api.fitbit.com/1/user/-/profile.json");\n');
+
+    // Its own copy, full of patterns, is not reported.
+    const all = run(["."]);
+    assert.equal(all.status, 1, all.stderr);
+    assert.match(all.stdout, /^legacy\/fitbit\.js:1:\d+ error: /);
+    assert.match(all.stdout, /^src\/strava\.py:1:\d+ warning: .* is moving\. .*https:\/\/aifitnessapi\.com\/migrate\/adapt-to-strava-api-changes$/m);
+    assert.match(all.stdout, /, 3 hits \(1 errors, 2 warnings\)/);
+
+    const j = run(["--json", "--exclude", "legacy"]);
+    assert.equal(j.status, 0, j.stderr);
+    const out = JSON.parse(j.stdout);
+    assert.deepEqual(out.hits.map((h) => [h.file, h.line, h.rule, h.severity]), [
+      ["src/strava.py", 1, "strava-api-base-url", "warning"],
+      ["src/strava.py", 2, "strava-oauth-deauthorize", "warning"],
+    ]);
+    assert.equal(run(["src", "--fail-on", "warning"]).status, 1);
+    assert.equal(run(["src", "--fail-on=never"]).status, 0);
+    // After Strava's date the deauthorize call fails the default run; the base URL alone never does.
+    assert.equal(run(["src"], { FADC_TODAY: "2027-06-02" }).status, 1);
+    write("base/a.py", STRAVA_LINES["strava-api-base-url"][0]);
+    assert.equal(run(["base"], { FADC_TODAY: "2027-06-02" }).status, 0);
+  });
+});
+
+test("the one-file checker: help, wrong arguments, and an npm-style symlink", () => {
+  withDownload(({ dir, write, run }) => {
+    const help = run(["--help"]);
+    assert.equal(help.status, 0);
+    for (const flag of ["paths", "--fail-on", "--exclude", "--json", "--help"]) assert.ok(help.stdout.includes(flag), flag);
+    // A mistyped path or option must not look like a clean scan.
+    for (const args of [["no-such-dir"], ["--jsn"], ["--fail-on", "maybe"], ["--exclude"]]) {
+      const r = run(args);
+      assert.equal(r.status, 2, args.join(" "));
+      assert.match(r.stderr, /^fitness-api-deprecation-check: /);
+    }
+    write("a.js", "x");
+    fs.symlinkSync(path.join(dir, "deprecation-check.mjs"), path.join(dir, "bin-link"));
+    fs.symlinkSync(dir, path.join(dir, "loop"));
+    const viaLink = spawnSync(process.execPath, [path.join(dir, "bin-link"), "."], { cwd: dir, encoding: "utf8" });
+    assert.match(viaLink.stdout, /2 files, 0 hits/);
+  });
+});
+
+test("the one-file checker imports only fs, path and url, and has no way to reach a network", () => {
+  // Without its rules, whose text is API names and URLs.
+  const code = read(CLI_FILES[0]).split("// ===== rules =====")[0];
+  assert.deepEqual([...code.matchAll(/^import .* from "([^"]+)";$/gm)].map((m) => m[1]), ["node:fs", "node:path", "node:url"]);
+  assert.doesNotMatch(code, /\bfetch\s*\(|\bimport\s*\(|\brequire\s*\(|WebSocket|XMLHttpRequest|child_process/);
+  assert.doesNotMatch(code, /import\.meta\.(dirname|filename)/); // Node 18 has neither
+});
+
+test("no page tells a reader to npx the package before it is published", () => {
+  // Delete this test in the change that first links the published package.
+  for (const f of ["src/lib/deprecationScannerText.ts", "src/app/tools/deprecation-scanner/page.tsx", "src/lib/pageMirrors/deprecationScanner.ts", "src/lib/llmsFull.ts", "src/lib/llmsIndex.ts"])
+    assert.ok(!read(f).includes("@aifitnessapi/deprecation-check"), f);
 });

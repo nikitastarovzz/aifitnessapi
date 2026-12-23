@@ -256,6 +256,32 @@ export const GRAVEYARD: GraveEntry[] = [
     page: { href: "/integrate/strava-api", label: "How to integrate the Strava API" },
   },
   {
+    // Not here: Strava's base URL move (www.strava.com/api/v3 to
+    // api-v3.strava.com). Strava dates the new URL's arrival and gives no end
+    // for the old one, so it is no stone; the deprecation scanner carries it
+    // as "moving" (MOVING_ENTRIES in src/data/deprecationSignatures.ts).
+    id: "strava-oauth-deauthorize",
+    name: "Strava deauthorize endpoint (POST /oauth/deauthorize)",
+    vendor: "Strava",
+    kind: "Endpoints",
+    status: "dying",
+    end: "2027-06-01",
+    endLabel: "End of support",
+    launched: null,
+    replacedBy: [{ label: "POST https://www.strava.com/oauth/revoke", href: "/integrate/strava-api" }],
+    summary:
+      "POST https://www.strava.com/oauth/deauthorize, the original way to end an athlete's authorization. Strava's authentication page says the revoke endpoint, available since June 1, 2026, is the recommended method and will be the only one supported from June 1, 2027.",
+    source: {
+      url: "https://developers.strava.com/docs/authentication/",
+      publisher: "Strava authentication documentation",
+      checkedOn: "2026-12-23",
+      quote:
+        "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke. This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027.",
+      via: "direct",
+    },
+    page: { href: "/integrate/strava-api", label: "How to integrate the Strava API" },
+  },
+  {
     id: "samsung-health-sdk-android",
     name: "Samsung Health SDK for Android",
     vendor: "Samsung",

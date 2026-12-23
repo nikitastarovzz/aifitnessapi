@@ -130,6 +130,21 @@
     "quote": "\"/running_races\""
   },
   {
+    "claim": "Strava deauthorization at www.strava.com/oauth/deauthorize: the scanner's pattern for \"https://www.strava.com/oauth/deauthorize\" rests on this passage.",
+    "url": "https://developers.strava.com/docs/authentication/",
+    "quote": "The endpoint is POST https://www.strava.com/oauth/deauthorize ."
+  },
+  {
+    "claim": "Strava deauthorization at www.strava.com/oauth/deauthorize: the replacement the scanner names.",
+    "url": "https://developers.strava.com/docs/authentication/",
+    "quote": "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke . This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027."
+  },
+  {
+    "claim": "Strava API v3 at www.strava.com/api/v3: the scanner's pattern for \"https://www.strava.com/api/v3\" rests on this passage.",
+    "url": "https://developers.strava.com/docs/changelog/",
+    "quote": "The API base URL is changing from https://www.strava.com/api/v3 to https://api-v3.strava.com . The new base URL will be available starting January 4, 2027"
+  },
+  {
     "claim": "Samsung Health SDK for Android (package com.samsung.android.sdk.healthdata): the scanner's pattern for \"com.samsung.android.sdk.healthdata\" rests on this passage.",
     "url": "https://developer.samsung.com/health/android/data/api-reference/com/samsung/android/sdk/healthdata/HealthConstants.html",
     "quote": "com.samsung.android.sdk.healthdata.HealthConstants"

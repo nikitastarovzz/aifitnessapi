@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { compileRules, describeHits, fileContext, guessContext, scanText, summarize, todayUtc, type DescribedHit, type ScanContext } from "@/lib/deprecationScan.mjs";
+import { compileRules, countsText, describeHits, fileContext, guessContext, scanText, summarize, todayUtc, type DescribedHit, type ScanContext } from "@/lib/deprecationScan.mjs";
 import { DS_BUNDLE } from "@/lib/deprecationScannerText";
 
 /**
  * The interactive half of /tools/deprecation-scanner. Pasted text and opened
  * files are read and scanned in this tab with src/lib/deprecationScan.mjs and
- * the generated rule bundle — the same two files the GitHub Action runs.
+ * the generated rule bundle, which the GitHub Action and the one-file
+ * command-line checker also run.
  * Nothing is fetched or uploaded, and nothing is stored.
  */
 
@@ -65,6 +66,8 @@ const SAMPLES: { label: string; name: string; text: string }[] = [
       "https://api.tryterra.co/v2/auth/generateWidgetSession",
       "https://api.prod.whoop.com/developer/v1/recovery",
       "https://www.strava.com/api/v3/clubs/123/members",
+      "https://www.strava.com/api/v3/athlete/activities",
+      "https://www.strava.com/oauth/deauthorize",
       "https://health.googleapis.com/v4/users/me/dataTypes/steps/dataPoints",
     ].join("\n"),
   },
@@ -79,6 +82,8 @@ const LEVEL = {
   error: { label: "Gone or past its date", cls: "bg-red-500/15 text-red-700 dark:text-red-300" },
   warning: { label: "Deprecated or dying", cls: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
 };
+/** A warning too, but nothing here is ending: the vendor is changing the address. */
+const MOVING = { label: "Moving", cls: LEVEL.warning.cls };
 
 function ExtLink({ href, children }: { href: string; children: React.ReactNode }) {
   return href.startsWith("/") ? (
@@ -110,7 +115,7 @@ function LineView({ h }: { h: DescribedHit }) {
 function HitCard({ h, file }: { h: DescribedHit; file: string }) {
   const e = h.entry;
   const r = h.rule;
-  const lvl = LEVEL[h.severity.level];
+  const lvl = e.status === "moving" ? MOVING : LEVEL[h.severity.level];
   const when = e.end ? `${e.endLabel}: ${e.endText}` : e.endLabel;
   return (
     <li className="rounded-2xl border border-[var(--border)] p-4">
@@ -126,9 +131,13 @@ function HitCard({ h, file }: { h: DescribedHit; file: string }) {
         <div>
           <dt className="inline font-semibold text-[var(--fg)]">What happened: </dt>
           <dd className="inline">
-            <Link href={e.graveyard} className={linkCls}>
-              {e.name}
-            </Link>{" "}
+            {e.graveyard ? (
+              <Link href={e.graveyard} className={linkCls}>
+                {e.name}
+              </Link>
+            ) : (
+              e.name
+            )}{" "}
             ({e.vendor}) is {e.statusLabel.toLowerCase()}. {when}
             {h.severity.passed && e.status !== "dead" ? " (that date has passed)" : ""}.{" "}
             <q className="italic">{e.quote}</q> —{" "}
@@ -293,7 +302,7 @@ export default function DeprecationScanner() {
             <p className="text-sm text-[var(--fg)]">
               {sum.total === 0
                 ? `No references found in ${results.length === 1 ? results[0].name : `${results.length} inputs`}. The scanner only knows the APIs listed below, so a clean result is not a clean bill of health.`
-                : `${sum.total} reference${sum.total === 1 ? "" : "s"} found: ${sum.errors} to APIs that are gone or past the date their vendor gave, ${sum.warnings} to deprecated or dying ones.`}
+                : `${sum.total} reference${sum.total === 1 ? "" : "s"} found: ${countsText(sum)}.`}
             </p>
             {results
               .filter((r) => r.hits.length)

@@ -1,9 +1,10 @@
 name: Publish npm packages
 
-# Publishes three packages to npm whenever their packed content changes
+# Publishes four packages to npm whenever their packed content changes
 # (ops/DISTRIBUTION.md section 1): @aifitnessapi/mcp (mcp/),
-# @aifitnessapi/health-data (packages/health-data/) and
-# @aifitnessapi/exercise-adapter (packages/exercise-adapter/).
+# @aifitnessapi/health-data (packages/health-data/),
+# @aifitnessapi/exercise-adapter (packages/exercise-adapter/) and
+# @aifitnessapi/deprecation-check (packages/deprecation-check/).
 # packages/api-client is private and is not published.
 #
 # The exercise adapter is TypeScript: its dist/ is not committed, so the job
@@ -42,6 +43,7 @@ on:
       - "mcp/**"
       - "packages/health-data/**"
       - "packages/exercise-adapter/**"
+      - "packages/deprecation-check/**"
       - "scripts/publish-package.mjs"
       - ".github/workflows/publish-packages.yml"
   workflow_dispatch:
@@ -91,7 +93,7 @@ jobs:
       # One package failing its test must not stop the others from shipping.
       fail-fast: false
       matrix:
-        dir: [mcp, packages/health-data, packages/exercise-adapter]
+        dir: [mcp, packages/health-data, packages/exercise-adapter, packages/deprecation-check]
     steps:
       - uses: actions/checkout@v4
 
@@ -103,8 +105,8 @@ jobs:
       - name: Install dependencies
         # mcp/ depends on @modelcontextprotocol/sdk (its test spawns the
         # server over stdio); exercise-adapter has typescript as its only
-        # (dev) dependency, for its build and its test; health-data has no
-        # dependencies and no lockfile.
+        # (dev) dependency, for its build and its test; health-data and
+        # deprecation-check have no dependencies and no lockfile.
         working-directory: ${{ matrix.dir }}
         run: |
           if [ -f package-lock.json ]; then
@@ -129,7 +131,8 @@ jobs:
       - name: Test
         # mcp and health-data read their committed data/ bundle with
         # `node test.mjs`; a package with a `test` script (the exercise
-        # adapter, against its saved fixtures) runs that instead.
+        # adapter, against its saved fixtures, and the deprecation check,
+        # against a temporary folder) runs that instead.
         working-directory: ${{ matrix.dir }}
         run: |
           if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then

@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
  * Publishes one npm package from this repo when, and only when, its content
- * changed. Run by .github/workflows/publish-packages.yml for three packages:
- * mcp/ (@aifitnessapi/mcp), packages/health-data/ (@aifitnessapi/health-data)
- * and packages/exercise-adapter/ (@aifitnessapi/exercise-adapter).
+ * changed. Run by .github/workflows/publish-packages.yml for four packages:
+ * mcp/ (@aifitnessapi/mcp), packages/health-data/ (@aifitnessapi/health-data),
+ * packages/exercise-adapter/ (@aifitnessapi/exercise-adapter) and
+ * packages/deprecation-check/ (@aifitnessapi/deprecation-check, whose one file
+ * is written by scripts/build-deprecation-rules.mjs and committed).
  * ops/DISTRIBUTION.md section 1 is the background: the packages were built
  * and tested long before any was published, because publishing needed the
  * owner at the keyboard each time.
@@ -43,6 +45,7 @@
  * Usage:
  *   node scripts/publish-package.mjs mcp
  *   node scripts/publish-package.mjs packages/health-data --dry-run
+ *   node scripts/publish-package.mjs packages/deprecation-check --dry-run
  *   (cd packages/exercise-adapter && npm ci && npm run build) &&
  *     node scripts/publish-package.mjs packages/exercise-adapter --dry-run
  *

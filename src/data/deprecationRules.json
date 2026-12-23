@@ -1,19 +1,20 @@
 {
   "generatedBy": "scripts/build-deprecation-rules.mjs",
   "site": "https://aifitnessapi.com",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "inputs": {
-    "graveyard": "2026-11-16",
+    "graveyard": "2026-12-23",
     "fitbitWebApi": "2026-11-05",
     "googleHealthApi": "2026-12-19",
     "libraries": "2026-12-22",
-    "signatures": "2026-11-14"
+    "signatures": "2026-12-23"
   },
   "counts": {
-    "rules": 129,
+    "rules": 131,
     "fitbitEndpointRules": 102,
     "fitbitEndpoints": 121,
-    "entries": 14
+    "entries": 15,
+    "moving": 1
   },
   "entries": {
     "fitbit-web-api": {
@@ -169,6 +170,33 @@
       "checkedOn": "2026-10-31",
       "replacedBy": [],
       "graveyard": "/graveyard#strava-club-endpoints",
+      "migrate": {
+        "href": "/migrate/adapt-to-strava-api-changes",
+        "label": "Adapting to Strava API changes"
+      }
+    },
+    "strava-oauth-deauthorize": {
+      "id": "strava-oauth-deauthorize",
+      "name": "Strava deauthorize endpoint (POST /oauth/deauthorize)",
+      "vendor": "Strava",
+      "kind": "Endpoints",
+      "status": "dying",
+      "statusLabel": "Dying",
+      "end": "2027-06-01",
+      "endText": "June 1, 2027",
+      "endLast": "2027-06-01",
+      "endLabel": "End of support",
+      "quote": "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke. This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027.",
+      "url": "https://developers.strava.com/docs/authentication/",
+      "publisher": "Strava authentication documentation",
+      "checkedOn": "2026-12-23",
+      "replacedBy": [
+        {
+          "label": "POST https://www.strava.com/oauth/revoke",
+          "href": "/integrate/strava-api"
+        }
+      ],
+      "graveyard": "/graveyard#strava-oauth-deauthorize",
       "migrate": {
         "href": "/migrate/adapt-to-strava-api-changes",
         "label": "Adapting to Strava API changes"
@@ -392,6 +420,33 @@
       "replacedBy": [],
       "graveyard": "/graveyard#google-health-2008",
       "migrate": null
+    },
+    "strava-api-base-url": {
+      "id": "strava-api-base-url",
+      "name": "Strava API base URL",
+      "vendor": "Strava",
+      "kind": "API",
+      "status": "moving",
+      "statusLabel": "Moving",
+      "end": null,
+      "endText": "no date given",
+      "endLast": null,
+      "endLabel": "New base URL available from January 4, 2027; Strava has published no end date for the old one (checked December 23, 2026)",
+      "quote": "The API base URL is changing from https://www.strava.com/api/v3 to https://api-v3.strava.com. The new base URL will be available starting January 4, 2027",
+      "url": "https://developers.strava.com/docs/changelog/",
+      "publisher": "Strava V3 API changelog",
+      "checkedOn": "2026-12-23",
+      "replacedBy": [
+        {
+          "label": "https://api-v3.strava.com, available from January 4, 2027",
+          "href": "/integrate/strava-api"
+        }
+      ],
+      "graveyard": null,
+      "migrate": {
+        "href": "/migrate/adapt-to-strava-api-changes",
+        "label": "Adapting to Strava API changes"
+      }
     }
   },
   "rules": [
@@ -5611,6 +5666,74 @@
         }
       ],
       "example": "requests.get(\"https://www.strava.com/api/v3/running_races\", params={\"year\": 2021})"
+    },
+    {
+      "id": "strava-oauth-deauthorize",
+      "entry": "strava-oauth-deauthorize",
+      "kind": "endpoint",
+      "label": "Strava deauthorization at www.strava.com/oauth/deauthorize",
+      "patterns": [
+        {
+          "re": "(?:https?://)?(?<![\\w.-])(?:www\\.)?strava\\.com/oauth/deauthorize(?![\\w-])"
+        }
+      ],
+      "specificity": 140,
+      "replacement": [
+        {
+          "label": "POST https://www.strava.com/oauth/revoke",
+          "href": "/integrate/strava-api"
+        }
+      ],
+      "replacementNote": null,
+      "replacementQuotes": [
+        {
+          "url": "https://developers.strava.com/docs/authentication/",
+          "quote": "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke. This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027."
+        }
+      ],
+      "basis": [
+        {
+          "url": "https://developers.strava.com/docs/authentication/",
+          "publisher": "Strava authentication documentation",
+          "quote": "The endpoint is POST https://www.strava.com/oauth/deauthorize.",
+          "literal": "https://www.strava.com/oauth/deauthorize",
+          "checkedOn": "2026-12-23",
+          "via": "direct"
+        }
+      ],
+      "example": "requests.post(\"https://www.strava.com/oauth/deauthorize\", params={\"access_token\": token})"
+    },
+    {
+      "id": "strava-api-base-url",
+      "entry": "strava-api-base-url",
+      "kind": "host",
+      "label": "Strava API v3 at www.strava.com/api/v3",
+      "patterns": [
+        {
+          "re": "(?:https?://)?(?<![\\w.-])(?:www\\.)?strava\\.com/api/v3(?![\\w-])"
+        }
+      ],
+      "fallback": true,
+      "specificity": 29,
+      "replacement": [
+        {
+          "label": "https://api-v3.strava.com, available from January 4, 2027",
+          "href": "/integrate/strava-api"
+        }
+      ],
+      "replacementNote": null,
+      "replacementQuotes": [],
+      "basis": [
+        {
+          "url": "https://developers.strava.com/docs/changelog/",
+          "publisher": "Strava V3 API changelog",
+          "quote": "The API base URL is changing from https://www.strava.com/api/v3 to https://api-v3.strava.com. The new base URL will be available starting January 4, 2027",
+          "literal": "https://www.strava.com/api/v3",
+          "checkedOn": "2026-12-23",
+          "via": "direct"
+        }
+      ],
+      "example": "const STRAVA = \"https://www.strava.com/api/v3\";"
     },
     {
       "id": "samsung-health-sdk-android",

@@ -22,6 +22,8 @@
  *   source-quotes.yml re-reads.
  * - `entry` names a GRAVEYARD id. A pattern for an API the graveyard does not
  *   hold is not added here: the graveyard entry, with its quote, comes first.
+ *   The one other home is MOVING_ENTRIES below: an address its vendor is
+ *   changing without ending the old one.
  * - `replacement` is what the vendor names for this specific API, with the
  *   sentence in `replacementQuotes`; left out, the entry's `replacedBy` is used.
  *
@@ -48,7 +50,7 @@ export type SignatureSource = {
 
 export type DeprecationSignature = {
   id: string;
-  /** A GRAVEYARD id (src/data/graveyard.ts). */
+  /** A GRAVEYARD id (src/data/graveyard.ts) or a MOVING_ENTRIES id. */
   entry: string;
   kind: "host" | "endpoint" | "package" | "symbol";
   /** What the code is using, in our words. */
@@ -59,7 +61,7 @@ export type DeprecationSignature = {
   flags?: "i";
   example: string;
   contexts?: SignatureContext[];
-  /** True for a broad pattern (a bare host) that steps aside when a specific rule of the same entry hits the line. */
+  /** True for a broad pattern (a bare host or base URL): it steps aside when a specific rule of the same entry hits the line, or any specific rule hits the same place. */
   fallback?: boolean;
   replacement?: { label: string; href?: string }[];
   replacementQuotes?: { url: string; quote: string; evidenceQuote?: string }[];
@@ -89,8 +91,58 @@ export const MIGRATION_PAGES: Record<string, { href: string; label: string }> = 
   "google-fit-goals-api": { href: "/migrate/google-fit-to-health-connect", label: "Google Fit migration" },
   "google-fit-sensors-ble-apis": { href: "/migrate/google-fit-to-health-connect", label: "Google Fit migration" },
   "strava-club-endpoints": { href: "/migrate/adapt-to-strava-api-changes", label: "Adapting to Strava API changes" },
+  "strava-oauth-deauthorize": { href: "/migrate/adapt-to-strava-api-changes", label: "Adapting to Strava API changes" },
   "strava-running-races": { href: "/migrate/adapt-to-strava-api-changes", label: "Adapting to Strava API changes" },
 };
+
+/**
+ * An API whose address its vendor is changing, where the vendor dates the new
+ * address and gives NO end for the old one. That is not a retirement, so it is
+ * never a graveyard entry, never counted among the retired APIs, and always a
+ * "warning" (severityOf in src/lib/deprecationScan.mjs).
+ *
+ * `notice` is the whole claim, printed after "is moving.": it must say both
+ * when the new address is available and that the vendor gives no end date for
+ * the old one, and stay true before and after that date. If the vendor ever
+ * dates the end, delete the entry here and add a graveyard entry.
+ */
+export type MovingEntry = {
+  id: string;
+  name: string;
+  vendor: string;
+  kind: "API";
+  notice: string;
+  replacedBy: { label: string; href?: string }[];
+  migrate: { href: string; label: string };
+  source: SignatureSource;
+};
+
+const STRAVA_CHANGELOG_BASE_URL: SignatureSource = {
+  url: "https://developers.strava.com/docs/changelog/",
+  publisher: "Strava V3 API changelog",
+  checkedOn: "2026-12-23",
+  quote:
+    "The API base URL is changing from https://www.strava.com/api/v3 to https://api-v3.strava.com. The new base URL will be available starting January 4, 2027",
+  evidenceQuote:
+    "The API base URL is changing from https://www.strava.com/api/v3 to https://api-v3.strava.com . The new base URL will be available starting January 4, 2027",
+  via: "direct",
+};
+
+export const MOVING_ENTRIES: MovingEntry[] = [
+  {
+    // No end date for the old URL on the changelog or on Strava's docs home,
+    // reference, getting-started, authentication, rate-limits, webhooks and
+    // uploads pages, all read 2026-12-23.
+    id: "strava-api-base-url",
+    name: "Strava API base URL",
+    vendor: "Strava",
+    kind: "API",
+    notice: "New base URL available from January 4, 2027; Strava has published no end date for the old one (checked December 23, 2026)",
+    replacedBy: [{ label: "https://api-v3.strava.com, available from January 4, 2027", href: "/integrate/strava-api" }],
+    migrate: { href: "/migrate/adapt-to-strava-api-changes", label: "Adapting to Strava API changes" },
+    source: STRAVA_CHANGELOG_BASE_URL,
+  },
+];
 
 /**
  * A package in src/data/libraries.ts becomes a rule when its `wraps` (read
@@ -374,6 +426,47 @@ export const DEPRECATION_SIGNATURES: DeprecationSignature[] = [
         capturedOn: "2026-05-13",
       },
     ],
+  },
+
+  {
+    id: "strava-oauth-deauthorize",
+    entry: "strava-oauth-deauthorize",
+    kind: "endpoint",
+    label: "Strava deauthorization at www.strava.com/oauth/deauthorize",
+    literal: "https://www.strava.com/oauth/deauthorize",
+    pattern: "(?:https?://)?(?<![\\w.-])(?:www\\.)?strava\\.com/oauth/deauthorize(?![\\w-])",
+    example: 'requests.post("https://www.strava.com/oauth/deauthorize", params={"access_token": token})',
+    replacement: [{ label: "POST https://www.strava.com/oauth/revoke", href: "/integrate/strava-api" }],
+    replacementQuotes: [
+      {
+        url: "https://developers.strava.com/docs/authentication/",
+        quote:
+          "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke. This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027.",
+        evidenceQuote:
+          "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke . This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027.",
+      },
+    ],
+    source: {
+      url: "https://developers.strava.com/docs/authentication/",
+      publisher: "Strava authentication documentation",
+      checkedOn: "2026-12-23",
+      quote: "The endpoint is POST https://www.strava.com/oauth/deauthorize.",
+      evidenceQuote: "The endpoint is POST https://www.strava.com/oauth/deauthorize .",
+      via: "direct",
+    },
+  },
+  {
+    // Moving, not ending (MOVING_ENTRIES). A fallback, so the club and
+    // running-race rules win where they hit the same URL.
+    id: "strava-api-base-url",
+    entry: "strava-api-base-url",
+    kind: "host",
+    label: "Strava API v3 at www.strava.com/api/v3",
+    literal: "https://www.strava.com/api/v3",
+    pattern: "(?:https?://)?(?<![\\w.-])(?:www\\.)?strava\\.com/api/v3(?![\\w-])",
+    example: 'const STRAVA = "https://www.strava.com/api/v3";',
+    fallback: true,
+    source: STRAVA_CHANGELOG_BASE_URL,
   },
 
   // ------------------------------------------------------------ Samsung

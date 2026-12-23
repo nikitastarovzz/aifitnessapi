@@ -35,6 +35,16 @@
     "quote": "Each application may only have one subscription, but that single subscription will allow the application to receive webhook events for all supported changes to data owned by athletes that have authorized that application."
   },
   {
+    "claim": "Table, base URL row: the base URL is changing to https://api-v3.strava.com, available from January 4, 2027 (read 2026-12-23; the entry gives no end date for the old URL).",
+    "url": "https://developers.strava.com/docs/changelog/",
+    "quote": "The API base URL is changing from https://www.strava.com/api/v3 to https://api-v3.strava.com . The new base URL will be available starting January 4, 2027"
+  },
+  {
+    "claim": "Table, deauthorization row: oauth/revoke is recommended and the only supported deauthorization endpoint from June 1, 2027 (read 2026-12-23).",
+    "url": "https://developers.strava.com/docs/authentication/",
+    "quote": "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke . This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027."
+  },
+  {
     "claim": "Step 7: Strava's getting-started guide says \"A Strava subscription is a prerequisite for creating an app.\"",
     "url": "https://developers.strava.com/docs/getting-started/",
     "quote": "A Strava subscription is a prerequisite for creating an app."

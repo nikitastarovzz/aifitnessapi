@@ -112,12 +112,12 @@ test("entry points: main, types, bin and exports, without the leading ./", () =>
   assert.deepEqual(entryPoints({}), []);
 });
 
-// The three packages the workflow ships, each public, each with its entry
+// The four packages the workflow ships, each public, each with its entry
 // points inside `files`, and each a matrix entry and a push path.
-const PUBLISHED = ["mcp", "packages/health-data", "packages/exercise-adapter"];
+const PUBLISHED = ["mcp", "packages/health-data", "packages/exercise-adapter", "packages/deprecation-check"];
 const workflow = fs.readFileSync(new URL("../.github/workflows/publish-packages.yml", import.meta.url), "utf8");
 
-test("publish-packages.yml publishes exactly the three packages", () => {
+test("publish-packages.yml publishes exactly the four packages", () => {
   const matrix = /^\s*dir: \[(.*)\]\s*$/m.exec(workflow);
   assert.ok(matrix, "matrix.dir line not found");
   assert.deepEqual(matrix[1].split(",").map((s) => s.trim()), PUBLISHED);
@@ -136,7 +136,9 @@ for (const dir of PUBLISHED) {
   });
 }
 
-test("the exercise adapter ships its own MIT license file", () => {
-  const text = fs.readFileSync(new URL("../packages/exercise-adapter/LICENSE", import.meta.url), "utf8");
-  assert.match(text, /^MIT License\n\nCopyright \(c\) 2026 Nikita Starov\n/);
+test("the MIT packages ship their own license file", () => {
+  for (const dir of ["exercise-adapter", "deprecation-check"]) {
+    const text = fs.readFileSync(new URL(`../packages/${dir}/LICENSE`, import.meta.url), "utf8");
+    assert.match(text, /^MIT License\n\nCopyright \(c\) 2026 Nikita Starov\n/, dir);
+  }
 });

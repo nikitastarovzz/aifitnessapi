@@ -15,7 +15,8 @@ export function scanText(text: string, opts: { compiled: CompiledRule[]; filenam
 export function severityOf(entry: Pick<DsEntry, "status" | "end" | "endLast">, today: string): Severity;
 export function todayUtc(d?: Date): string;
 export function describeHits(hits: Hit[], bundle: DsBundle, today?: string): DescribedHit[];
-export function summarize(described: DescribedHit[]): { total: number; errors: number; warnings: number; entries: Record<string, number> };
+export function summarize(described: DescribedHit[]): { total: number; errors: number; warnings: number; moving: number; entries: Record<string, number> };
+export function countsText(sum: { errors: number; warnings: number; moving: number }): string;
 export function hitMessage(d: DescribedHit): string;
 export function escapeData(s: string): string;
 export function escapeProperty(s: string): string;

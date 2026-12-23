@@ -15,6 +15,7 @@ on:
     paths:
       - "actions/fitness-api-deprecation-check/**"
       - "src/lib/deprecationScan.mjs"
+      - "src/lib/deprecationCli.mjs"
       - "src/data/deprecationRules.json"
       - "scripts/deprecation-scan.test.mjs"
       - ".github/workflows/deprecation-check.yml"
@@ -23,6 +24,7 @@ on:
     paths:
       - "actions/fitness-api-deprecation-check/**"
       - "src/lib/deprecationScan.mjs"
+      - "src/lib/deprecationCli.mjs"
       - "src/data/deprecationRules.json"
       - "scripts/deprecation-scan.test.mjs"
       - ".github/workflows/deprecation-check.yml"

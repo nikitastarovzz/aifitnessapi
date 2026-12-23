@@ -2,7 +2,7 @@
   "_comment": "Every hit the rules must report on test/fixtures, and nothing else. Checked by scripts/deprecation-scan.test.mjs and .github/workflows/deprecation-check.yml (today pinned to 2026-11-06).",
   "today": "2026-11-06",
   "errors": 8,
-  "warnings": 14,
+  "warnings": 16,
   "hits": [
     ["android/app/FitReader.kt", 2, "samsung-health-sdk-android"],
     ["android/app/FitReader.kt", 5, "google-fit-history-client"],
@@ -19,6 +19,8 @@
     ["server/fitbit_sync.py", 29, "oura-api-v1"],
     ["server/fitbit_sync.py", 33, "whoop-v1-recovery"],
     ["server/fitbit_sync.py", 37, "strava-club-members"],
+    ["server/fitbit_sync.py", 41, "strava-api-base-url"],
+    ["server/fitbit_sync.py", 45, "strava-oauth-deauthorize"],
     ["server/requirements.txt", 2, "library:pypi:fitbit"],
     ["web/connect.ts", 2, "library:npm:react-native-google-fit"],
     ["web/connect.ts", 5, "terra-generate-widget-session"],

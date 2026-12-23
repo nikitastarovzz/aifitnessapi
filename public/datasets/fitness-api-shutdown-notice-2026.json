@@ -10,6 +10,7 @@
     "https://docs.tryterra.co/unified-api/user-authentication/implementation-terra-widget",
     "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
     "https://developers.strava.com/docs/changelog/",
+    "https://developers.strava.com/docs/authentication/",
     "https://developer.samsung.com/health/android/overview.html",
     "https://cloud.ouraring.com/docs/",
     "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
@@ -41,9 +42,9 @@
     "page": "This site's row"
   },
   "stats": {
-    "totalItems": 15,
+    "totalItems": 16,
     "measured": 3,
-    "excluded": 12
+    "excluded": 13
   },
   "items": [
     {
@@ -165,6 +166,26 @@
       "endQuote": "Club Activities, Club Members, and Club Admins endpoints removed",
       "changesEntries": null,
       "page": "/graveyard#strava-club-endpoints"
+    },
+    {
+      "id": "strava-oauth-deauthorize",
+      "name": "Strava deauthorize endpoint (POST /oauth/deauthorize)",
+      "vendor": "Strava",
+      "status": "dying",
+      "end": "2027-06-01",
+      "endPrecision": "day",
+      "endLabel": "End of support",
+      "announced": null,
+      "noticeDays": null,
+      "exclusion": "no dated announcement on the pages read",
+      "note": "Strava's authentication page, read 2026-12-23, gives June 1, 2027 as the day only the revoke endpoint is supported, and no date for that notice; the changelog entry of June 1, 2026 dates the new endpoint, not the old one's end.",
+      "how": null,
+      "announcementUrl": null,
+      "announcementQuote": null,
+      "endUrl": "https://developers.strava.com/docs/authentication/",
+      "endQuote": "As of June 1, 2026 applications can choose to leverage the endpoint POST https://www.strava.com/oauth/revoke. This is the recommended method for deauthorization and will be the only endpoint supported for deauthorization effective June 1, 2027.",
+      "changesEntries": null,
+      "page": "/graveyard#strava-oauth-deauthorize"
     },
     {
       "id": "samsung-health-sdk-android",

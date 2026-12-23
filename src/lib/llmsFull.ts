@@ -1,6 +1,6 @@
 import { schemaCapsule } from "@/lib/unifiedSchemaView";
 import { converterCapsule, fitbitToolCapsule } from "@/lib/schemaToolsText";
-import { DS_PATH, DS_PRIMARY_QUERY, dsActionText, dsCapsule } from "@/lib/deprecationScannerText";
+import { DS_PATH, DS_PRIMARY_QUERY, dsActionText, dsCapsule, dsCliCommands, dsCliText } from "@/lib/deprecationScannerText";
 import { site, absoluteUrl } from "@/lib/site";
 import { COVERAGE_PATH, RATE_LIMIT_PATH, coverageCapsule, rateLimitCapsule } from "@/lib/coverageView";
 import { MOVENET_VERIFIED_ON, POSE_DETECTION_VERSION, TASKS_VISION_VERSION, TFJS_VERSION } from "@/lib/poseBenchmark";
@@ -430,7 +430,7 @@ function toolLines(): string[] {
   out.push(`## Fitness API deprecation scanner (runs on your device) — ${absoluteUrl(DS_PATH)}`);
   out.push(`Primary query: ${DS_PRIMARY_QUERY}`);
   out.push("");
-  out.push(`${dsCapsule()} ${dsActionText()}`);
+  out.push(`${dsCapsule()} ${dsActionText()} Command line: ${dsCliCommands().replace("\n", " && ")}. ${dsCliText()}`);
   out.push("");
   out.push(`## Bluetooth heart-rate lab (runs on your device) — ${absoluteUrl("/tools/heart-rate-lab")}`);
   out.push("Primary query: does my heart rate strap send rr intervals");

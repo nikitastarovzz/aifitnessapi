@@ -1,11 +1,11 @@
-import { DS_BUNDLE, DS_DESCRIPTION, DS_H1, DS_HOW, DS_PATH, DS_UPDATED, dsActionText, dsActionYaml, dsCapsule, dsScannedEntries } from "@/lib/deprecationScannerText";
+import { DS_BUNDLE, DS_DESCRIPTION, DS_H1, DS_HOW, DS_PATH, DS_UPDATED, dsActionText, dsActionYaml, dsCapsule, dsCliCommands, dsCliText, dsMovingEntries, dsMovingText, dsScannedEntries } from "@/lib/deprecationScannerText";
 import { site } from "@/lib/site";
 import { interactiveNote, link, moreToolsSection, table, type MirrorDoc } from "./core";
 
 /** /tools/deprecation-scanner.md — mirrors src/app/tools/deprecation-scanner/page.tsx. */
 export function deprecationScannerMirror(): MirrorDoc {
   const entries = dsScannedEntries();
-  const rows = entries.map((e) => {
+  const rows = [...entries, ...dsMovingEntries()].map((e) => {
     const rs = DS_BUNDLE.rules.filter((r) => r.entry === e.id);
     const matched =
       e.id === "fitbit-web-api"
@@ -15,7 +15,7 @@ export function deprecationScannerMirror(): MirrorDoc {
             .join("")}`
         : rs.map((r) => r.label).join("; ");
     return [
-      link(e.name, e.graveyard),
+      e.graveyard ? link(e.name, e.graveyard) : e.name,
       `${e.statusLabel}. ${e.end ? `${e.endLabel}: ${e.endText}` : e.endLabel}`,
       matched,
       e.replacedBy.length ? e.replacedBy.map((x) => (x.href ? link(x.label, x.href) : x.label)).join("; ") : "None",
@@ -39,9 +39,17 @@ export function deprecationScannerMirror(): MirrorDoc {
       "",
       dsActionText(),
       "",
+      "## Run it on the command line",
+      "",
+      "```sh",
+      dsCliCommands(),
+      "```",
+      "",
+      dsCliText(),
+      "",
       "## What it looks for",
       "",
-      `${DS_BUNDLE.counts.rules} patterns over ${entries.length} entries of ${link("the Fitness API Graveyard", "/graveyard")}. Status and date are the graveyard’s, which keeps each vendor’s precision: a year stays a year. Each Fitbit hit links its row on ${link("the Fitbit to Google Health API map", "/tools/fitbit-to-google-health")}.`,
+      `${DS_BUNDLE.counts.rules} patterns over ${entries.length} entries of ${link("the Fitness API Graveyard", "/graveyard")}, and the ${dsMovingText()} Status and date of the retired ones are the graveyard’s, which keeps each vendor’s precision: a year stays a year. Each Fitbit hit links its row on ${link("the Fitbit to Google Health API map", "/tools/fitbit-to-google-health")}.`,
       "",
       ...table(["API or SDK", "Status", "What is matched", "Replacement the vendor names"], rows),
       ...(DS_BUNDLE.notScanned.length

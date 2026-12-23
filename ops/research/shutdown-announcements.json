@@ -14,6 +14,7 @@
       "url": "https://developers.strava.com/docs/changelog/",
       "quote": "and Club Admins endpoints will be removed on September 1, 2026"
     },
+    { "id": "strava-oauth-deauthorize", "note": "Strava's authentication page, read 2026-12-23, gives June 1, 2027 as the day only the revoke endpoint is supported, and no date for that notice; the changelog entry of June 1, 2026 dates the new endpoint, not the old one's end." },
     { "id": "samsung-health-sdk-android", "note": "Samsung's overview page, read 2026-11-06, dates the deprecation, not its announcement." },
     { "id": "oura-api-v1", "note": "Oura's API V1 page, read 2026-11-06, dates the removal, not its announcement." },
     { "id": "oura-personal-access-tokens", "note": "Oura's API specification, as quoted in the graveyard, dates the deprecation to December 2025 and gives no announcement date." },

@@ -35,3 +35,11 @@ def whoop_v1():
 
 def strava_club(club_id):
     return f"https://www.strava.com/api/v3/clubs/{club_id}/members"
+
+
+def strava_activities():
+    return "https://www.strava.com/api/v3/athlete/activities"
+
+
+def strava_disconnect(token):
+    return requests.post("https://www.strava.com/oauth/deauthorize", params={"access_token": token})

@@ -1,5 +1,5 @@
 name: Fitness API deprecation check
-description: Finds references to shut-down, dying or deprecated fitness APIs and SDKs (Fitbit Web API, Google Fit, and more) and names each replacement.
+description: Finds references to shut-down, dying, deprecated or moving fitness APIs and SDKs (Fitbit Web API, Google Fit, Strava and more) and names each replacement.
 author: aifitnessapi.com
 branding:
   icon: alert-triangle
@@ -31,7 +31,7 @@ outputs:
     description: References to APIs that are gone or past their end date.
     value: ${{ steps.scan.outputs.errors }}
   warnings:
-    description: References to APIs that are deprecated or have a future end date.
+    description: References to APIs that are deprecated, have a future end date, or are moving to a new address.
     value: ${{ steps.scan.outputs.warnings }}
 
 runs:

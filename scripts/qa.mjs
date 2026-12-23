@@ -416,6 +416,8 @@ if (fs.existsSync(matrixPath)) {
     // The own-Garmin-data script (scripts/build-kit.mjs --only garmin-sync),
     // held current and compiling by scripts/garmin-sync-kit.test.mjs.
     "garmin-daily-sync.py",
+    // The deprecation scanner as one file (scripts/build-deprecation-rules.mjs), held by DEPRECATION-RULES-STALE below.
+    "deprecation-check.mjs",
     // The AI coding-assistant rule packs (scripts/build-ai-rules.mjs), held by AI-RULES-STALE below.
     "ai-rules",
   ];
@@ -816,13 +818,14 @@ if (fs.existsSync(matrixPath)) {
 }
 
 // ── Deprecation scanner rules (added 2026-11-06, ops/VIRAL-20 items 14–15).
-// /tools/deprecation-scanner and the GitHub Action in
-// actions/fitness-api-deprecation-check run one generated bundle and one
-// engine. The generator's --check rebuilds both from the graveyard, the
+// /tools/deprecation-scanner, the GitHub Action in
+// actions/fitness-api-deprecation-check, /kit/deprecation-check.mjs and the
+// npm package in packages/deprecation-check run one generated bundle and one
+// engine (the last three are the same generated file). The generator's --check rebuilds them from the graveyard, the
 // Fitbit map, the libraries dataset and the hand-sourced signatures and fails
 // when any committed copy differs — so a graveyard edit, a Fitbit
-// regeneration or an engine change cannot ship to one of the two and not the
-// other, and the Action never runs rules the site has moved past. The
+// regeneration or an engine change cannot ship to one and not the
+// others, and the Action never runs rules the site has moved past. The
 // generator itself refuses a graveyard entry with neither a rule nor a stated
 // reason, a pattern that does not match its own example, and a short rule set.
 {

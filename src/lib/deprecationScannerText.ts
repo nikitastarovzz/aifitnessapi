@@ -31,7 +31,8 @@ export type DsEntry = {
   name: string;
   vendor: string;
   kind: string;
-  status: "dead" | "dying" | "deprecated";
+  /** "moving" is not a graveyard status: the vendor is changing the address and gives no end for the old one. */
+  status: "dead" | "dying" | "deprecated" | "moving";
   statusLabel: string;
   end: string | null;
   endText: string;
@@ -42,7 +43,8 @@ export type DsEntry = {
   publisher: string;
   checkedOn: string;
   replacedBy: DsReplacement[];
-  graveyard: string;
+  /** Its stone on /graveyard; null for a moving entry, which has none. */
+  graveyard: string | null;
   migrate: { href: string; label: string } | null;
 };
 export type DsBundle = {
@@ -50,7 +52,7 @@ export type DsBundle = {
   site: string;
   updated: string;
   inputs: Record<string, string>;
-  counts: { rules: number; fitbitEndpointRules: number; fitbitEndpoints: number; entries: number };
+  counts: { rules: number; fitbitEndpointRules: number; fitbitEndpoints: number; entries: number; moving: number };
   entries: Record<string, DsEntry>;
   rules: DsRule[];
   notScanned: { entry: string; name: string; reason: string }[];
@@ -75,12 +77,24 @@ const fit = DS_BUNDLE.entries["google-fit-apis"];
 /** Graveyard entries the scanner has at least one rule for, in graveyard order. */
 export function dsScannedEntries(): DsEntry[] {
   const ids = new Set(DS_BUNDLE.rules.map((r) => r.entry));
-  return Object.values(DS_BUNDLE.entries).filter((e) => ids.has(e.id));
+  return Object.values(DS_BUNDLE.entries).filter((e) => ids.has(e.id) && e.status !== "moving");
+}
+
+/** Addresses a vendor is changing without ending the old one: scanned, but not retired. */
+export function dsMovingEntries(): DsEntry[] {
+  return Object.values(DS_BUNDLE.entries).filter((e) => e.status === "moving");
+}
+
+/** The sentence that keeps a moving address apart from the retired APIs. */
+export function dsMovingText(): string {
+  return dsMovingEntries()
+    .map((e) => `${e.name}, which is moving and is not retired. ${e.endLabel}.`)
+    .join(" ");
 }
 
 export function dsCapsule(): string {
   const others = dsScannedEntries().filter((e) => !["fitbit-web-api", "google-fit-apis", "google-fit-goals-api", "google-fit-sensors-ble-apis"].includes(e.id));
-  return `Paste code, a package.json, build.gradle, Podfile or requirements.txt, or a list of URLs, and this scanner finds references to fitness APIs and SDKs their vendors have shut down, scheduled to shut down or deprecated: all ${DS_BUNDLE.counts.fitbitEndpoints} Fitbit Web API endpoints (${fitbit.endLabel.toLowerCase()} ${fitbit.endText}, per Google), the Google Fit REST and Android APIs (${fit.endLabel.toLowerCase()} ${fit.endText}), and ${others.length} more from this site's Fitness API Graveyard, ${DS_BUNDLE.counts.rules} patterns in all. Each hit shows the line, what happened in the vendor's own words at the precision the vendor gave, and the replacement the vendor or Google's migration tables name, with the migration guide. The scan runs in your browser; nothing is uploaded. The same rules run in CI as a GitHub Action.`;
+  return `Paste code, a package.json, build.gradle, Podfile or requirements.txt, or a list of URLs, and this scanner finds references to fitness APIs and SDKs their vendors have shut down, scheduled to shut down or deprecated: all ${DS_BUNDLE.counts.fitbitEndpoints} Fitbit Web API endpoints (${fitbit.endLabel.toLowerCase()} ${fitbit.endText}, per Google), the Google Fit REST and Android APIs (${fit.endLabel.toLowerCase()} ${fit.endText}), and ${others.length} more from this site's Fitness API Graveyard, ${DS_BUNDLE.counts.rules} patterns in all. It also flags the ${dsMovingText()} Each hit shows the line, what happened in the vendor's own words at the precision the vendor gave, and the replacement the vendor or Google's migration tables name, with the migration guide. The scan runs in your browser; nothing is uploaded. The same rules run in CI as a GitHub Action and on the command line as one downloadable file.`;
 }
 
 /** "How a hit is decided", shared word for word by the page and its mirror. */
@@ -99,13 +113,25 @@ export const DS_HOW: { title: string; text: string }[] = [
   },
   {
     title: "Severity from the vendor's date.",
-    text: "Red (an error in CI) when the vendor says it is gone, or it is dying and the date given has passed; a year counts as passed only after December 31. Amber (a warning) for deprecated, or dying with the date ahead.",
+    text: "Red (an error in CI) when the vendor says it is gone, or it is dying and the date given has passed; a year counts as passed only after December 31. Amber (a warning) for deprecated, dying with the date ahead, or moving: the vendor is changing the address and gives no end date for the old one.",
   },
   {
     title: "The replacement is the vendor's.",
     text: "For Fitbit endpoints, the Google Health API data type and method from Google's migration tables, the same rows as the Fitbit to Google Health API map; where the tables have no row, the hit says so.",
   },
 ];
+
+export const DS_CLI_PATH = "/kit/deprecation-check.mjs";
+
+/** The two commands a reader copies. The npm package is not named here until it is published. */
+export function dsCliCommands(): string {
+  return `curl -O ${DS_BUNDLE.site}${DS_CLI_PATH}\nnode deprecation-check.mjs .`;
+}
+
+/** What the one-file checker does, shared by the page, its mirror and the llms surfaces. */
+export function dsCliText(): string {
+  return `One file, deprecation-check.mjs, holds the same rules and engine as this page and the Action. It needs Node 18 or newer and nothing else, makes no network request and uploads nothing. It walks the paths you give it, skips .git, node_modules and common build folders, and prints one line per hit with the file, the line, the vendor's words and the replacement. It exits 1 when an API is gone or past the date its vendor gave; --fail-on warning exits 1 on any hit and --fail-on never only reports. --exclude <path> skips a path, --json prints JSON and --help lists the options. The file carries the rules of the day you downloaded it (now ${DS_BUNDLE.updated}), so download it again for newer ones.`;
+}
 
 /** The workflow a reader copies. */
 export function dsActionYaml(): string {
@@ -127,5 +153,5 @@ export function dsActionYaml(): string {
 
 /** One line on the Action, for the mirror and llms surfaces. */
 export function dsActionText(): string {
-  return `GitHub Action: uses: ${DS_ACTION_USES} (inputs path, exclude, fail-on = error | warning | never; outputs hits, errors, warnings). It writes an annotation on each line and a job summary table, with no dependencies and nothing sent anywhere. "error" means the vendor says the API is gone, or it is dying and the date the vendor gave has passed; "warning" means deprecated, or dying with the date still ahead. A line containing fitness-api-deprecation-ignore is skipped.`;
+  return `GitHub Action: uses: ${DS_ACTION_USES} (inputs path, exclude, fail-on = error | warning | never; outputs hits, errors, warnings). It writes an annotation on each line and a job summary table, with no dependencies and nothing sent anywhere. "error" means the vendor says the API is gone, or it is dying and the date the vendor gave has passed; "warning" means deprecated, dying with the date still ahead, or moving to a new address with no end date for the old one. A line containing fitness-api-deprecation-ignore is skipped.`;
 }

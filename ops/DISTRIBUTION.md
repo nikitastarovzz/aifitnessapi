@@ -11,16 +11,18 @@ publishing is outward-facing and needs your credentials or your say-so.
 
 ## 1. npm packages
 
-Three. The first two share one data bundler (`scripts/bundle-package-data.mjs`);
-the third is TypeScript code with no data bundle.
+Four. The first two share one data bundler (`scripts/bundle-package-data.mjs`);
+the third is TypeScript code with no data bundle; the fourth is one generated
+file (`scripts/build-deprecation-rules.mjs`).
 
 | Package | What it is | Tests | License |
 |---|---|---|---|
 | `mcp/` → `@aifitnessapi/mcp` | MCP server, 4 tools | 21 assertions over real stdio framing | CC-BY-4.0 |
 | `packages/health-data/` → `@aifitnessapi/health-data` | Typed data library | 14 contract assertions | CC-BY-4.0 |
 | `packages/exercise-adapter/` → `@aifitnessapi/exercise-adapter` | One `Exercise` type over four free exercise sources; `dist/` built by `tsc` at publish time, not committed | 12 tests against saved fixtures (`npm test` there) | MIT (`LICENSE` in the package) |
+| `packages/deprecation-check/` → `@aifitnessapi/deprecation-check` | The deprecation scanner on the command line, the same file as `/kit/deprecation-check.mjs`. Added 2026-12-23 and not yet published: no page may tell a reader to `npx` it until npm lists it | child-process tests on a temporary folder (`npm test` there) | MIT (`LICENSE` in the package) |
 
-`.github/workflows/publish-packages.yml` publishes all three on a push to
+`.github/workflows/publish-packages.yml` publishes all four on a push to
 `main` that changes them, deciding per package from a content hash of what
 `npm pack` would upload (`scripts/publish-package.mjs`); for the adapter it
 runs `npm ci` and `npm run build` first. It skips with a notice until the
@@ -35,6 +37,7 @@ To check a package locally without publishing:
 ```bash
 node scripts/publish-package.mjs mcp --dry-run
 node scripts/publish-package.mjs packages/health-data --dry-run
+node scripts/publish-package.mjs packages/deprecation-check --dry-run
 (cd packages/exercise-adapter && npm ci && npm run build) && node scripts/publish-package.mjs packages/exercise-adapter --dry-run
 ```
 
