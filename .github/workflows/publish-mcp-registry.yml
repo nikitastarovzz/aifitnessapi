@@ -1,0 +1,81 @@
+name: Publish to the MCP Registry
+
+# Lists the hosted MCP server (https://aifitnessapi.com/mcp) in the official
+# MCP Registry from mcp/server.remote.json. No secret and no npm account: the
+# run proves it is this GitHub account with its own OIDC token, which allows
+# names under io.github.nikitastarovzz/ and nothing else
+# (https://modelcontextprotocol.io/registry/github-actions and
+# /registry/remote-servers, read 2026-12-23).
+#
+# Manual only, because a listing is public. Run it once with `publish`
+# unticked (validates, publishes nothing), then with it ticked. The Registry
+# takes each version once: raise `version` in mcp/server.remote.json to
+# publish a change.
+#
+# mcp/server.json is the other manifest, with the npm package in it. It can
+# only be published after @aifitnessapi/mcp exists on npm.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the public listing (unticked: validate only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the hosted server answers
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 30 -X POST https://aifitnessapi.com/mcp \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q '"tools"'
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+          mkdir "$RUNNER_TEMP/listing"
+          cp mcp/server.remote.json "$RUNNER_TEMP/listing/server.json"
+
+      - name: Validate the listing
+        working-directory: ${{ runner.temp }}/listing
+        run: ../mcp-publisher validate
+
+      - name: Publish
+        if: inputs.publish
+        working-directory: ${{ runner.temp }}/listing
+        run: |
+          ../mcp-publisher login github-oidc
+          ../mcp-publisher publish
+          echo "Published io.github.nikitastarovzz/aifitnessapi to the MCP Registry." >> "$GITHUB_STEP_SUMMARY"

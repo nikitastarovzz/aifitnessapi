@@ -1,4 +1,5 @@
 import { DS_BUNDLE, DS_DESCRIPTION, DS_H1, DS_HOW, DS_PATH, DS_UPDATED, dsActionText, dsActionYaml, dsCapsule, dsCliCommands, dsCliText, dsMovingEntries, dsMovingText, dsScannedEntries } from "@/lib/deprecationScannerText";
+import { CENSUS_HEAD, CENSUS_METHOD, CENSUS_TITLE, censusLead, censusRows } from "@/lib/apiCensusText";
 import { site } from "@/lib/site";
 import { interactiveNote, link, moreToolsSection, table, type MirrorDoc } from "./core";
 
@@ -55,6 +56,13 @@ export function deprecationScannerMirror(): MirrorDoc {
       ...(DS_BUNDLE.notScanned.length
         ? ["### What it does not look for", "", ...DS_BUNDLE.notScanned.map((n) => `- ${link(n.name, `/graveyard#${n.entry}`)}: ${n.reason}`), ""]
         : []),
+      `## ${CENSUS_TITLE}`,
+      "",
+      censusLead(),
+      "",
+      ...table(CENSUS_HEAD, censusRows().map((r) => [`${r.name} (${r.cells[0]})`, ...r.cells.slice(1)])),
+      CENSUS_METHOD,
+      "",
       "## How a hit is decided",
       "",
       ...DS_HOW.map((h, i) => `${i + 1}. ${h.title} ${h.text}`),

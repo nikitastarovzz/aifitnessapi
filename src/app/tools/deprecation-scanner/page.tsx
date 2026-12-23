@@ -6,6 +6,7 @@ import ClusterHero from "@/components/ClusterHero";
 import MoreTools from "@/components/tools/MoreTools";
 import ToolNextStep from "@/components/ToolNextStep";
 import DeprecationScanner from "@/components/tools/DeprecationScanner";
+import { CENSUS_HEAD, CENSUS_METHOD, CENSUS_TITLE, censusLead, censusRows } from "@/lib/apiCensusText";
 import { pageMirrorAlternates } from "@/lib/pageMirrors/alternates";
 import { toolGraph } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -92,6 +93,42 @@ export default function DeprecationScannerPage() {
 
         <section data-tool="deprecation-scanner" aria-label="Deprecation scanner">
           <DeprecationScanner />
+        </section>
+
+        <section className="mt-14" id="census">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)]">{CENSUS_TITLE}</h2>
+          <p className="mt-3 leading-relaxed text-[var(--muted)]">{censusLead()}</p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead className="text-[var(--muted)]">
+                <tr>
+                  {CENSUS_HEAD.map((h) => (
+                    <th key={h} className="py-2 pr-3 font-semibold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {censusRows().map((r) => (
+                  <tr key={r.id} className="border-t border-[var(--border)] align-top text-[var(--muted)]">
+                    <td className="py-3 pr-3">
+                      <a href={`#entry-${r.entry}`} className={linkCls}>
+                        {r.name}
+                      </a>
+                      <code className="block break-all font-mono text-xs">{r.cells[0]}</code>
+                    </td>
+                    {r.cells.slice(1).map((c, i) => (
+                      <td key={i} className="py-3 pr-3 tabular-nums">
+                        {c}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{CENSUS_METHOD}</p>
         </section>
 
         <section className="mt-14" id="github-action">
