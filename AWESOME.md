@@ -1,6 +1,6 @@
 # Awesome Fitness APIs
 
-> A list of 25 fitness and health APIs and platforms, 20 open-source libraries, 371 MCP servers, 21 open datasets and 45 free tools for developers building with wearable, health and workout data. Generated from aifitnessapi.com's sourced data by a script, so every line restates a published fact and nothing is ranked.
+> A list of 25 fitness and health APIs and platforms, 20 open-source libraries, 407 MCP servers, 21 open datasets and 45 free tools for developers building with wearable, health and workout data. Generated from aifitnessapi.com's sourced data by a script, so every line restates a published fact and nothing is ranked.
 
 The same list is served at [aifitnessapi.com/awesome](https://aifitnessapi.com/awesome), with a markdown copy at [/awesome.md](https://aifitnessapi.com/awesome.md).
 
@@ -132,7 +132,7 @@ Open-source packages for HealthKit, Health Connect and vendor web APIs, read fro
 
 ## MCP servers for health data
 
-Model Context Protocol servers whose official MCP Registry entry names a health or fitness source, read from the registry on 2026-12-16. The description is the registry's, verbatim; none of these servers was reviewed or run for this list. Each links its repository, else its website, else its registry record.
+Model Context Protocol servers whose official MCP Registry entry names a health or fitness source, read from the registry on 2026-12-23. The description is the registry's, verbatim; none of these servers was reviewed or run for this list. Each links its repository, else its website, else its registry record.
 
 ### Apple Health (HealthKit)
 
@@ -141,7 +141,6 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Somvia (app.somvia/health)](https://somvia.app/) - Apple Health training load, recovery, HRV and workout detail for Claude, ChatGPT and any MCP client.
 - [Health MCP (cc.healthmcp/health)](https://github.com/iddogino/HealthMCP) - Encrypted Apple Health for MCP clients. Your key never leaves your iPhone.
 - [Health Access MCP (com.healthaccessmcp/healthaccess-mcp)](https://github.com/leonhardprinz/healthaccess-mcp) - Apple Health and Apple Watch workouts for your AI, from local files. Plans go back to the Watch.
-- [Marrow Health: Apple Health for your AI (com.marrowhealthapp/apple-health)](https://marrowhealthapp.com/connect) - Your Apple Health data, food diary and lifts, for ChatGPT, Claude and Gemini. Approved on iPhone.
 - [Vitals for AI (com.nagakaze.health/vitals-for-ai)](https://github.com/mengchangfeng/vitals-for-ai-server) - Apple Health daily summaries, sleep, workouts and nutrition logging, synced from an iOS app.
 - [telo (health.telo/telo)](https://telo.health/apple-health-mcp) - Hosted Apple Health MCP for Claude and ChatGPT, works outside the US. iPhone app, no local server.
 - [io.github.Fino-wind/vaultbeat](https://github.com/Fino-wind/vaultbeat-mcp) - Your AI agent reads your Apple Health data: sleep, HRV, cycle, workouts. Decrypted on your machine. Marked deprecated in the registry.
@@ -159,8 +158,10 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Apple Health AI Bridge (io.github.roian6/health-bridge)](https://github.com/roian6/apple-health-ai-bridge) - Read-only local MCP access to Apple Health data through Apple Health AI Bridge.
 - [P.R.O. Apple Health MCP (io.github.runwithfun/pro)](https://proapp.uk/apple-health-mcp) - Hosted Apple Health MCP: daily brief, records, sleep, HRV in ChatGPT, Claude, Grok. Free, no export.
 - [Syncky Health (io.github.syncky/syncky-health)](https://github.com/syncky/syncky-open) - Syncky Health: two-way Apple Health MCP for self-hosted agents, end-to-end encrypted, no account.
+- [HealthDock (io.github.zhangxingyi-sudo/healthdock)](https://github.com/zhangxingyi-sudo/healthdock-mcp) - Local Apple Health MCP server built into the HealthDock Mac app. Your data stays on your Mac.
+- [SitFit: Apple Health for AI (org.sitfit/apple-health)](https://sitfit.org) - Your Apple Health data (Apple Watch, sleep, workouts, weight) in any AI chat. Needs SitFit iOS app.
 - [site.fuelos/fuelos](https://fuelos.site/connect) - Read and log fuelOS meals, supplement stack, daily check-ins, weight, and Apple Health metrics.
-- [tech.skeletonarmy/marrow](https://github.com/MarrowHealth/marrow-mcp) - Marrow Health: your Apple Health data over MCP, from the free iOS app. Reads, and writes on demand.
+- [Marrow Health: self-hosted Apple Health MCP server (tech.skeletonarmy/marrow)](https://github.com/MarrowHealth/marrow-mcp) - Connect AI to Apple Health, meals and workouts from Marrow on iPhone. Free, on your own server.
 
 ### Health Connect
 
@@ -202,6 +203,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Garmin Connect (io.github.DynamicsNinja/garminconnect)](https://github.com/DynamicsNinja/garminconnect-js) - Unofficial Garmin Connect access: sleep, HRV, training, activities, workouts and weight.
 - [Garmin MCP Lite (io.github.Golden0Voyager/garmin-mcp-lite)](https://github.com/Golden0Voyager/garmin-mcp-lite) - Token-frugal Garmin Connect MCP: 36 dense tools, a read-only mode, account-clock dates.
 - [hybridlog (io.github.Imgrund/hybridlog)](https://github.com/Imgrund/hybridlog) - Reads your own Garmin mirror: readiness, training load, muscle freshness, and read-only SQL.
+- [Forma: Today's Workout (io.github.Lokhi8/forma)](https://forma.coach) - Builds today's strength or conditioning session from recovery data and sends it to a Garmin watch.
 - [Garmin Personal MCP (io.github.Mason-Levyy/garmin-personal-mcp)](https://github.com/Mason-Levyy/garmin-personal-mcp) - Garmin Connect on Garmin's official Personal API: sleep, HRV, body battery, activities.
 - [io.github.NasserAlbusaidi/macrofactor-mcp](https://github.com/NasserAlbusaidi/macrofactor-mcp) - Fueling & recovery decision engine combining MacroFactor nutrition with Garmin training data.
 - [Paceva for Garmin (io.github.OwenScheuer/paceva-garmin)](https://github.com/OwenScheuer/paceva-garmin-mcp) - Your own Garmin data (sleep, HRV, Body Battery, activities) in Claude, ChatGPT and any MCP app.
@@ -241,6 +243,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [ai.smithery/eliu243-oura-mcp-server-2](https://github.com/eliu243/oura-mcp-server) - Connect your Oura Ring account to enable secure, authenticated access in your workflows. Generate…
 - [ai.smithery/eliu243-oura-mcp-server-eliu](https://github.com/eliu243/oura-mcp-server) - Connect your Oura Ring account securely in minutes. Enable authorized access to your sleep, activi…
 - [Health OS (app.health-os/health-os)](https://health-os.app/en/ai) - N-of-1 health experiments in your AI assistant: Oura/RescueTime data, protocols, workouts.
+- [Oura MCP (com.oura-mcp/mcp)](https://oura-mcp.com) - Hosted Oura Ring MCP server: sleep, readiness, activity, stress and heart rate in Claude, ChatGPT.
 - [Oura Ring (io.github.AntVsl/oura-mcp)](https://github.com/AntVsl/oura_mcp) - Sleep, readiness, HRV, resting heart rate, activity and stress from your Oura Ring.
 - [Oura Ring MCP (io.github.Jerebearz/oura-mcp-for-claude)](https://github.com/Jerebearz/oura-mcp-for-claude) - Self-hosted, read-only access to Oura Ring data. Deploy your own Cloudflare Worker and link Oura.
 - [Oura Ring (io.github.YasuakiOmokawa/oura-mcp)](https://github.com/YasuakiOmokawa/oura-mcp) - MCP server for Oura Ring API v2 (sleep, activity, readiness, heart rate, workouts).
@@ -251,6 +254,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Oura Ring (oura CLI) (io.github.ouracli/oura)](https://github.com/ouracli/oura) - Read Oura Ring data: sleep, readiness, activity, heart rate, stress, SpO2 and workouts.
 - [io.github.proscar87/oura-mcp](https://github.com/proscar87/oura-mcp) - The Oura v2 API as an MCP server. Paginates, fixes the date range, warns when data is missing.
 - [Oura Ring (read-only) (io.github.royreznik/oura-ring-mcp)](https://github.com/royreznik/oura-ring-mcp) - Read-only access to your Oura Ring readiness, sleep, activity, HRV, heart rate and trends.
+- [io.github.sapientsai/oura-ring-mcp-server](https://github.com/sapientsai/mcp-servers) - Oura Ring MCP server for the Oura API v2: sleep, readiness, activity, heart rate, and more.
 - [Oura MCP by usefulapi (io.usefulapi/oura)](https://github.com/m190/usefulapi-mcp) - Read sleep, readiness, activity, stress, heart rate and workouts from the Oura Ring.
 - [MCP for Oura (link.smirnov/mcp-oura)](https://github.com/Smirnov-Labs/mcpforoura) - Multi-tenant hosted MCP server for Oura Ring — 21 read-only tools, OAuth per user.
 - [Passport.Me (me.passport/mcp)](https://passport.me/developers) - Your Gmail, Calendar, Drive, GitHub, Oura, wallet and confirmed profile facts in any MCP client.
@@ -260,7 +264,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [WHOOP — MissingMCP (com.missingmcp/whoop)](https://github.com/VelkyVenik/missingmcp) - WHOOP recovery, strain, sleep and workouts in Claude via official WHOOP OAuth. Free, open source.
 - [Whoop MCP (com.whoop-mcp/mcp)](https://whoop-mcp.com) - Hosted WHOOP MCP server: recovery, HRV, sleep, strain and workouts in Claude and ChatGPT.
 - [WHOOP MCP Server and API by Cotlet (dev.cotlet/whoop)](https://cotlet.dev/integrations/whoop-api-mcp-server) - WHOOP fitness and recovery tracking MCP server: get day summary, list recoveries, list sleeps.
-- [io.github.AshwanthramKL/whoop-mcp](https://github.com/AshwanthramKL/whoop-mcp) - Read-only WHOOP v2 data for MCP clients, with local SQLite cache and CSV/JSONL/Parquet exports.
+- [io.github.AshwanthramKL/whoop-mcp](https://github.com/AshwanthramKL/whoop-mcp) - Read-only WHOOP v2 data with a local SQLite cache, analytics, Markdown notes sync, and exports.
 - [WHOOP Health Signals (io.github.Yadheedhya06/mcp-server-whoop)](https://github.com/Yadheedhya06/mcp-server-whoop) - Local-first, read-only WHOOP MCP server for recovery, sleep, strain, workouts, and body signals.
 - [io.github.briangaoo/whoop-mcp](https://github.com/briangaoo/whoop-mcp) - Full read + write access to your Whoop fitness data via the private iOS API. 48 tools.
 - [WHOOP MCP (io.github.cunicopia-dev/whoop-postgres-mcp)](https://github.com/cunicopia-dev/whoop-mcp) - Sync WHOOP recovery, sleep, strain, and workouts into Postgres and query them from any MCP client.
@@ -279,6 +283,8 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 
 ### Polar
 
+- [Polar Flow MCP (com.polar-flow-mcp/mcp)](https://polar-flow-mcp.com) - Hosted Polar Flow MCP server: sleep, Nightly Recharge, activity and workouts in Claude and ChatGPT.
+- [Polar Watch MCP (com.polarwatchmcp/polar)](https://polarwatchmcp.com) - Polar Flow data for your AI, read-only: sleep, Nightly Recharge, HRV, Cardio Load, workouts.
 - [Polar Health Data (self-hosted) (io.github.StuMason/polar-flow-server)](https://github.com/StuMason/polar-flow-server) - Self-hosted Polar health analytics with a built-in MCP server: sleep, HRV, workouts, baselines.
 - [io.github.davidmosiah/polarmcp](https://github.com/davidmosiah/polar-mcp) - Privacy-first unofficial Polar AccessLink v4 MCP server for AI health, sleep and training agents.
 - [Polar AccessLink (io.github.kayaman/polar-mcp)](https://github.com/kayaman/polar-mcp) - Read your Polar watch data: workouts, sleep, Nightly Recharge, HRV and daily activity.
@@ -311,6 +317,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 ### Strava
 
 - [HAPI Strava MCP Server (ai.com.mcp/strava)](https://github.com/la-rebelion/hapimcp) - Strava MCP tools for AI: athletes, activities, segments, clubs, routes. Powered by HAPI MCP server.
+- [Wrapped Anything (com.lorchlabs/wrapped-anything)](https://github.com/LorchZachery/wrapped-anything) - Wrapped-style year in review cards from any app's data download: Netflix, YouTube, Strava...
 - [Stitch · Activity merging (com.stravastitch/stitch)](https://github.com/barclayd/strava-stitch) - Check Strava merge compatibility, calculate gaps, choose GPX or FIT and preview a sample ride.
 - [Strava MCP Server and API by Cotlet (dev.cotlet/strava)](https://github.com/cotlet-connect/strava-mcp) - Strava running cycling activity tracking MCP server: list activities, update activity gear.
 - [Strava Training MCP (io.github.ArjanLig/strava-mcp)](https://github.com/ArjanLig/strava-mcp) - Connect Strava training data to Claude for training load analysis and activity insights.
@@ -342,16 +349,20 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 
 - [HealthAPI (app.healthapi/healthapi)](https://healthapi.app/apple-health-mcp) - Read-only Apple Health (iPhone) or Health Connect (Android) data: sleep, heart, HRV, workouts.
 - [AI + Vitals (com.aiplusvitals/vitals)](https://aiplusvitals.com/guides/claude-chatgpt-connector) - Your wearable wellness data (Apple Health, Oura): this week vs your own 4-week baseline. Read-only.
+- [Ask My Wearable (com.askmywearable/mcp)](https://askmywearable.com) - Hosted MCP for WHOOP, Oura, Ultrahuman and Polar: sleep, recovery and training in Claude, ChatGPT.
 - [Cycling Coach AI (com.cyclingcoachai/cycling-coach-ai)](https://registry.modelcontextprotocol.io/v0.1/servers/com.cyclingcoachai%2Fcycling-coach-ai/versions/1.0.0) - AI cycling coach: training plans, workouts, nutrition, strength training, Strava, Garmin and Wahoo.
+- [Fitness Data Exporter (com.lorchlabs/fitness-data-exporter)](https://github.com/LorchZachery/fitness-data-exporter) - Turn Fitbit, Samsung Health, Garmin, Apple Health and other exports into CSV, Excel and GPX.
+- [Marrow Health: Apple Health and Garmin for AI (com.marrowhealthapp/apple-health)](https://marrowhealthapp.com/connect) - Connect Apple Health and new Garmin syncs to ChatGPT, Claude or Gemini. Allow access on iPhone. Pro.
 - [PulsVy (com.pulsvy/pulsvy)](https://pulsvy.com/) - Your Google Health data (Fitbit, Pixel Watch): sleep, HRV, readiness and biological age.
 - [Shape (com.shapecalendar/shape)](https://shapecalendar.com/help/mcp-server) - Training calendar, workouts and health data from Garmin, Wahoo, Polar, Apple Health and more.
 - [Stridee (com.stridee/mcp)](https://stridee.com/ai) - Connect your smartwatch or ring (Garmin, Apple Watch, Oura, WHOOP…) to Claude or ChatGPT.
 - [clubrides.eu (eu.clubrides/clubrides)](https://clubrides.eu/en/ai-assistant-cycling-club) - Cycling club rides: find rides and weather, sign up, send routes to Garmin or Wahoo, create rides.
 - [athletedata (health.athletedata/mcp)](https://github.com/athletedata-health/mcp) - Your Garmin, Oura, WHOOP, Hevy and 35 more fitness apps, queryable from your own AI.
 - [io.github.BerkKilicoglu/google-health-fitbit-mcp](https://github.com/BerkKilicoglu/google-health-fitbit-mcp) - Privacy-first Google Health API MCP server for health, sleep, activity and HR agents.
-- [Quantified Self MCP (io.github.Thecimal/quantified-self-mcp)](https://github.com/Thecimal/quantified-self-mcp) - Local SQLite MCP server for health exports (Apple Health, Oura, Health Connect, WHOOP, CSV).
+- [Quantified Self MCP (io.github.Thecimal/quantified-self-mcp)](https://github.com/Thecimal/quantified-self-mcp) - Local-first MCP server for Apple Health, Garmin, Fitbit, Oura, WHOOP and Health Connect exports.
 - [Leo Training (io.github.leo-runningcoach/coachleo)](https://github.com/leo-runningcoach/coachleo) - Running, trail and triathlon coach. Reads Strava, Garmin, COROS, Suunto, Polar. Adapts to your feel.
 - [Google Health MCP (io.github.stasnowaczyk/google-health-mcp)](https://github.com/stasnowaczyk/google-health-mcp) - Fitbit and Pixel Watch data from the Google Health API: sleep, HRV, heart rate, workouts and more.
+- [TrainingLoad.ai MCP (io.github.trainingload-ai/trainingloadai)](https://github.com/trainingload-ai/trainingloadai) - Free remote MCP server for Garmin, COROS, Strava & Intervals.icu training load and plans.
 - [OpenAthlete (io.github.whz14/openathlete)](https://github.com/whz14/openathlete) - Unified Garmin and COROS training data, analysis, memory, and workout scheduling for AI agents.
 - [Toolforest (io.toolforest/toolforest)](https://www.toolforest.io) - Hosted MCP server with managed OAuth for 15+ toolkits: Google Workspace, Fitbit, Oura, Kalshi, etc.
 - [Corpus Health (life.mycorpus/health)](https://mycorpus.life/how-it-works/) - Apple Health, Oura, food and workout logs for any AI assistant. EU-hosted, GDPR, never trains AI.
@@ -375,7 +386,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Athlete Diary (app.athletediary/athlete-diary)](https://athletediary.app/connect) - Your workout log in chat: history, progress, records, muscle volume, body weight, programs.
 - [BLTBDY (Builtbody) (app.builtbody/bltbdy)](https://builtbody.app/mcp-server) - Log meals, workouts and weight, and read your plans and history, in your BLTBDY fitness account.
 - [Caloroo (app.caloroo/caloroo)](https://caloroo.app/en/mcp) - Search foods, log and plan meals, and review nutrition, weight and workouts in Caloroo.
-- [Derny (app.derny/workouts)](https://derny.app/ai-workouts/) - Create, edit and organize structured workouts for your bike trainer, treadmill or elliptical.
+- [Derny (app.derny/workouts)](https://derny.app/ai-workouts/) - Ask about your Derny activities and profile, and build trainer, treadmill or elliptical workouts.
 - [Evertrain (app.evertrain/evertrain)](https://registry.modelcontextprotocol.io/v0.1/servers/app.evertrain%2Fevertrain/versions/1.0.0) - Manage your Evertrain training — programs, workouts, exercises, history, and coaching notes.
 - [Framezone (app.framezone/framezone)](https://framezone.app/mcp-for-life-management) - Your life dashboard for AI: tasks, habits, goals, budgets, workouts, nutrition, journal, notes.
 - [Gainsbook (app.gainsbook/gainsbook)](https://gainsbook.app/assistants) - Read Gainsbook workouts, routines & body stats from iCloud, and create or edit routines.
@@ -388,6 +399,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Metodix — training log for coaches (app.metodix/metodix)](https://metodix.app) - Training log for coaches: your AI assistant adds clients and programs, logs and plans workouts.
 - [Exercise Library by MoveMate (app.movemate/exercise-library)](https://movemate.app/exercise-mcp) - Gym exercises by muscle or equipment, muscle and injury maps, 1RM and warm-up calculators, workouts.
 - [MoveMate: Gym Workout Tracker (app.movemate/movemate)](https://movemate.app/ai) - Gym workout tracker and planner: plan, log and analyze training from your own sets and weights.
+- [Musku (app.musku/musku)](https://musku.app/workout-app-chatgpt-claude/) - Create workout programs in Musku and ask about your workouts, records and progress.
 - [Myron (app.myron/myron)](https://www.myron.app/en/assistenten) - Log meals, weight and workouts and query your nutrition and training data from your assistant.
 - [OnlineFitness.app (app.onlinefitness/coach)](https://onlinefitness.app/ai) - Manage fitness coaching clients, workouts, programs, chats and funnels from your assistant.
 - [PumpX (app.pumpx/pumpx)](https://pumpx.app/claude/) - Read-only access to your PumpX workout log: sessions, lift history, PRs, routines, measurements.
@@ -409,9 +421,11 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Hyperhuman (cc.hyperhuman/hyperhuman)](https://mcp.hyperhuman.cc/) - Create, personalize and deliver branded workouts and programs from any AI assistant.
 - [Rufit (alunos de academia) (cloud.rufit/aluno)](https://rufit.cloud/) - Rufit gym members (Brazil): plan, class schedule, bookings and today's workout; book or cancel.
 - [Workouter (co.workouter/workouter)](https://workouter.co/docs/mcp) - Build structured workouts and training plans with AI and send them to Apple Watch.
+- [Moku Coach (coach.moku/moku-coach)](https://moku.coach/) - Your AI triathlon coach: see today's workout, move sessions, log food and plan for race day.
+- [Seto Coach (coach.seto/seto-coach)](https://seto.coach) - Personal trainers: read clients' logged workouts and progress, draft messages and plan changes.
 - [aXis (com.adelyons/axis)](https://mcp.adelyons.com/axis) - Ask about your training and physique: workouts, lifts over time, body-fat and measurement…
 - [Body Recomposition Tracker (com.adelyons/strivly)](https://mcp.adelyons.com/strivly) - Your weight and body trackers, custom metrics, food diary, workouts, meal plans and logging streaks.
-- [AIm Workout Journal (com.aim-journal/aim)](https://github.com/persistmcp/aim) - Workout journal Claude and ChatGPT write to: log workouts, get a program, see your progress.
+- [AIm Workout Journal (com.aim-journal/aim)](https://github.com/persistmcp/aim) - Workout journal Claude and ChatGPT write to, with free workout plans. Log workouts, see progress.
 - [ClassesBook AI Connector (com.classesbook/ai-studio-assistant)](https://classesbook.com/ai-connector/) - Manage a ClassesBook fitness studio's classes, bookings, waitlists and settings from your AI agent.
 - [Coachfed (com.coachfed/coach)](https://coachfed.com) - Run your Coachfed coaching account from chat: clients, recipes, meal plans and workouts.
 - [CrossFitOS Exercises (com.crossfitos/exercises)](https://crossfitos.com/developers#ai-app) - 624 gym and home exercises in 3D in the chat: how to do each one, and workouts as cards.
@@ -420,6 +434,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [EVESTRI (com.evestri/mcp)](https://evestri.com/en) - Read and log your EVESTRI workouts, training plan and goals from your AI assistant. Needs Premium.
 - [Exercise Images (com.exerciseimages/exercise-images)](https://exerciseimages.com/developers) - 1 000+ exercise line drawings: find an exercise, list by body part or equipment, show a workout.
 - [Fitai (com.fitailabs/fitai)](https://www.fitailabs.com/es/mcp) - Fitai MCP: read and manage clients, messages and appointments for fitness and nutrition pros.
+- [Fitonist: Gym Workout Planner (com.fitonist/fitonist)](https://fitonist.com/ai-assistants.html) - Plan gym workouts and weekly plans, save them to the Fitonist app, and review your training history.
 - [Fitzap (com.fitzapapps/fitzap)](https://github.com/LinusWestling/FitzapMCP) - Read your Fitzap workout and nutrition data and create workout drafts and recipes for review.
 - [Gymie (com.getgymie/gymie)](https://getgymie.com) - Read your Gymie meals, workouts and weight; log meals and weigh-ins from your AI assistant.
 - [com.getliftcompass/liftcompass](https://registry.modelcontextprotocol.io/v0.1/servers/com.getliftcompass%2Fliftcompass/versions/0.1.0) - Compare protein, creatine and pre-workout by price per serving, third-party testing and dose.
@@ -438,6 +453,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [LiftTrack (com.lifttrackapp/lifttrack)](https://lifttrackapp.com) - Manage strength workouts and track exercise progress. Requires a LiftTrack account.
 - [mis mini apps (com.misminiapps/mis-mini-apps)](https://misminiapps.com/en/connectors) - Habits, tasks, recipes, workouts, flashcards and more from mis mini apps; edits only if you allow.
 - [MyoAmigo (com.myoamigo/myoamigo)](https://www.myoamigo.com) - Agent-first strength-training platform across iOS, Web & MCP: read & write workouts, PRs & plans.
+- [NutriCal (com.nutricloudpro/nutrical)](https://landing.nutricloudpro.com/features/mcp) - NutriCal for fitness coaches and nutritionists: clients, meal plans, workouts, progress, calendar.
 - [CDC PLACES Health Data (com.olyport/cdc-places)](https://olyport.com) - County and tract-level health outcomes, behaviors, and preventive services from CDC PLACES.
 - [Onyx Coach (com.onyxcoach/mcp)](https://onyxcoach.com/en/connect-claude/) - Manage personal training clients, workouts, programs and progress in Onyx Coach with OAuth.
 - [OpenValens (com.openvalens/openvalens)](https://github.com/nip10/openvalens) - Labs, sleep, workouts, food and your watch, in one private health record.
@@ -451,10 +467,15 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Scoreathlon (com.scoreathlon/scoreathlon)](https://scoreathlon.com) - Fitness assessment and progress: your test results, personal bests, workouts and body measures.
 - [com.sellbehavioralhealthdatatoai/site](https://sellbehavioralhealthdatatoai.com) - Sell Behavioral Health Data to AI: the site's own MCP server — enquiry (enquiry = a human...
 - [com.sellhomehealthdatatoai/site](https://sellhomehealthdatatoai.com) - Sell Home Health Data to AI: the site's own MCP server — enquiry (enquiry = a human handoff, not...
+- [Setmere Guides (com.setmere/guides)](https://setmere.com/mcp) - Setmere is an iPhone strength training app that adapts workouts to your schedule and equipment.
+- [Shakey (com.shakeyapp/shakey)](https://shakeyapp.com) - Log meals, macros and habits in Claude, see your lifts, and save workouts to the Shakey app.
 - [Sport MCP (com.sport-mcp/sport-mcp)](https://sport-mcp.com) - Strength-training log for iPhone: read workouts, records and progress; plan and log training.
+- [Strengthara (com.strengthara/strengthara)](https://www.strengthara.com/connect-your-ai/) - Review your strength training, explore workouts and prepare changes for approval in Strengthara.
+- [Styrki Training (com.styrki/training)](https://styrki.com/help/mcp) - Your Styrki workouts, records, programs and exercise library for AI assistants.
 - [Superset Fitness Coaching (com.supersetapp/training)](https://www.supersetapp.com/mcp) - Fitness MCP for coaches and gyms: build workouts and read clients' training from live Superset data.
 - [Trace (com.trace-training/trace)](https://trace-training.com/connect?utm_source=mcp-registry) - Gym workout log. Your assistant analyses every set: progress, records, stalls and muscle balance.
 - [TrailGenic (com.trailgenic/trailgenic)](https://www.trailgenic.com) - Zone 2, VO2 max, HRV and fasted training, biological age calculator, rucking and hiking trail data.
+- [Apollo (com.trainwithapollo/apollo)](https://trainwithapollo.com/mcp) - Training and nutrition from one goal: log workouts and meals, plan sessions, read progress.
 - [Tredict (com.tredict/mcp-server)](https://github.com/tredict-com/mcp-server) - Analyse activities, build training plans and sync structured workouts to your sports watch.
 - [Wellnizz (com.wellnizz/health)](https://wellnizz.com/) - Your lab results, DNA files and wearable data explained in your agent, with action plans. EU-hosted.
 - [Wodcat Fitness & CrossFit (com.wodcat/mcp)](https://wodcat.com/software/mcp) - Search CrossFit WODs, exercises, plans, gyms, events, articles & log workout results on Wodcat.
@@ -471,6 +492,9 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Momence MCP Server and API by Cotlet (dev.cotlet/momence)](https://cotlet.dev/integrations/momence-api-mcp-server) - Momence fitness wellness studio booking MCP server: list sessions, book customer into class.
 - [TrainingPeaks MCP Server and API by Cotlet (dev.cotlet/trainingpeaks)](https://cotlet.dev/integrations/trainingpeaks-api-mcp-server) - TrainingPeaks endurance training platform MCP server: list calendar workouts, get workout details.
 - [WellnessLiving MCP Server and API by Cotlet (dev.cotlet/wellnessliving)](https://cotlet.dev/integrations/wellnessliving-api-mcp-server) - WellnessLiving fitness and wellness management MCP server: book client into class, book appointment.
+- [StudioMath — Boutique Fitness & Pilates Profit (dev.mayleaf/studiomath)](https://github.com/mayleaf/studiomath) - Model Pilates/yoga fill-rate break-even, ClassPass drag, software TCO & draft studio policies.
+- [Exercise Database and Workout Generator API (dev.pages.sourcelab-apis/exercise-db)](https://sourcelab-apis.pages.dev/exercise-db/) - 880+ exercises by muscle and equipment, workouts. 880+健身动作库与训练计划生成.
+- [Tallyalong (dev.stumason.tallyalong/tallyalong)](https://tallyalong.stumason.dev/assistants) - Dated 30-day fitness, habit and savings challenge plans, tick charts and shared group boards.
 - [MTFIT Programming (dev.workers.mtfit-mcp.mtfit-mcp/programming)](https://mtfit.ca) - Workout plans, meal plans and macros from a real personal trainer's rules. Pay per call with x402.
 - [Fitness en Casa (es.fitnessencasa/catalogo)](https://fitnessencasa.es/agentes) - Home fitness equipment catalog for Spain: sourced specs, prices, where to buy and buying guides.
 - [Hardly (fit.hardly/hardly)](https://github.com/sysarttech/hardly-mcp) - Strength training log: read workouts and progress, log a workout, build training plans.
@@ -478,6 +502,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [MakoFit (fit.mako/makofit)](https://mako.fit/help/connect-an-ai-assistant/) - Gym diary for iPhone and Apple Watch: read workouts, manage routines, schedule and live workout.
 - [OutPace (fit.outpace/outpace)](https://www.outpace.fit/developers/mcp) - Free step and fitness challenges on OutPace for friends, run clubs, teams and military units.
 - [re:tone (fit.retone/tonal)](https://www.retone.fit/?utm_source=mcp_registry&utm_medium=directory&utm_campaign=listing) - Ask your AI about your Tonal strength training, and have it build and schedule Tonal workouts.
+- [seto (fit.seto/seto)](https://seto.fit) - Gym workout tracker: read your workouts, records, progress and body weight, plan a workout.
 - [Splyt (fit.splyt/splyt)](https://splyt.fit/ai) - Read-only access to your Splyt workouts, records, training plan, habits and sleep.
 - [Swole.fit (fit.swole/swole)](https://www.swole.fit) - Swole.fit: your training plan, workout history and food log for your AI assistant (read-only).
 - [depot.fitness (fitness.depot/strength-programs)](https://depot.fitness) - Search 101 structured strength-training programs, exercises and guides from depot.fitness.
@@ -495,14 +520,18 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [io.github.CloudCorpRecords/exercisedb](https://github.com/CloudCorpRecords/exercisedb) - YMove exercise video API: search exercises, generate workouts and multi-week programs.
 - [io.github.CloudCorpRecords/healthfolder](https://github.com/CloudCorpRecords/healthfolder) - Read a Health Access folder of Apple Watch workouts and vitals; write training plans back as files.
 - [io.github.CloudCorpRecords/supprecord](https://github.com/CloudCorpRecords/supprecord) - Dated formula history, confirmed changes, and evidence for U.S. pre-workout supplements.
-- [Pump Gym AI Fitness & Plans MCP (io.github.FlicLabs/pumpgym)](https://github.com/FlicLabs/persist-portfolio-mcp) - Search Pump Gym AI workout and diet plan guides, gym finder pages, and Stripe memberships.
+- [BodyMaxxing — PhenoAge, Body Composition & Cost Estimates (io.github.FlicLabs/bodymaxxing)](https://github.com/FlicLabs/bodymaxxing-mcp) - Estimate PhenoAge and body composition or compare example prices for tests and wearables.
+- [Pump Gym AI Fitness & Plans MCP (io.github.FlicLabs/pumpgym)](https://github.com/FlicLabs/persist-portfolio-mcp) - Find Pump Gym workout guides and compare the 14-day starter pass with training plans.
 - [Plan My Workout (io.github.GoodTurnStudio/planmyworkout)](https://github.com/GoodTurnStudio/goodturn-mcp) - A workout plan for your goal, level, days and equipment, and how to do any exercise.
 - [Sync My Cycle (io.github.GoodTurnStudio/syncmycycle)](https://github.com/GoodTurnStudio/goodturn-mcp) - Your likely menstrual cycle phase today and this week, with food and workout ideas.
 - [mifit (io.github.Jenwein/mifit)](https://github.com/Jenwein/mifit) - Read-only access to your own Mi Fitness (Xiaomi) data: sleep, heart rate, steps, workouts.
 - [Fitatu (io.github.Jezue/fitatu-api)](https://github.com/Jezue/fitatu_library) - Unofficial Fitatu calorie counter: read and log food, weight, water and workouts.
 - [STRUGGL Hybrid Coach (io.github.Kubyer/struggl)](https://github.com/Kubyer/struggl-mcp) - Zero-LLM-Math sports science calculators (Hyrox, 1RM/RPE, Zone 2, MEV/MRV) & workout ledger.
 - [Hybriqx Workout Adaptation (io.github.LKennedyShare/hybriqx-workout-adaptation)](https://github.com/LKennedyShare/hybriqx-workout-assistant) - Advisory workout adaptation via hosted MCP and x402. Python buyer with operator-approved tools.
+- [Calibrate Circadian Operating System (io.github.SalmaanRauf/circadian-math)](https://github.com/SalmaanRauf/circadian-math) - Free calibrate.day Circadian OS: 31 tools, 10 prompts, 3 refs; wearables, calendar, smart home, N=1.
 - [Simple Muscle (io.github.SimpleMuscle/simple-muscle)](https://github.com/SimpleMuscle/simplemuscle-claude-plugin) - Save strength workout plans and review logged iPhone training with an authorized AI assistant.
+- [30-Minute Coach (30MC) by Train & Able (io.github.TrainAndAble/30-minute-coach)](https://www.trainandable.net/workout-plan-generator) - Free workout plan generator: short 20 to 45 minute strength plans for home or gym, with demo videos.
+- [Eden Cora (io.github.WIHY-AI/eden-cora)](https://github.com/WIHY-AI/wihy-mcp-plugins) - Eden Cora meals, pantry, shopping, hydration, and workout programs.
 - [TrainBud (io.github.Zsadigzade/trainbud)](https://github.com/Zsadigzade/trainbud) - Talk to your own fitness data. Findings computed in code against your own 28-day baselines.
 - [bodylog (io.github.abhaymettu/bodylog)](https://github.com/abhaymettu/bodylog) - Agent-first workout and food log: sets and meals from chat, USDA and Open Food Facts macros, cards.
 - [Lithe (io.github.alexdissi/lithe)](https://lithe.health/en/) - Your sleep, recovery, HRV, resting heart rate, activity and workouts from your watch, for any AI.
@@ -524,6 +553,7 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [WorkoutX Exercise API (io.github.furkanuruk/workoutx)](https://github.com/furkanuruk/workoutx-mcp) - Exercise API MCP: 1,900+ exercises with video, workout generator, supplements, dev tools.
 - [io.github.gabrielmahia/kenya-health-mcp](https://github.com/gabrielmahia/kenya-health-mcp) - MCP server for Kenya health data: SHIF contributions (NHIF's successor), a small facility sample, ma.
 - [WIMSTA body calculators (io.github.getwimsta/wimsta)](https://github.com/getwimsta/wimsta-mcp) - 17 body & fitness calculators (BMI, body fat, TDEE, protein, VO2max…) as ranges across formulas.
+- [筋トレ管理 (io.github.ikuoikuo/muscle-training)](https://muscle-training-lp-20261213.tengchuanyuye.workers.dev/) - Read and write workout records with AI, review training history, and plan your next session.
 - [GymLog (io.github.jarm-dev/gymlog)](https://github.com/jarm-dev/gymlog-mcp) - Strength training log: read your workouts, stats and gyms, and plan, log or edit sessions.
 - [dotworkout (io.github.javierferrersb/dotworkout)](https://github.com/javierferrersb/dotworkout) - Build custom Apple Watch workouts: intervals, repeats, and heart rate, pace and power targets.
 - [io.github.jmbremer/rawwatts](https://rawwatts.com/ai/) - Smart trainer rides from the RawWatts iPhone app: power, heart rate, laps. Writes ERG workouts.
@@ -537,6 +567,8 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [io.github.mrfentmen/wger-mcp](https://github.com/mrfentmen/wger-mcp) - Exercises, muscles, and workout data from the open wger database. No key required.
 - [io.github.nftechie/transition-mcp](https://github.com/nftechie/transition-mcp) - AI-powered multisport coaching — workouts, training plans, and performance analytics.
 - [Wger (Unofficial) (io.github.pipeworx-io/wger)](https://github.com/pipeworx-io/mcp-wger) - Unofficial Wger MCP — wraps wger Workout Manager REST API (free, no auth for read)
+- [StudioDesk — Fitness & Salon Member Retention MCP (io.github.qordjr2037-ctrl/fitness-studio-retention-mcp)](https://github.com/qordjr2037-ctrl/industry-ops-desk) - Offline Mindbody/Square/Vagaro fitness & salon member churn scorer, win-back & trial leakage MCP.
+- [TrainingPeaks MCP (io.github.robinvdvleuten/trainingpeaks-mcp)](https://github.com/robinvdvleuten/trainingpeaks-mcp) - Read your workouts, fitness and race calendar from TrainingPeaks, and make common changes.
 - [Hevy MCP (Remote) (io.github.rwestergren/hevy-mcp-remote)](https://github.com/rwestergren/hevy-mcp) - Hosted/gateway-ready Hevy fitness MCP: workouts, routines, templates.
 - [ATENA Decision Intelligence (io.github.shrek9999/atena)](https://github.com/shrek9999/atena-mvp) - Decision support for AI fitness agents: next-action choices under uncertainty and trade-offs.
 - [io.github.shrynshjn/health-partner](https://github.com/shrynshjn/health_partner) - Manage your Health Partner account, log food, water, workouts, body using agent.
@@ -547,19 +579,23 @@ Model Context Protocol servers whose official MCP Registry entry names a health 
 - [Arketa Studio Reporting (io.github.withinfocus/arketa)](https://github.com/withinfocus/arketa-mcp-server) - Self-hosted reporting MCP server for an Arketa fitness studio.
 - [io.github.wmarceau/fitness-influencer](https://github.com/MarceauSolutions/dev-sandbox) - AI-powered fitness content creator tools: video editing, image generation, workout plans, analytics.
 - [Ollynk (io.ollynk/ollynk)](https://ollynk.io/en/developers) - Run a fitness, pilates or yoga studio: bookings, clients, packs, memberships, sales and metrics.
+- [StudioDesk — Fitness & Salon Member Retention MCP (io.sslip.224.106.8.185.4eok/fitness-studio-retention-mcp)](https://4eok.185.8.106.224.sslip.io/tools/git/fitness-studio-retention-mcp/?src=mcpreg) - Flags gym and salon members likely to lapse, writes win-back offers, finds missed trial follow-ups.
 - [SugarWOD MCP by usefulapi (io.usefulapi/sugarwod)](https://github.com/m190/usefulapi-mcp) - Read athletes, workouts, scores and movements; change an athlete's name or email in SugarWOD.
 - [K01 Synthetic Health Data (is.k01/synthetic-health-data)](https://github.com/K01labs/k01-mcp-server) - Privacy-preserving synthetic health data generation. FHIR R4/R5 compliant.
 - [Mouve (it.mouve/mcp)](https://github.com/mouve-it/mouve-mcp) - Free fitness and nutrition app: log meals and calories, build workouts. Health data needs consent.
+- [Rutin (life.rutin/rutin)](https://rutin.life/agentes) - Your Rutin training, diet, weight and races (OAuth, read-only), plus fitness calculators.
 - [twyn (life.twyn/twyn)](https://twyn.life/for-ai-agents) - Your labs, wearables, DNA and notes as one health record your AI agent can read (OAuth 2.1).
 - [Heart (me.heart-of/heart)](https://github.com/kit-g/heart-api) - Your Heart workout log: workouts, records, templates, programs. Holds no health data.
 - [Upfit Plan Builder (mobile.upfit/upfit)](https://www.upfit.mobile) - Read-only bodyweight workout builder and exercise form cues from the Upfit iPhone app.
 - [LiftBrain (online.liftbrain/liftbrain)](https://github.com/anetesa/liftbrain-mcp) - AI strength coach: writes your program, reads your logged sets, food and health data, adjusts loads.
+- [Your Health Platform (online.yourhealthplatform/health)](https://yourhealthplatform.online) - Your own lab results, wearables and health history, for your AI assistant to read and add to.
 - [Health Data (org.memoryapi/health)](https://registry.modelcontextprotocol.io/v0.1/servers/org.memoryapi%2Fhealth/versions/1.0.0) - Health data: NIH grants, WHO statistics, and genetic variants.
 - [plus.gym/gym-plus](https://gym.plus) - Connect ChatGPT or Claude to your Gym Plus account to log and review workouts with AI coaching.
 - [UK Fitness Pro (pro.ukfitness/personal-trainers)](https://mcp.ukfitness.pro/) - Find UK personal trainers by location, speciality, gender and price, and read their public profiles.
 - [IronLog — Дневник тренировок и 8 калькуляторов (ru.ironlog/fitness-tools)](https://ironlog.ru/) - Дневник IronLog: 8 калькуляторов (1ПМ, КБЖУ, блины, жир US Navy, DOTS, СКФ), гайды и ИИ-агент.
 - [STAS Training Assistant for ChatGPT, Claude and Gemini (run.stas/stas)](https://stas.run) - Connect ChatGPT, Claude or Gemini to your workouts via Intervals.icu: review, plan, log strength.
 - [Kit (software.jointeffort.kit/kit)](https://kit.jointeffort.software/assistant) - Read-only access to your Kit gym app workouts, exercise history, progress and current routine.
+- [Max Fitness Store (store.maxfitness/shop)](https://maxfitness.store) - Greek sports supplement store: live product search, prices, stock and store info.
 - [Intervals (studio.perfectdimension/intervals)](https://perfectdimension.studio/intervals) - Run history, fitness trends, training schedule and coached workouts from the Intervals running app.
 - [Trackside Training (training.trackside/trackside)](https://trackside.training/ai) - Read and plan your running training in Trackside: calendar, workouts, plans, race predictions.
 - [uk.slate-hq/slate](https://slate-hq.uk/mcp-connector/) - Your own SLATE health data in your AI assistant: read, trend, plan and log. Never suggests a dose.
