@@ -1,0 +1,72 @@
+[
+ {
+  "claim": "Health Services is part of Wear OS 3 and higher.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "Wear OS 3 and higher includes a service called"
+ },
+ {
+  "claim": "It is an intermediary to sensors and algorithms.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "Health Services acts as an intermediary to the various sensors and related algorithms on the device"
+ },
+ {
+  "claim": "The metrics Health Services computes.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "computes metrics like heart rate, distance, calories, elevation, floors, speed, pace, and more."
+ },
+ {
+  "claim": "The battery benefit.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "Conserves battery by using sensor configurations from Health Services that are optimized for power efficiency."
+ },
+ {
+  "claim": "The consistency benefit.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "Verifies data consistency across all applications on the same device by using standardized platform computations."
+ },
+ {
+  "claim": "What the passive client receives.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "receives updates about a data type or an event. This is suited for long-lived experiences where data updates are relatively infrequent."
+ },
+ {
+  "claim": "MeasureClient is for short-lived experiences.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "your app registers listeners to receive rapid data updates. This is suited for short-lived experiences, such as while the user looks at your app UI."
+ },
+ {
+  "claim": "MeasureClient raises power consumption while registered.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "because it increases the sensor sampling rate and thus increases power consumption."
+ },
+ {
+  "claim": "MeasureClient is not for workouts or background capture.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "This API is not intended for background capture or workout tracking."
+ },
+ {
+  "claim": "What ExerciseClient does.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "your app can manage a user's workout, set exercise goals, and listen for updates about the current exercise state."
+ },
+ {
+  "claim": "Rapid updates need the exercise to belong to the app.",
+  "url": "https://developer.android.com/health-and-fitness/health-services?hl=en",
+  "quote": "receive rapid data updates through this API, as long as the exercise belongs to your app."
+ },
+ {
+  "claim": "A foreground service for the whole workout.",
+  "url": "https://developer.android.com/health-and-fitness/health-services/active-data?hl=en",
+  "quote": "in conjunction with ExerciseClient to help ensure correct operation for the entire workout."
+ },
+ {
+  "claim": "Passive use cases span hours or days.",
+  "url": "https://developer.android.com/health-and-fitness/health-services/monitor-background?hl=en",
+  "quote": "They are intended for use cases that span hours, days, or even longer."
+ },
+ {
+  "claim": "Background data arrives in batches.",
+  "url": "https://developer.android.com/health-and-fitness/health-services/monitor-background?hl=en",
+  "quote": "When you receive data in the background, it is delivered in batches."
+ }
+]
