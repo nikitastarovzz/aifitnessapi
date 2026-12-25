@@ -1,0 +1,82 @@
+[
+ {
+  "claim": "Apple's abstract for errorAuthorizationNotDetermined.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkerror/code/errorauthorizationnotdetermined.json",
+  "quote": "The app hasn’t yet asked the user for the authorization required to complete the task."
+ },
+ {
+  "claim": "When the error occurs.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkerror/code/errorauthorizationnotdetermined.json",
+  "quote": "This error occurs when your app doesn’t request proper authorization before calling any other HealthKit methods."
+ },
+ {
+  "claim": "Apple's abstract for errorAuthorizationDenied.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkerror/code/errorauthorizationdenied.json",
+  "quote": "The user hasn’t given the app permission to save data."
+ },
+ {
+  "claim": "The denied error occurs only on saves.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkerror/code/errorauthorizationdenied.json",
+  "quote": "This error occurs only when your app attempts to save data."
+ },
+ {
+  "claim": "Requests are asynchronous.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/requestauthorization(toshare:read:completion:).json",
+  "quote": "HealthKit performs these requests asynchronously."
+ },
+ {
+  "claim": "No prompt when every type is already decided.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/requestauthorization(toshare:read:completion:).json",
+  "quote": "If the user has already chosen to grant or prohibit access to all of the types specified, HealthKit calls the completion without prompting the user."
+ },
+ {
+  "claim": "The success flag is not a grant.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/requestauthorization(toshare:read:completion:).json",
+  "quote": "This value doesn’t indicate whether the user actually granted permission."
+ },
+ {
+  "claim": "Two permissions per type; one request can cover all types.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/requestauthorization(toshare:read:completion:).json",
+  "quote": "Each data type has two separate permissions, one to read it and one to share it. You can make a single request, and include all the data types your app needs."
+ },
+ {
+  "claim": "Apple also allows asking later.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/authorizing-access-to-health-data.json",
+  "quote": "However, you don’t need to request permission for all data types at once. Instead, it might make more sense to wait until you need to access the data before asking for permission."
+ },
+ {
+  "claim": "The read outcome is hidden.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/authorizing-access-to-health-data.json",
+  "quote": "your app doesn’t know whether someone granted or denied permission to read data from HealthKit."
+ },
+ {
+  "claim": "A second screen sets the history window.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/authorizing-access-to-health-data.json",
+  "quote": "a second screen prompts them to choose how much historical data to grant your app, either a recent limited window or their full history."
+ },
+ {
+  "claim": "Limited authorization is the only identifiable state.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/authorizing-access-to-health-data.json",
+  "quote": "Limited authorization is the only authorization state your app can positively identify."
+ },
+ {
+  "claim": "Check sharing status before saving.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/authorizing-access-to-health-data.json",
+  "quote": "before attempting to save any data, check whether your app is authorized to share that data type by calling the"
+ },
+ {
+  "claim": "Save errors for not requested and denied.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/authorizing-access-to-health-data.json",
+  "quote": "If you haven’t yet requested permission, any attempts to save fail with an"
+ },
+ {
+  "claim": "authorizationStatus is about saving.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/authorizationstatus(for:).json",
+  "quote": "This method checks the authorization status for saving data to the HealthKit store."
+ },
+ {
+  "claim": "What getRequestStatusForAuthorization reports.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/getrequeststatusforauthorization(toshare:read:completion:).json",
+  "quote": "Indicates whether the system presents the user with a permission sheet if your app requests authorization for the provided types."
+ }
+]
