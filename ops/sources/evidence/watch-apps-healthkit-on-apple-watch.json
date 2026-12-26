@@ -1,0 +1,72 @@
+[
+ {
+  "claim": "The session tunes the watch's sensors.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "The session fine-tunes Apple Watch’s sensors for the specified activity."
+ },
+ {
+  "claim": "All sessions generate high-frequency heart rate samples.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "All workout sessions generate high-frequency heart rate samples"
+ },
+ {
+  "claim": "One workout session at a time.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "Apple Watch runs one workout session at a time."
+ },
+ {
+  "claim": "Apple's abstract for HKLiveWorkoutBuilder.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkliveworkoutbuilder.json",
+  "quote": "A builder object that constructs a workout incrementally based on live data from an active workout session."
+ },
+ {
+  "claim": "What the builder is for.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkliveworkoutbuilder.json",
+  "quote": "Use a live workout builder to create an"
+ },
+ {
+  "claim": "Where the permission form appears.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/requestauthorization(toshare:read:completion:).json",
+  "quote": "In watchOS 6 and later, this method displays the permission form on Apple Watch, enabling independent HealthKit apps. In watchOS 5 and earlier, this method prompts the user to authorize the app on their paired iPhone."
+ },
+ {
+  "claim": "Usage descriptions belong in the WatchKit App Extension.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "In watchOS 6 and later, users can authorize reading and sharing data on Apple Watch. As a result, you must add usage descriptions to your WatchKit App Extension."
+ },
+ {
+  "claim": "authorizationStatus is about saving.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/authorizationstatus(for:).json",
+  "quote": "This method checks the authorization status for saving data to the HealthKit store."
+ },
+ {
+  "claim": "Read permission cannot be determined.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/authorizationstatus(for:).json",
+  "quote": "your app cannot determine whether or not a user has granted permission to read data."
+ },
+ {
+  "claim": "A refused read looks like no data.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkhealthstore/authorizationstatus(for:).json",
+  "quote": "simply appears as if there is no data of the requested type in the HealthKit store."
+ },
+ {
+  "claim": "The session collects and saves samples.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "While the session runs, Apple Watch automatically collects data about the workout, and saves samples to the HealthKit store."
+ },
+ {
+  "claim": "Stop the session first.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "After the user finishes the workout, stop the session by calling"
+ },
+ {
+  "claim": "finishWorkout saves the workout.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "method saves the workout and its associated data to the HealthKit store."
+ },
+ {
+  "claim": "Crash recovery.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "If your app crashes during a workout session, the system calls your extension delegate’s"
+ }
+]
