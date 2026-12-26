@@ -245,6 +245,14 @@ const nextConfig: NextConfig = {
       // (ops/SEO-10-2026-10-27.md item 8). An XML file cannot carry a robots
       // meta, so the header says it; browsers ignore X-Robots-Tag and keep
       // reading the file. qa's OPENSEARCH-NOINDEX holds this rule in place.
+      // Plain-text copies of the pages (.md mirrors, llms*.txt, the answers and
+      // search JSON) repeat text that is already on an HTML page. Google is
+      // told not to index them, so a copy cannot stand in for a page that is
+      // noindex (ops/GSC-DROP-2026-12-21.md, second pass). Only googlebot is
+      // named: other engines and AI assistants keep reading them as before.
+      ...["/:path*.md", "/md/:path*", "/pt-br/md/:path*", "/:file(llms.*\\.txt)", "/llms-full/:path*", "/:file(answers|search-index|search-index-pages|claims).json"].map(
+        (source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "googlebot: noindex" }] }),
+      ),
       {
         source: "/opensearch.xml",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],

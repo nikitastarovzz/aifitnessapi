@@ -20,7 +20,8 @@ const escapeHtml = (s: string) =>
  */
 export const suggestedHeight = (rows: number) => Math.min(900, 200 + rows * 50);
 
-/** The copy-paste snippets shown under a table. */
+/** The copy-paste snippets shown under a table. Their links are nofollow:
+ *  Google's spam policy names keyword-rich links in distributed widgets. */
 export function embedSnippets({
   basePath,
   slug,
@@ -42,7 +43,7 @@ export function embedSnippets({
   const iframe = `<iframe src="${src}"
         title="${label}"
         width="100%" height="${suggestedHeight(rows)}" loading="lazy" style="border:0"></iframe>
-<p><a href="${pageUrl}">${escapeHtml(title)}</a> via ${site.name}</p>`;
-  const link = `<a href="${pageUrl}#${tableAnchor(n)}">${escapeHtml(title)}</a> — ${site.name}`;
+<p><a href="${pageUrl}" rel="nofollow">${escapeHtml(title)}</a> via ${site.name}</p>`;
+  const link = `<a href="${pageUrl}#${tableAnchor(n)}" rel="nofollow">${escapeHtml(title)}</a> — ${site.name}`;
   return { iframe, link };
 }

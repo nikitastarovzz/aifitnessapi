@@ -15,5 +15,5 @@ export function countdownSnippet(t: { id: string; name: string; kind: "vendor" |
   return `<iframe src="${src}"
         title="${title}"
         width="100%" height="${COUNTDOWN_HEIGHT}" loading="lazy" style="border:0"></iframe>
-<p><a href="${absoluteUrl(t.canonical)}">${title}</a> via ${site.name}</p>`;
+<p><a href="${absoluteUrl(t.canonical)}" rel="nofollow">${title}</a> via ${site.name}</p>`;
 }
