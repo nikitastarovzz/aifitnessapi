@@ -9,14 +9,18 @@
  * snapshot it reads), then build again so the pages and the sitemap pick up
  * the result. Writes src/data/indexDemand.ts.
  *
- * The rule, per page of a family below:
+ * The rule, per page of a family below (tightened 2026-12-26, after Google
+ * search traffic fell to about zero; ops/GSC-DROP-2026-12-21.md):
  *
- *   noindex, follow and out of the sitemap  when the page had zero Google
- *   impressions AND zero Bing impressions in every pull that covers it, was
- *   first published at least MIN_AGE_DAYS before the newest pull's end date,
- *   and at least MIN_PULLS pulls cover it.
+ *   indexed  when any single pull shows at least one Google or Bing click, or
+ *   at least MIN_GOOGLE_IMPRESSIONS Google impressions, or at least
+ *   MIN_BING_IMPRESSIONS Bing impressions.
  *
- *   indexed  otherwise.
+ *   noindex, follow and out of the sitemap  otherwise, whatever the page's
+ *   age. These pages reprint a vendor's reference one item at a time, which
+ *   is the kind of page Google's scaled-content policy describes, so a page
+ *   has to show it is wanted before it asks to be indexed. Until 2026-12-26
+ *   one impression was enough, and unseen pages were indexed for 60 days.
  *
  * A pull "covers" a page when its window ends on or after the page's first
  * publication (a window that closed before the page existed says nothing
@@ -24,8 +28,9 @@
  * a pull without Bing data (the 2026-10-02 snapshot predates the Bing pull)
  * counts as covering for Google only. A noindexed page stays live for
  * readers, site search, the JSON API, the datasets and the machine surfaces —
- * the same treatment as NOINDEX_APIS in src/data/apis.ts — and comes back the
- * first pull that shows it on either engine.
+ * the same treatment as NOINDEX_APIS in src/data/apis.ts. A noindexed page
+ * cannot collect new impressions, so in practice it comes back only when this
+ * rule is loosened on purpose.
  *
  * Only per-item pages are judged. Hubs, the topic pages beside them and the
  * list/table pages (the four workout-type platform lists, the Health Connect
@@ -58,8 +63,8 @@ import path from "node:path";
 const OUT = "src/data/indexDemand.ts";
 const SNAPSHOTS = "data/gsc/snapshots";
 const MANIFEST = ".next/prerender-manifest.json";
-const MIN_AGE_DAYS = 60;
-const MIN_PULLS = 2;
+const MIN_GOOGLE_IMPRESSIONS = 100;
+const MIN_BING_IMPRESSIONS = 20;
 const MIN_GOOGLE_ROWS = 100;
 const MIN_BING_ROWS = 50;
 
@@ -95,7 +100,6 @@ function platformSlugs() {
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const addDays = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const norm = (p) =>
   (p.replace(/^https?:\/\/(www\.)?aifitnessapi\.com/, "").replace(/[?#].*$/, "").replace(/\/$/, "") || "/").toLowerCase();
 
@@ -115,7 +119,10 @@ const pulls = fs
     }
     const sum = (rows) => {
       const m = new Map();
-      for (const r of rows ?? []) m.set(norm(r.path), (m.get(norm(r.path)) ?? 0) + (r.impressions ?? 0));
+      for (const r of rows ?? []) {
+        const at = m.get(norm(r.path)) ?? { clicks: 0, impressions: 0 };
+        m.set(norm(r.path), { clicks: at.clicks + (r.clicks ?? 0), impressions: at.impressions + (r.impressions ?? 0) });
+      }
       return m;
     };
     return { file: f, start: j.range.start, end: j.range.end, google: sum(google), bing: bing ? sum(bing) : null, bingRows: bing?.length ?? 0 };
@@ -128,7 +135,6 @@ if (newest.start !== latest.range?.start || newest.end !== latest.range?.end) {
 if (newest.bing === null || newest.bingRows < MIN_BING_ROWS) {
   fail(`newest snapshot ${newest.file} has ${newest.bingRows} Bing page rows, expected at least ${MIN_BING_ROWS}`);
 }
-const cutoff = addDays(newest.end, -MIN_AGE_DAYS);
 
 // ── The pages ────────────────────────────────────────────────────────────
 if (!fs.existsSync(MANIFEST)) fail(`${MANIFEST} missing — run \`npm run build\` first`);
@@ -183,13 +189,15 @@ for (const f of FAMILIES) {
 
     const covering = pulls.filter((u) => u.end >= firstPublished);
     const k = norm(p);
-    const google = covering.reduce((n, u) => n + (u.google.get(k) ?? 0), 0);
-    const bing = covering.reduce((n, u) => n + (u.bing?.get(k) ?? 0), 0);
+    const seen = (engine, field) => covering.map((u) => u[engine]?.get(k)?.[field] ?? 0);
+    const google = seen("google", "impressions").reduce((n, x) => n + x, 0);
+    const bing = seen("bing", "impressions").reduce((n, x) => n + x, 0);
+    // The pulls overlap, so demand is judged on the best single pull.
+    const best = (engine, field) => Math.max(0, ...seen(engine, field));
     let reason;
-    if (google > 0 || bing > 0) reason = "impressions";
-    else if (firstPublished > cutoff) reason = "too-young";
-    else if (covering.length < MIN_PULLS) reason = "too-few-pulls";
-    else reason = "no-impressions";
+    if (best("google", "clicks") > 0 || best("bing", "clicks") > 0) reason = "clicks";
+    else if (best("google", "impressions") >= MIN_GOOGLE_IMPRESSIONS || best("bing", "impressions") >= MIN_BING_IMPRESSIONS) reason = "demand";
+    else reason = "no-demand";
     rows.push({
       path: p,
       family: f.family,
@@ -198,7 +206,7 @@ for (const f of FAMILIES) {
       pulls: covering.length,
       google,
       bing,
-      decision: reason === "no-impressions" ? "noindex" : "index",
+      decision: reason === "no-demand" ? "noindex" : "index",
       reason,
     });
   }
@@ -212,12 +220,11 @@ const body = `/**
  * after every search pull, then build again.
  *
  * The index decision for every generated per-item reference page
- * (ops/SEO-10-2026-10-27.md item 4a): a page with zero Google and zero Bing
- * impressions in every pull that covers it, first published at least
- * ${MIN_AGE_DAYS} days before the newest pull's end, and covered by at least
- * ${MIN_PULLS} pulls is noindex, follow and out of the sitemap. Everything
- * else is indexed. The full rule, and why each fallback date errs young, is
- * in the script's header. Hubs and list pages are never judged.
+ * (ops/SEO-10-2026-10-27.md item 4a, tightened 2026-12-26 in
+ * ops/GSC-DROP-2026-12-21.md): a page is indexed when one pull shows a click
+ * on Google or Bing, ${MIN_GOOGLE_IMPRESSIONS} Google impressions or ${MIN_BING_IMPRESSIONS} Bing impressions. Every
+ * other page is noindex, follow and out of the sitemap. The full rule is in
+ * the script's header. Hubs and list pages are never judged.
  *
  * Pulls read: ${pulls.map((u) => `${u.file} (${u.start} to ${u.end}${u.bing ? "" : ", Google only"})`).join(", ")}.
  * ${rows.length} pages judged, ${noindexCount} noindexed.
@@ -235,10 +242,10 @@ export type IndexDemandRow = {
   google: number;
   bing: number;
   decision: "index" | "noindex";
-  reason: "impressions" | "too-young" | "too-few-pulls" | "no-impressions";
+  reason: "clicks" | "demand" | "no-demand";
 };
 
-export const INDEX_DEMAND_RULE = ${JSON.stringify({ minAgeDays: MIN_AGE_DAYS, minPulls: MIN_PULLS, newestPullEnd: newest.end, publishedOnOrBefore: cutoff })} as const;
+export const INDEX_DEMAND_RULE = ${JSON.stringify({ minGoogleImpressions: MIN_GOOGLE_IMPRESSIONS, minBingImpressions: MIN_BING_IMPRESSIONS, newestPullEnd: newest.end })} as const;
 
 export const INDEX_DEMAND: IndexDemandRow[] = [
 ${rows.map((r) => `  ${JSON.stringify(r)},`).join("\n").replace(/,$/, "")}
@@ -251,18 +258,14 @@ fs.writeFileSync(OUT, body);
 
 // ── Print what it decided ────────────────────────────────────────────────
 console.log(
-  `build-index-demand: newest pull ${newest.start} → ${newest.end}; noindex needs zero impressions on both engines, first published on or before ${cutoff}, at least ${MIN_PULLS} covering pulls → ${OUT}`,
+  `build-index-demand: newest pull ${newest.start} → ${newest.end}; indexed needs a click, ${MIN_GOOGLE_IMPRESSIONS} Google or ${MIN_BING_IMPRESSIONS} Bing impressions in one pull → ${OUT}`,
 );
 for (const f of FAMILIES) {
   const rs = rows.filter((r) => r.family === f.family);
   const count = (reason) => rs.filter((r) => r.reason === reason).length;
-  const young = rs.filter((r) => r.reason === "too-young");
-  const eligible = young.length ? addDays(young.map((r) => r.firstPublished).sort()[0], MIN_AGE_DAYS) : null;
   console.log(
-    `  ${f.family.padEnd(22)} ${String(rs.length).padStart(4)} pages: ${String(count("impressions")).padStart(3)} with impressions, ` +
-      `${String(count("too-young")).padStart(3)} unseen but too young, ${count("too-few-pulls")} too few pulls, ` +
-      `${String(count("no-impressions")).padStart(3)} noindex` +
-      (eligible ? `  (first unseen page reaches ${MIN_AGE_DAYS} days with a pull ending ${eligible})` : ""),
+    `  ${f.family.padEnd(22)} ${String(rs.length).padStart(4)} pages: ${String(count("clicks")).padStart(3)} with clicks, ` +
+      `${String(count("demand")).padStart(3)} with demand, ${String(count("no-demand")).padStart(3)} noindex`,
   );
 }
 for (const r of rows.filter((x) => x.decision === "noindex")) console.log(`  noindex ${r.path} (first published ${r.firstPublished}, ${r.pulls} pulls)`);

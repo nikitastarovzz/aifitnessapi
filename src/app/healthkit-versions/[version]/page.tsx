@@ -1,3 +1,4 @@
+import { robotsFor } from "@/data/noindex";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -62,6 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title,
     description,
+    ...robotsFor(g.path),
     alternates: { canonical: g.path },
     openGraph: {
       type: "article",

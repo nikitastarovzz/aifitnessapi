@@ -93,7 +93,7 @@ const MARKET_MAP_SNIPPET = `<iframe src="https://aifitnessapi.com/embed/market-m
         title="Fitness and health API market map"
         width="100%" height="720" loading="lazy" style="border:0"></iframe>`;
 
-const BADGE_SNIPPET = `<a href="https://aifitnessapi.com/apis" target="_blank" rel="noreferrer">
+const BADGE_SNIPPET = `<a href="https://aifitnessapi.com/apis" target="_blank" rel="nofollow noreferrer">
   <img src="https://aifitnessapi.com/badges/badge.svg"
        alt="Listed on AIFitnessAPI" width="200" height="40" loading="lazy">
 </a>`;

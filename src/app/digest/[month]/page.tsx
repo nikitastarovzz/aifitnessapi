@@ -1,3 +1,4 @@
+import { robotsFor } from "@/data/noindex";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,6 +35,7 @@ export async function generateMetadata({
   return {
     title: { absolute: title },
     description,
+    ...robotsFor(canonical),
     alternates: { canonical },
     openGraph: { type: "article", title, description, url: canonical },
     twitter: { card: "summary_large_image", title, description },
