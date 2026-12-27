@@ -23,6 +23,13 @@ export type Correction = {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: "2026-12-27",
+    page: { href: "/google-fit-shutdown", label: "Google Fit Is Shutting Down" },
+    was: "The page, and every other page, tool, widget and dataset here that dates Google Fit, said Google supports the Google Fit APIs only until the end of 2026. The graveyard, its embeds and badges counted down to that date.",
+    now: "No end date is published. Google's Fit migration guide, last updated December 18, 2026, dropped the end-of-2026 line and says \"we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API).\" It recommends starting to migrate now. The countdowns are gone; an embedded Google Fit countdown now says no end date is published.",
+    how: "Found on 2026-12-27 while re-verifying the Google Play health data policy page, which quoted the withdrawn sentence. The date was Google's own when we published it, and our pages repeated it for up to nine days after Google's page changed. Only the Google Fit statements were re-checked on the pages corrected, so their review dates stay as they were, except on the Google Fit shutdown page.",
+  },
+  {
     date: "2026-11-14",
     page: { href: "/compare/terra-vs-spike", label: "Terra vs Spike Health: Which Aggregator for Your App?" },
     was: "An FAQ answer said Terra retries failed webhook deliveries up to 10 times.",
@@ -152,14 +159,14 @@ export const CORRECTIONS: Correction[] = [
     date: "2026-10-18",
     page: { href: "/migrate/fitbit-web-api-to-google-health", label: "Migrating from the Fitbit Web API to the Google Health API" },
     was: "The guide named \"Thryve/Sahha\" as one vendor, in its section on aggregators as insulation and in an FAQ answer.",
-    now: "Thryve and Sahha are separate companies. Thryve stays on the list of vendors reported to be preparing for the move, and Sahha has its own sentence: its integrations page says Fitbit data on Android reaches its SDK through Health Connect.",
+    now: "Thryve and Sahha are separate companies. Thryve stays on the list of vendors reported to be preparing for the move, and Sahha has its own sentence: its integration pages say Fitbit data on Android reaches its SDK through Health Connect.",
     how: "Found on 2026-10-17 while writing the aggregator pages from both vendors' own sites, fetched by source-snapshot runs. Thryve's docs list Google Health as a data source and marked Fitbit as deprecating on October 29, 2026 (on November 2, 2026 they listed \"Fitbit (Deprecated)\", and on November 14, 2026 \"Fitbit (Removed Support)\"), which is why it stays on the list.",
   },
   {
     date: "2026-10-18",
     page: { href: "/fitbit-api-shutdown", label: "Fitbit Web API Retirement: Deadlines and the Migration Path" },
     was: "The page named \"Thryve/Sahha\" as one vendor, in its aggregator section and in an FAQ answer.",
-    now: "Thryve and Sahha are separate companies. Thryve stays on the list of vendors reported to have been preparing, and Sahha has its own sentence: its integrations page says Fitbit data on Android reaches its SDK through Health Connect.",
+    now: "Thryve and Sahha are separate companies. Thryve stays on the list of vendors reported to have been preparing, and Sahha has its own sentence: its integration pages say Fitbit data on Android reaches its SDK through Health Connect.",
     how: "Same finding as the Fitbit migration guide, found in a site-wide search for the same wording and corrected the same day.",
   },
   {

@@ -371,7 +371,7 @@ const { item, source, verified, citeAs } = await res.json();`}</Code>
               {" states both."}
             </li>
             <li>
-              {"Images. The image URLs point at free-exercise-db’s GitHub repository (raw.githubusercontent.com) at the pinned commit, so they keep naming the bytes that were read; this site copies and serves none of them."}
+              {"Images. The image URLs point at free-exercise-db’s GitHub repository (raw.githubusercontent.com) at the pinned commit, so they keep naming the bytes that were read; this site copies and serves none of them. Its README says not to assume the images are public domain, so check who owns them before commercial or public use."}
             </li>
             <li>
               {`Static files. Every response is written when the site is built; nothing runs per request. This site promises no rate limit, quota or uptime for them. The list is about ${kb(exerciseListBytes)} before compression, so cache it, or download the `}

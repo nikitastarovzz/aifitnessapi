@@ -112,7 +112,7 @@
   {
     "claim": "Sahha Starter: $299 a month billed annually, 1,000 users.",
     "url": "https://sahha.ai/",
-    "quote": "Start free with 25 development users and every product unlocked in sandbox. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow."
+    "quote": "Every plan starts with a 30-day free trial, with every product unlocked and up to 25 development users. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow."
   },
   {
     "claim": "Every product on every plan.",
@@ -192,12 +192,12 @@
   {
     "claim": "Open Wearables Core: free; MIT-licensed software you host.",
     "url": "https://openwearables.io/pricing",
-    "quote": "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever"
+    "quote": "For developers who build and run it themselves. $0 Forever MIT licence"
   },
   {
-    "claim": "Open Wearables: a one-time Deployment service starts \"From $4,800\" (2026-11-18).",
-    "url": "https://openwearables.io/pricing",
-    "quote": "From $4,800, one-time. Production and staging in your cloud and region, providers onboarded under your credentials."
+    "claim": "Open Wearables: a one-time Deployment service from $4,800, per its FAQ.",
+    "url": "https://openwearables.io/faq",
+    "quote": "Deployment starts at $4,800 and Integration at $9,600, both one-time."
   },
   {
     "claim": "LexisNexis Human API offers a contact form.",
@@ -392,7 +392,7 @@
   {
     "claim": "FAQ: Sahha's free trial lasts 30 days.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "Every plan starts with a 30-day free trial."
+    "quote": "Plans differ in scale and compliance, never in products. Each starts with a 30-day free trial."
   },
   {
     "claim": "FAQ: Thryve offers a 14-day trial.",
@@ -405,14 +405,14 @@
     "quote": "The sandbox and developer docs are free, so your team can build and test a full integration before committing to a plan."
   },
   {
-    "claim": "Open Wearables: health scores and other modules are add-ons to Core.",
+    "claim": "Open Wearables: health scores and the other licensed modules come with Enterprise.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Health scores, the health agent, the care panel and the other modules can each be added to Core on their own. Enterprise includes all of them."
+    "quote": "Health scores, AI insights, the care dashboard and the Connect App under your brand come with Enterprise. If you need only one of them, contact us"
   },
   {
     "claim": "Open Wearables: Enterprise is a custom-priced license.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Enterprise License For organisations that need Open Wearables built around their use case, with the security and support a production product requires. Custom"
+    "quote": "For health apps, telemedicine and care programmes, from launch to scale. Custom"
   },
   {
     "claim": "Open Wearables: Enterprise is not a per-user price.",
@@ -420,8 +420,18 @@
     "quote": "Enterprise is a license rather than a per-user price"
   },
   {
-    "claim": "Open Wearables: Core is free under the MIT license.",
+    "claim": "\"Is Core really free?\" \"Yes. MIT licence and the full source.\"",
     "url": "https://openwearables.io/pricing",
-    "quote": "Is Core really free? Yes. MIT license, full source, no trial window."
+    "quote": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud."
+  },
+  {
+    "claim": "Sahha counts each unique end user whose data is processed during a billing month.",
+    "url": "https://sahha.ai/pricing/",
+    "quote": "each unique end user (identified by your own external ID / profile) whose data is processed during a billing month."
+  },
+  {
+    "claim": "Monthly billing: Starter $399 a month.",
+    "url": "https://sahha.ai/pricing/",
+    "quote": "Starter is $299/mo billed annually vs $399/mo monthly."
   }
 ]

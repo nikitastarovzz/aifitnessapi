@@ -65,19 +65,19 @@
     "quote": "A connected health device company offering smart scales, sleep analyzers, and watches."
   },
   {
-    "claim": "Open Wearables: Withings account required; webhook subscriptions per user.",
+    "claim": "Open Wearables needs your own Withings account, and newer users a Withings+ membership on the free API plan.",
     "url": "https://openwearables.io/docs/providers/supported",
-    "quote": "Withings account required; webhook subscriptions are created per-user, not per-app"
+    "quote": "Withings account required; users with accounts created after October 12, 2026 need a Withings+ membership on the free API plan"
   },
   {
-    "claim": "Sahha lists Withings among its sources.",
+    "claim": "Sahha reads Withings in the cloud.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "Weight Gurus WHOOP + Cloud API Withings WomanLog"
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   },
   {
-    "claim": "Sahha says sources arrive on-device through Apple Health or Health Connect.",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "Sources arrive on-device through Apple Health or Health Connect — no per-brand work required."
+    "claim": "Sahha's Withings connection runs on your own Withings developer app.",
+    "url": "https://sahha.ai/integrations/withings/",
+    "quote": "Your own Withings app puts your brand on the consent screen. Sahha runs the rest."
   },
   {
     "claim": "HealthKit bodyMass measures the user's weight.",

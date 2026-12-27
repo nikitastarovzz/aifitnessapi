@@ -192,7 +192,7 @@
   {
     "claim": "YOLO boxes per instance.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/tasks/pose.md",
-    "quote": "`result.boxes` for the detected instances that those keypoints belong to."
+    "quote": "`result.boxes` for the detected instances that those [keypoints](https://www.ultralytics.com/glossary/keypoints) belong to."
   },
   {
     "claim": "YOLO sizes n to x.",
@@ -202,12 +202,12 @@
   {
     "claim": "YOLO export CoreML.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/export-table.md",
-    "quote": "| [CoreML]({{ integrations_path or \"../integrations\" }}/coreml.md)                | `coreml`          | `{{ model_name or \"yolo26n\" }}.mlpackage`         | ✅       | `imgsz`, `dynamic`, `quantize`, `nms`{{ tip1 }}, `batch`, `device`                                                       |"
+    "quote": "| [Apple Core ML]({{ integrations_path or \"../integrations\" }}/coreml.md)            | `coreml`       | `{{ model_name or \"yolo26n\" }}.mlpackage`         | ✅       | `imgsz`, `dynamic`, `quantize`, `nms`, `batch`, `embed`, `device`                                                                   |"
   },
   {
     "claim": "YOLO export LiteRT.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/export-table.md",
-    "quote": "| [LiteRT]({{ integrations_path or \"../integrations\" }}/litert.md)                | `litert`          | `{{ model_name or \"yolo26n\" }}.tflite`            | ✅       | `imgsz`, `quantize`, `batch`, `data`, `fraction`, `device`                                                               |"
+    "quote": "| [Google LiteRT]({{ integrations_path or \"../integrations\" }}/litert.md)            | `litert`       | `{{ model_name or \"yolo26n\" }}.tflite`            | ✅       | `imgsz`, `quantize`, `batch`, `data`, `fraction`, `embed`, `device`                                                                 |"
   },
   {
     "claim": "Ultralytics is AGPL-3.0.",

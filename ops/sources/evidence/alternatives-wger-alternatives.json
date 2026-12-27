@@ -221,7 +221,7 @@
   },
   {
     "claim": "The repository's LICENSE.md is the Unlicense, which dedicates the work to the public domain.",
-    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE",
     "quote": "This is free and unencumbered software released into the public domain."
   },
   {
@@ -237,7 +237,7 @@
   {
     "claim": "You can fetch the combined JSON and images from raw GitHub URLs as the README describes, prefixing image paths with the exercises/ raw URL.",
     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
-    "quote": "prefix any of image path's contained in the `JSON` with `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/` to get a hosted version of the image"
+    "quote": "prefix any of the image paths contained in the `JSON` with `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/` to get a hosted version of the image"
   },
   {
     "claim": "You can clone the repo and use the JSON files and images locally.",
@@ -267,7 +267,7 @@
   {
     "claim": "Body/table: animation rejected.",
     "url": "https://raw.githubusercontent.com/wger-project/wger/master/wger/utils/images.py",
-    "quote": "raise ValidationError('Animated images are not supported.')"
+    "quote": "raise ValidationError('Animated images are not supported.', code='animated')"
   },
   {
     "claim": "exercisedb.dev now presents itself as AscendAPI, previously ExerciseDB.",
@@ -380,9 +380,9 @@
     "quote": "Official open-source TypeScript SDK and Model Context Protocol (MCP) server, both MIT licensed."
   },
   {
-    "claim": "Your Move: an OpenAPI document; its description gives 2005+ exercise videos.",
+    "claim": "Your Move's OpenAPI description gives 2183+ videos.",
     "url": "https://exercise-api.ymove.app/api/v2/openapi.json",
-    "quote": "Access 2005+ professional exercise videos"
+    "quote": "Access 2183+ professional exercise videos"
   },
   {
     "claim": "Your Move: the product page states 2,200+ exercises and 2,600+ HD videos.",
@@ -390,9 +390,9 @@
     "quote": "2,200 + exercises with 2,600 + HD videos, filmed with trainers and physiotherapists (no AI, no GIFs)"
   },
   {
-    "claim": "Your Move: the GitHub README states 2,005+ exercises and 2,600+ HD videos, filmed with trainers and physiotherapists.",
-    "url": "https://github.com/ymove-app/exercise-api",
-    "quote": "Exercise API docs: 2,005+ exercises and 2,600+ HD videos filmed with trainers and physiotherapists"
+    "claim": "Your Move's README states 2,200+ exercises and 2,600+ HD videos.",
+    "url": "https://raw.githubusercontent.com/ymove-app/exercise-api/main/README.md",
+    "quote": "2,200+ exercises and 2,600+ HD videos**, filmed with trainers and physiotherapists"
   },
   {
     "claim": "Your Move: every exercise ships with an HD video as HLS and MP4, thumbnails, instructions and muscle data.",
@@ -482,7 +482,7 @@
   {
     "claim": "Your Move: the docs name Trial and Starter as watermarked and Pro and Enterprise as clean.",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "Watermarking: Trial and Starter plans receive watermarked videos. Pro and Enterprise plans receive clean, unwatermarked videos."
+    "quote": "Watermarking: Trial and Starter plans receive watermarked videos. Pro, Scale, Growth and Enterprise receive clean, unwatermarked videos."
   },
   {
     "claim": "Your Move: offline cache on Scale, Growth and Enterprise (pricing page as of November 30, 2026).",
@@ -553,5 +553,15 @@
     "claim": "Your Move: commercial use covers the Brands registered on your license (API Terms section 4).",
     "url": "https://ymove.app/terms-and-conditions",
     "quote": "You may use API content, including Videos, in commercial products and services for the Brands registered on your license, such as paid or subscription apps, websites, coaching platforms, client programs and gym screens."
+  },
+  {
+    "claim": "The README says not to assume the exercise images are public domain.",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
+    "quote": "Do not assume they are public domain; review copyright ownership before using them in commercial or public-facing projects"
+  },
+  {
+    "claim": "The exercise data (JSON) is what the Unlicense covers.",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
+    "quote": "* **Exercise Data (JSON):** Released into the public domain under [The Unlicense](LICENSE)"
   }
 ]

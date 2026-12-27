@@ -292,12 +292,12 @@
   {
     "claim": "Open Wearables Core free.",
     "url": "https://openwearables.io/pricing",
-    "quote": "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever"
+    "quote": "For developers who build and run it themselves. $0 Forever MIT licence"
   },
   {
-    "claim": "Open Wearables MIT.",
+    "claim": "\"Is Core really free?\" \"Yes. MIT licence and the full source.\"",
     "url": "https://openwearables.io/pricing",
-    "quote": "Yes. MIT license, full source, no trial window."
+    "quote": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud."
   },
   {
     "claim": "Open Wearables SDKs.",
@@ -308,5 +308,15 @@
     "claim": "Open Wearables Garmin registration.",
     "url": "https://openwearables.io/docs/providers/supported",
     "quote": "You must apply for Garmin Developer Program"
+  },
+  {
+    "claim": "Sahha's five cloud connections.",
+    "url": "https://sahha.ai/integrations/",
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
+  },
+  {
+    "claim": "Sahha reads lab-report PDFs and photos into standard markers.",
+    "url": "https://sahha.ai/",
+    "quote": "Lab report PDFs and photos, read into standard markers."
   }
 ]

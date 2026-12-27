@@ -79,13 +79,17 @@ const Q = {
   spikeDemo: src("https://www.spikeapi.com/pricing", "Dedicated Implementation Engineer Standartized data Support via Slack & Email Book a demo", AGG),
   sahhaStarter: src(
     "https://sahha.ai/",
-    "Start free with 25 development users and every product unlocked in sandbox. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow.",
+    "Every plan starts with a 30-day free trial, with every product unlocked and up to 25 development users. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow.",
   ),
   sahhaStarterExtra: src("https://sahha.ai/pricing/", "1,000 users included, then $0.40/user"),
   sahhaPro: src("https://sahha.ai/pricing/", "$1,499 $1,999 /month, billed annually"),
   sahhaProExtra: src("https://sahha.ai/pricing/", "10,000 users included, then $0.20/user"),
   sahhaToggle: src("https://sahha.ai/pricing/", "Monthly Annual −25%", SAHHA),
-  sahhaUser: src("https://sahha.ai/pricing/", "What counts as a user?"),
+  sahhaUser: src(
+    "https://sahha.ai/pricing/",
+    "each unique end user (identified by your own external ID / profile) whose data is processed during a billing month.",
+  ),
+  sahhaMonthly: src("https://sahha.ai/pricing/", "Starter is $299/mo billed annually vs $399/mo monthly."),
   thryveStartUp: src("https://www.thryve.health/pricing", "Start Up Starts at 499 € / Per Month"),
   thryveStartUpUsers: src("https://www.thryve.health/pricing", "Get started with 500 users, one app connection, and access to real-time data."),
   thryveExtra: src("https://www.thryve.health/pricing", "Additional users billed at €0.50 each."),
@@ -111,15 +115,15 @@ const Q = {
   validicBusiness: src("https://validic.com/inform-signup/", "COMING SOON Business More functionality, and priority support."),
   owCore: src(
     "https://openwearables.io/pricing",
-    "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever",
+    "For developers who build and run it themselves. $0 Forever MIT licence",
   ),
   owDeploy: src(
-    "https://openwearables.io/pricing",
-    "From $4,800, one-time. Production and staging in your cloud and region, providers onboarded under your credentials.",
+    "https://openwearables.io/faq",
+    "Deployment starts at $4,800 and Integration at $9,600, both one-time.",
   ),
   owEnterprise: src(
     "https://openwearables.io/pricing",
-    "Enterprise License For organisations that need Open Wearables built around their use case, with the security and support a production product requires. Custom",
+    "For health apps, telemedicine and care programmes, from launch to scale. Custom",
   ),
 };
 
@@ -305,8 +309,8 @@ export const BILL_VENDORS = [
       if (billing === "monthly") {
         return {
           computable: false,
-          reason: `Sahha's prices are stated billed annually, beside a toggle that reads "Monthly Annual −25%"; the monthly-billed prices are not in the passages this site holds. Switch to annual billing to see Sahha's figure.`,
-          sources: [Q.sahhaStarter, Q.sahhaPro, Q.sahhaToggle],
+          reason: `This calculator prices Sahha on annual billing only. On monthly billing Starter costs $399 a month instead of ${usd(PRICES.sahhaStarter.value)}, beside a toggle that reads "Monthly Annual −25%". Switch to annual billing to see Sahha's figure.`,
+          sources: [Q.sahhaMonthly, Q.sahhaPro, Q.sahhaToggle],
         };
       }
       const starterExtra = Math.max(0, users - p.sahhaStarterIncluded.value);
@@ -331,7 +335,7 @@ export const BILL_VENDORS = [
         options,
         notes: [
           { text: 'The per-user rates are read as monthly, like the plan fee; the page says "then $0.40/user" without naming a period.', src: Q.sahhaStarterExtra },
-          { text: "Sahha's pricing page has an FAQ titled \"What counts as a user?\" whose answer this site could not read; confirm it before you model growth.", src: Q.sahhaUser },
+          { text: "Sahha counts each unique end user whose data is processed in a billing month, so enter active users, not sign-ups.", src: Q.sahhaUser },
         ],
       };
     },
@@ -401,7 +405,7 @@ export const BILL_VENDORS = [
           },
         ],
         notes: [
-          { text: `An optional Deployment service is a one-time fee from ${usd(p.owDeploy.value)}, not included above.`, src: Q.owDeploy },
+          { text: `An optional Deployment service is a one-time fee from ${usd(p.owDeploy.value)} per its FAQ, not included above.`, src: Q.owDeploy },
           { text: "Enterprise is a custom-priced license.", src: Q.owEnterprise },
         ],
       };
@@ -447,7 +451,7 @@ export function billMethods() {
     rook: `The smallest plan whose ceiling covers your active users: Core ${usd(p.rookCore.value)} (up to ${n(p.rookCoreCap.value)}), Core+ ${usd(p.rookCorePlus.value)} (${n(p.rookCorePlusCap.value)}), Business ${usd(p.rookBusiness.value)} (${n(p.rookBusinessCap.value)}); past that, Enterprise is custom.`,
     junction: `Launch, a flat ${usd(p.junctionLaunch.value)} a month for 1 to ${n(p.junctionCap.value)} connected users; past that, Enterprise is custom.`,
     spike: `Not computable: Spike publishes only a starting price, from ${usd(p.spikeFloor.value)} a month for Sandbox.`,
-    sahha: `The cheaper of Starter (${usd(p.sahhaStarter.value)} a month billed annually, ${n(p.sahhaStarterIncluded.value)} users included, then ${usd(p.sahhaStarterExtra.value)} a user) and Pro (${usd(p.sahhaPro.value)}, ${n(p.sahhaProIncluded.value)} users, then ${usd(p.sahhaProExtra.value)}); prices are stated for annual billing only.`,
+    sahha: `The cheaper of Starter (${usd(p.sahhaStarter.value)} a month billed annually, ${n(p.sahhaStarterIncluded.value)} users included, then ${usd(p.sahhaStarterExtra.value)} a user) and Pro (${usd(p.sahhaPro.value)}, ${n(p.sahhaProIncluded.value)} users, then ${usd(p.sahhaProExtra.value)}); priced here on annual billing only.`,
     thryve: `Start Up from ${eur(p.thryveStartUp.value)} a month with ${n(p.thryveStartUpIncluded.value)} users, then €${p.thryveExtra.value.toFixed(2)} a user; Scale Up, for startups under ten years old, from ${eur(p.thryveScaleUp.value)} for up to ${n(p.thryveScaleUpIncluded.value)} users, then ${eur(p.thryveBlock.value)} per further ${n(p.thryveBlockSize.value)}.`,
     "open-wearables": `Core is free software you host, a ${usd(p.owCore.value)} license; hosting is yours, and an optional one-time Deployment service starts from ${usd(p.owDeploy.value)}.`,
     validic: `The free Inform Developer plan, up to ${p.validicFreeUsers.value} users; past that, Enterprise pricing is negotiated.`,

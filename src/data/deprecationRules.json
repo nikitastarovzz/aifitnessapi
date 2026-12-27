@@ -1,9 +1,9 @@
 {
   "generatedBy": "scripts/build-deprecation-rules.mjs",
   "site": "https://aifitnessapi.com",
-  "updated": "2026-12-23",
+  "updated": "2026-12-27",
   "inputs": {
-    "graveyard": "2026-12-23",
+    "graveyard": "2026-12-27",
     "fitbitWebApi": "2026-11-05",
     "googleHealthApi": "2026-12-23",
     "libraries": "2026-12-22",
@@ -76,16 +76,16 @@
       "name": "Google Fit APIs (Android and REST)",
       "vendor": "Google",
       "kind": "API",
-      "status": "dying",
-      "statusLabel": "Dying",
-      "end": "2026",
-      "endText": "2026",
-      "endLast": "2026-12-31",
-      "endLabel": "End of support",
-      "quote": "The Google Fit API (including the REST API) will only be supported until the end of 2026. We recommend migrating to the Google Health API for cloud-based integrations or Health Connect for step tracking and mobile-first apps.",
+      "status": "deprecated",
+      "statusLabel": "Deprecated",
+      "end": null,
+      "endText": "no date given",
+      "endLast": null,
+      "endLabel": "Deprecation announced",
+      "quote": "Over the course of 2027, Google will consolidate its consumer apps around the Google Health app. We'll start by launching the ability for Google Fit users to migrate to the Google Health app, and we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API).",
       "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
       "publisher": "Android Developers",
-      "checkedOn": "2026-10-31",
+      "checkedOn": "2026-12-27",
       "replacedBy": [
         {
           "label": "Google Health API (cloud)",
@@ -107,16 +107,16 @@
       "name": "Google Fit Goals API",
       "vendor": "Google",
       "kind": "API",
-      "status": "dying",
-      "statusLabel": "Dying",
-      "end": "2026",
-      "endText": "2026",
-      "endLast": "2026-12-31",
-      "endLabel": "End of support",
+      "status": "deprecated",
+      "statusLabel": "Deprecated",
+      "end": null,
+      "endText": "no date given",
+      "endLast": null,
+      "endLabel": "Deprecation announced",
       "quote": "No replacement API available. Manage goal tracking and daily activity targets within your application logic.",
       "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
       "publisher": "Android Developers",
-      "checkedOn": "2026-10-31",
+      "checkedOn": "2026-12-27",
       "replacedBy": [],
       "graveyard": "/graveyard#google-fit-goals-api",
       "migrate": {
@@ -129,16 +129,16 @@
       "name": "Google Fit Sensors API and BLE API",
       "vendor": "Google",
       "kind": "API",
-      "status": "dying",
-      "statusLabel": "Dying",
-      "end": "2026",
-      "endText": "2026",
-      "endLast": "2026-12-31",
-      "endLabel": "End of support",
+      "status": "deprecated",
+      "statusLabel": "Deprecated",
+      "end": null,
+      "endText": "no date given",
+      "endLast": null,
+      "endLabel": "Deprecation announced",
       "quote": "The following features don't have a direct API replacement. Use the recommended Android standard APIs:",
       "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
       "publisher": "Android Developers",
-      "checkedOn": "2026-10-31",
+      "checkedOn": "2026-12-27",
       "replacedBy": [
         {
           "label": "Android Sensors framework or Fused Location Provider (Sensors API)"
@@ -5076,7 +5076,7 @@
       "replacementQuotes": [
         {
           "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit?hl=en",
-          "quote": "The Google Fit API (including the REST API) will only be supported until the end of 2026. We recommend migrating to the Google Health API for cloud-based integrations or Health Connect for step tracking and mobile-first apps."
+          "quote": "We recommend that you start migrating to the Google Health API or Health Connect."
         }
       ],
       "basis": [

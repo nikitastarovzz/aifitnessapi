@@ -132,7 +132,7 @@
   {
     "claim": "Sahha from $299 a month billed annually.",
     "url": "https://sahha.ai/",
-    "quote": "Start free with 25 development users and every product unlocked in sandbox. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow."
+    "quote": "Every plan starts with a 30-day free trial, with every product unlocked and up to 25 development users. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow."
   },
   {
     "claim": "Validic now owned by ChartSpan.",
@@ -157,7 +157,7 @@
   {
     "claim": "Open Wearables: MIT-licensed software you host; the self-hosted Core is \"$0 Forever\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever"
+    "quote": "For developers who build and run it themselves. $0 Forever MIT licence"
   },
   {
     "claim": "Open Wearables: software you host yourself.",
@@ -318,5 +318,10 @@
     "claim": "FAQ: Junction orders lab tests on its Enterprise plan.",
     "url": "https://www.junction.com/pricing",
     "quote": "Lab testing is part of Enterprise."
+  },
+  {
+    "claim": "Sahha's five cloud connections.",
+    "url": "https://sahha.ai/integrations/",
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   }
 ]

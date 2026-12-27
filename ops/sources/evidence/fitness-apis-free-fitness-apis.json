@@ -11,7 +11,7 @@
   },
   {
     "claim": "free-exercise-db's LICENSE.md is the Unlicense, public domain.",
-    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE",
     "quote": "This is free and unencumbered software released into the public domain."
   },
   {
@@ -78,5 +78,15 @@
     "claim": "API Ninjas lists monthly and yearly prices, yearly at 34% off.",
     "url": "https://api-ninjas.com/pricing",
     "quote": "Monthly Yearly 34% off"
+  },
+  {
+    "claim": "The README says not to assume the exercise images are public domain.",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
+    "quote": "Do not assume they are public domain; review copyright ownership before using them in commercial or public-facing projects"
+  },
+  {
+    "claim": "The exercise data (JSON) is what the Unlicense covers.",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
+    "quote": "* **Exercise Data (JSON):** Released into the public domain under [The Unlicense](LICENSE)"
   }
 ]

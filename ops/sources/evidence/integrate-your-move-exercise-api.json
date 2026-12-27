@@ -30,19 +30,19 @@
     "quote": "2,200 + exercises with 2,600 + HD videos"
   },
   {
-    "claim": "README: 2,005+ exercises and 2,600+ HD videos, filmed with trainers and physiotherapists, no AI clips or GIFs, HD video as HLS and MP4.",
+    "claim": "Your Move's README states 2,200+ exercises and 2,600+ HD videos, with HLS and MP4 on every exercise and no AI clips or GIFs",
     "url": "https://raw.githubusercontent.com/ymove-app/exercise-api/main/README.md",
-    "quote": "is an exercise database API with **2,005+ exercises and 2,600+ HD videos**, filmed with trainers and physiotherapists. No AI-generated clips, no GIFs. Every exercise ships with an HD video (HLS + MP4)"
+    "quote": "is an exercise database API with **2,200+ exercises and 2,600+ HD videos**, filmed with trainers and physiotherapists. No AI-generated clips, no GIFs. Every exercise ships with an HD video (HLS + MP4)"
   },
   {
-    "claim": "OpenAPI description states 2005+ videos.",
+    "claim": "Your Move's OpenAPI description gives 2183+ videos.",
     "url": "https://exercise-api.ymove.app/api/v2/openapi.json",
-    "quote": "Access 2005+ professional exercise videos"
+    "quote": "Access 2183+ professional exercise videos"
   },
   {
-    "claim": "Product FAQ says 31 equipment types.",
+    "claim": "The product FAQ says 37 equipment types",
     "url": "https://ymove.app/exercise-api",
-    "quote": "covering 15 muscle groups and 31 equipment types"
+    "quote": "covering 15 muscle groups and 37 equipment types"
   },
   {
     "claim": "Filming partners include physiotherapy practice Movement Based Therapy and gym Elite Fitness.",
@@ -200,9 +200,9 @@
     "quote": "\"title\":\"YMove Fitness API\",\"version\":\"2.5.0\""
   },
   {
-    "claim": "Docs header shows v 2.8.0 dated 30 Oct 2026.",
+    "claim": "Docs version 2.9.1",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "v2 v 2.8.0 , 30 Oct 2026"
+    "quote": "v2 v 2.9.1 , 11 Dec 2026"
   },
   {
     "claim": "Nutrition data sources.",
@@ -242,7 +242,7 @@
   {
     "claim": "Docs watermark wording.",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "Trial and Starter plans receive watermarked videos. Pro and Enterprise plans receive clean, unwatermarked videos."
+    "quote": "Trial and Starter plans receive watermarked videos. Pro, Scale, Growth and Enterprise receive clean, unwatermarked videos."
   },
   {
     "claim": "General terms date.",
@@ -360,9 +360,9 @@
     "quote": "50,000 exercise video minutes/mo (~200K plays)"
   },
   {
-    "claim": "Growth includes 75,000 video minutes a month (pricing page as of November 30, 2026).",
+    "claim": "Growth: unlimited video minutes under fair use",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "75,000 exercise video minutes/mo (~300K plays)"
+    "quote": "Unlimited exercise video minutes (fair use)"
   },
   {
     "claim": "Growth is $149 a month (pricing page as of November 30, 2026).",

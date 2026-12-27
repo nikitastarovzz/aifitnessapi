@@ -160,7 +160,7 @@ const STORE_RULES: LandingConstraint[] = [
 ];
 
 const GOOGLE_FIT_RULE: LandingConstraint = {
-  text: "Google documents the Google Fit APIs as supported only until the end of 2026, with no switch-off date announced.",
+  text: "Google says it will give advance notice of when it will deprecate the Google Fit APIs. It names no end date, and recommends starting to migrate now.",
   links: [{ href: "/google-fit-shutdown", label: "Google Fit shutdown: dates and what to do" }],
 };
 
@@ -253,7 +253,7 @@ export const LIBRARY_LANDINGS: LibraryLanding[] = [
     metaDescription: `None of the ${RN.length} React Native health packages tracked here covers both stores: react-native-health is iOS-only, react-native-health-connect Android-only.`,
     h1: "React Native health data libraries",
     primaryQuery: "react native health data library",
-    answer: `None of the ${RN.length} React Native packages this site tracks covers both health stores: react-native-health and @kingstinct/react-native-healthkit bridge Apple HealthKit on iOS, and react-native-health-connect wraps Health Connect on Android, so an app that ships on both platforms usually installs one of each. react-native-health-connect has carried its own Expo config plugin since v4, which is why expo-health-connect is deprecated on npm and its README says to remove it. react-native-google-fit bridges the Google Fit API, which Google's Fit migration guide says will only be supported until the end of 2026.`,
+    answer: `None of the ${RN.length} React Native packages this site tracks covers both health stores: react-native-health and @kingstinct/react-native-healthkit bridge Apple HealthKit on iOS, and react-native-health-connect wraps Health Connect on Android, so an app that ships on both platforms usually installs one of each. react-native-health-connect has carried its own Expo config plugin since v4, which is why expo-health-connect is deprecated on npm and its README says to remove it. react-native-google-fit bridges the Google Fit API, which Google plans to deprecate; its Fit migration guide names no end date and promises advance notice.`,
     choose: [
       {
         heading: "HealthKit on iOS",
@@ -288,7 +288,7 @@ export const LIBRARY_LANDINGS: LibraryLanding[] = [
         slugs: ["react-native-google-fit"],
         points: [
           `react-native-google-fit ${rnFit.deprecated ? "is deprecated on npm" : "carries no deprecation on npm"}; its README says Google has deprecated the Google Fit API and that the maintainers will keep the library up to date while the API remains available.`,
-          "Google's Fit migration guide says the Google Fit API will only be supported until the end of 2026 and recommends Health Connect for step tracking and mobile-first apps; in React Native that means react-native-health-connect.",
+          "Google's Fit migration guide names no end date for the Google Fit APIs and recommends starting to migrate to the Google Health API or Health Connect; in React Native, Health Connect means react-native-health-connect.",
         ],
       },
     ],
@@ -300,7 +300,7 @@ export const LIBRARY_LANDINGS: LibraryLanding[] = [
       },
       {
         q: "Which React Native health packages are deprecated or on hold?",
-        a: `expo-health-connect is deprecated on npm and merged into react-native-health-connect v4. react-native-health's README has said since August 2023 that new features are on hold while its maintainers build a Swift version, though pull requests for critical bug fixes are still welcome. react-native-google-fit ${rnFit.deprecated ? "is deprecated on npm" : "carried no deprecation on npm at our last registry read"}, but it bridges the Google Fit API, which Google's Fit migration guide says will only be supported until the end of 2026.`,
+        a: `expo-health-connect is deprecated on npm and merged into react-native-health-connect v4. react-native-health's README has said since August 2023 that new features are on hold while its maintainers build a Swift version, though pull requests for critical bug fixes are still welcome. react-native-google-fit ${rnFit.deprecated ? "is deprecated on npm" : "carried no deprecation on npm at our last registry read"}, but it bridges the Google Fit API, which Google plans to deprecate; its Fit migration guide names no end date and promises advance notice.`,
       },
       {
         q: "What native setup do React Native health libraries still need?",

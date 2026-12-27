@@ -160,14 +160,14 @@
     "quote": "You must register for the Polar API program"
   },
   {
-    "claim": "Sahha on-device sources.",
+    "claim": "Sahha reads Polar in the cloud (it read Polar from the phone stores until this page changed).",
     "url": "https://sahha.ai/integrations/",
-    "quote": "Sources arrive on-device through Apple Health or Health Connect"
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   },
   {
-    "claim": "Sahha + Cloud API mark meaning.",
+    "claim": "Polar is one of the five brands Sahha reads in the cloud.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "These sources also offer a deeper dedicated integration"
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   },
   {
     "claim": "COROS: no application or approval.",

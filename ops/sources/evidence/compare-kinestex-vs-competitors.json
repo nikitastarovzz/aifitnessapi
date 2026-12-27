@@ -80,9 +80,9 @@
     "quote": "KinesteX is HIPAA compliant."
   },
   {
-    "claim": "Home page: 500+ AI exercises.",
+    "claim": "Home page: 500+ exercises.",
     "url": "https://www.kinestex.com/",
-    "quote": "We have 500+ AI Exercises"
+    "quote": "500+ exercises, ready to use"
   },
   {
     "claim": "The SwiftUI kit embeds the hosted experience as a WebView.",
@@ -262,12 +262,12 @@
   {
     "claim": "PoseTracker runs MoveNet on the phone.",
     "url": "https://www.posetracker.com/",
-    "quote": "PoseTracker runs MoveNet on the phone, so the app gets keypoints, then reps, angles and a form score."
+    "quote": "PoseTracker runs MoveNet on-device on iOS, Android and the web, and adds rep counting, joint angles and a form score on top."
   },
   {
     "claim": "Keypoints need no API key.",
     "url": "https://www.posetracker.com/",
-    "quote": "Keypoints need no API key."
+    "quote": "Keypoints stream on-device and need no API key."
   },
   {
     "claim": "Freemium is non-commercial.",

@@ -73,7 +73,7 @@ export type DeprecationSignature = {
 const READ = "2026-11-06";
 
 /**
- * The Google Fit pages, re-read 2026-11-14. Without a language parameter both
+ * The Google Fit pages, re-read 2026-11-14 (the caution below on 2026-12-27). Without a language parameter both
  * hosts answer some requests with a machine-translated edition (a redirect to
  * ?hl=de, ?hl=fr, ?hl=zh-cn…), so an English quote fails at random in
  * source-quotes.yml; every Google URL here carries ?hl=en.
@@ -81,7 +81,7 @@ const READ = "2026-11-06";
 const READ_FIT = "2026-11-14";
 const FIT_MIGRATION = "https://developer.android.com/health-and-fitness/health-connect/migration/fit?hl=en";
 const FIT_CAUTION =
-  "The Google Fit API (including the REST API) will only be supported until the end of 2026. We recommend migrating to the Google Health API for cloud-based integrations or Health Connect for step tracking and mobile-first apps.";
+  "We recommend that you start migrating to the Google Health API or Health Connect.";
 const ANDROID: SignatureSource["publisher"] = "Google for Developers (Google Fit)";
 
 /** Where to send a reader who found a reference, per graveyard entry; falls back to the entry's own page. */

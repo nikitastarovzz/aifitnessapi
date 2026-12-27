@@ -7,27 +7,26 @@ import ClusterHero from "@/components/ClusterHero";
 import ContentAge from "@/components/ContentAge";
 import MigrationWizard from "@/components/MigrationWizard";
 import VendorHubMenu from "@/components/VendorHubMenu";
-import CountdownEmbed from "@/components/CountdownEmbed";
 import { PAGE_H1 } from "@/data/pageTitles";
 import { absoluteUrl } from "@/lib/site";
 import { orgRef, faqPageJsonLd } from "@/lib/schema";
 import SeeAlsoCallout from "@/components/SeeAlsoCallout";
 
 const PATH = "/google-fit-shutdown";
-const UPDATED = "2026-10-02";
+const UPDATED = "2026-12-27";
 /** Google's Fit migration guide — the primary source for this page's timeline and paths. */
 const GUIDE_URL = "https://developer.android.com/health-and-fitness/health-connect/migration/fit";
 
 export const metadata: Metadata = {
   // SEO-10 item 3 (2026-10-27): the searches are "google fit deprecated" and
   // "when is google fit going away", so the snippet leads with the answer.
-  title: { absolute: "Google Fit Shutdown: APIs Supported Only Until End of 2026" },
+  title: { absolute: "Google Fit Shutdown: No End Date Yet for the Fit APIs" },
   description:
-    "When is Google Fit going away? Google supports the Fit APIs, REST included, only until the end of 2026. Who is affected and where each use migrates.",
+    "When is Google Fit going away? No end date is published: Google promises advance notice for the Fit APIs, REST included. Where each use migrates.",
   alternates: { canonical: PATH },
   openGraph: {
     type: "article",
-    title: "Google Fit Is Shutting Down: What to Do Before the End of 2026",
+    title: "Google Fit Is Shutting Down: What Google Has and Has Not Dated",
     description:
       "The verified timeline, who is affected, and the migration path for each way you used Fit — on-device, REST, or Wear OS.",
     url: PATH,
@@ -41,24 +40,24 @@ export const metadata: Metadata = {
  * playbook; this page owns the EVENT — timeline, blast radius, and which
  * path applies to which team — and hands down to both.
  *
- * Re-checked 2026-10-02 against Google's Fit migration guide (GUIDE_URL,
- * "Last updated 2026-09-10 UTC"): "The Google Fit APIs will be supported
- * until the end of 2026", the caution recommending the Google Health API for
- * cloud-based integrations and Health Connect for step tracking and
- * mobile-first apps, and the per-API successor tables. That is END OF
- * SUPPORT — Google publishes no switch-off date and we do not invent one.
- * The May 1, 2024 sign-up closure is no longer on the guide, so it is stated
- * as of the 2026-07-31 check that read it, never as a current documented fact.
+ * Re-checked 2026-12-27 against Google's Fit migration guide (GUIDE_URL,
+ * "Last updated 2026-12-18 UTC"). Until December 2026 the guide said the Fit
+ * APIs would be supported until the end of 2026; that line is gone. It now
+ * promises "advance notice of when we'll deprecate the Google Fit APIs
+ * (including the REST API)" and names NO end date, so neither do we. 2027 is
+ * its period for consolidating the consumer apps, never an API end date. The
+ * May 1, 2024 sign-up closure is on the guide and on developers.google.com/fit.
+ * The per-API successor tables were re-read the same day.
  */
 
 const FAQS = [
   {
     q: "When exactly does Google Fit stop working?",
-    a: "Google's Fit migration guide says the Fit APIs 'will be supported until the end of 2026' — that is the most specific commitment published, re-checked on developer.android.com on October 2, 2026 (the guide was last updated September 10, 2026). There is no announced day or month, and no switch-off date. Treat it as end of support: the point after which Google has committed to nothing, rather than a date on which requests are guaranteed to fail. Plan to be off Fit well before December 2026, because a migration under deadline pressure is where data gets lost.",
+    a: "No date is published. Google's Fit migration guide (last updated December 18, 2026, read December 27, 2026) says Google will give 'advance notice of when we'll deprecate the Google Fit APIs (including the REST API)' and names no day, month or year. Until December 2026 the guide said the APIs would be supported until the end of 2026; it no longer does. Google recommends that you start migrating now, and a migration under deadline pressure is where data gets lost.",
   },
   {
     q: "Does the Google Fit app on my phone stop too?",
-    a: "This page is about the developer APIs that apps integrate, and the consumer app is outside our scope as a developer site. Google's Fit migration guide gives no date for the app. It says apps that let users connect to the Google Fit app can keep maintaining that integration for current users, and that Google will update that section with information on when to deprecate it. What it documents for developers is that the Google Fit API, including the REST API, will only be supported until the end of 2026.",
+    a: "This page is about the developer APIs that apps integrate, and the consumer app is outside our scope as a developer site. Google's Fit migration guide says that over the course of 2027 Google will consolidate its consumer apps around the Google Health app, starting by letting Google Fit users migrate to it. It gives no date for the Fit app closing. It says apps that let users connect to the Google Fit app can keep maintaining that integration for current users, and that Google will update that section with information on when to deprecate it.",
   },
   {
     q: "Which Google Fit successor applies to which integration?",
@@ -66,7 +65,7 @@ const FAQS = [
   },
   {
     q: "We built on Fit years ago and it still works. Can we wait?",
-    a: "You can until the end of 2026, but the economics get worse every month. Google's guide recommends migrating and states support only until the end of 2026; after that, assume anything that breaks stays broken, because Google has not said otherwise. Teams that migrate early do it calmly with both systems running in parallel; teams that migrate in November 2026 do it under pressure with users watching. Our migration guide covers running the old and new paths side by side so nothing is lost.",
+    a: "You can, but Google recommends that you start migrating now. Its guide names no end date and promises advance notice, without saying how much. Teams that migrate early do it calmly with both systems running in parallel; teams that wait for the notice do it under pressure with users watching. Our migration guide covers running the old and new paths side by side so nothing is lost.",
   },
 ];
 
@@ -182,13 +181,13 @@ export default function GoogleFitShutdownPage() {
           id="answer"
           className="speakable mt-6 rounded-2xl border border-brand-400/30 bg-brand-500/5 p-5 text-lg leading-relaxed text-[var(--fg)] sm:p-6"
         >
-          Google documents that the Google Fit APIs — including the REST API — will be supported
-          only <strong>until the end of 2026</strong>. That is end of support: Google publishes no
-          switch-off date. There is no drop-in replacement: Google&rsquo;s Fit migration guide
+          Google has published no end date for the Google Fit APIs. Its Fit migration
+          guide says it will give advance notice of when it deprecates them, including the REST API,
+          and recommends that you start migrating now. Until December 2026 the guide said they would be
+          supported until the end of 2026; it no longer does. There is no drop-in replacement: Google&rsquo;s Fit migration guide
           recommends the Google Health API for cloud-based integrations, Health Connect for step
           tracking and mobile-first apps, and Health Services for Wear OS, and lists no replacement
-          for the Goals API. When we checked on July 31, 2026, Google&rsquo;s documentation stated
-          that new developer sign-ups closed on May 1, 2024; the current guide no longer repeats it.
+          for the Goals API. New developer sign-ups closed on May 1, 2024.
         </div>
 
         <section className="mt-10" id="migration-wizard" aria-labelledby="migration-wizard-h">
@@ -202,7 +201,6 @@ export default function GoogleFitShutdownPage() {
           <div className="mt-5">
             <MigrationWizard currentPath={PATH} />
           </div>
-          <CountdownEmbed id="google-fit-apis" label="Embed a Google Fit APIs end-of-support countdown" className="mt-5" />
         </section>
 
         <section className="mt-12">
@@ -211,31 +209,38 @@ export default function GoogleFitShutdownPage() {
             <li>
               <p className="font-semibold text-[var(--fg)]">May 1, 2024 — sign-ups closed</p>
               <p className="text-sm text-[var(--muted)]">
-                As Google&rsquo;s documentation stated it when we checked on July 31, 2026: no new
-                developer projects could onboard to Fit, and existing projects kept working. The
-                migration guide as updated on September 10, 2026 no longer mentions the date.
+                Google&rsquo;s caution in the migration guide: &ldquo;As of May 1, 2024, developers
+                cannot sign up to use the Google Fit APIs (including the REST API).&rdquo; Existing
+                projects kept working.
+              </p>
+            </li>
+            <li>
+              <p className="font-semibold text-[var(--fg)]">December 2026 — the end-of-2026 date is withdrawn</p>
+              <p className="text-sm text-[var(--muted)]">
+                Google&rsquo;s guide used to say the Fit APIs would only be supported until the end of 2026.
+                The version last updated on December 18, 2026 drops that line and gives no other date.
               </p>
             </li>
             <li>
               <p className="font-semibold text-[var(--fg)]">Now — the parallel-running window</p>
               <p className="text-sm text-[var(--muted)]">
                 The time to migrate calmly: run Fit and its successor side by side, reconcile the
-                data, and cut over when the numbers agree. This window shrinks every week.
+                data, and cut over when the numbers agree.
               </p>
             </li>
             <li>
-              <p className="font-semibold text-[var(--fg)]">End of 2026 — support ends</p>
+              <p className="font-semibold text-[var(--fg)]">No date yet — Google deprecates the Fit APIs</p>
               <p className="text-sm text-[var(--muted)]">
-                Google&rsquo;s caution in its{" "}
+                Google&rsquo;s{" "}
                 <a href={GUIDE_URL} className="underline hover:text-[var(--fg)]" rel="nofollow">
                   Fit migration guide
                 </a>{" "}
-                (updated September 10, 2026): &ldquo;The Google Fit API (including the REST API) will
-                only be supported until the end of 2026. We recommend migrating to the Google Health
-                API for cloud-based integrations or Health Connect for step tracking and mobile-first
-                apps.&rdquo; No day or month is published, and no switch-off date — and a plan that
-                depends on an exact date has already failed. (Re-checked on developer.android.com,
-                October 2, 2026.)
+                (last updated December 18, 2026): &ldquo;Over the course of 2027, Google will consolidate
+                its consumer apps around the Google Health app. We&apos;ll start by launching the ability
+                for Google Fit users to migrate to the Google Health app, and we&apos;ll give you advance
+                notice of when we&apos;ll deprecate the Google Fit APIs (including the REST API).&rdquo;
+                2027 is the period Google gives for its apps, not an end date for the APIs. (Read on
+                developer.android.com, December 27, 2026.)
               </p>
             </li>
           </ol>
@@ -249,9 +254,8 @@ export default function GoogleFitShutdownPage() {
             contracts, and nobody files a bug about something they could not sign up for. There is
             no benign reason to stop accepting new developers on a platform you intend to keep. And
             existing integrations kept working after the May 1, 2024 closure above, so a team
-            already on Fit had no incident to respond to and no forcing function. When we laid the
-            dates out on September 1, 2026, that closure had been the clearest signal, more than two
-            years ahead of the end of documented support.
+            already on Fit had no incident to respond to and no forcing function. With the end-of-2026
+            date withdrawn, that closure is still the clearest dated signal Google has given.
           </p>
           <p>
             The check generalizes. For every third-party dependency you hold, ask whether a new
@@ -327,11 +331,10 @@ export default function GoogleFitShutdownPage() {
         <p className="mt-10 text-xs leading-relaxed text-[var(--muted)]">
           {/* The page's only date line. A shutdown timeline expires on a
               calendar, so it flags at 30 days, as /changes does. */}
-          The end-of-2026 support line and the successor paths were re-checked against Google&rsquo;s
-          Fit migration guide (last updated September 10, 2026) on October 2, 2026
+          The timeline and the successor paths were re-checked against Google&rsquo;s
+          Fit migration guide (last updated December 18, 2026) on December 27, 2026
           <ContentAge date={UPDATED} staleAfterDays={30} />, and the 30-day Health Connect read
-          window against Google&rsquo;s Health Connect read-data guide the same day. The May 1, 2024 sign-up
-          date is as Google&rsquo;s documentation stated it on July 31, 2026. Deprecation
+          window against Google&rsquo;s Health Connect read-data guide the same day. Deprecation
           communications change — check{" "}
           <a href={GUIDE_URL} className="underline hover:text-[var(--fg)]" rel="nofollow">
             Google&rsquo;s current guidance

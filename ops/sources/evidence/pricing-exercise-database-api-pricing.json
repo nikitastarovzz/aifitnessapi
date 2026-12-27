@@ -196,7 +196,7 @@
   },
   {
     "claim": "free-exercise-db's LICENSE.md is the Unlicense, public domain.",
-    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE",
     "quote": "This is free and unencumbered software released into the public domain."
   },
   {
@@ -312,12 +312,12 @@
   {
     "claim": "Over the cap, video URLs are removed from exercises not previously accessed",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "When the cap is exceeded, the API still returns exercise data but removes the video URLs ( videoUrl , videoHlsUrl , videoDurationSecs ) from exercises you have not previously accessed. Thumbnails are kept."
+    "quote": "When the cap is exceeded, the API still returns exercise data but removes the video URLs ( videoUrl , videoHlsUrl , videoDurationSecs ) from exercises you have not previously accessed, and on /exercises their thumbnails too."
   },
   {
     "claim": "Docs: Trial and Starter watermarked, Pro and Enterprise clean",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "Watermarking: Trial and Starter plans receive watermarked videos. Pro and Enterprise plans receive clean, unwatermarked videos."
+    "quote": "Watermarking: Trial and Starter plans receive watermarked videos. Pro, Scale, Growth and Enterprise receive clean, unwatermarked videos."
   },
   {
     "claim": "Video URLs expire after 48 hours",
@@ -365,9 +365,9 @@
     "quote": "The exercise video limit is about variety: it counts how many different exercises you have pulled with video, to prevent abuse."
   },
   {
-    "claim": "Growth includes 75,000 video minutes a month (pricing page as of November 30, 2026).",
+    "claim": "Growth: unlimited video minutes under fair use",
     "url": "https://ymove.app/exercise-api/pricing",
-    "quote": "75,000 exercise video minutes/mo (~300K plays)"
+    "quote": "Unlimited exercise video minutes (fair use)"
   },
   {
     "claim": "Growth is $149 a month (pricing page as of November 30, 2026).",
@@ -434,5 +434,15 @@
     "claim": "Growth includes 100 AI food photo analyses a month (pricing page as of November 30, 2026).",
     "url": "https://ymove.app/exercise-api/pricing",
     "quote": "100 AI food photo analyses/mo"
+  },
+  {
+    "claim": "The README says not to assume the exercise images are public domain.",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
+    "quote": "Do not assume they are public domain; review copyright ownership before using them in commercial or public-facing projects"
+  },
+  {
+    "claim": "The exercise data (JSON) is what the Unlicense covers.",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
+    "quote": "* **Exercise Data (JSON):** Released into the public domain under [The Unlicense](LICENSE)"
   }
 ]

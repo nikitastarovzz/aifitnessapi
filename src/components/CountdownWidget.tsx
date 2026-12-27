@@ -62,6 +62,16 @@ function ItemLine({ i, abs }: { i: DeadlineItem; abs: (p: string) => string }) {
   );
 }
 
+function Quote({ i }: { i: DeadlineItem }) {
+  if (!i.quote) return null;
+  return (
+    <blockquote className="mt-2 border-l-2 border-[var(--border)] pl-2 text-[11px] italic leading-relaxed text-[var(--muted)]">
+      &ldquo;{i.quote.length > 320 ? `${i.quote.slice(0, 319).trimEnd()}…` : i.quote}&rdquo;
+      {i.publisher ? ` — ${i.publisher}` : ""}
+    </blockquote>
+  );
+}
+
 export default function CountdownWidget({
   name,
   kind,
@@ -69,13 +79,29 @@ export default function CountdownWidget({
   origin,
 }: {
   name: string;
-  kind: "vendor" | "entry";
+  kind: "vendor" | "entry" | "undated";
   /** Latest target first. */
   items: DeadlineItem[];
   origin: string;
 }) {
   const now = useNow();
   const abs = (p: string) => `${origin}${p}`;
+
+  if (kind === "undated") {
+    // The vendor withdrew the date: nothing to count to, today or later.
+    const i = items[0];
+    return (
+      <div data-no-end-date="">
+        <p className="text-xl font-bold leading-snug tracking-tight text-[var(--fg)]">No end date is published</p>
+        <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
+          This widget used to count down to a date the vendor has withdrawn. Its page, last updated{" "}
+          {fmtStatedDate(i.date)}, names no other.
+        </p>
+        <Quote i={i} />
+        <ItemLine i={i} abs={abs} />
+      </div>
+    );
+  }
 
   if (now === null) {
     // Server HTML: the dated items as stated, no verdict about today.
@@ -137,12 +163,7 @@ export default function CountdownWidget({
           )}
         </p>
       )}
-      {item.quote && (
-        <blockquote className="mt-2 border-l-2 border-[var(--border)] pl-2 text-[11px] italic leading-relaxed text-[var(--muted)]">
-          &ldquo;{item.quote.length > 320 ? `${item.quote.slice(0, 319).trimEnd()}…` : item.quote}&rdquo;
-          {item.publisher ? ` — ${item.publisher}` : ""}
-        </blockquote>
-      )}
+      <Quote i={item} />
       <ItemLine i={item} abs={abs} />
       {rest.length > 0 && (
         <ul className="mt-2.5 space-y-1 border-t border-[var(--border)] pt-2 text-[11px] text-[var(--muted)]">

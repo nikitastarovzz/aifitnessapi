@@ -191,7 +191,7 @@ export const TOOL_PLANNERS: Tool[] = [
     path: "/play/ship-it",
     name: "Ship It: a fitness-app survival game",
     blurb:
-      "Pick a product and a data stack, then live through the real, dated API events that hit it: Fitbit turn-off, Google Fit end of support, Garmin approval, Strava rules.",
+      "Pick a product and a data stack, then live through the real, dated API events that hit it: Fitbit turn-off, Google Fit's withdrawn end date, Garmin approval, Strava rules.",
   },
   {
     path: "/one-heartbeat",

@@ -240,9 +240,9 @@
     "quote": "A typical 10-exercise workout in the Workout view sends about 30 events carrying 300 or more data values"
   },
   {
-    "claim": "The home page counts 500+ AI exercises.",
+    "claim": "The home page counts 500+ exercises.",
     "url": "https://www.kinestex.com/",
-    "quote": "AI-powered exercises for strength, cardio, core, flexibility and mobility, ready for your programs."
+    "quote": "500+ exercises, ready to use"
   },
   {
     "claim": "The workouts page: 500+ exercises.",
@@ -250,29 +250,29 @@
     "quote": "500+ exercises spanning cardio, strength, core, flexibility and mobility"
   },
   {
-    "claim": "The interface is available in 19 languages.",
-    "url": "https://www.kinestex.com/",
-    "quote": "The interface is available in 19 languages, including Arabic, Hebrew and Urdu."
+    "claim": "KinesteX's FAQ lists 19 languages.",
+    "url": "https://www.kinestex.com/product/faqs",
+    "quote": "The SDK's guided workout experience supports 19 languages"
   },
   {
-    "claim": "Movement tests include Timed Up and Go, gait speed, sit-to-stand, balance stands, functional reach and shoulder range of motion.",
+    "claim": "KinesteX's home page names range of motion, balance and sit-to-stand tests.",
     "url": "https://www.kinestex.com/",
-    "quote": "standardized movement tests such as Timed Up and Go, gait speed, sit-to-stand, balance stands, functional reach and shoulder range of motion"
+    "quote": "Standard movement tests. Range of motion, balance and sit-to-stand, scored the same way every time."
   },
   {
-    "claim": "Balance and reach tests return a low, moderate or high risk level.",
-    "url": "https://www.kinestex.com/",
-    "quote": "Balance and reach tests return a low, moderate or high risk level"
+    "claim": "Balance tests return a low, moderate or high risk level.",
+    "url": "https://www.kinestex.com/docs/data-points/balance-assessments",
+    "quote": "\"low\", \"moderate\", or \"high\""
   },
   {
-    "claim": "Test results support clinical judgment and are not a diagnosis.",
+    "claim": "KinesteX's home page says it does not diagnose and leaves diagnosis to clinicians.",
     "url": "https://www.kinestex.com/",
-    "quote": "Test results support clinical judgment; they are not a diagnosis."
+    "quote": "Does it diagnose injuries? No. It measures movement. Diagnosis and treatment stay with your clinicians."
   },
   {
-    "claim": "The home page also claims 97.2% accuracy.",
-    "url": "https://www.kinestex.com/",
-    "quote": "KinesteX tracks movement with 97.2% accuracy across its supported exercises"
+    "claim": "The FAQ claims 97.2% accuracy.",
+    "url": "https://www.kinestex.com/product/faqs",
+    "quote": "Our AI-powered motion tracking achieves 97.2% accuracy"
   },
   {
     "claim": "The FAQ lists 19 languages for the guided workout experience.",

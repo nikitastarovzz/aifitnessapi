@@ -2,12 +2,12 @@
   {
     "claim": "Every plan starts with a 30-day free trial.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "Every plan starts with a 30-day free trial."
+    "quote": "Plans differ in scale and compliance, never in products. Each starts with a 30-day free trial."
   },
   {
     "claim": "Starter: $299 a month, billed annually; 1,000 users.",
     "url": "https://sahha.ai/",
-    "quote": "Start free with 25 development users and every product unlocked in sandbox. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow."
+    "quote": "Every plan starts with a 30-day free trial, with every product unlocked and up to 25 development users. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow."
   },
   {
     "claim": "Starter: $0.40 each extra user; 30 days retention.",
@@ -80,9 +80,9 @@
     "quote": "Platform integrations Mobile SDKs REST API + Webhooks Privacy (no PII required) SOC 2 Type II DPA GDPR Day-1 historical data 30 days Multi-device deduplication"
   },
   {
-    "claim": "Its homepage says the 165 integrations cover \"800+ devices\", including Apple Health, Health Connect, Garmin, Fitbit, Oura, WHOOP and Samsung Health.",
+    "claim": "Its homepage says \"800+ devices across 172 sources\", including Apple Health, Health Connect, Samsung Health, Fitbit, Oura, WHOOP and Polar.",
     "url": "https://sahha.ai/",
-    "quote": "800+ devices across 165 integrations, including Apple Health, Health Connect, Garmin, Fitbit, Oura, WHOOP, and Samsung Health."
+    "quote": "800+ devices across 172 sources, including Apple Health, Health Connect, Samsung Health, Fitbit, Oura, WHOOP, and Polar."
   },
   {
     "claim": "Arithmetic input: Starter $299 incl. 1,000 users, then $0.40/user.",
@@ -100,9 +100,9 @@
     "quote": "1,000 users included, then $0.40/user"
   },
   {
-    "claim": "Sahha's pricing page lists an FAQ titled \"What counts as a user?\".",
+    "claim": "Sahha defines a user.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "What counts as a user?"
+    "quote": "each unique end user (identified by your own external ID / profile) whose data is processed during a billing month."
   },
   {
     "claim": "Enterprise, where volume pricing applies, is a quote.",
@@ -115,19 +115,19 @@
     "quote": "No. Sahha turns the smartphone itself into a passive sensor for sleep, activity, and behavior."
   },
   {
-    "claim": "Sources \"arrive on-device through Apple Health or Health Connect\", with \"no per-brand work required\".",
+    "claim": "Most sources come through the phone's health stores, read by Sahha's SDK.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "Sources arrive on-device through Apple Health or Health Connect — no per-brand work required."
+    "quote": "the Sahha SDK in your iOS or Android app reads Apple Health and Health Connect, where the brand’s own app writes its data."
   },
   {
     "claim": "The data path runs through your app with Sahha's SDK.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "One SDK and one API, delivered as normalized biomarkers, scores, and archetypes."
+    "quote": "the Sahha SDK in your iOS or Android app reads Apple Health and Health Connect, where the brand’s own app writes its data."
   },
   {
-    "claim": "For select providers Sahha \"also connects directly through their cloud API\".",
+    "claim": "Sahha connects in the cloud to Garmin, Oura, Polar, WHOOP and Withings.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "For select providers, Sahha also connects directly through their cloud API"
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   },
   {
     "claim": "As of November 18, 2026, its docs list Garmin, Oura and WHOOP, each marked \"GA\".",
@@ -175,19 +175,19 @@
     "quote": "Scores and biomarkers update throughout the day as new data arrives."
   },
   {
-    "claim": "\"SOC 2 Type II audited, HIPAA and GDPR compliant\".",
+    "claim": "Homepage lists SOC 2 Type 2, a HIPAA BAA on request and a published GDPR DPA.",
     "url": "https://sahha.ai/",
-    "quote": "SOC 2 Type II audited, HIPAA and GDPR compliant"
+    "quote": "Built for regulated environments. SOC 2 Type 2 Report on request HIPAA BAA on request GDPR DPA published"
   },
   {
-    "claim": "\"No names, emails, phones, or other identifiers\" required.",
+    "claim": "\"Sahha never needs your members' names, emails or phone numbers.\"",
     "url": "https://sahha.ai/",
-    "quote": "No names, emails, phones, or other identifiers"
+    "quote": "Sahha never needs your members’ names, emails or phone numbers."
   },
   {
     "claim": "You pass your own external ID.",
     "url": "https://sahha.ai/",
-    "quote": "You provide an External ID for the user"
+    "quote": "User identity Your own External ID"
   },
   {
     "claim": "\"The DPA is included on every plan. A BAA is included from Pro.\"",
@@ -210,9 +210,9 @@
     "quote": "Garmin garmin Watch Cloud OAuth GA Garmin approval required Oura oura Ring Cloud OAuth GA self sign-up WHOOP whoop Band Cloud OAuth GA self sign-up"
   },
   {
-    "claim": "FAQ: on October 27, 2026 the page says \"Every plan starts with a 30-day free trial\".",
+    "claim": "FAQ: each plan starts with a 30-day free trial.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "Every plan starts with a 30-day free trial."
+    "quote": "Plans differ in scale and compliance, never in products. Each starts with a 30-day free trial."
   },
   {
     "claim": "FAQ: the Pro plan card lists \"Signed BAA (if required)\".",
@@ -227,7 +227,7 @@
   {
     "claim": "FAQ: Sahha backfills up to 30 days of history when a user connects.",
     "url": "https://sahha.ai/",
-    "quote": "Sahha backfills up to 30 days on connect"
+    "quote": "Scores from day one, with up to 30 days of history"
   },
   {
     "claim": "There is no free plan in the table: it compares Starter, Pro and Enterprise.",
@@ -235,19 +235,19 @@
     "quote": "Compare plans Capabilities and support grow with you. Starter Pro Enterprise"
   },
   {
-    "claim": "Sahha's homepage FAQ still says \"Start free with 25 development users and every product unlocked in sandbox\".",
+    "claim": "The trial covers up to 25 development users.",
     "url": "https://sahha.ai/",
-    "quote": "Start free with 25 development users and every product unlocked in sandbox."
+    "quote": "Every plan starts with a 30-day free trial, with every product unlocked and up to 25 development users."
   },
   {
     "claim": "Its homepage describes a separate sandbox environment with its own keys.",
     "url": "https://sahha.ai/",
-    "quote": "Sandbox environment A separate account and API host with its own keys."
+    "quote": "A separate sandbox with its own keys, and sample profiles that already have data."
   },
   {
     "claim": "The sandbox has sample profiles for building before production.",
     "url": "https://sahha.ai/",
-    "quote": "Sample profiles Pre-populated profiles with months of realistic history."
+    "quote": "Sandbox and sample profiles A separate sandbox with its own keys, and sample profiles that already have data."
   },
   {
     "claim": "Included on every plan: the list is the same on Starter as on Enterprise.",
@@ -260,9 +260,9 @@
     "quote": "Build and test in sandbox 25 development users All products unlocked Sandbox environment Slack community"
   },
   {
-    "claim": "Its FAQ asks \"How does the free trial work?\", but the answer is not in the page's text.",
+    "claim": "The trial needs a card; nothing is charged until it ends.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "What's the difference between monthly and annual billing? Can I change plans later? How does the free trial work?"
+    "quote": "You add a card when you sign up, and nothing is charged until the trial ends."
   },
   {
     "claim": "Evaluating Sahha on specific needs: Sahha: HMAC-SHA256 signature.",
@@ -275,18 +275,48 @@
     "quote": "Failed deliveries are retried up to 5 times with exponential backoff"
   },
   {
-    "claim": "Evaluating Sahha on specific needs: Wearable data reconciled and deduplicated with phone data into one stream.",
+    "claim": "With a wearable connected, Sahha uses one source for each measure each day, so nothing is counted twice.",
     "url": "https://sahha.ai/",
-    "quote": "When users do have a wearable, its data is reconciled and deduplicated with phone data into one stream."
+    "quote": "Sahha uses one source for each measure each day and reports that source’s own numbers, so nothing is counted twice."
   },
   {
-    "claim": "Evaluating Sahha on specific needs: Sahha lists Dexcom with a cloud API connection.",
+    "claim": "Sahha reads Dexcom glucose from the phone health stores and does not use the Dexcom API.",
+    "url": "https://sahha.ai/integrations/dexcom/",
+    "quote": "Sahha reads the glucose readings Dexcom’s apps write to Apple Health and Health Connect. You need no Dexcom developer account, and no approval from Dexcom."
+  },
+  {
+    "claim": "Homepage FAQ names Dexcom as a partner cloud, against Sahha's own Dexcom page.",
+    "url": "https://sahha.ai/",
+    "quote": "connect a partner cloud like Oura, WHOOP, or Dexcom directly, with no mobile app required"
+  },
+  {
+    "claim": "Sahha reads lab-report PDFs and photos into standard markers.",
+    "url": "https://sahha.ai/",
+    "quote": "Lab report PDFs and photos, read into standard markers."
+  },
+  {
+    "claim": "Monthly billing: Starter $399 a month.",
+    "url": "https://sahha.ai/pricing/",
+    "quote": "Starter is $299/mo billed annually vs $399/mo monthly."
+  },
+  {
+    "claim": "Sahha's five cloud connections.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "Decathlon Dexcom + Cloud API"
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   },
   {
-    "claim": "Evaluating Sahha on specific needs: Homepage FAQ offers partner cloud connections without the beta caveat.",
-    "url": "https://sahha.ai/",
-    "quote": "connect a partner cloud like Garmin, Oura, WHOOP, or Dexcom directly, with no mobile app required"
+    "claim": "Both paths deliver one schema.",
+    "url": "https://sahha.ai/integrations/",
+    "quote": "Both deliver the same schema, by webhook or REST API."
+  },
+  {
+    "claim": "Dexcom readings arrive three hours behind and not through the Dexcom API.",
+    "url": "https://sahha.ai/integrations/dexcom/",
+    "quote": "Sahha does not use the Dexcom API. It reads the readings Dexcom’s apps write to Apple Health and Health Connect, which arrive three hours behind"
+  },
+  {
+    "claim": "A user who does not sync is not billed.",
+    "url": "https://sahha.ai/pricing/",
+    "quote": "A user who doesn’t sync any data in a given month isn’t billed for that month."
   }
 ]

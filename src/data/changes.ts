@@ -42,6 +42,16 @@ export type ChangeEvent = {
 
 export const CHANGE_EVENTS: ChangeEvent[] = [
   {
+    date: "2026-12-18",
+    sortDate: "2026-12-18",
+    title: "Google withdraws its end-of-2026 date for Google Fit",
+    summary:
+      "Google's Fit migration guide, last updated December 18, 2026, no longer says the Google Fit APIs will only be supported until the end of 2026, and it names no other end date. It now says \"we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API)\" and recommends starting to migrate to the Google Health API or Health Connect. It describes 2027 as the period in which Google consolidates its consumer apps around the Google Health app, not as an end date for the APIs.",
+    status: "confirmed",
+    page: { href: "/google-fit-shutdown", label: "Google Fit shutdown hub" },
+    verifiedOn: "2026-12-27",
+  },
+  {
     date: "2026-11",
     sortDate: "2026-11-20",
     title: "Your Move caps yearly Starter and Pro plans at 500 and 800 exercises with video",
@@ -212,16 +222,6 @@ export const CHANGE_EVENTS: ChangeEvent[] = [
     verifiedOn: "2026-11-05",
   },
   {
-    date: "2026-12",
-    sortDate: "2026-12-31",
-    title: "Google Fit APIs: end of documented support",
-    summary:
-      "Google's Fit migration guide on developer.android.com (updated September 10, 2026) states \"The Google Fit APIs will be supported until the end of 2026\" — end of support, with no switch-off date published. It recommends the Google Health API for cloud-based integrations (including the Fit History and Session APIs), Health Connect for step tracking and mobile-first apps, and Health Services on Wear OS, and lists no replacement for the Goals API.",
-    status: "confirmed",
-    page: { href: "/google-fit-shutdown", label: "Google Fit shutdown hub" },
-    verifiedOn: "2026-10-02",
-  },
-  {
     date: "2026-05",
     sortDate: "2026-05-15",
     title: "Fitbit accounts: Google Account consolidation gate (reported)",
@@ -296,10 +296,10 @@ export const CHANGE_EVENTS: ChangeEvent[] = [
     sortDate: "2024-05-01",
     title: "Google Fit: new developer sign-ups closed",
     summary:
-      "Google closed Google Fit API sign-ups for new developers on May 1, 2024 — the first hard milestone of the Fit sunset. Existing integrations continued to work. Google's documentation stated the date when we checked on July 31, 2026; its current Fit migration guide (updated September 10, 2026) no longer repeats it.",
+      "Google closed Google Fit API sign-ups for new developers on May 1, 2024 — the first hard milestone of the Fit sunset. Existing integrations continued to work. Google's Fit migration guide (last updated December 18, 2026) says \"As of May 1, 2024, developers cannot sign up to use the Google Fit APIs (including the REST API).\"",
     status: "confirmed",
     page: { href: "/google-fit-shutdown", label: "Google Fit shutdown hub" },
-    verifiedOn: "2026-07-31",
+    verifiedOn: "2026-12-27",
   },
   {
     date: "2024",

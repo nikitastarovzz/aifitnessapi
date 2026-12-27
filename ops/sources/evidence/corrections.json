@@ -22,12 +22,12 @@
   {
     "claim": "Migration guide correction: Sahha is its own company.",
     "url": "https://sahha.ai/",
-    "quote": "From phones and 800+ devices to biomarkers, scores, archetypes, tags and insights your product can act on."
+    "quote": "It collects health data from smartphones and 800+ wearables and devices, and returns biomarkers, scores, archetypes and insights that your product can use."
   },
   {
     "claim": "Migration guide correction: Sahha says Fitbit data on Android reaches its SDK through Health Connect.",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "Samsung Health, Fitbit, Garmin, and hundreds of Android apps write to Health Connect — the same SDK reads it all on Android."
+    "url": "https://sahha.ai/integrations/google-health/",
+    "quote": "Fitbit writes to Health Connect on Android only. It does not write to Apple Health."
   },
   {
     "claim": "Migration guide correction: Thryve's docs list Google Health as a data source.",

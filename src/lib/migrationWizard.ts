@@ -15,33 +15,39 @@
  * namespaces, no parameter properties.
  *
  * Re-verify by re-reading the four SOURCES and checking every `quote` still
- * appears on its page; then move FETCHED_ON. Never move it without that.
+ * appears on its page; then move FETCHED_ON. Never move it without that. A
+ * source re-read on its own carries its own `readOn` and moves only that (the
+ * Fit guide on 2026-12-27, when Google had withdrawn its end-of-2026 date).
  */
 
 export const FETCHED_ON = "2026-10-31";
 
 export type SourceKey = "fit" | "about" | "migration" | "dataTypes";
 
-export const SOURCES: Record<SourceKey, { title: string; url: string; lastUpdated: string }> = {
+export const SOURCES: Record<SourceKey, { title: string; url: string; lastUpdated: string; readOn: string }> = {
   fit: {
     title: "Google's Fit migration guide (developer.android.com)",
     url: "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
-    lastUpdated: "2026-09-10",
+    lastUpdated: "2026-12-18",
+    readOn: "2026-12-27",
   },
   about: {
     title: "Google's Google Health API overview (developers.google.com/health/about)",
     url: "https://developers.google.com/health/about",
     lastUpdated: "2026-10-23",
+    readOn: FETCHED_ON,
   },
   migration: {
     title: "Google's Fitbit Web API to Google Health API migration guide",
     url: "https://developers.google.com/health/migration",
     lastUpdated: "2026-09-28",
+    readOn: FETCHED_ON,
   },
   dataTypes: {
     title: "Google's Google Health API data-types page",
     url: "https://developers.google.com/health/data-types",
     lastUpdated: "2026-10-06",
+    readOn: FETCHED_ON,
   },
 };
 
@@ -140,7 +146,11 @@ export type WizardResult = {
 export const Q = {
   fitCaution: {
     source: "fit",
-    text: "The Google Fit API (including the REST API) will only be supported until the end of 2026. We recommend migrating to the Google Health API for cloud-based integrations or Health Connect for step tracking and mobile-first apps.",
+    text: "As of May 1, 2024, developers cannot sign up to use the Google Fit APIs (including the REST API). We recommend that you start migrating to the Google Health API or Health Connect.",
+  },
+  fitNotice: {
+    source: "fit",
+    text: "We'll start by launching the ability for Google Fit users to migrate to the Google Health app, and we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API).",
   },
   fitRowHistorySession: {
     source: "fit",
@@ -311,10 +321,10 @@ export const READING: Record<string, Link> = {
 };
 
 const FIT_DEADLINE: WizardResult["deadline"] = {
-  label: "End of 2026 (end of support)",
+  label: "No end date published",
   detail:
-    "Google says the Fit APIs are supported until the end of 2026. It publishes no day, month or switch-off date.",
-  quote: Q.fitCaution,
+    "Google says it will give advance notice of when it will deprecate the Fit APIs, and recommends starting to migrate now. It publishes no date; until December 2026 its guide gave the end of 2026.",
+  quote: Q.fitNotice,
 };
 
 const FITBIT_DEADLINE: WizardResult["deadline"] = {
@@ -390,7 +400,7 @@ const HC_STEPS = [
   "Register the Health Connect way: Google's comparison table lists a Play Store project and health apps declaration in place of the Google Cloud Console.",
   "Swap OAuth scopes for Android manifest permissions and request them in the app; Google lists Health Connect as having no OAuth (on-device permissions).",
   "Read (and, if you write, write) through the Health Connect client on the phone. Storage is on-device, so if your server needs the data, sync it up yourself.",
-  "Run Fit and Health Connect side by side, compare the numbers, then move users over in waves before the end of 2026.",
+  "Run Fit and Health Connect side by side, compare the numbers, then move users over in waves. Google has published no end date, so set your own.",
 ];
 
 const GHA_FROM_FIT_STEPS = [
@@ -398,14 +408,14 @@ const GHA_FROM_FIT_STEPS = [
   "Plan the scope review: Google says all Google Health API scopes are Restricted and need a privacy and security review.",
   "Map each Fit data type you use to a Google Health API data type, and confirm the operations you need (list, rollup, create…) are listed for it.",
   "Ship a consent flow that asks each user to grant the Google Health API scopes you need.",
-  "Run both paths in parallel, reconcile, and cut over before Fit support ends at the end of 2026.",
+  "Run both paths in parallel, reconcile, and cut over. Google has published no end date, so set your own.",
 ];
 
 const HS_STEPS = [
   "Move on-watch recording to Health Services: PassiveMonitoringClient for background data, ExerciseClient for active workouts (plus MeasureClient for live readings, where Google lists it).",
   "Check each data type you record against the Health Services data types for the watch.",
   "Decide how watch data reaches your phone app or backend; Google's Fit guide does not cover that step.",
-  "Test on real hardware, then retire the Fit calls before Fit support ends at the end of 2026.",
+  "Test on real hardware, then retire the Fit calls.",
 ];
 
 export function resolve(a: WizardAnswers): WizardResult {
@@ -464,7 +474,7 @@ export function resolve(a: WizardAnswers): WizardResult {
         quote: null,
       },
       steps: [
-        "Confirm nothing in your app still calls a Fit API (Recording, History, Session, Sensor, Goals, BLE or REST); those are what lose support at the end of 2026.",
+        "Confirm nothing in your app still calls a Fit API (Recording, History, Session, Sensor, Goals, BLE or REST); those are what Google says it will deprecate.",
         "If your backend needs the same data, decide between syncing up from Health Connect yourself and adding the Google Health API.",
         "If you add the Google Health API, budget for its Restricted-scope review and a separate Google OAuth consent.",
       ],
@@ -484,7 +494,7 @@ export function resolve(a: WizardAnswers): WizardResult {
       deadline: {
         label: "No date for Fit app integrations",
         detail:
-          "Google gives no date for Fit app connections and says it will update the section. The Fit APIs themselves are supported until the end of 2026.",
+          "Google gives no date for Fit app connections and says it will update the section. It gives no date for the Fit APIs themselves either, and promises advance notice.",
         quote: Q.fitAppNoDate,
       },
       steps: [
@@ -521,7 +531,7 @@ export function resolve(a: WizardAnswers): WizardResult {
           "Decide which reads must happen on a server. Those go to the Google Health API; on-device reads go to Health Connect.",
           ...HC_STEPS.slice(0, 2),
           "For the cloud half, create a Google Cloud project, enable the Google Health API and plan for its Restricted-scope review.",
-          "Run Fit and the new path side by side, reconcile, and cut over before the end of 2026.",
+          "Run Fit and the new path side by side, reconcile, and cut over.",
         ],
         notes: [...hcDataNotes(data, mode, api), ...ghaDataNotes(data, mode)],
         reading: [READING.migrateFitHc, READING.integrateHc, READING.gha, READING.matrix, READING.keepUsers],
@@ -548,7 +558,7 @@ export function resolve(a: WizardAnswers): WizardResult {
       destinations: ["unstated"],
       summary:
         "Google's per-API tables for this Fit API have Phone and Wear columns only, so a backend path is not given. Google doesn't state this. Its general rule sends cloud-based integrations to the Google Health API.",
-      rule: [Q.fitCaution],
+      rule: [Q.fitCaution, Q.fitVsGha],
       deadline: FIT_DEADLINE,
       steps: [
         "Check where the call really runs: the Recording, History, Session, Sensor, Goals and BLE APIs are Android APIs, so a backend usually gets this data from an app or from the Fit REST API.",
@@ -595,7 +605,7 @@ export function resolve(a: WizardAnswers): WizardResult {
           steps: [
             "Move History reads and writes out of the watch app and into your Android phone app.",
             ...HC_STEPS.slice(0, 3),
-            "Retire the History calls on the watch before Fit support ends at the end of 2026.",
+            "Retire the History calls on the watch.",
           ],
           notes: hcDataNotes(data, mode, api),
           reading: [READING.migrateFitHc, READING.integrateHc, READING.hcApi, READING.wear],
@@ -622,7 +632,7 @@ export function resolve(a: WizardAnswers): WizardResult {
             "Start and stop workouts on the watch with Health Services ExerciseClient.",
             "Move session reads and writes to your phone app, through Health Connect.",
             "Insert finished sessions as ExerciseSessionRecord or SleepSessionRecord in Health Connect.",
-            "Retire the Session API calls before Fit support ends at the end of 2026.",
+            "Retire the Session API calls.",
           ],
           notes: hcDataNotes(data, mode, api),
           reading: [READING.wear, READING.integrateHc, READING.hcRecords, READING.migrateFitHc],
@@ -639,7 +649,7 @@ export function resolve(a: WizardAnswers): WizardResult {
             "Track the state of ongoing sessions inside your app; Google says start/stop has no replacement on the phone.",
             "To insert sessions, use Health Connect from your mobile app with ExerciseSessionRecord or SleepSessionRecord.",
             "To read sessions from a server, use the Google Health API; check that Exercise and Sleep list the operations you need.",
-            "Run both against Fit in parallel and cut over before the end of 2026.",
+            "Run both against Fit in parallel, reconcile, and cut over.",
           ],
           notes: [
             { text: "Google's guide gives both destinations for phone session writes and doesn't state which to prefer when you need both." },
@@ -682,7 +692,7 @@ export function resolve(a: WizardAnswers): WizardResult {
           "Replace Fit sensor listeners with Android SensorManager listeners for the sensors you used.",
           "Replace Fit location data with the Fused Location Provider API.",
           "If your app listed Fit data sources, rebuild that list from the sensors SensorManager reports.",
-          "Remove the Sensor API calls before Fit support ends at the end of 2026.",
+          "Remove the Sensor API calls.",
         ],
         notes: [],
         reading: [READING.sensors, READING.deprecated],
@@ -697,7 +707,7 @@ export function resolve(a: WizardAnswers): WizardResult {
         steps: [
           "Store users' goals in your own app or backend.",
           "Compute progress against them from the activity data your new source returns (Health Connect, Health Services or the Google Health API).",
-          "Copy users' current Fit goals into your store while the Goals API still answers, then remove the Goals calls before the end of 2026.",
+          "Copy users' current Fit goals into your store while the Goals API still answers, then remove the Goals calls.",
         ],
         notes: [],
         reading: [READING.deprecated, READING.migrateFitHc, READING.fitShutdown],
@@ -713,7 +723,7 @@ export function resolve(a: WizardAnswers): WizardResult {
           "Scan for and connect to devices with the Android Bluetooth LE APIs instead of the Fit BLE API.",
           "Parse the device's data yourself; there is no Fit store to insert it into.",
           "If other apps should see the data, write it to Health Connect from your phone app.",
-          "Remove the BLE API calls before Fit support ends at the end of 2026.",
+          "Remove the BLE API calls.",
         ],
         notes: [
           { text: "Writing BLE readings to Health Connect is our suggestion for sharing them; Google's BLE row says only to use the Android Bluetooth APIs directly." },

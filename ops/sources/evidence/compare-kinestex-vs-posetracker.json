@@ -7,17 +7,17 @@
   {
     "claim": "PoseTracker runs MoveNet on the phone and returns reps, angles and a form score.",
     "url": "https://www.posetracker.com/",
-    "quote": "PoseTracker runs MoveNet on the phone, so the app gets keypoints, then reps, angles and a form score."
+    "quote": "PoseTracker runs MoveNet on-device on iOS, Android and the web, and adds rep counting, joint angles and a form score on top."
   },
   {
     "claim": "17 COCO keypoints, on-device.",
     "url": "https://www.posetracker.com/",
-    "quote": "COCO keypoints, on-device, no video upload"
+    "quote": "COCO keypoints of one person, on-device, no video upload"
   },
   {
     "claim": "Keypoints need no API key.",
     "url": "https://www.posetracker.com/",
-    "quote": "Keypoints need no API key. Try the snippet or see pricing ."
+    "quote": "Keypoints stream on-device and need no API key."
   },
   {
     "claim": "Freemium is limited to 200 tracking calls a month.",
@@ -100,9 +100,9 @@
     "quote": "Select BlazePose with options.model = 'blazepose' on light / web (not via features )."
   },
   {
-    "claim": "KinesteX names its standardized movement tests.",
+    "claim": "KinesteX's home page names range of motion, balance and sit-to-stand tests.",
     "url": "https://www.kinestex.com/",
-    "quote": "Rehab and telerehabilitation teams use KinesteX to guide home exercise programs and to run standardized movement tests such as Timed Up and Go, gait speed, sit-to-stand, balance stands, functional reach and shoulder range of motion."
+    "quote": "Standard movement tests. Range of motion, balance and sit-to-stand, scored the same way every time."
   },
   {
     "claim": "Same MoveNet engine available as native npm packages.",
@@ -110,19 +110,19 @@
     "quote": "For years it shipped as a single WebView/iframe API; today the same MoveNet engine is also available as native npm packages, so you pick how you integrate instead of being forced into an embed."
   },
   {
-    "claim": "PoseTracker's comparison describes KinesteX-style as a hosted camera/content embed.",
+    "claim": "PoseTracker's comparison describes KinesteX as ready-made views plus a Camera Component, on react-native-webview.",
     "url": "https://www.posetracker.com/compare/pose-estimation-sdks",
-    "quote": "Hosted camera / content embed"
+    "quote": "KinesteX ships ready-made workout, plan and challenge views, plus a Camera Component for your own UI; its React Native package runs on react-native-webview."
   },
   {
-    "claim": "PoseTracker suggests a hosted WebView (KinesteX-style) if you want their workout UI.",
+    "claim": "PoseTracker says KinesteX fits when you want the content and the screens with the tracking.",
     "url": "https://www.posetracker.com/compare/pose-estimation-sdks",
-    "quote": "A hosted WebView (KinesteX-style) if you want their workout UI more than you want to own the camera."
+    "quote": "It fits when you want the content and the screens with the tracking."
   },
   {
-    "claim": "PoseTracker says KinesteX and Sency are often sales-led.",
+    "claim": "PoseTracker says KinesteX publishes no price list and describes usage-based pricing.",
     "url": "https://www.posetracker.com/compare/pose-estimation-sdks",
-    "quote": "KinesteX / Sency often sales-led. Treat quotes as current only from the vendor."
+    "quote": "KinesteX does not publish a price list; its FAQ describes usage-based pricing per active user per month."
   },
   {
     "claim": "PoseTracker has no first-party Flutter SDK.",
@@ -147,7 +147,7 @@
   {
     "claim": "KinesteX is a white-label SDK inside your app.",
     "url": "https://www.kinestex.com/",
-    "quote": "A white-label SDK that coaches every rep through your users' own camera, inside your app."
+    "quote": "With our white-label SDK, your app sees every rep, corrects form by voice and, based on that, plans each user’s next workout."
   },
   {
     "claim": "KinesteX's SDK list per its docs.",

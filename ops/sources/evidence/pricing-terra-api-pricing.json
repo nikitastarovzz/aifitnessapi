@@ -57,7 +57,7 @@
   {
     "claim": "Credits reset and do not roll over.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "Unified API credits reset to 100,000 each billing period and do not roll over."
+    "quote": "Credits reset to 100,000 each billing period and don’t roll over."
   },
   {
     "claim": "Tier table: $0.005 from 100,001 to 1,000,000; $0.003 from 1,000,001.",
@@ -66,8 +66,8 @@
   },
   {
     "claim": "95% of customers are never charged for events.",
-    "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "95% of customers are never charged for events"
+    "url": "https://tryterra.co/pricing",
+    "quote": "95% of customers are never charged for events."
   },
   {
     "claim": "Model runs: 1 credit at $0.01.",

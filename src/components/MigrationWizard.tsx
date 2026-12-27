@@ -7,7 +7,6 @@ import {
   API_OPTIONS,
   DATA_OPTIONS,
   DESTINATION_LABELS,
-  FETCHED_ON,
   MODE_OPTIONS,
   RUNTIME_OPTIONS,
   SOURCES,
@@ -182,14 +181,14 @@ export default function MigrationWizard({ first, currentPath }: { first?: Api; c
         )}
 
         <div className="mt-6 text-xs leading-relaxed text-[var(--muted)]">
-          <p className="font-semibold">Sources, read {longDate(FETCHED_ON)}:</p>
+          <p className="font-semibold">Sources:</p>
           <ul className="mt-1 space-y-1">
             {r.sources.map((k) => (
               <li key={k}>
                 <a href={SOURCES[k].url} rel="nofollow noreferrer" target="_blank" className="underline hover:text-[var(--fg)]">
                   {SOURCES[k].title}
                 </a>{" "}
-                (last updated {longDate(SOURCES[k].lastUpdated)}) — {SOURCES[k].url}
+                (last updated {longDate(SOURCES[k].lastUpdated)}, read {longDate(SOURCES[k].readOn)}) — {SOURCES[k].url}
               </li>
             ))}
           </ul>
@@ -333,8 +332,8 @@ export default function MigrationWizard({ first, currentPath }: { first?: Api; c
         </button>
       )}
       <p className="mt-5 text-xs text-[var(--muted)]">
-        Runs in your browser; nothing is sent anywhere. Every answer quotes Google&rsquo;s migration pages, read{" "}
-        {longDate(FETCHED_ON)}.
+        Runs in your browser; nothing is sent anywhere. Every answer quotes Google&rsquo;s migration pages and
+        gives the day each was read.
       </p>
     </div>
   );

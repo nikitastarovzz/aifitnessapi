@@ -110,8 +110,8 @@
     "quote": "Contour Coros Cronometer"
   },
   {
-    "claim": "Sahha says sources arrive on-device through Apple Health or Health Connect.",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "Sources arrive on-device through Apple Health or Health Connect — no per-brand work required."
+    "claim": "Sahha reads COROS data from Apple Health and Health Connect.",
+    "url": "https://sahha.ai/integrations/coros/",
+    "quote": "The Sahha SDK in your app reads Coros sleep, heart rate and steps from Apple Health and Health Connect"
   }
 ]

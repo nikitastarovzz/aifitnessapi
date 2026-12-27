@@ -137,7 +137,7 @@
   {
     "claim": "Body/table: animation rejected.",
     "url": "https://raw.githubusercontent.com/wger-project/wger/master/wger/utils/images.py",
-    "quote": "raise ValidationError('Animated images are not supported.')"
+    "quote": "raise ValidationError('Animated images are not supported.', code='animated')"
   },
   {
     "claim": "wger's README points to wger.de as its live system.",

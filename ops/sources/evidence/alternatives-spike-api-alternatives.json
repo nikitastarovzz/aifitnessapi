@@ -182,7 +182,7 @@
   {
     "claim": "Sahha free trial.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "Every plan starts with a 30-day free trial."
+    "quote": "Plans differ in scale and compliance, never in products. Each starts with a 30-day free trial."
   },
   {
     "claim": "Sahha Starter retention.",
@@ -212,17 +212,17 @@
   {
     "claim": "Open Wearables Core $0 Forever.",
     "url": "https://openwearables.io/pricing",
-    "quote": "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever"
+    "quote": "For developers who build and run it themselves. $0 Forever MIT licence"
   },
   {
-    "claim": "Open Wearables MIT.",
+    "claim": "\"Is Core really free?\" \"Yes. MIT licence and the full source.\"",
     "url": "https://openwearables.io/pricing",
-    "quote": "Is Core really free? Yes. MIT license, full source, no trial window."
+    "quote": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud."
   },
   {
-    "claim": "Open Wearables: health scores and other modules are add-ons to Core.",
+    "claim": "Open Wearables: health scores and the other licensed modules come with Enterprise.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Health scores, the health agent, the care panel and the other modules can each be added to Core on their own. Enterprise includes all of them."
+    "quote": "Health scores, AI insights, the care dashboard and the Connect App under your brand come with Enterprise. If you need only one of them, contact us"
   },
   {
     "claim": "Open Wearables Garmin registration.",
@@ -230,13 +230,13 @@
     "quote": "You must apply for Garmin Developer Program"
   },
   {
-    "claim": "Open Wearables Enterprise: medical-grade integrations on request.",
+    "claim": "CGMs and medical devices come with Enterprise.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Medical-grade integrations Certified medical devices in the same data model as consumer wearables, integrated on request."
+    "quote": "CGMs such as Dexcom and FreeStyle Libre, and medical devices such as Omron blood pressure monitors and Accu-Chek glucose meters, come with Enterprise."
   },
   {
     "claim": "Open Wearables Enterprise is \"Custom\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "Enterprise License For organisations that need Open Wearables built around their use case, with the security and support a production product requires. Custom"
+    "quote": "For health apps, telemedicine and care programmes, from launch to scale. Custom"
   }
 ]

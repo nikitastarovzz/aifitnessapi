@@ -12,14 +12,15 @@
  *   could not read on a vendor page this session is left out, not paraphrased
  *   from memory or press coverage.
  * - `end` keeps the precision of the source: "2026-11-02", "2025-12", "2026"
- *   or null where the vendor gives no date. Never sharpen it. "End of 2026" is
- *   "2026"; a countdown to it is labelled as counting to the end of the year.
+ *   or null where the vendor gives no date. Never sharpen it. "End of 2030" is
+ *   "2030"; a countdown to it is labelled as counting to the end of the year.
  * - `status` is the vendor's state as the quote states it: "dead" when the
  *   vendor says it was removed, turned off or is no longer usable; "dying"
  *   when the vendor names a future date for the end (qa fails the build once
  *   that date is no longer in the future, so a passed date forces a re-read);
  *   "deprecated" when the vendor says deprecated or unsupported but names no
- *   end, or the thing still runs as-is.
+ *   end, when it says it will deprecate it and names no date, or when the
+ *   thing still runs as-is.
  * - `launched` only when a primary record dates it (a registry's first-publish
  *   time counts, labelled as such). Otherwise null — "not sourced" on the page.
  * - `via: "snapshot"` marks a source read through
@@ -147,26 +148,30 @@ export const GRAVEYARD: GraveEntry[] = [
     page: { href: "/integrate/terra-api", label: "How to integrate Terra" },
   },
   {
+    // Until December 2026 Google's guide said the Fit APIs would "only be
+    // supported until the end of 2026", and these three entries were dying with
+    // end "2026". The guide, last updated 2026-12-18 and read 2026-12-27, no
+    // longer says it and names no date. Set `end` again only from Google's words.
     id: "google-fit-apis",
     name: "Google Fit APIs (Android and REST)",
     vendor: "Google",
     kind: "API",
-    status: "dying",
-    end: "2026",
-    endLabel: "End of support",
+    status: "deprecated",
+    end: null,
+    endLabel: "Deprecation announced",
     launched: null,
     replacedBy: [
       { label: "Google Health API (cloud)", href: "/google-health-api" },
       { label: "Health Connect (Android)", href: "/health-connect" },
     ],
     summary:
-      "Google's Fit platform APIs, including the REST API. Google gives an end of support, not a switch-off day, and recommends the Google Health API for cloud integrations and Health Connect for step tracking and mobile-first apps.",
+      "Google's Fit platform APIs, including the REST API. Google says it will give advance notice of when it will deprecate them and names no date. New developer sign-ups closed on May 1, 2024.",
     source: {
       url: "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
       publisher: "Android Developers",
-      checkedOn: CHECKED,
+      checkedOn: "2026-12-27",
       quote:
-        "The Google Fit API (including the REST API) will only be supported until the end of 2026. We recommend migrating to the Google Health API for cloud-based integrations or Health Connect for step tracking and mobile-first apps.",
+        "Over the course of 2027, Google will consolidate its consumer apps around the Google Health app. We'll start by launching the ability for Google Fit users to migrate to the Google Health app, and we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API).",
       via: "direct",
     },
     milestones: [
@@ -184,9 +189,9 @@ export const GRAVEYARD: GraveEntry[] = [
     name: "Google Fit Goals API",
     vendor: "Google",
     kind: "API",
-    status: "dying",
-    end: "2026",
-    endLabel: "End of support",
+    status: "deprecated",
+    end: null,
+    endLabel: "Deprecation announced",
     launched: null,
     replacedBy: [],
     summary:
@@ -194,7 +199,7 @@ export const GRAVEYARD: GraveEntry[] = [
     source: {
       url: "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
       publisher: "Android Developers",
-      checkedOn: CHECKED,
+      checkedOn: "2026-12-27",
       quote:
         "No replacement API available. Manage goal tracking and daily activity targets within your application logic.",
       via: "direct",
@@ -206,9 +211,9 @@ export const GRAVEYARD: GraveEntry[] = [
     name: "Google Fit Sensors API and BLE API",
     vendor: "Google",
     kind: "API",
-    status: "dying",
-    end: "2026",
-    endLabel: "End of support",
+    status: "deprecated",
+    end: null,
+    endLabel: "Deprecation announced",
     launched: null,
     replacedBy: [
       { label: "Android Sensors framework or Fused Location Provider (Sensors API)" },
@@ -219,7 +224,7 @@ export const GRAVEYARD: GraveEntry[] = [
     source: {
       url: "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
       publisher: "Android Developers",
-      checkedOn: CHECKED,
+      checkedOn: "2026-12-27",
       quote:
         "The following features don't have a direct API replacement. Use the recommended Android standard APIs:",
       via: "direct",

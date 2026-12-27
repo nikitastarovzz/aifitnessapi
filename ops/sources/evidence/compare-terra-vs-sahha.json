@@ -5,9 +5,9 @@
     "quote": "One API call returns standardised data from 500+ providers, including Garmin, Fitbit, Apple Health, Oura, WHOOP and Strava, without writing separate authentication flows or data parsers."
   },
   {
-    "claim": "Sahha: \"From phones and 800+ devices to biomarkers, scores, archetypes, tags and insights your product can act on.\"",
+    "claim": "Sahha: \"returns biomarkers, scores, archetypes and insights that your product can use.\"",
     "url": "https://sahha.ai/",
-    "quote": "From phones and 800+ devices to biomarkers, scores, archetypes, tags and insights your product can act on."
+    "quote": "It collects health data from smartphones and 800+ wearables and devices, and returns biomarkers, scores, archetypes and insights that your product can use."
   },
   {
     "claim": "Terra coverage: \"500+ providers\".",
@@ -20,9 +20,9 @@
     "quote": "Click Add New and choose from 150+ integrations."
   },
   {
-    "claim": "Sahha: \"800+ devices across 165 integrations\".",
+    "claim": "Sahha: \"800+ devices across 172 sources\".",
     "url": "https://sahha.ai/",
-    "quote": "800+ devices across 165 integrations, including Apple Health, Health Connect, Garmin, Fitbit, Oura, WHOOP, and Samsung Health."
+    "quote": "800+ devices across 172 sources, including Apple Health, Health Connect, Samsung Health, Fitbit, Oura, WHOOP, and Polar."
   },
   {
     "claim": "Sahha: the phone itself is \"a passive sensor for sleep, activity, and behavior\".",
@@ -35,9 +35,9 @@
     "quote": "Terra manages the API keys of data sources, so you can connect users without applying for each key yourself."
   },
   {
-    "claim": "Sahha cloud API \"For select providers\".",
+    "claim": "Sahha's five cloud connections: Garmin, Oura, Polar, WHOOP and Withings.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "For select providers, Sahha also connects directly through their cloud API"
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   },
   {
     "claim": "Those integrations: Garmin, Oura and WHOOP, each marked \"GA\" in its docs (2026-11-18).",
@@ -52,7 +52,7 @@
   {
     "claim": "Sahha Starter: $299 a month billed annually with 1,000 users.",
     "url": "https://sahha.ai/",
-    "quote": "Start free with 25 development users and every product unlocked in sandbox. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow."
+    "quote": "Every plan starts with a 30-day free trial, with every product unlocked and up to 25 development users. Production plans start at $299 a month billed annually, with 1,000 users included and per-user pricing as you grow."
   },
   {
     "claim": "Terra: 200 credits a month per connected data source.",
@@ -87,7 +87,7 @@
   {
     "claim": "Sahha: 30-day free trial on every plan.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "Every plan starts with a 30-day free trial."
+    "quote": "Plans differ in scale and compliance, never in products. Each starts with a 30-day free trial."
   },
   {
     "claim": "Terra: scores add-on from $499 a month on Quick Start.",
@@ -160,9 +160,9 @@
     "quote": "Terra has maintained a Garmin integration for years as an established partner, so Garmin data flows through Terra today."
   },
   {
-    "claim": "Sahha \"also connects directly through their cloud API\".",
+    "claim": "Sahha \"reads the brand's API server-side, with no mobile app needed\" for five brands.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "For select providers, Sahha also connects directly through their cloud API"
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   },
   {
     "claim": "Each runs on an app you register with the provider.",
@@ -240,14 +240,14 @@
     "quote": "Signed BAA (data protection agreement)"
   },
   {
-    "claim": "Sahha's data mostly arrives \"on-device through Apple Health or Health Connect\".",
+    "claim": "Most Sahha sources come through the phone's Apple Health and Health Connect.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "Sources arrive on-device through Apple Health or Health Connect"
+    "quote": "the Sahha SDK in your iOS or Android app reads Apple Health and Health Connect, where the brand’s own app writes its data."
   },
   {
     "claim": "Your app with Sahha's SDK.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "One SDK and one API, delivered as normalized biomarkers, scores, and archetypes."
+    "quote": "the Sahha SDK in your iOS or Android app reads Apple Health and Health Connect, where the brand’s own app writes its data."
   },
   {
     "claim": "Data retention: 30 days on Starter, 120 on Pro.",
@@ -303,5 +303,15 @@
     "claim": "FAQ: Terra verifies against the raw body.",
     "url": "https://docs.tryterra.co/destinations/webhooks",
     "quote": "Terra requires the raw, unaltered body of the request to perform signature verification."
+  },
+  {
+    "claim": "Sahha counts each unique end user whose data is processed during a billing month.",
+    "url": "https://sahha.ai/pricing/",
+    "quote": "each unique end user (identified by your own external ID / profile) whose data is processed during a billing month."
+  },
+  {
+    "claim": "Sahha reads lab-report PDFs and photos into standard markers.",
+    "url": "https://sahha.ai/",
+    "quote": "Lab report PDFs and photos, read into standard markers."
   }
 ]

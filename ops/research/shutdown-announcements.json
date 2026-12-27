@@ -4,9 +4,9 @@
   "entries": [
     { "id": "fitbit-web-api", "note": "Google's Google Health API page, read 2026-11-06, gives the end of support (September 30, 2026) and the turn-off (November 2, 2026) but no date for when either was announced." },
     { "id": "terra-legacy-widget-session", "note": "Terra's widget documentation, read 2026-11-06, gives the planned deprecation date and a 3 September 2026 cut-off for new accounts, but not when the deprecation was announced." },
-    { "id": "google-fit-apis", "note": "Google's Fit page, read 2026-11-06, says the APIs will be deprecated in 2026; its May 1, 2024 date is when new sign-ups closed, not an announcement." },
-    { "id": "google-fit-goals-api", "note": "Google's migration guide lists it among the features with no replacement and dates the end only to 2026." },
-    { "id": "google-fit-sensors-ble-apis", "note": "Google's migration guide lists both among the features with no direct replacement and dates the end only to 2026." },
+    { "id": "google-fit-apis", "note": "Google's Fit migration guide, read 2026-12-27, promises advance notice of when Google will deprecate the APIs and gives no date for either; it no longer gives the end of 2026. Its May 1, 2024 date is when new sign-ups closed, not an announcement." },
+    { "id": "google-fit-goals-api", "note": "Google's migration guide, read 2026-12-27, lists it among the features with no replacement and gives no end date." },
+    { "id": "google-fit-sensors-ble-apis", "note": "Google's migration guide, read 2026-12-27, lists both among the features with no direct replacement and gives no end date." },
     {
       "id": "strava-club-endpoints",
       "announced": "2026-06-01",

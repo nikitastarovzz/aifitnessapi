@@ -197,7 +197,7 @@
   {
     "claim": "MediaPipe iOS library.",
     "url": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker?hl=en",
-    "quote": "iOS SwiftPM https://github.com/google-ai-edge/mediapipe → MediaPipeTasksVision Package.swift"
+    "quote": "iOS & macOS SwiftPM https://github.com/google-ai-edge/mediapipe → MediaPipeTasksVision Package.swift"
   },
   {
     "claim": "World landmarks in meters.",

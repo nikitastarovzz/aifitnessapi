@@ -53,7 +53,7 @@ export function graveyardCopy(): GraveyardCopy {
   const faqs = [
     {
       q: "What do dead, dying and deprecated mean in the Fitness API Graveyard?",
-      a: `Each entry takes the state its vendor's own notice states. Dead: the vendor says it was removed, turned off or can no longer be used (${dead} entries). Dying: the vendor names a future end date, and the entry shows a countdown to it (${dying}). Deprecated: the vendor says it is deprecated or unsupported but names no end, or it keeps running as-is (${deprecated}). A dying entry whose date has passed fails this site's build until someone re-reads the source and moves it.`,
+      a: `Each entry takes the state its vendor's own notice states. Dead: the vendor says it was removed, turned off or can no longer be used (${dead} entries). Dying: the vendor names a future end date, and the entry shows a countdown to it (${dying}). Deprecated: the vendor says it is deprecated or unsupported but names no end, says it will deprecate it and names no date, or it keeps running as-is (${deprecated}). A dying entry whose date has passed fails this site's build until someone re-reads the source and moves it.`,
     },
     {
       q: "Which fitness and health APIs are ending without a replacement?",

@@ -172,27 +172,27 @@
   {
     "claim": "Terra Quick Start: 100,000 Unified API credits a month that reset monthly.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "100,000 included Unified API credits that reset monthly"
+    "quote": "The plan includes 100,000 Unified API credits each month."
   },
   {
     "claim": "Credits do not roll over.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "Unified API credits reset to 100,000 each billing period and do not roll over."
+    "quote": "Credits reset to 100,000 each billing period and don’t roll over."
   },
   {
     "claim": "200 Unified API credits per active authentication per month.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "200 Unified API credits per active authentication per month"
+    "quote": "200 credits each per month."
   },
   {
     "claim": "Active authentication is one connected source for one user (bill grows per source).",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "An active authentication represents an end-user's wearable, sensor, or fitness app that has been authenticated with Terra"
+    "quote": "An end user’s wearable, sensor or fitness app connected to Terra, which they haven’t disconnected."
   },
   {
     "claim": "First 400 events per active authentication free.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "The first 400 events per active authentication are free."
+    "quote": "Each active authentication adds 400 events to your account’s allowance for the month. Events beyond the allowance cost 0.5 credits each."
   },
   {
     "claim": "Extra credits at $0.005 up to 1,000,000.",
@@ -332,12 +332,12 @@
   {
     "claim": "Homepage headline.",
     "url": "https://sahha.ai/",
-    "quote": "Health data for every user, wearable or not."
+    "quote": "Health data from every member. Wearable or not."
   },
   {
-    "claim": "Wearable data reconciled and deduplicated with phone data into one stream.",
+    "claim": "With a wearable connected, Sahha uses one source for each measure each day, so nothing is counted twice.",
     "url": "https://sahha.ai/",
-    "quote": "When users do have a wearable, its data is reconciled and deduplicated with phone data into one stream."
+    "quote": "Sahha uses one source for each measure each day and reports that source’s own numbers, so nothing is counted twice."
   },
   {
     "claim": "Starter $299 a month billed annually.",
@@ -397,22 +397,22 @@
   {
     "claim": "Core $0 Forever, self-hosted.",
     "url": "https://openwearables.io/pricing",
-    "quote": "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever"
+    "quote": "For developers who build and run it themselves. $0 Forever MIT licence"
   },
   {
-    "claim": "Pricing FAQ: \"Is Core really free?\" \"Yes. MIT license, full source, no trial window.\"",
+    "claim": "\"Is Core really free?\" \"Yes. MIT licence and the full source.\"",
     "url": "https://openwearables.io/pricing",
-    "quote": "Is Core really free? Yes. MIT license, full source, no trial window."
+    "quote": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud."
   },
   {
     "claim": "Runs in your own cloud account.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Each path runs the same open-source core in your own cloud account."
+    "quote": "The platform sits in your cloud account, under your credentials."
   },
   {
-    "claim": "Health scores and other modules are add-ons to Core.",
+    "claim": "Open Wearables: health scores and the other licensed modules come with Enterprise.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Health scores, the health agent, the care panel and the other modules can each be added to Core on their own. Enterprise includes all of them."
+    "quote": "Health scores, AI insights, the care dashboard and the Connect App under your brand come with Enterprise. If you need only one of them, contact us"
   },
   {
     "claim": "You must apply for Garmin Developer Program.",
@@ -432,6 +432,11 @@
   {
     "claim": "Open Wearables Enterprise is \"Custom\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "Enterprise License For organisations that need Open Wearables built around their use case, with the security and support a production product requires. Custom"
+    "quote": "For health apps, telemedicine and care programmes, from launch to scale. Custom"
+  },
+  {
+    "claim": "Sahha's five cloud connections.",
+    "url": "https://sahha.ai/integrations/",
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   }
 ]

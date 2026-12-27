@@ -137,12 +137,12 @@
   {
     "claim": "Terra credits per active authentication.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "200 Unified API credits per active authentication per month"
+    "quote": "200 credits each per month."
   },
   {
     "claim": "Terra 100,000 credits.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "100,000 included Unified API credits that reset monthly."
+    "quote": "The plan includes 100,000 Unified API credits each month."
   },
   {
     "claim": "Terra lab geography.",

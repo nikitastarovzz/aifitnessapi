@@ -1,13 +1,13 @@
 [
   {
-    "claim": "CMS's remote patient monitoring page, last modified May 13, 2026.",
+    "claim": "CMS's remote patient monitoring page, last modified December 10, 2026.",
     "url": "https://www.cms.gov/medicare/coverage/telehealth/remote-patient-monitoring",
-    "quote": "Page Last Modified: 05/13/2026 02:16 PM"
+    "quote": "Page Last Modified: 12/10/2026 07:44 AM"
   },
   {
     "claim": "\"Remote patient monitoring allows a patient to collect their own health data, like blood pressure, weight, and glucose levels, using a connected medical device that automatically transmits the data to their health care provider.\"",
     "url": "https://www.cms.gov/medicare/coverage/telehealth/remote-patient-monitoring",
-    "quote": "Remote patient monitoring allows a patient to collect their own health data, like blood pressure, weight, and glucose levels, using a connected medical device that automatically transmits the data to their health care provider."
+    "quote": "Remote patient monitoring allows a patient to collect their own health data, like blood pressure, weight, and glucose levels, using a connected medical device that automatically transmits the data to their healthcare provider."
   },
   {
     "claim": "The provider then uses that data \"to treat or manage (remotely monitor) the patient's condition.\"",
@@ -67,7 +67,7 @@
   {
     "claim": "CMS doesn't \"require that physicians or other qualified health care providers order the services or that the information of the ordering provider be included on the claim.\"",
     "url": "https://www.cms.gov/medicare/coverage/telehealth/remote-patient-monitoring",
-    "quote": "We don’t require that physicians or other qualified health care providers order the services or that the information of the ordering provider be included on the claim."
+    "quote": "We don’t require that physicians or other qualified healthcare providers order the services or that the information of the ordering provider be included on the claim."
   },
   {
     "claim": "The page names a general set of procedure codes but no codes or amounts.",

@@ -125,23 +125,13 @@
   "quote": "filter parameter: hydration_log"
  },
  {
-  "claim": "Fitbit's Get Water Log, in Fitbit's words.",
-  "url": "https://dev.fitbit.com/build/reference/web-api/nutrition/get-water-log/",
-  "quote": "Retrieves a summary and list of a user's water log entries for a given day."
+  "claim": "The Google Health API succeeds the Fitbit Web API.",
+  "url": "https://developers.google.com/health?hl=en",
+  "quote": "The Google Health API is the next generation of the Fitbit Web API."
  },
  {
-  "claim": "Fitbit's Get Water Log needs the nutrition scope.",
-  "url": "https://dev.fitbit.com/build/reference/web-api/nutrition/get-water-log/",
-  "quote": "Scope: nutrition"
- },
- {
-  "claim": "Fitbit's Create Water Log, in Fitbit's words.",
-  "url": "https://dev.fitbit.com/build/reference/web-api/nutrition/create-water-log/",
-  "quote": "Create a user's water log entry."
- },
- {
-  "claim": "Fitbit has a daily water goal.",
-  "url": "https://dev.fitbit.com/build/reference/web-api/nutrition/get-water-goal/",
-  "quote": "Retrieves a user's daily water consumption goal."
+  "claim": "Google consolidated the Fitbit Web API surface into data types.",
+  "url": "https://developers.google.com/health?hl=en",
+  "quote": "consolidates the Fitbit Web API surface from 100+ legacy endpoints to a streamlined set of data type bundles"
  }
 ]
