@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -528,6 +528,7 @@
     "/healthkit-identifiers/dietary-thiamin": "2026-11-23",
     "/healthkit-identifiers/dietary-vitamin-a": "2026-11-23",
     "/healthkit-identifiers/dietary-vitamin-b12": "2026-10-26",
+    "/healthkit-identifiers/dietary-vitamin-k": "2026-12-26",
     "/healthkit-identifiers/dietary-water": "2026-10-22",
     "/healthkit-identifiers/dietary-zinc": "2026-10-29",
     "/healthkit-identifiers/distance-cross-country-skiing": "2026-10-23",

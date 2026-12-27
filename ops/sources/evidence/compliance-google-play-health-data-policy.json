@@ -1,0 +1,132 @@
+[
+ {
+  "claim": "Health Connect data is personal and sensitive user data.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "Data accessed through Health Connect Permissions is regarded as personal and sensitive user data subject to the"
+ },
+ {
+  "claim": "Approved use cases.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "Approved use cases include: fitness and wellness, rewards, fitness coaching, corporate wellness, medical care, health research, and games."
+ },
+ {
+  "claim": "No headless apps.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "Do not access data obtained through Health Connect using headless apps."
+ },
+ {
+  "claim": "No apps solely targeting children.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "Do not use Health Connect to connect to applications, services, or features that solely target children."
+ },
+ {
+  "claim": "No sale or transfer to ad platforms or data brokers.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "Transferring or selling user data to third parties like advertising platforms, data brokers, or any information resellers."
+ },
+ {
+  "claim": "No advertising use.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "Transferring, selling, or using user data for serving ads, including personalized or interest-based advertising."
+ },
+ {
+  "claim": "No credit or lending use.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "Transferring, selling, or using user data to determine credit-worthiness or for lending purposes."
+ },
+ {
+  "claim": "Transfers need explicit consent or a listed purpose.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "User data may only be transferred to third parties with explicit user consent: for security purposes (for example, to investigate abuse), to comply with applicable laws or regulations, or as part of mergers/acquisitions."
+ },
+ {
+  "claim": "Minimum scope.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "You must only request access to the permissions that are necessary to implementing your product's features or services."
+ },
+ {
+  "claim": "A declaration with a justification.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "Submit a declaration form in your Play Console and provide a clear and detailed justification"
+ },
+ {
+  "claim": "The privacy policy must cover managing and deleting data.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "User help documentation explaining how users can manage and delete their data from the app, and what happens to the data when an account is deactivated and/or deleted."
+ },
+ {
+  "claim": "Background location needs justification and consent.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "the background location policy requires apps to provide a strong justification and obtain explicit user consent for access."
+ },
+ {
+  "claim": "Location never solely for ads or analytics.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9888170?hl=en",
+  "quote": "it is never permitted solely for advertising or analytics."
+ },
+ {
+  "claim": "The disclosure must be in the app.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+  "quote": "Must be within the app itself, not only in the app description or on a website;"
+ },
+ {
+  "claim": "Consent is a distinct, affirmative action.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+  "quote": "you are required to obtain clear user consent through a distinct, affirmative user action"
+ },
+ {
+  "claim": "Privacy policy in the listing and in the app.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+  "quote": "Have a valid privacy policy in both the app's store listing and within the app itself."
+ },
+ {
+  "claim": "Account deletion inside and outside the app.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+  "quote": "Users must have a readily discoverable option to initiate app account deletion from within your app and outside of your app (for example, by visiting your website)."
+ },
+ {
+  "claim": "Freezing is not deletion.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+  "quote": "does not qualify as account deletion."
+ },
+ {
+  "claim": "Retained data must be disclosed.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+  "quote": "If you need to retain certain data for legitimate reasons such as security, fraud prevention, or regulatory compliance, you must clearly inform users about your data retention practices"
+ },
+ {
+  "claim": "Other-data deletion is optional.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/13327111?hl=en",
+  "quote": "You have the opportunity to show users if you delete other data too."
+ },
+ {
+  "claim": "Data safety is required of all developers.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+  "quote": "All developers must declare how they collect and handle user data for the apps they publish on Google Play"
+ },
+ {
+  "claim": "Who the health policy applies to.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/16679511?hl=en",
+  "quote": "offers health-related features or information as part of its functionality, or accesses health data to support non-health features"
+ },
+ {
+  "claim": "The Health apps declaration is required.",
+  "url": "https://support.google.com/googleplay/android-developer/answer/16679511?hl=en",
+  "quote": "All developers must complete the Health apps declaration form on the App content page"
+ },
+ {
+  "claim": "No Fit sign-ups since May 1, 2024.",
+  "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit?hl=en",
+  "quote": "As of May 1, 2024, developers cannot sign up to use the Google"
+ },
+ {
+  "claim": "Consolidation around Google Health over 2027.",
+  "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit?hl=en",
+  "quote": "Over the course of 2027, Google will consolidate its consumer apps around the"
+ },
+ {
+  "claim": "Advance notice before the Fit APIs are deprecated.",
+  "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit?hl=en",
+  "quote": "we'll deprecate the Google Fit APIs (including the REST API)."
+ }
+]
