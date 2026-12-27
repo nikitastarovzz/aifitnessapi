@@ -27,7 +27,7 @@ export function shipItMirror(): MirrorDoc {
       "Pick a fitness app and its data stack, then survive the real, dated API changes of 2025–26, from Oura's token deprecation to the Fitbit Web API turn-off.",
     updated: UPDATED,
     type: "game",
-    capsule: `Ship It is a three-to-five-minute browser game about getting a fitness app to launch through the API changes of late 2025 and 2026. You pick a product and up to ${MAX_STACKS} data stacks, then every real, dated event that hit those stacks plays out, from Oura deprecating personal access tokens in December 2025 to the Fitbit Web API turn-off on November 2, 2026 and Google Fit’s end of support at the end of 2026. Each card quotes the page on this site that sources it. The weeks and users you spend are game rules, not estimates.`,
+    capsule: `Ship It is a three-to-five-minute browser game about getting a fitness app to launch through the API changes of late 2025 and 2026. You pick a product and up to ${MAX_STACKS} data stacks, then every real, dated event that hit those stacks plays out, from Oura deprecating personal access tokens in December 2025 to the Fitbit Web API turn-off on November 2, 2026 and Google withdrawing its end-of-2026 date for Google Fit in December 2026. Each card quotes the page on this site that sources it. The weeks and users you spend are game rules, not estimates.`,
     body: [
       interactiveNote(PATH, "the game"),
       "",

@@ -35,23 +35,23 @@
     "quote": "The resting heart rate is calculated using only awake data."
   },
   {
-    "claim": "Fitbit's Web API reference says the device uses heart rate through the day, favoring still, well-rested periods and sleep.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/heartrate-timeseries/get-heartrate-timeseries-by-date/",
-    "quote": "To calculate resting heart rate, the device takes the heart rate measurements throughout the day and focuses on periods when the person is still and well-rested, with a priority for during sleep measurements."
+    "claim": "Google Health returns a daily resting heart rate.",
+    "url": "https://developers.google.com/health/data-types/vitals?hl=en",
+    "quote": "A daily baseline resting heart rate value."
   },
   {
-    "claim": "Fitbit returns no resting heart rate on a day without enough data.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/heartrate-timeseries/get-heartrate-timeseries-by-date/",
-    "quote": "If there isn't enough data, a resting heart rate value won't be available for that day."
+    "claim": "The Google Health API succeeds the Fitbit Web API.",
+    "url": "https://developers.google.com/health?hl=en",
+    "quote": "The Google Health API is the next generation of the Fitbit Web API."
   },
   {
     "claim": "Oura's sleep record reports the lowest heart rate during sleep.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Lowest heart rate during sleep."
   },
   {
     "claim": "Oura's readiness reports resting heart rate as a 1 to 100 contribution, not in beats per minute.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Contribution of resting heart rate in range [1, 100]."
   },
   {

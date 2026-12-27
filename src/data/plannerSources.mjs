@@ -882,7 +882,7 @@ export const EDGE_CASES = [
   {
     id: "google-fit-end",
     title: "Google Fit is not a foundation to build on",
-    quote: "The Google Fit API (including the REST API) will only be supported until the end of 2026.",
+    quote: "we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API).",
     source: "fitMigration",
     page: "/google-fit-shutdown",
     when: ["health-connect"],

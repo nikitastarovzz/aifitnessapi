@@ -1,6 +1,6 @@
 import { API_ENTRIES, APIS_PATH, type ApiEntry } from "@/data/apis";
 import { GRAVEYARD, GRAVEYARD_PATH, STATUS_LABEL, type GraveEntry } from "@/data/graveyard";
-import type { ChangeEvent } from "@/data/changes";
+import { CHANGE_EVENTS, type ChangeEvent } from "@/data/changes";
 import { changesFor, countMatches } from "@/lib/apiCoverage";
 import { vendorTimeline, vendorChangesPath } from "@/lib/vendorChanges";
 import { countdownTarget, isExactDate } from "@/lib/stackFeeds.mjs";
@@ -31,6 +31,19 @@ export const countdownPath = (id: string) => `${COUNTDOWN_BASE}/${id}`;
  * embedded on someone's page keeps resolving after its date passes.
  */
 export const COUNTDOWN_SINCE = "2025-01-01";
+
+/**
+ * Stones that had a countdown and whose vendor has since withdrawn the date,
+ * each with the tracker entry that records the withdrawal. The widget address
+ * keeps working on pages that pasted it: it says no end date is published and
+ * counts to nothing. Take a stone out of this list only when it has an `end`
+ * again (the build fails if it is in both).
+ */
+export const WITHDRAWN_DATES: Record<string, string> = {
+  "google-fit-apis": "Google withdraws its end-of-2026 date for Google Fit",
+  "google-fit-goals-api": "Google withdraws its end-of-2026 date for Google Fit",
+  "google-fit-sensors-ble-apis": "Google withdraws its end-of-2026 date for Google Fit",
+};
 
 export type DeadlineItem = {
   key: string;
@@ -107,7 +120,8 @@ export function vendorDeadlines(api: ApiEntry): DeadlineItem[] {
 
 export type CountdownTarget = {
   id: string;
-  kind: "vendor" | "entry";
+  /** "undated": the vendor withdrew the date; `items` holds the change that records it. */
+  kind: "vendor" | "entry" | "undated";
   /** The widget's heading. */
   name: string;
   /** The built page the widget canonicals to and links back to. */
@@ -121,13 +135,29 @@ let CACHE: CountdownTarget[] | null = null;
 
 /**
  * Every countdown widget: one per stone ending on or after COUNTDOWN_SINCE,
- * and one per product with at least one dated item. Stone ids and product ids
+ * one per stone in WITHDRAWN_DATES (no countdown, a "no end date" notice), and one per product with at least one dated item. Stone ids and product ids
  * share the address space, so a collision fails the build.
  */
 export function countdownTargets(): CountdownTarget[] {
   if (CACHE) return CACHE;
   const out: CountdownTarget[] = [];
   for (const g of GRAVEYARD) {
+    const withdrawn = WITHDRAWN_DATES[g.id];
+    if (withdrawn) {
+      if (g.end) throw new Error(`countdownTargets: ${g.id} has an end date again; remove it from WITHDRAWN_DATES`);
+      const change = CHANGE_EVENTS.find((c) => c.title === withdrawn);
+      if (!change) throw new Error(`countdownTargets: no /changes entry titled "${withdrawn}"`);
+      out.push({
+        id: g.id,
+        kind: "undated",
+        name: g.name,
+        canonical: g.page?.href ?? GRAVEYARD_PATH,
+        ctaLabel: g.page ? `${g.page.label} on aifitnessapi.com` : "The Fitness API Graveyard on aifitnessapi.com",
+        items: [{ ...changeItem(change), quote: g.source.quote, publisher: g.source.publisher }],
+        firstParty: false,
+      });
+      continue;
+    }
     const item = graveItem(g);
     if (!item || item.target < COUNTDOWN_SINCE) continue;
     out.push({

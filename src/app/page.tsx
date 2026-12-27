@@ -190,7 +190,7 @@ const DOORS: Door[] = [
   {
     id: "platform",
     title: "I’m on HealthKit or Health Connect",
-    blurb: "Google Fit’s end-of-2026 shutdown, the Fitbit Web API’s November 2026 turn-off, and the empty reads a new integration hits first.",
+    blurb: "The Google Fit shutdown, which has no end date yet, the Fitbit Web API’s November 2026 turn-off, and the empty reads a new integration hits first.",
     links: [
       { href: "/google-fit-shutdown", label: "Google Fit shutdown" },
       { href: "/migrate/fitbit-web-api-to-google-health", label: "Fitbit Web API to Google Health API" },

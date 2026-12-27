@@ -50,48 +50,48 @@
     "quote": "Sleep stages cannot be computed because the sleep log is a nap (has < 3h duration)."
   },
   {
-    "claim": "Fitbit's staged logs return deep, light, REM and wake at 30-second granularity.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/sleep/get-sleep-log-by-date/",
-    "quote": "Levels data is returned with 30-second granularity. 'Sleep Stages' levels include deep, light, rem, and wake."
+    "claim": "The Google Health API succeeds the Fitbit Web API.",
+    "url": "https://developers.google.com/health?hl=en",
+    "quote": "The Google Health API is the next generation of the Fitbit Web API."
   },
   {
-    "claim": "Fitbit's classic logs return asleep, restless and awake at 60-second granularity.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/sleep/get-sleep-log-by-date/",
-    "quote": "Levels data returned with 60-second granularity. 'Sleep Pattern' levels include asleep, restless, and awake."
+    "claim": "Daily sleep metrics are recorded per local wake date.",
+    "url": "https://developers.google.com/health/data-types/sleep?hl=en",
+    "quote": "The API returns one record per local wake date covering the entire overnight sleep session, including any pre-midnight readings from the previous day."
   },
   {
-    "claim": "Fitbit dates a sleep log by the day it ends.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/sleep/get-sleep-log-by-date/",
-    "quote": "The dateOfSleep in the GET sleep log endpoint response is the date on which the sleep event ends."
+    "claim": "A sleep under three hours produces no daily sleep metrics.",
+    "url": "https://developers.google.com/health/data-types/sleep?hl=en",
+    "quote": "Sleep sessions shorter than 3 hours don't produce daily sleep metrics."
   },
   {
     "claim": "Oura reports deep sleep duration in seconds.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Duration spent in deep sleep in seconds."
   },
   {
     "claim": "Oura reports light sleep duration in seconds.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Duration spent in light sleep in seconds."
   },
   {
     "claim": "Oura reports REM sleep duration in seconds.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Duration spent in REM sleep in seconds."
   },
   {
     "claim": "Oura reports awake time in seconds.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Duration spent awake in seconds."
   },
   {
     "claim": "Oura publishes a stage timeline at 5-minute resolution.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "5-minute sleep phase classification for the period where every character corresponds to:"
   },
   {
     "claim": "Oura publishes a stage timeline at 30-second resolution.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "30-second sleep phase classification for the period where every character corresponds to:"
   },
   {

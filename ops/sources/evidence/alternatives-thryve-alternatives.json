@@ -162,17 +162,17 @@
   {
     "claim": "Terra credits per active authentication.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "200 Unified API credits per active authentication per month"
+    "quote": "200 credits each per month."
   },
   {
     "claim": "Terra free events.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "The first 400 events per active authentication are free."
+    "quote": "Each active authentication adds 400 events to your account’s allowance for the month. Events beyond the allowance cost 0.5 credits each."
   },
   {
     "claim": "Terra 100,000 credits.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "100,000 included Unified API credits that reset monthly."
+    "quote": "The plan includes 100,000 Unified API credits each month."
   },
   {
     "claim": "Terra destinations.",
@@ -307,17 +307,17 @@
   {
     "claim": "Open Wearables Core free.",
     "url": "https://openwearables.io/pricing",
-    "quote": "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever"
+    "quote": "For developers who build and run it themselves. $0 Forever MIT licence"
   },
   {
-    "claim": "Open Wearables MIT.",
+    "claim": "\"Is Core really free?\" \"Yes. MIT licence and the full source.\"",
     "url": "https://openwearables.io/pricing",
-    "quote": "Yes. MIT license, full source, no trial window."
+    "quote": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud."
   },
   {
-    "claim": "Open Wearables deployment service.",
-    "url": "https://openwearables.io/pricing",
-    "quote": "From $4,800, one-time. Production and staging in your cloud and region, providers onboarded under your credentials."
+    "claim": "Open Wearables: a one-time Deployment service from $4,800, per its FAQ.",
+    "url": "https://openwearables.io/faq",
+    "quote": "Deployment starts at $4,800 and Integration at $9,600, both one-time."
   },
   {
     "claim": "Open Wearables no SOC 2 or ISO 27001.",
@@ -327,7 +327,7 @@
   {
     "claim": "Open Wearables BAA while it can reach deployment.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Yes, whenever our people can reach your deployment: during a Deployment or Integration service, and for as long as Enterprise runs."
+    "quote": "A DPA, whenever our people can reach your deployment."
   },
   {
     "claim": "Open Wearables Garmin registration.",

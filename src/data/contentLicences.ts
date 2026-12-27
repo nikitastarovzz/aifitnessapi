@@ -217,11 +217,11 @@ export const CONTENT_LICENCES: { rows: LicenceRow[]; notes: LicenceNote[] } = {
       cells: {
         free: { value: "yes", text: "A public-domain JSON dataset on GitHub", ev: [XF(29, "free and unencumbered"), XF(15, "Open Public Domain Exercise Dataset")] },
         paid: { value: "free", text: "Free", ev: [XF(29, "free and unencumbered")] },
-        commercial: { value: "allowed", text: "\"for any purpose, commercial or non-commercial\"", ev: [XF(30, "for any purpose, commercial or non-commercial")] },
+        commercial: { value: "allowed", text: "\"for any purpose, commercial or non-commercial\" for the exercise data; the README says not to assume the images are public domain", ev: [XF(19, "Do not assume they are public domain"), XF(30, "for any purpose, commercial or non-commercial")] },
         attribution: U(),
         media: { value: "yes", text: "JPEG images, two per exercise for most records", ev: [XA(12, ".jpg")] },
         copy: { value: "yes", text: "Use the JSON files and images locally", ev: [XF(24, "use the `JSON` files and images locally")] },
-        licence: { value: "stated", text: "Released into the public domain (its LICENSE.md is the Unlicense)", ev: [XF(29, "released into the public domain")] },
+        licence: { value: "stated", text: "Released into the public domain (its LICENSE is the Unlicense), for the exercise data", ev: [XF(29, "released into the public domain")] },
       },
     },
     {

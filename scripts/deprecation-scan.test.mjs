@@ -166,7 +166,7 @@ test("severity keeps the source's precision", () => {
   assert.equal(severityOf(e({ end: "2026", endLast: "2026-12-31" }), "2027-01-01").level, "error");
   // A deprecated entry's date is when it was deprecated, not an end.
   assert.equal(severityOf(e({ status: "deprecated", end: "2025-07-31", endLast: "2025-07-31" }), "2026-11-06").level, "warning");
-  assert.equal(bundle.entries["google-fit-apis"].endText, "2026");
+  assert.equal(bundle.entries["google-fit-apis"].end, null);
 });
 
 const STRAVA_LINES = {
@@ -305,7 +305,7 @@ test("the runner's exit code follows fail-on", () => {
     }
   };
   assert.equal(run(["test/fixtures/clean", "--fail-on", "warning"]), 0);
-  assert.equal(run(["test/fixtures/android", "--fail-on", "error"]), 0); // warnings only (Google Fit's end is "2026")
+  assert.equal(run(["test/fixtures/android", "--fail-on", "error"]), 0); // warnings only (Google Fit is deprecated, no end date)
   assert.equal(run(["test/fixtures/android", "--fail-on", "warning"]), 1);
   assert.equal(run(["test/fixtures/server", "--fail-on", "error"]), 1);
   assert.equal(run(["test/fixtures/server", "--fail-on", "never"]), 0);

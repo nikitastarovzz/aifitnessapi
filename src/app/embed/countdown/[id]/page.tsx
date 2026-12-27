@@ -15,6 +15,8 @@ import { fmtStatedDate } from "@/lib/stackFeeds.mjs";
  *    Fitness API Graveyard, with the vendor's own sentence under the count;
  *  - /embed/countdown/<directory id>: the next dated item for one product,
  *    picked in the reader's browser from its tracker entries and stones.
+ * A stone whose vendor withdrew its date (WITHDRAWN_DATES) keeps its address
+ * and says no end date is published.
  *
  * Dates come only from src/data/changes.ts and src/data/graveyard.ts, at the
  * source's precision. Not indexable, like every widget under /embed: noindex,
@@ -41,6 +43,9 @@ function fit(options: string[], max: number, what: string, id: string): string {
 }
 
 function titleOf(t: CountdownTarget): string {
+  if (t.kind === "undated") {
+    return fit([`${t.name}: no end date (embed widget)`, `${t.name}: no end date (embed)`, `No end date: ${t.id} (embed)`], TITLE_MAX, "title", t.id);
+  }
   return fit(
     [`${t.name} countdown (embed widget)`, `Countdown: ${t.name} (embed)`, `Countdown: ${t.id} (embed widget)`],
     TITLE_MAX,
@@ -55,6 +60,17 @@ function descriptionOf(t: CountdownTarget): string {
       [
         `Embeddable live countdown to the next dated ${t.name} API change or deadline in the aifitnessapi.com tracker, with its source. Canonical: ${t.canonical}.`,
         `Embeddable live countdown to the next dated ${t.name} change or deadline tracked on aifitnessapi.com, with its source.`,
+      ],
+      DESC_MAX,
+      "description",
+      t.id,
+    );
+  }
+  if (t.kind === "undated") {
+    return fit(
+      [
+        `Embeddable status: no end date is published for ${t.name}, with the vendor's own words. Canonical: ${t.canonical}.`,
+        `Embeddable status: no end date is published for ${t.name}, quoting the vendor.`,
       ],
       DESC_MAX,
       "description",
@@ -93,7 +109,7 @@ export default async function EmbedCountdown({ params }: { params: Promise<Param
   const { id } = await params;
   const t = countdownTargetById(id);
   if (!t) notFound();
-  const heading = t.kind === "vendor" ? `Next ${t.name} API deadline` : `${t.name}: countdown`;
+  const heading = t.kind === "vendor" ? `Next ${t.name} API deadline` : t.kind === "undated" ? `${t.name}: end date` : `${t.name}: countdown`;
 
   return (
     <EmbedFrame heading={heading} canonicalPath={t.canonical} ctaLabel={t.ctaLabel}>

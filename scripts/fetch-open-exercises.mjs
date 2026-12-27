@@ -15,7 +15,7 @@
  *     at that commit, never at `main`, so a row's image URLs keep resolving to
  *     the bytes this run saw.
  *   dist/exercises.json: the exercises.
- *   LICENSE.md: the Unlicense; its full text ships with the dataset.
+ *   LICENSE: the Unlicense; its full text ships with the dataset.
  *   README.md: the line that says image paths are relative to exercises/, and
  *     the line that names the project it restructured (wrkout/exercises.json).
  *   wrkout/exercises.json LICENSE.md, at its own `git ls-remote` HEAD: the
@@ -161,7 +161,7 @@ async function main() {
 
   const files = {
     exercises: { repo: REPO, commit, path: "dist/exercises.json" },
-    license: { repo: REPO, commit, path: "LICENSE.md" },
+    license: { repo: REPO, commit, path: "LICENSE" },
     readme: { repo: REPO, commit, path: "README.md" },
     upstreamLicense: { repo: UPSTREAM, commit: upstreamCommit, path: "LICENSE.md" },
   };
@@ -186,9 +186,9 @@ async function main() {
 
   // License and provenance, each held to the line that states it.
   const licenseFirst = text.license.split("\n")[0].trim();
-  if (licenseFirst !== "This is free and unencumbered software released into the public domain.") fail(`free-exercise-db LICENSE.md first line changed: ${licenseFirst}`);
+  if (licenseFirst !== "This is free and unencumbered software released into the public domain.") fail(`free-exercise-db LICENSE first line changed: ${licenseFirst}`);
   const anyPurpose = /for any purpose, commercial or non-commercial/.test(text.license.replace(/\s+/g, " "));
-  if (!anyPurpose) fail("free-exercise-db LICENSE.md no longer says \"for any purpose, commercial or non-commercial\"");
+  if (!anyPurpose) fail("free-exercise-db LICENSE no longer says \"for any purpose, commercial or non-commercial\"");
   const imageLine = text.readme.split("\n").find((l) => l.includes(`prefix any of image path's contained in the \`JSON\` with \`https://raw.githubusercontent.com/${REPO}/main/exercises/\``));
   if (!imageLine) fail("free-exercise-db README no longer says image paths are relative to exercises/");
   const upstreamLine = text.readme.split("\n").find((l) => l.includes(`[exercises.json](https://github.com/${UPSTREAM})`));
@@ -219,7 +219,7 @@ async function main() {
   const fetchedOn = Object.values(read).map((r) => r.fetchedOn).sort().at(-1);
   const sources = [
     { id: "exercises", title: "free-exercise-db dist/exercises.json", ...read.exercises, page: `https://github.com/${REPO}/blob/${commit}/dist/exercises.json` },
-    { id: "license", title: "free-exercise-db LICENSE.md (the Unlicense)", ...read.license, page: `https://github.com/${REPO}/blob/${commit}/LICENSE.md` },
+    { id: "license", title: "free-exercise-db LICENSE (the Unlicense)", ...read.license, page: `https://github.com/${REPO}/blob/${commit}/LICENSE` },
     { id: "readme", title: "free-exercise-db README.md", ...read.readme, page: `https://github.com/${REPO}/blob/${commit}/README.md` },
     { id: "upstream-license", title: "wrkout/exercises.json LICENSE.md", ...read.upstreamLicense, page: `https://github.com/${UPSTREAM}/blob/${upstreamCommit}/LICENSE.md` },
     { id: "crosswalk", title: "This site's exercise taxonomy crosswalk (src/data/exerciseTaxonomy.ts)", url: null, fetchedOn: cross.fetchedOn, sha256: sha256(etSrc), page: "/tools/exercise-taxonomy-crosswalk" },
@@ -250,7 +250,7 @@ export const OE_COMMIT = ${j(commit)};
 export const OE_COUNT = ${rows.length};
 export const OE_TYPED_COUNT = ${typed};
 
-/** free-exercise-db's LICENSE.md at OE_COMMIT, whole. */
+/** free-exercise-db's LICENSE at OE_COMMIT, whole. */
 export const OE_LICENSE_TEXT = ${j(text.license.trimEnd())};
 export const OE_LICENSE_FIRST_LINE = ${j(licenseFirst)};
 /** The README line that says image paths are relative to exercises/ (it names main; this file pins the commit instead). */

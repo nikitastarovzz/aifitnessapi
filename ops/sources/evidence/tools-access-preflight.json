@@ -55,14 +55,14 @@
     "quote": "make sure your App Name , Contact Email(s) , and Privacy Policy URL are filled in and accurate"
   },
   {
-    "claim": "Pre-flight checklist on /integrate/whoop-api, WHOOP, \"What must be built or tested first\": The app tested with at least one WHOOP member.",
+    "claim": "An app needs testing with real members, and a Sandbox app needs at least 5 connected before it can request Build.",
     "url": "https://developer.whoop.com/docs/developing/app-approval/",
-    "quote": "Ensure that you have tested your app with at least one WHOOP member."
+    "quote": "Ensure that you have tested your app with WHOOP members. Apps on Sandbox need at least 5 connected members to request Build."
   },
   {
     "claim": "Pre-flight checklist on /integrate/whoop-api, WHOOP, \"What must be built or tested first\": From Build onward, half of the current tier's member limit must be connected before the next tier can be requested.",
     "url": "https://developer.whoop.com/docs/developing/app-approval/",
-    "quote": "From Build onward, moving up requires at least 50% of your current tier's member limit to be connected."
+    "quote": "Moving up requires at least 50% of your current tier's member limit to be connected."
   },
   {
     "claim": "Pre-flight checklist on /integrate/whoop-api, WHOOP, \"Agreements and guidelines\": Read and follow the WHOOP API Terms of Use.",

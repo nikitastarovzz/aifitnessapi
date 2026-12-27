@@ -121,7 +121,7 @@
   },
   {
     "claim": "Aggregators: Sahha says Samsung Health writes to Health Connect, which its SDK reads.",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "Samsung Health, Fitbit, Garmin, and hundreds of Android apps write to Health Connect — the same SDK reads it all on Android."
+    "url": "https://sahha.ai/integrations/samsung-health/",
+    "quote": "Samsung Health syncs its data to Health Connect on Android"
   }
 ]

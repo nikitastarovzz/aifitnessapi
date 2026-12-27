@@ -171,7 +171,7 @@ const README = "README";
 const GARMIN_PERSONAL_FAQ = "https://developer.garmin.com/gc-developer-program/personal/personal-faq/";
 const GARMIN_OVERVIEW = "https://developer.garmin.com/gc-developer-program/overview/";
 const FIT_GUIDE = "https://developer.android.com/health-and-fitness/health-connect/migration/fit";
-const FIT_GUIDE_LABEL = "Google's Fit migration guide (last updated 2026-09-10)";
+const FIT_GUIDE_LABEL = "Google's Fit migration guide (last updated 2026-12-18)";
 const pubInstall = (name: string) => `https://pub.dev/packages/${name}/install`;
 
 const R = {
@@ -486,11 +486,11 @@ export const LIBRARY_EDITORIAL: LibraryEditorial[] = [
     slug: "react-native-google-fit",
     title: "react-native-google-fit and the Google Fit Shutdown",
     metaDescription:
-      "react-native-google-fit bridges React Native to the Google Fit Android API, which Google supports only until the end of 2026. Status, dates, alternatives.",
+      "react-native-google-fit bridges React Native to the Google Fit Android API, which Google plans to deprecate; it names no end date. Status, alternatives.",
     h1: "react-native-google-fit",
     primaryQuery: "react-native-google-fit",
     answer:
-      "react-native-google-fit is a React Native bridge to the Google Fit API on Android. Its README acknowledges that Google has deprecated the Google Fit API in favor of Health Connect and says the maintainers will support the library while the API remains accessible. Google's Fit migration guide says the Google Fit API will only be supported until the end of 2026 and recommends Health Connect for step tracking and mobile-first apps.",
+      "react-native-google-fit is a React Native bridge to the Google Fit API on Android. Its README acknowledges that Google has deprecated the Google Fit API in favor of Health Connect and says the maintainers will support the library while the API remains accessible. Google's Fit migration guide names no end date: it promises advance notice of when Google will deprecate the Fit APIs, and recommends starting to migrate to the Google Health API or Health Connect.",
     wraps: {
       text: "The Google Fit API on Android, through Google Play Services and an OAuth 2.0 client configured in Google Cloud Console, according to the README's requirements.",
       quote: "A React Native bridge module for interacting with Google Fit on Android.",
@@ -511,8 +511,8 @@ export const LIBRARY_EDITORIAL: LibraryEditorial[] = [
         sourceLabel: README,
       },
       {
-        text: "Google's date. The Fit migration guide says the Google Fit API, including the REST API, will only be supported until the end of 2026, and recommends Health Connect for step tracking and mobile-first apps.",
-        quote: "The Google Fit API (including the REST API) will only be supported until the end of 2026.",
+        text: "Google gives no end date. Until December 2026 the Fit migration guide said the Google Fit API would only be supported until the end of 2026; the current guide (last updated December 18, 2026) drops that date, promises advance notice and recommends starting to migrate to the Google Health API or Health Connect.",
+        quote: "we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API).",
         source: FIT_GUIDE,
         sourceLabel: FIT_GUIDE_LABEL,
       },
@@ -523,7 +523,7 @@ export const LIBRARY_EDITORIAL: LibraryEditorial[] = [
       },
     ],
     nativeLinks: [
-      { href: "/google-fit-shutdown", label: "Google Fit shutdown: dates and what to do", why: "The platform deadline this package inherits." },
+      { href: "/google-fit-shutdown", label: "Google Fit shutdown: dates and what to do", why: "The platform timeline this package inherits." },
       { href: "/migrate/google-fit-to-health-connect", label: "Migrate from Google Fit to Health Connect", why: "The data-model and permission changes the move involves." },
       { href: "/fix/google-fit-api-deprecated", label: "Google Fit API deprecated", why: "What the deprecation means for an app still calling Fit." },
       { href: "/integrate/google-health-connect", label: "Health Connect integration guide", why: "The API Google points Fit apps to." },
@@ -531,7 +531,7 @@ export const LIBRARY_EDITORIAL: LibraryEditorial[] = [
     faqs: [
       {
         q: "Is react-native-google-fit deprecated?",
-        a: `The package itself carried ${lib("react-native-google-fit").deprecated ? "a deprecation message" : "no deprecation message"} on npm at our last check, but the API under it is deprecated: its README says Google has deprecated the Google Fit API and is transitioning to Health Connect, and Google's Fit migration guide says the API will only be supported until the end of 2026.`,
+        a: `The package itself carried ${lib("react-native-google-fit").deprecated ? "a deprecation message" : "no deprecation message"} on npm at our last check, but the API under it is on the way out: its README says Google has deprecated the Google Fit API and is transitioning to Health Connect, and Google's Fit migration guide says Google will give advance notice of when it will deprecate the Fit APIs. The guide names no end date.`,
       },
       {
         q: "Why does react-native-google-fit return Authorization Failed?",
@@ -774,7 +774,7 @@ export const LIBRARY_EDITORIAL: LibraryEditorial[] = [
     faqs: [
       {
         q: "Does cordova-plugin-health still support Google Fit?",
-        a: "No. The README says version 3 rewrote the Android side for Health Connect and that Google Fit is no longer supported; it points anyone who still needs Fit to version 2.1.1. Google's Fit migration guide says the Fit API will only be supported until the end of 2026.",
+        a: "No. The README says version 3 rewrote the Android side for Health Connect and that Google Fit is no longer supported; it points anyone who still needs Fit to version 2.1.1. Google's Fit migration guide names no end date for the Fit APIs and promises advance notice of when Google will deprecate them.",
       },
       {
         q: "Can I use cordova-plugin-health in a Capacitor app?",

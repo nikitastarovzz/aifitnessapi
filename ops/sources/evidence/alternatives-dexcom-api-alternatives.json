@@ -85,9 +85,9 @@
     "quote": "A leading continuous glucose monitoring system used primarily by people with diabetes."
   },
   {
-    "claim": "Sahha lists Dexcom with a cloud API connection.",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "Decathlon Dexcom + Cloud API"
+    "claim": "Sahha reads Dexcom glucose from the phone health stores and does not use the Dexcom API.",
+    "url": "https://sahha.ai/integrations/dexcom/",
+    "quote": "Sahha reads the glucose readings Dexcom’s apps write to Apple Health and Health Connect. You need no Dexcom developer account, and no approval from Dexcom."
   },
   {
     "claim": "HealthKit bloodGlucose measures the user's blood glucose level.",
@@ -111,8 +111,8 @@
   },
   {
     "claim": "Sahha says sources arrive on-device through Apple Health or Health Connect.",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "Sources arrive on-device through Apple Health or Health Connect — no per-brand work required."
+    "url": "https://sahha.ai/integrations/dexcom/",
+    "quote": "The Sahha SDK in your app reads Dexcom glucose from Apple Health and Health Connect"
   },
   {
     "claim": "Research / FAQ: Dexcom's research portal.",

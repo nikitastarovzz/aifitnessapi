@@ -36,7 +36,7 @@ export const SHIP_IT_FAQS = [
   },
   {
     q: "Why is Google Fit marked as existing projects only in Ship It?",
-    a: "Google closed Google Fit API sign-ups for new developers on May 1, 2024, before the game's kickoff, so a team in the game can only be on Google Fit if it already had a project. Google's Fit migration guide says the Google Fit APIs will be supported until the end of 2026 and publishes no switch-off date, which is why ignoring that event costs fewer users than ignoring a turn-off.",
+    a: "Google closed Google Fit API sign-ups for new developers on May 1, 2024, before the game's kickoff, so a team in the game can only be on Google Fit if it already had a project. Google's Fit migration guide, last updated December 18, 2026, no longer gives an end-of-2026 support date. It names no end date and promises advance notice of when Google will deprecate the APIs, which is why ignoring that event costs fewer users than ignoring a turn-off.",
   },
   {
     q: "Does Ship It send my choices or results anywhere?",

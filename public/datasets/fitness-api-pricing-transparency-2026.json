@@ -247,7 +247,7 @@
       "line": "Production plans start at $299 a month",
       "url": "https://sahha.ai/",
       "evidenceFile": "ops/sources/evidence/pricing-sahha-api-pricing.json",
-      "freeEntry": "Every plan starts with a 30-day free trial.",
+      "freeEntry": "Each starts with a 30-day free trial.",
       "unpricedTier": "Volume pricing Unlimited projects / workspaces SLAs & Custom contracting (MSA)",
       "excluded": null,
       "pricingPage": "/pricing/sahha-api-pricing"
@@ -272,10 +272,10 @@
       "categoryLabel": "Health-data aggregators",
       "class": "no-published-price",
       "classLabel": "No published price",
-      "line": "Enterprise License For organisations that need Open Wearables built around their use case",
+      "line": "For health apps, telemedicine and care programmes, from launch to scale. Custom",
       "url": "https://openwearables.io/pricing",
       "evidenceFile": "ops/sources/evidence/pricing-health-data-aggregator-pricing.json",
-      "freeEntry": "Is Core really free? Yes. MIT license, full source, no trial window.",
+      "freeEntry": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud.",
       "unpricedTier": null,
       "excluded": null,
       "pricingPage": "/pricing/health-data-aggregator-pricing"

@@ -120,9 +120,9 @@
     "quote": "Fitbit Web API Google Health API Available"
   },
   {
-    "claim": "Migration criterion / Fitbit section: the Fit migration guide was last updated September 10, 2026.",
+    "claim": "Migration criterion / Fitbit section: the Fit migration guide was last updated December 18, 2026.",
     "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit?hl=en",
-    "quote": "Last updated 2026-09-10 UTC."
+    "quote": "Last updated 2026-12-18 UTC."
   },
   {
     "claim": "Garmin section / which to pick: the Health API page lists steps, intensity minutes, sleep, calories, heart rate, stress, Pulse Ox, Body Battery, body composition, respiration and blood pressure.",
@@ -310,9 +310,9 @@
     "quote": "Every new app starts on the Sandbox tier, which allows up to 10 WHOOP members to connect. You can build and test on Sandbox without submitting a request. When you need more members, request the next tier from the Developer Dashboard ."
   },
   {
-    "claim": "WHOOP section: WHOOP asks that you have tested with at least one member.",
+    "claim": "An app needs testing with real members, and a Sandbox app needs at least 5 connected before it can request Build.",
     "url": "https://developer.whoop.com/docs/developing/app-approval/",
-    "quote": "Ensure that you have tested your app with at least one WHOOP member."
+    "quote": "Ensure that you have tested your app with WHOOP members. Apps on Sandbox need at least 5 connected members to request Build."
   },
   {
     "claim": "WHOOP section: and filled in your app name, contact emails and privacy-policy URL.",

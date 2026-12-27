@@ -15,7 +15,11 @@ export default function CountdownEmbed({ id, label, className = "" }: { id: stri
   const t = countdownTargetById(id);
   if (!t) throw new Error(`CountdownEmbed: no countdown widget for "${id}" (lib/vendorDeadlines.ts)`);
   const route = countdownPath(id);
-  const summary = label ?? (t.kind === "vendor" ? `Embed a countdown to the next ${t.name} deadline` : `Embed a countdown: ${t.name}`);
+  const summary = label ?? (t.kind === "vendor"
+      ? `Embed a countdown to the next ${t.name} deadline`
+      : t.kind === "undated"
+        ? `Embed a status: ${t.name} (no end date published)`
+        : `Embed a countdown: ${t.name}`);
   return (
     <details data-embed-countdown={route} className={`not-prose group text-sm ${className}`}>
       <summary className="w-fit cursor-pointer list-none select-none rounded-full border border-[var(--border)] px-3 py-0.5 text-xs text-[var(--muted)] transition-colors hover:border-brand-400 hover:text-[var(--fg)] [&::-webkit-details-marker]:hidden">
@@ -26,8 +30,9 @@ export default function CountdownEmbed({ id, label, className = "" }: { id: stri
       </summary>
       <div className="mt-2 rounded-xl border border-[var(--border)] p-3 text-[var(--muted)]">
         <p className="text-xs leading-relaxed">
-          Free to embed with attribution. The frame counts down on the reader&rsquo;s clock, says what the date is
-          counted to (the sources give days, not times), and links back to the page that sources it.{" "}
+          {t.kind === "undated"
+            ? "Free to embed with attribution. The vendor withdrew its end date, so the frame says none is published, quotes the vendor and links back to the page that sources it."
+            : "Free to embed with attribution. The frame counts down on the reader\u2019s clock, says what the date is counted to (the sources give days, not times), and links back to the page that sources it."}{" "}
           <Link href={route} target="_blank" className="text-brand-600 hover:text-brand-500">
             Preview
           </Link>{" "}
@@ -36,7 +41,7 @@ export default function CountdownEmbed({ id, label, className = "" }: { id: stri
             Terms
           </Link>
         </p>
-        <CopySnippet code={countdownSnippet(t)} label={`Embed code for the ${t.name} countdown`} trackId="embed_countdown_copy" />
+        <CopySnippet code={countdownSnippet(t)} label={`Embed code for the ${t.name} ${t.kind === "undated" ? "end-date status" : "countdown"}`} trackId="embed_countdown_copy" />
       </div>
     </details>
   );

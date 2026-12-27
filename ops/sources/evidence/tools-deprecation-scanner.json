@@ -7,7 +7,7 @@
   {
     "claim": "Google Fit REST API (www.googleapis.com/fitness/v1): the replacement the scanner names.",
     "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit?hl=en",
-    "quote": "The Google Fit API (including the REST API) will only be supported until the end of 2026. We recommend migrating to the Google Health API for cloud-based integrations or Health Connect for step tracking and mobile-first apps."
+    "quote": "We recommend that you start migrating to the Google Health API or Health Connect."
   },
   {
     "claim": "Google Fit Android SDK (com.google.android.gms:play-services-fitness): the scanner's pattern for \"com.google.android.gms:play-services-fitness\" rests on this passage.",

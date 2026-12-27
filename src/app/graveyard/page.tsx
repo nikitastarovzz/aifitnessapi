@@ -136,8 +136,9 @@ export default function GraveyardPage() {
               read on a vendor page this way are not here yet; press coverage is not a source.
             </p>
             <p>
-              <strong className="font-semibold text-[var(--fg)]">Dates are never sharpened.</strong>{" "}&ldquo;Until
-              the end of 2026&rdquo; is recorded as 2026, and its countdown says it counts to the end of the year.
+              <strong className="font-semibold text-[var(--fg)]">Dates are never sharpened.</strong>{" "}An
+              end a vendor gives only as a year or a month is recorded that way, and a countdown to it says it counts
+              to the end of that period. An API whose vendor names no date gets no countdown.
               Launch dates appear only where a primary record dates them, such as a package&rsquo;s first publication
               on npm; otherwise the stone shows a question mark.
             </p>
@@ -152,13 +153,13 @@ export default function GraveyardPage() {
               <Link href="/changes" className="font-medium text-brand-600 hover:text-brand-500">
                 changes and deadlines tracker
               </Link>
-              . The two deadlines most readers arrive for have their own pages:{" "}
+              . The two shutdowns most readers arrive for have their own pages:{" "}
               <Link href="/fitbit-api-shutdown" className="font-medium text-brand-600 hover:text-brand-500">
                 the Fitbit Web API turn-off
               </Link>{" "}
               and{" "}
               <Link href="/google-fit-shutdown" className="font-medium text-brand-600 hover:text-brand-500">
-                the Google Fit end of support
+                the Google Fit shutdown
               </Link>
               .
             </p>

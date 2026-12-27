@@ -40,9 +40,9 @@
     "quote": "Move your end users to Google Health ( GOOGLE_HEALTH )"
   },
   {
-    "claim": "Sahha's integrations page names Fitbit among the apps that write to Health Connect (read 2026-11-18 through source-snapshot).",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "Samsung Health, Fitbit, Garmin, and hundreds of Android apps write to Health Connect — the same SDK reads it all on Android."
+    "claim": "Sahha's Google Health page: Fitbit writes to Health Connect on Android only, and not to Apple Health.",
+    "url": "https://sahha.ai/integrations/google-health/",
+    "quote": "Fitbit writes to Health Connect on Android only. It does not write to Apple Health."
   },
   {
     "claim": "On November 18, 2026 Fitbit's token endpoint answered 410 Gone (source-snapshot run 44408817217, logs deleted).",

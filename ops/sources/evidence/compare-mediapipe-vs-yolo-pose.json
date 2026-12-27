@@ -27,7 +27,7 @@
   {
     "claim": "Boxes for the instances the keypoints belong to.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/tasks/pose.md",
-    "quote": "`result.boxes` for the detected instances that those keypoints belong to."
+    "quote": "`result.boxes` for the detected instances that those [keypoints](https://www.ultralytics.com/glossary/keypoints) belong to."
   },
   {
     "claim": "keypoints.data shape (N, K, 2 or 3).",
@@ -62,12 +62,12 @@
   {
     "claim": "Five sizes n to x; YOLO26n figures.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/yolo-pose-perf.md",
-    "quote": "| [YOLO26n-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-pose) | 640                         | 57.2                             | 83.3                          | **40.3 ± 0.5**                       | **1.8 ± 0.0**                             | **2.9**                  | **7.6**                 |"
+    "quote": "| [YOLO26n-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-pose) |                      640 |                               56.9 |                            83.1 |                **7.16 ± 0.23** |              **0.448 ± 0.001** |                  **2.9** |                 **7.6** |"
   },
   {
     "claim": "YOLO26x figures.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/yolo-pose-perf.md",
-    "quote": "| [YOLO26x-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-pose) | 640                         | **71.6**                         | **91.6**                      | 565.4 ± 3.0                          | 12.2 ± 0.2                                | 57.6                     | 202.3                   |"
+    "quote": "| [YOLO26x-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-pose) |                      640 |                           **71.7** |                        **91.0** |                  129.20 ± 0.75 |                  1.926 ± 0.015 |                     57.6 |                   202.3 |"
   },
   {
     "claim": "YOLO26s size exists.",
@@ -85,9 +85,9 @@
     "quote": "[YOLO26l-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-pose)"
   },
   {
-    "claim": "Benchmark: ONNX on CPU and TensorRT10 on a T4.",
+    "claim": "Benchmark: ONNX Runtime on 8 EPYC 9655 cores and TensorRT on an RTX PRO 6000, model time only.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/tasks/pose.md",
-    "quote": "averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU."
+    "quote": "We timed single images after warmup on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and an RTX PRO 6000 (TensorRT 11.5 FP16), excluding preprocessing and external postprocessing such as NMS."
   },
   {
     "claim": "mAP on COCO Keypoints val2017.",
@@ -97,17 +97,17 @@
   {
     "claim": "Export to CoreML .mlpackage.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/export-table.md",
-    "quote": "| [CoreML]({{ integrations_path or \"../integrations\" }}/coreml.md)                | `coreml`          | `{{ model_name or \"yolo26n\" }}.mlpackage`         | ✅       | `imgsz`, `dynamic`, `quantize`, `nms`{{ tip1 }}, `batch`, `device`                                                       |"
+    "quote": "| [Apple Core ML]({{ integrations_path or \"../integrations\" }}/coreml.md)            | `coreml`       | `{{ model_name or \"yolo26n\" }}.mlpackage`         | ✅       | `imgsz`, `dynamic`, `quantize`, `nms`, `batch`, `embed`, `device`                                                                   |"
   },
   {
     "claim": "Export to LiteRT .tflite.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/export-table.md",
-    "quote": "| [LiteRT]({{ integrations_path or \"../integrations\" }}/litert.md)                | `litert`          | `{{ model_name or \"yolo26n\" }}.tflite`            | ✅       | `imgsz`, `quantize`, `batch`, `data`, `fraction`, `device`                                                               |"
+    "quote": "| [Google LiteRT]({{ integrations_path or \"../integrations\" }}/litert.md)            | `litert`       | `{{ model_name or \"yolo26n\" }}.tflite`            | ✅       | `imgsz`, `quantize`, `batch`, `data`, `fraction`, `embed`, `device`                                                                 |"
   },
   {
     "claim": "Export to NCNN.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/export-table.md",
-    "quote": "| [NCNN]({{ integrations_path or \"../integrations\" }}/ncnn.md)                    | `ncnn`            | `{{ model_name or \"yolo26n\" }}_ncnn_model/`       | ✅"
+    "quote": "| [Tencent NCNN]({{ integrations_path or \"../integrations\" }}/ncnn.md)               | `ncnn`         | `{{ model_name or \"yolo26n\" }}_ncnn_model/`       | ✅       | `imgsz`, `quantize`, `embed`, `device`                                                                                              |"
   },
   {
     "claim": "Export to ExecuTorch.",
@@ -117,12 +117,12 @@
   {
     "claim": "Export to TensorRT.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/export-table.md",
-    "quote": "| [TensorRT]({{ integrations_path or \"../integrations\" }}/tensorrt.md)            | `engine`          | `{{ model_name or \"yolo26n\" }}.engine`            | ✅       | `imgsz`, `quantize`, `dynamic`, `simplify`, `opset`, `workspace`, `nms`{{ tip1 }}, `batch`, `data`, `fraction`, `device` |"
+    "quote": "| [NVIDIA TensorRT]({{ integrations_path or \"../integrations\" }}/tensorrt.md)        | `engine`       | `{{ model_name or \"yolo26n\" }}.engine`            | ✅       | `imgsz`, `quantize`, `dynamic`, `simplify`, `opset`, `workspace`, `nms`, `batch`, `data`, `fraction`, `embed`, `optimize`, `device` |"
   },
   {
     "claim": "Export to OpenVINO.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/export-table.md",
-    "quote": "| [OpenVINO]({{ integrations_path or \"../integrations\" }}/openvino.md)            | `openvino`        | `{{ model_name or \"yolo26n\" }}_openvino_model/`   | ✅       | `imgsz`, `quantize`, `dynamic`, `nms`{{ tip1 }}, `batch`, `data`, `fraction`, `device`                                   |"
+    "quote": "| [Intel OpenVINO]({{ integrations_path or \"../integrations\" }}/openvino.md)         | `openvino`     | `{{ model_name or \"yolo26n\" }}_openvino_model/`   | ✅       | `imgsz`, `quantize`, `dynamic`, `nms`, `batch`, `data`, `fraction`, `embed`, `device`                                               |"
   },
   {
     "claim": "Export to Qualcomm QNN.",
@@ -137,7 +137,7 @@
   {
     "claim": "Export to RKNN.",
     "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/export-table.md",
-    "quote": "| [RKNN]({{ integrations_path or \"../integrations\" }}/rockchip-rknn.md)           | `rknn`            | `{{ model_name or \"yolo26n\" }}_rknn_model/`       | ✅       | `imgsz`, `batch`, `name`, `quantize`, `simplify`, `opset`, `data`, `fraction`, `device`                                  |"
+    "quote": "| [Rockchip RKNN]({{ integrations_path or \"../integrations\" }}/rockchip-rknn.md)     | `rknn`         | `{{ model_name or \"yolo26n\" }}_rknn_model/`       | ✅       | `imgsz`, `batch`, `name`, `quantize`, `simplify`, `opset`, `data`, `fraction`, `device`                                             |"
   },
   {
     "claim": "Export table starts with PyTorch itself.",

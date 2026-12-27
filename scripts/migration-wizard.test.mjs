@@ -90,7 +90,7 @@ test("every answer resolves to the table's destination, with quotes, steps and r
   assert.equal(n, API_OPTIONS.length * RUNTIME_OPTIONS.length * MODE_OPTIONS.length * subsets.length);
 });
 
-test("deadlines: Fitbit is the November 2, 2026 turn-off; Fit APIs end of 2026; unstated where Google gives none", () => {
+test("deadlines: Fitbit is the November 2, 2026 turn-off; Fit APIs have no published end date; unstated where Google gives none", () => {
   for (const a of everyAnswer()) {
     const r = resolve(a);
     if (a.api === "fitbit-web") {
@@ -103,8 +103,8 @@ test("deadlines: Fitbit is the November 2, 2026 turn-off; Fit APIs end of 2026; 
     } else if (a.api === "fit-app") {
       assert.equal(r.deadline.quote, Q.fitAppNoDate);
     } else {
-      assert.match(r.deadline.label, /End of 2026/);
-      assert.equal(r.deadline.quote, Q.fitCaution);
+      assert.match(r.deadline.label, /No end date published/);
+      assert.equal(r.deadline.quote, Q.fitNotice);
     }
   }
 });

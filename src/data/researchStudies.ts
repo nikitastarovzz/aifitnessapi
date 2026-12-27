@@ -11,10 +11,10 @@
 import type { DriftGroup, NoticeRow, PricingRow } from "@/lib/researchStats.mjs";
 
 export const DRIFT_HISTORY_FROM = "2026-10-17";
-export const DRIFT_HISTORY_THROUGH = "2026-12-23";
-export const DRIFT_HISTORY_COMMIT = "7c210ca";
-export const DRIFT_COMMITS_READ = 61;
-export const DRIFT_ROWS_READ = 11521;
+export const DRIFT_HISTORY_THROUGH = "2026-12-27";
+export const DRIFT_HISTORY_COMMIT = "e59d9e3";
+export const DRIFT_COMMITS_READ = 66;
+export const DRIFT_ROWS_READ = 11597;
 
 export const DRIFT_GROUPS: DriftGroup[] = [
   {
@@ -22521,6 +22521,45 @@ export const DRIFT_GROUPS: DriftGroup[] = [
     "rows": 19
   },
   {
+    "file": "graveyard.json",
+    "source": "developers.strava.com",
+    "writtenOn": "2026-12-23",
+    "writtenCommit": "9aa1d1b",
+    "endedOn": null,
+    "endedCommit": null,
+    "endKind": null,
+    "cause": null,
+    "kind": null,
+    "statement": null,
+    "rows": 1
+  },
+  {
+    "file": "migrate-adapt-to-strava-api-changes.json",
+    "source": "developers.strava.com",
+    "writtenOn": "2026-12-23",
+    "writtenCommit": "9aa1d1b",
+    "endedOn": null,
+    "endedCommit": null,
+    "endKind": null,
+    "cause": null,
+    "kind": null,
+    "statement": null,
+    "rows": 2
+  },
+  {
+    "file": "tools-deprecation-scanner.json",
+    "source": "developers.strava.com",
+    "writtenOn": "2026-12-23",
+    "writtenCommit": "9aa1d1b",
+    "endedOn": null,
+    "endedCommit": null,
+    "endKind": null,
+    "cause": null,
+    "kind": null,
+    "statement": null,
+    "rows": 3
+  },
+  {
     "file": "watch-apps-mirroring-workouts-to-iphone.json",
     "source": "developer.apple.com",
     "writtenOn": "2026-12-23",
@@ -22532,6 +22571,71 @@ export const DRIFT_GROUPS: DriftGroup[] = [
     "kind": null,
     "statement": null,
     "rows": 17
+  },
+  {
+    "file": "devices-wear-os-health-services.json",
+    "source": "developer.android.com",
+    "writtenOn": "2026-12-24",
+    "writtenCommit": "982c688",
+    "endedOn": null,
+    "endedCommit": null,
+    "endKind": null,
+    "cause": null,
+    "kind": null,
+    "statement": null,
+    "rows": 14
+  },
+  {
+    "file": "fix-healthkit-authorization-not-determined.json",
+    "source": "developer.apple.com",
+    "writtenOn": "2026-12-25",
+    "writtenCommit": "9edcda1",
+    "endedOn": null,
+    "endedCommit": null,
+    "endKind": null,
+    "cause": null,
+    "kind": null,
+    "statement": null,
+    "rows": 16
+  },
+  {
+    "file": "watch-apps-healthkit-on-apple-watch.json",
+    "source": "developer.apple.com",
+    "writtenOn": "2026-12-26",
+    "writtenCommit": "be7a031",
+    "endedOn": null,
+    "endedCommit": null,
+    "endKind": null,
+    "cause": null,
+    "kind": null,
+    "statement": null,
+    "rows": 14
+  },
+  {
+    "file": "compliance-google-play-health-data-policy.json",
+    "source": "developer.android.com",
+    "writtenOn": "2026-12-27",
+    "writtenCommit": "e59d9e3",
+    "endedOn": null,
+    "endedCommit": null,
+    "endKind": null,
+    "cause": null,
+    "kind": null,
+    "statement": null,
+    "rows": 3
+  },
+  {
+    "file": "compliance-google-play-health-data-policy.json",
+    "source": "support.google.com",
+    "writtenOn": "2026-12-27",
+    "writtenCommit": "e59d9e3",
+    "endedOn": null,
+    "endedCommit": null,
+    "endKind": null,
+    "cause": null,
+    "kind": null,
+    "statement": null,
+    "rows": 23
   }
 ];
 
@@ -22583,19 +22687,19 @@ export const NOTICE_ROWS: NoticeRow[] = [
     "id": "google-fit-apis",
     "name": "Google Fit APIs (Android and REST)",
     "vendor": "Google",
-    "status": "dying",
-    "end": "2026",
-    "endPrecision": "year",
-    "endLabel": "End of support",
+    "status": "deprecated",
+    "end": null,
+    "endPrecision": null,
+    "endLabel": "Deprecation announced",
     "announced": null,
     "noticeDays": null,
-    "exclusion": "end date given only as a year",
-    "note": "Google's Fit page, read 2026-11-06, says the APIs will be deprecated in 2026; its May 1, 2024 date is when new sign-ups closed, not an announcement.",
+    "exclusion": "no end date",
+    "note": "Google's Fit migration guide, read 2026-12-27, promises advance notice of when Google will deprecate the APIs and gives no date for either; it no longer gives the end of 2026. Its May 1, 2024 date is when new sign-ups closed, not an announcement.",
     "how": null,
     "announcementUrl": null,
     "announcementQuote": null,
     "endUrl": "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
-    "endQuote": "The Google Fit API (including the REST API) will only be supported until the end of 2026. We recommend migrating to the Google Health API for cloud-based integrations or Health Connect for step tracking and mobile-first apps.",
+    "endQuote": "Over the course of 2027, Google will consolidate its consumer apps around the Google Health app. We'll start by launching the ability for Google Fit users to migrate to the Google Health app, and we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API).",
     "changesEntries": null,
     "page": "/graveyard#google-fit-apis"
   },
@@ -22603,14 +22707,14 @@ export const NOTICE_ROWS: NoticeRow[] = [
     "id": "google-fit-goals-api",
     "name": "Google Fit Goals API",
     "vendor": "Google",
-    "status": "dying",
-    "end": "2026",
-    "endPrecision": "year",
-    "endLabel": "End of support",
+    "status": "deprecated",
+    "end": null,
+    "endPrecision": null,
+    "endLabel": "Deprecation announced",
     "announced": null,
     "noticeDays": null,
-    "exclusion": "end date given only as a year",
-    "note": "Google's migration guide lists it among the features with no replacement and dates the end only to 2026.",
+    "exclusion": "no end date",
+    "note": "Google's migration guide, read 2026-12-27, lists it among the features with no replacement and gives no end date.",
     "how": null,
     "announcementUrl": null,
     "announcementQuote": null,
@@ -22623,14 +22727,14 @@ export const NOTICE_ROWS: NoticeRow[] = [
     "id": "google-fit-sensors-ble-apis",
     "name": "Google Fit Sensors API and BLE API",
     "vendor": "Google",
-    "status": "dying",
-    "end": "2026",
-    "endPrecision": "year",
-    "endLabel": "End of support",
+    "status": "deprecated",
+    "end": null,
+    "endPrecision": null,
+    "endLabel": "Deprecation announced",
     "announced": null,
     "noticeDays": null,
-    "exclusion": "end date given only as a year",
-    "note": "Google's migration guide lists both among the features with no direct replacement and dates the end only to 2026.",
+    "exclusion": "no end date",
+    "note": "Google's migration guide, read 2026-12-27, lists both among the features with no direct replacement and gives no end date.",
     "how": null,
     "announcementUrl": null,
     "announcementQuote": null,
@@ -23053,7 +23157,7 @@ export const PRICING_ROWS: PricingRow[] = [
     "line": "Production plans start at $299 a month",
     "url": "https://sahha.ai/",
     "evidenceFile": "ops/sources/evidence/pricing-sahha-api-pricing.json",
-    "freeEntry": "Every plan starts with a 30-day free trial.",
+    "freeEntry": "Each starts with a 30-day free trial.",
     "unpricedTier": "Volume pricing Unlimited projects / workspaces SLAs & Custom contracting (MSA)",
     "excluded": null,
     "pricingPage": "/pricing/sahha-api-pricing"
@@ -23078,10 +23182,10 @@ export const PRICING_ROWS: PricingRow[] = [
     "categoryLabel": "Health-data aggregators",
     "class": "no-published-price",
     "classLabel": "No published price",
-    "line": "Enterprise License For organisations that need Open Wearables built around their use case",
+    "line": "For health apps, telemedicine and care programmes, from launch to scale. Custom",
     "url": "https://openwearables.io/pricing",
     "evidenceFile": "ops/sources/evidence/pricing-health-data-aggregator-pricing.json",
-    "freeEntry": "Is Core really free? Yes. MIT license, full source, no trial window.",
+    "freeEntry": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud.",
     "unpricedTier": null,
     "excluded": null,
     "pricingPage": "/pricing/health-data-aggregator-pricing"

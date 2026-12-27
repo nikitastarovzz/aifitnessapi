@@ -85,9 +85,9 @@
     "quote": "Stryd Suunto Swim.com"
   },
   {
-    "claim": "Sahha says sources arrive on-device through Apple Health or Health Connect.",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "Sources arrive on-device through Apple Health or Health Connect — no per-brand work required."
+    "claim": "Sahha reads Suunto data from Apple Health on iOS.",
+    "url": "https://sahha.ai/integrations/suunto/",
+    "quote": "Suunto watches sync through the Suunto app into Apple Health, and Sahha reads them from there with its mobile SDK"
   },
   {
     "claim": "Capsule / Strava: Suunto names Strava and TrainingPeaks among published partners.",
@@ -108,5 +108,10 @@
     "claim": "FAQ: partners@suunto.com contact.",
     "url": "https://apizone.suunto.com/faq",
     "quote": "send an email to partners@suunto.com"
+  },
+  {
+    "claim": "Sahha has no Suunto data on Android.",
+    "url": "https://sahha.ai/integrations/suunto/",
+    "quote": "Not through Sahha today. The Suunto app doesn’t document writing to Health Connect, so on Android there is no Suunto data for Sahha to read."
   }
 ]

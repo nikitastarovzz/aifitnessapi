@@ -35,48 +35,48 @@
     "quote": "Captures user's heart rate variability (HRV) as measured by the root mean square of successive differences (RMSSD) between normal heartbeats or by standard deviation of the inter-beat intervals (SDNN)."
   },
   {
-    "claim": "Fitbit's Web API reference says its daily HRV value is RMSSD in milliseconds.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/heartrate-variability/get-hrv-summary-by-date/",
-    "quote": "The Root Mean Square of Successive Differences (RMSSD) between heart beats. It measures short-term variability in the user’s daily heart rate in milliseconds (ms)."
+    "claim": "Google Health reports HRV as RMSSD in milliseconds.",
+    "url": "https://developers.google.com/health/data-types/vitals?hl=en",
+    "quote": "Google Health reports HRV in milliseconds using the root mean square of successive differences (RMSSD) between heartbeats."
   },
   {
-    "claim": "Fitbit's HRV applies to the main sleep, the longest sleep period of the date.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/heartrate-variability/get-hrv-summary-by-date/",
-    "quote": "HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date."
+    "claim": "For Fitbit and Pixel Watch the daily value is the median RMSSD of valid 5-minute windows from the longest sleep.",
+    "url": "https://developers.google.com/health/data-types/vitals?hl=en",
+    "quote": "this field contains the median RMSSD across valid 5-minute windows from the user's main (longest) sleep session rather than a simple mean."
   },
   {
-    "claim": "Fitbit provides the HRV value at the end of a sleep period.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/heartrate-variability/get-hrv-summary-by-date/",
-    "quote": "The measurement is provided at the end of a period of sleep."
+    "claim": "Intraday HRV from Fitbit and Pixel Watch comes in 5-minute windows during sleep.",
+    "url": "https://developers.google.com/health/data-types/vitals?hl=en",
+    "quote": "Backend processing computes intraday heart-rate-variability in 5-minute windows while the user sleeps."
   },
   {
-    "claim": "Fitbit collects HRV only after at least three hours of sleep.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/heartrate-variability/get-hrv-summary-by-date/",
-    "quote": "the user must have a minimum of 3 hours of sleep."
+    "claim": "HRV needs a sleep of at least three hours with computed stages.",
+    "url": "https://developers.google.com/health/data-types/vitals?hl=en",
+    "quote": "Sleep sessions must last at least 3 hours and include computed sleep stages to produce HRV data."
   },
   {
-    "claim": "Fitbit also returns a deep-sleep RMSSD.",
-    "url": "https://dev.fitbit.com/build/reference/web-api/heartrate-variability/get-hrv-summary-by-date/",
-    "quote": "It measures short-term variability in the user’s heart rate while in deep sleep, in milliseconds (ms)."
+    "claim": "The Google Health API succeeds the Fitbit Web API.",
+    "url": "https://developers.google.com/health?hl=en",
+    "quote": "The Google Health API is the next generation of the Fitbit Web API."
   },
   {
     "claim": "Oura's API reference describes its HRV field only as an average during sleep, without naming the statistic or the unit.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Average heart rate variability during sleep."
   },
   {
     "claim": "Oura's sleep record also carries HRV samples.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Object containing heart rate variability samples."
   },
   {
     "claim": "Oura's samples carry their own sampling interval.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Interval in seconds between the sampled items."
   },
   {
     "claim": "Oura's readiness reports HRV balance as a 1 to 100 contribution, not a value in milliseconds.",
-    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json",
+    "url": "https://cloud.ouraring.com/v2/static/json/openapi-1.44.json",
     "quote": "Contribution of heart rate variability balance in range [1, 100]."
   },
   {

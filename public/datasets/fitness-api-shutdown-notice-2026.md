@@ -43,8 +43,8 @@ One row per entry of the Fitness API Graveyard (src/data/graveyard.ts). end, its
 | `name` | What was shut down or deprecated | string | 0 of 16 rows |
 | `vendor` | Who did it | string | 0 of 16 rows |
 | `status` | dead, dying or deprecated, as the graveyard records it | string | 0 of 16 rows |
-| `end` | The end date at the source's precision; null where the vendor gives none | null, string | 2 of 16 rows |
-| `endPrecision` | day, month or year; null with no end date | null, string | 2 of 16 rows |
+| `end` | The end date at the source's precision; null where the vendor gives none | null, string | 5 of 16 rows |
+| `endPrecision` | day, month or year; null with no end date | null, string | 5 of 16 rows |
 | `endLabel` | What happens on the end date, in the vendor's terms | string | 0 of 16 rows |
 | `announced` | The day the vendor published the notice, where a page read dates it; null otherwise | null, string | 13 of 16 rows |
 | `noticeDays` | Whole days from announced to end; null unless both are dates to the day | integer, null | 13 of 16 rows |

@@ -270,14 +270,14 @@
     "quote": "Base URL: https://data.kinestex.com"
   },
   {
-    "claim": "Balance and reach tests return a low, moderate or high risk level.",
-    "url": "https://www.kinestex.com/",
-    "quote": "Balance and reach tests return a low, moderate or high risk level"
+    "claim": "Balance tests return a low, moderate or high risk level.",
+    "url": "https://www.kinestex.com/docs/data-points/balance-assessments",
+    "quote": "\"low\", \"moderate\", or \"high\""
   },
   {
-    "claim": "Test results support clinical judgment and are not a diagnosis.",
+    "claim": "KinesteX's home page says it does not diagnose and leaves diagnosis to clinicians.",
     "url": "https://www.kinestex.com/",
-    "quote": "Test results support clinical judgment; they are not a diagnosis."
+    "quote": "Does it diagnose injuries? No. It measures movement. Diagnosis and treatment stay with your clinicians."
   },
   {
     "claim": "The FAQ lists 19 languages for the guided workout experience.",
@@ -437,17 +437,17 @@
   {
     "claim": "PoseTracker runs MoveNet on the phone and adds reps, angles and a form score.",
     "url": "https://www.posetracker.com/",
-    "quote": "PoseTracker runs MoveNet on the phone, so the app gets keypoints, then reps, angles and a form score."
+    "quote": "PoseTracker runs MoveNet on-device on iOS, Android and the web, and adds rep counting, joint angles and a form score on top."
   },
   {
     "claim": "PoseTracker: 17 COCO keypoints, on-device, no video upload.",
     "url": "https://www.posetracker.com/",
-    "quote": "COCO keypoints, on-device, no video upload"
+    "quote": "COCO keypoints of one person, on-device, no video upload"
   },
   {
     "claim": "PoseTracker: keypoints need no API key.",
     "url": "https://www.posetracker.com/",
-    "quote": "Keypoints need no API key."
+    "quote": "Keypoints stream on-device and need no API key."
   },
   {
     "claim": "PoseTracker's SDK covers React Native (Expo Go) and the web.",
@@ -510,14 +510,14 @@
     "quote": "Flutter-only (no first-party Flutter SDK)."
   },
   {
-    "claim": "PoseTracker's comparison describes KinesteX as a hosted camera and content embed.",
+    "claim": "PoseTracker's comparison describes KinesteX as ready-made views plus a Camera Component, on react-native-webview.",
     "url": "https://www.posetracker.com/compare/pose-estimation-sdks",
-    "quote": "Hosted camera / content embed"
+    "quote": "KinesteX ships ready-made workout, plan and challenge views, plus a Camera Component for your own UI; its React Native package runs on react-native-webview."
   },
   {
-    "claim": "PoseTracker's comparison: KinesteX and Sency often sales-led.",
+    "claim": "PoseTracker says KinesteX publishes no price list and describes usage-based pricing.",
     "url": "https://www.posetracker.com/compare/pose-estimation-sdks",
-    "quote": "KinesteX / Sency often sales-led."
+    "quote": "KinesteX does not publish a price list; its FAQ describes usage-based pricing per active user per month."
   },
   {
     "claim": "PoseTracker is developed by Movelytics SAS.",
@@ -682,6 +682,6 @@
   {
     "claim": "Hinge Health's exercise guidance uses its TrueMotion technology.",
     "url": "https://www.hingehealth.com/",
-    "quote": "Our TrueMotion technology analyzes your range of motion, delivers real-time feedback, and tracks your progress in the app"
+    "quote": "Our TrueMotion® technology analyzes your range of motion, delivers real-time feedback, and tracks your progress in the app"
   }
 ]

@@ -273,7 +273,7 @@ const MAP: Record<string, Pointer[]> = {
   "/google-fit-shutdown": [
     {
       ...SHIP_IT,
-      why: "Google Fit's end of support is one of the dated events the game puts your app through.",
+      why: "Google dropping its end-of-2026 date for Fit is one of the dated events the game puts your app through.",
     },
     {
       ...FITBIT_410,

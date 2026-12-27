@@ -7,12 +7,12 @@
   {
     "claim": "Homepage headline.",
     "url": "https://sahha.ai/",
-    "quote": "Health data for every user, wearable or not."
+    "quote": "Health data from every member. Wearable or not."
   },
   {
-    "claim": "Wearable data reconciled and deduplicated with phone data into one stream.",
+    "claim": "With a wearable connected, Sahha uses one source for each measure each day, so nothing is counted twice.",
     "url": "https://sahha.ai/",
-    "quote": "When users do have a wearable, its data is reconciled and deduplicated with phone data into one stream."
+    "quote": "Sahha uses one source for each measure each day and reports that source’s own numbers, so nothing is counted twice."
   },
   {
     "claim": "Starter $299 a month billed annually.",
@@ -42,12 +42,12 @@
   {
     "claim": "BAA starts at Pro (HIPAA (BAA) under Pro); 120-day retention.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "HIPAA (BAA) Custom tags Up to 5 projects / workspaces 120-day data retention"
+    "quote": "Up to 5 projects / workspaces 120-day data retention Signed BAA (if required)"
   },
   {
     "claim": "Every plan starts with a 30-day free trial.",
     "url": "https://sahha.ai/pricing/",
-    "quote": "Every plan starts with a 30-day free trial."
+    "quote": "Plans differ in scale and compliance, never in products. Each starts with a 30-day free trial."
   },
   {
     "claim": "Every plan: 100+ biomarkers, 5 scores, 100+ archetypes, 75+ tags, 100+ insights.",
@@ -60,19 +60,19 @@
     "quote": "The DPA is included on every plan. A BAA is included from Pro."
   },
   {
-    "claim": "800+ devices across 165 integrations.",
-    "url": "https://sahha.ai/integrations/",
-    "quote": "800+ devices across 165 integrations"
+    "claim": "800+ devices across 172 sources.",
+    "url": "https://sahha.ai/",
+    "quote": "800+ devices across 172 sources, including Apple Health, Health Connect, Samsung Health, Fitbit, Oura, WHOOP, and Polar."
   },
   {
     "claim": "Sources arrive on-device through Apple Health or Health Connect.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "Sources arrive on-device through Apple Health or Health Connect"
+    "quote": "the Sahha SDK in your iOS or Android app reads Apple Health and Health Connect, where the brand’s own app writes its data."
   },
   {
-    "claim": "For select providers Sahha also connects directly through their cloud API.",
+    "claim": "Sahha connects in the cloud to Garmin, Oura, Polar, WHOOP and Withings.",
     "url": "https://sahha.ai/integrations/",
-    "quote": "For select providers, Sahha also connects directly through their cloud API"
+    "quote": "Garmin, Oura, Polar, WHOOP and Withings also connect in the cloud: Sahha reads the brand’s API server-side, with no mobile app needed."
   },
   {
     "claim": "Docs list three direct cloud integrations, Garmin, Oura and WHOOP, all marked \"GA\" as of 2026-11-18.",
@@ -90,19 +90,19 @@
     "quote": "Create an app with the provider"
   },
   {
-    "claim": "Homepage FAQ offers partner cloud connections without the beta caveat.",
+    "claim": "Homepage FAQ names Dexcom as a partner cloud, against Sahha's own Dexcom page.",
     "url": "https://sahha.ai/",
-    "quote": "connect a partner cloud like Garmin, Oura, WHOOP, or Dexcom directly, with no mobile app required"
+    "quote": "connect a partner cloud like Oura, WHOOP, or Dexcom directly, with no mobile app required"
   },
   {
     "claim": "Backfill up to 30 days on connect.",
     "url": "https://sahha.ai/",
-    "quote": "Sahha backfills up to 30 days on connect"
+    "quote": "Scores from day one, with up to 30 days of history"
   },
   {
     "claim": "Sandbox with sample profiles.",
     "url": "https://sahha.ai/",
-    "quote": "Pre-populated profiles with months of realistic history."
+    "quote": "A separate sandbox with its own keys, and sample profiles that already have data."
   },
   {
     "claim": "Scores are simple 0-1 scores with explainable factors.",
@@ -172,27 +172,27 @@
   {
     "claim": "Terra Quick Start: 100,000 Unified API credits a month that reset monthly.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "100,000 included Unified API credits that reset monthly"
+    "quote": "The plan includes 100,000 Unified API credits each month."
   },
   {
     "claim": "Credits do not roll over.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "Unified API credits reset to 100,000 each billing period and do not roll over."
+    "quote": "Credits reset to 100,000 each billing period and don’t roll over."
   },
   {
     "claim": "200 Unified API credits per active authentication per month.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "200 Unified API credits per active authentication per month"
+    "quote": "200 credits each per month."
   },
   {
     "claim": "Active authentication is one connected source for one user (bill grows per source).",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "An active authentication represents an end-user's wearable, sensor, or fitness app that has been authenticated with Terra"
+    "quote": "An end user’s wearable, sensor or fitness app connected to Terra, which they haven’t disconnected."
   },
   {
     "claim": "First 400 events per active authentication free.",
     "url": "https://docs.tryterra.co/unified-api/pricing",
-    "quote": "The first 400 events per active authentication are free."
+    "quote": "Each active authentication adds 400 events to your account’s allowance for the month. Events beyond the allowance cost 0.5 credits each."
   },
   {
     "claim": "Extra credits at $0.005 up to 1,000,000.",
@@ -292,17 +292,17 @@
   {
     "claim": "Core $0 Forever, self-hosted.",
     "url": "https://openwearables.io/pricing",
-    "quote": "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever"
+    "quote": "For developers who build and run it themselves. $0 Forever MIT licence"
   },
   {
-    "claim": "Open Wearables Core is under the MIT license.",
+    "claim": "\"Is Core really free?\" \"Yes. MIT licence and the full source.\"",
     "url": "https://openwearables.io/pricing",
-    "quote": "Is Core really free? Yes. MIT license, full source, no trial window."
+    "quote": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud."
   },
   {
     "claim": "Runs in your own cloud account.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Each path runs the same open-source core in your own cloud account."
+    "quote": "The platform sits in your cloud account, under your credentials."
   },
   {
     "claim": "Health scores are \"an add-on to Core and included in Enterprise\".",
@@ -327,11 +327,26 @@
   {
     "claim": "Open Wearables Enterprise is \"Custom\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "Enterprise License For organisations that need Open Wearables built around their use case, with the security and support a production product requires. Custom"
+    "quote": "For health apps, telemedicine and care programmes, from launch to scale. Custom"
   },
   {
     "claim": "The docs' supported-providers table does not list Dexcom.",
     "url": "https://docs.sahha.ai/docs/connect/integrations",
     "quote": "Provider Slug Device Connection Status Garmin garmin Watch Cloud OAuth GA Garmin approval required Oura oura Ring Cloud OAuth GA self sign-up WHOOP whoop Band Cloud OAuth GA self sign-up Samsung Health — Phone / watch On-device SDK Coming soon collected via the SDK"
+  },
+  {
+    "claim": "Sahha reads lab-report PDFs and photos into standard markers.",
+    "url": "https://sahha.ai/",
+    "quote": "Lab report PDFs and photos, read into standard markers."
+  },
+  {
+    "claim": "Sahha's Dexcom page says it does not use the Dexcom API.",
+    "url": "https://sahha.ai/integrations/dexcom/",
+    "quote": "Sahha does not use the Dexcom API."
+  },
+  {
+    "claim": "The trial needs a card.",
+    "url": "https://sahha.ai/pricing/",
+    "quote": "You add a card when you sign up, and nothing is charged until the trial ends."
   }
 ]

@@ -289,7 +289,7 @@ export default async function BadgesPage() {
             . Every date is one of those two records&rsquo; own, at the precision the source gives: the count runs to
             00:00 UTC on a stated day, or to the last day of a stated month or year, and says which under the number.
             A stone&rsquo;s widget quotes the vendor; a product&rsquo;s widget shows whether its entry is confirmed or
-            reported. Once a date passes, the widget says how long ago, rather than disappearing from your page.
+            reported. Once a date passes, the widget says how long ago, rather than disappearing from your page. If a vendor withdraws its date, as Google did for Google Fit in December 2026, the widget says no end date is published.
           </p>
           <div className="mt-5 space-y-3">
             {countdownTargets().map((t) => (

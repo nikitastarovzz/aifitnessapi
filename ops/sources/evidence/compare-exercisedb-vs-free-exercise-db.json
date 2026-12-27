@@ -95,14 +95,14 @@
     "quote": "\"required\": ["
   },
   {
-    "claim": "The README lists force, mechanic and equipment as incomplete in some files.",
+    "claim": "The README says not to assume the exercise images are public domain.",
     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
-    "quote": "The following fields are incomplete in _some_ `JSON` files and in such have had to allow `null` in [schema.json](./schema.json)"
+    "quote": "Do not assume they are public domain; review copyright ownership before using them in commercial or public-facing projects"
   },
   {
     "claim": "The README notes a small number of duplicate images.",
     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
-    "quote": "There are also a small number of duplicate images eg."
+    "quote": "There are a small number of duplicate images eg."
   },
   {
     "claim": "Muscles come from a fixed list of 17 values (the enum runs abdominals ... triceps).",
@@ -117,7 +117,7 @@
   {
     "claim": "You can fetch the combined JSON and images from raw GitHub URLs as the README describes, prefixing image paths with the exercises/ raw URL.",
     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
-    "quote": "prefix any of image path's contained in the `JSON` with `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/` to get a hosted version of the image"
+    "quote": "prefix any of the image paths contained in the `JSON` with `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/` to get a hosted version of the image"
   },
   {
     "claim": "You can clone the repo and use the JSON files and images locally.",
@@ -146,12 +146,12 @@
   },
   {
     "claim": "The repository's LICENSE.md is the Unlicense, which dedicates the work to the public domain.",
-    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE",
     "quote": "This is free and unencumbered software released into the public domain."
   },
   {
     "claim": "The Unlicense permits any use, commercial or not.",
-    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/LICENSE",
     "quote": "distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means."
   },
   {
@@ -228,5 +228,10 @@
     "claim": "The README links separate terms of use, which we could not open.",
     "url": "https://raw.githubusercontent.com/ExerciseDB/exercisedb-api/main/README.md",
     "quote": "Terms Of Use"
+  },
+  {
+    "claim": "The exercise data (JSON) is what the Unlicense covers.",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md",
+    "quote": "* **Exercise Data (JSON):** Released into the public domain under [The Unlicense](LICENSE)"
   }
 ]

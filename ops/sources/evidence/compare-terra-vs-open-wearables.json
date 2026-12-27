@@ -222,22 +222,22 @@
   {
     "claim": "Open Wearables: Core \"$0 Forever\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "For engineering teams that set up and run Open Wearables themselves, with community support. $0 Forever"
+    "quote": "For developers who build and run it themselves. $0 Forever MIT licence"
   },
   {
-    "claim": "Open Wearables: a one-time Deployment service \"From $4,800\" (2026-11-18); no Pro plan listed.",
-    "url": "https://openwearables.io/pricing",
-    "quote": "From $4,800, one-time. Production and staging in your cloud and region, providers onboarded under your credentials."
+    "claim": "Open Wearables: a one-time Deployment service from $4,800, per its FAQ.",
+    "url": "https://openwearables.io/faq",
+    "quote": "Deployment starts at $4,800 and Integration at $9,600, both one-time."
   },
   {
     "claim": "Open Wearables: Enterprise \"Custom\", a license.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Enterprise License For organisations that need Open Wearables built around their use case, with the security and support a production product requires. Custom"
+    "quote": "For health apps, telemedicine and care programmes, from launch to scale. Custom"
   },
   {
     "claim": "Open Wearables: Enterprise \"Custom\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "Enterprise Run at scale, fully supported. Custom License"
+    "quote": "For health apps, telemedicine and care programmes, from launch to scale. Custom"
   },
   {
     "claim": "Open Wearables Dexcom: \"Not in the open-source project today\"; continuous glucose on its roadmap.",
@@ -247,12 +247,12 @@
   {
     "claim": "Open Wearables delivery: its API.",
     "url": "https://openwearables.io/pricing",
-    "quote": "One API across cloud and on-device sources"
+    "quote": "One Wearable API for cloud and on-device data"
   },
   {
-    "claim": "Open Wearables: an MCP server in Core.",
+    "claim": "Open Wearables: \"Developer portal and MCP server\" in Core.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Admin panel and MCP server"
+    "quote": "Developer portal and MCP server"
   },
   {
     "claim": "Open Wearables: signed outbound webhooks with retries.",
@@ -290,9 +290,9 @@
     "quote": "Deployment starts at $4,800 and Integration at $9,600, both one-time."
   },
   {
-    "claim": "Enterprise adds \"SLA production support from a named team\".",
+    "claim": "Enterprise adds \"Support managing your whole infrastructure, from monitoring to upgrades\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "SLA production support from a named team"
+    "quote": "Support managing your whole infrastructure, from monitoring to upgrades"
   },
   {
     "claim": "FAQ: \"Do we need our own developer account with each provider?\" \"Yes. The app is registered in your name\".",
@@ -320,9 +320,9 @@
     "quote": "Do you hold SOC 2 or ISO 27001? No. The deployment runs inside your certified environment"
   },
   {
-    "claim": "\"Is Core really free?\" \"Yes. MIT license, full source, no trial window.\"",
+    "claim": "\"Is Core really free?\" \"Yes. MIT licence and the full source.\"",
     "url": "https://openwearables.io/pricing",
-    "quote": "Is Core really free? Yes. MIT license, full source, no trial window."
+    "quote": "Is Core really free? Yes. MIT licence and the full source. You pay only for your own cloud."
   },
   {
     "claim": "\"Enterprise is a license rather than a per-user price\".",
@@ -335,9 +335,9 @@
     "quote": "Where you self-host on Core, there is no processing for us to agree to, because we never touch it."
   },
   {
-    "claim": "Core includes an \"Admin panel and MCP server\".",
+    "claim": "Core includes a \"Developer portal and MCP server\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "Admin panel and MCP server"
+    "quote": "Developer portal and MCP server"
   },
   {
     "claim": "\"point the MCP server at your deployment so an assistant can look things up in plain language without you writing the retrieval layer.\"",
@@ -385,9 +385,9 @@
     "quote": "Several of them hold certifications we do not."
   },
   {
-    "claim": "Open Wearables Enterprise lists \"Full security support, with a signed DPA and BAA\".",
+    "claim": "Open Wearables Enterprise lists \"Security hardening and patches, DPA and BAA signed\".",
     "url": "https://openwearables.io/pricing",
-    "quote": "Full security support, with a signed DPA and BAA"
+    "quote": "Security hardening and patches, DPA and BAA signed"
   },
   {
     "claim": "Open Wearables holds neither SOC 2 nor ISO 27001.",
@@ -400,13 +400,23 @@
     "quote": "It deploys with Docker Compose to start and infrastructure as code for production."
   },
   {
-    "claim": "Health scores and other modules are add-ons to Core; Enterprise includes all of them.",
+    "claim": "Open Wearables: health scores and the other licensed modules come with Enterprise.",
     "url": "https://openwearables.io/pricing",
-    "quote": "Health scores, the health agent, the care panel and the other modules can each be added to Core on their own. Enterprise includes all of them."
+    "quote": "Health scores, AI insights, the care dashboard and the Connect App under your brand come with Enterprise. If you need only one of them, contact us"
   },
   {
     "claim": "FAQ: Momentum maintains it.",
     "url": "https://openwearables.io/compare",
     "quote": "Momentum, a healthcare software development company."
+  },
+  {
+    "claim": "CGMs and medical devices come with Enterprise.",
+    "url": "https://openwearables.io/pricing",
+    "quote": "CGMs such as Dexcom and FreeStyle Libre, and medical devices such as Omron blood pressure monitors and Accu-Chek glucose meters, come with Enterprise."
+  },
+  {
+    "claim": "The same FAQ still calls health scores an add-on to Core.",
+    "url": "https://openwearables.io/faq",
+    "quote": "Health scores are an add-on to Core and included in Enterprise."
   }
 ]

@@ -11,7 +11,7 @@
  * Reads:
  *   free-exercise-db (yuhonas/free-exercise-db on GitHub, Unlicense): schema.json
  *     (the category, equipment and muscle enums), dist/exercises.json (every
- *     exercise name) and LICENSE.md.
+ *     exercise name) and LICENSE.
  *   wger (wger.de REST API v2): /exercisecategory/, /equipment/, /muscle/, and
  *     the project README's License section on GitHub.
  *   ExerciseDB v1 (oss.exercisedb.dev, the open v1 API): /api/v1/bodyparts,
@@ -62,7 +62,7 @@ const RAW = "https://raw.githubusercontent.com";
 const SOURCES = {
   "fedb-schema": { database: "free-exercise-db", title: "free-exercise-db schema.json", url: `${RAW}/yuhonas/free-exercise-db/main/schema.json`, page: "https://github.com/yuhonas/free-exercise-db/blob/main/schema.json", json: true },
   "fedb-exercises": { database: "free-exercise-db", title: "free-exercise-db dist/exercises.json", url: `${RAW}/yuhonas/free-exercise-db/main/dist/exercises.json`, page: "https://github.com/yuhonas/free-exercise-db/blob/main/dist/exercises.json", json: true },
-  "fedb-license": { database: "free-exercise-db", title: "free-exercise-db LICENSE.md", url: `${RAW}/yuhonas/free-exercise-db/main/LICENSE.md`, page: "https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md" },
+  "fedb-license": { database: "free-exercise-db", title: "free-exercise-db LICENSE", url: `${RAW}/yuhonas/free-exercise-db/main/LICENSE`, page: "https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE" },
   "wger-categories": { database: "wger", title: "wger REST API: exercise categories", url: "https://wger.de/api/v2/exercisecategory/?format=json", page: "https://wger.de/api/v2/exercisecategory/", json: true },
   "wger-equipment": { database: "wger", title: "wger REST API: equipment", url: "https://wger.de/api/v2/equipment/?format=json", page: "https://wger.de/api/v2/equipment/", json: true },
   "wger-muscles": { database: "wger", title: "wger REST API: muscles", url: "https://wger.de/api/v2/muscle/?format=json", page: "https://wger.de/api/v2/muscle/", json: true },
@@ -199,7 +199,7 @@ async function main() {
 
   // Licenses, each with the line that states it.
   const fedbLicense = text["fedb-license"].split("\n")[0].trim();
-  if (!/public domain/i.test(fedbLicense)) fail(`free-exercise-db LICENSE.md first line changed: ${fedbLicense}`);
+  if (!/public domain/i.test(fedbLicense)) fail(`free-exercise-db LICENSE first line changed: ${fedbLicense}`);
   const wgerData = (text["wger-readme"].match(/^\* Exercise\/Ingredient Data: .+$/m) ?? [])[0];
   if (!wgerData) fail("wger README has no Exercise/Ingredient Data license line");
   const edbLicense = text["edb-license"].split("\n").map((l) => l.trim()).find(Boolean);

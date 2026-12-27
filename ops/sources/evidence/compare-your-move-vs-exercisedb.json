@@ -1,8 +1,8 @@
 [
   {
-    "claim": "Your Move's README states 2,005+ exercises and 2,600+ HD videos filmed with trainers and physiotherapists.",
+    "claim": "Your Move's README states 2,200+ exercises and 2,600+ HD videos.",
     "url": "https://raw.githubusercontent.com/ymove-app/exercise-api/main/README.md",
-    "quote": "2,005+ exercises and 2,600+ HD videos**, filmed with trainers and physiotherapists"
+    "quote": "2,200+ exercises and 2,600+ HD videos**, filmed with trainers and physiotherapists"
   },
   {
     "claim": "Every exercise ships with HD video as HLS and MP4, per the README.",
@@ -25,9 +25,9 @@
     "quote": "v 2.8.0 2026-10-30"
   },
   {
-    "claim": "A product FAQ says 31 equipment types.",
+    "claim": "The product FAQ says 37 equipment types",
     "url": "https://ymove.app/exercise-api",
-    "quote": "covering 15 muscle groups and 31 equipment types"
+    "quote": "covering 15 muscle groups and 37 equipment types"
   },
   {
     "claim": "The README says 37 equipment types.",
@@ -87,7 +87,7 @@
   {
     "claim": "The docs say Trial and Starter are watermarked, Pro and Enterprise clean.",
     "url": "https://ymove.app/exercise-api/docs",
-    "quote": "Trial and Starter plans receive watermarked videos. Pro and Enterprise plans receive clean, unwatermarked videos."
+    "quote": "Trial and Starter plans receive watermarked videos. Pro, Scale, Growth and Enterprise receive clean, unwatermarked videos."
   },
   {
     "claim": "No resale or redistribution of the videos.",

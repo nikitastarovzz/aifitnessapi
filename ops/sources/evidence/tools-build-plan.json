@@ -22,6 +22,6 @@
   {
     "claim": "Build plan and PRD edge case: Google Fit is not a foundation to build on.",
     "url": "https://developer.android.com/health-and-fitness/health-connect/migration/fit?hl=en",
-    "quote": "The Google Fit API (including the REST API) will only be supported until the end of 2026."
+    "quote": "we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API)."
   }
 ]
