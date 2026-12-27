@@ -4,7 +4,7 @@
  * after scripts/search-pull.mjs (the weekly live pull).
  *
  * What developers searched for about each product in the API directory, in
- * the 28 days 2026-11-20 to 2026-12-17: impressions of the
+ * the 28 days 2026-11-27 to 2026-12-24: impressions of the
  * disclosed queries naming the product, per engine and never added together,
  * and the pages on this site those queries surfaced, with up to three of the
  * queries each. Selection and filtering rules are in the script's header.
@@ -15,12 +15,12 @@ export type DemandEngine = "Google" | "Bing" | "Google and Bing";
 export type DemandPage = { href: string; queries: { q: string; engine: DemandEngine }[] };
 export type ApiDemand = { google: number; bing: number; pages: DemandPage[] };
 
-export const API_DEMAND_RANGE = {"start":"2026-11-20","end":"2026-12-17"} as const;
+export const API_DEMAND_RANGE = {"start":"2026-11-27","end":"2026-12-24"} as const;
 
 export const API_DEMAND: Record<string, ApiDemand> = {
   "fitbit": {
-    "google": 68,
-    "bing": 34,
+    "google": 48,
+    "bing": 39,
     "pages": [
       {
         "href": "/fitbit-api-shutdown",
@@ -31,23 +31,6 @@ export const API_DEMAND: Record<string, ApiDemand> = {
           },
           {
             "q": "fitbit web api",
-            "engine": "Google"
-          },
-          {
-            "q": "fitbit developer",
-            "engine": "Google"
-          }
-        ]
-      },
-      {
-        "href": "/fitness-apis/wearable-data-apis",
-        "queries": [
-          {
-            "q": "fitbit vs ikea",
-            "engine": "Google"
-          },
-          {
-            "q": "ikea vs fitbit",
             "engine": "Google"
           }
         ]
@@ -86,15 +69,15 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     ]
   },
   "garmin": {
-    "google": 211,
-    "bing": 51,
+    "google": 148,
+    "bing": 46,
     "pages": [
       {
         "href": "/integrate/garmin-api",
         "queries": [
           {
             "q": "garmin api",
-            "engine": "Google and Bing"
+            "engine": "Google"
           },
           {
             "q": "garmin connect api",
@@ -103,6 +86,19 @@ export const API_DEMAND: Record<string, ApiDemand> = {
           {
             "q": "garmin api developer",
             "engine": "Google"
+          }
+        ]
+      },
+      {
+        "href": "/pt-br/integrate/garmin-api",
+        "queries": [
+          {
+            "q": "api garmin connect",
+            "engine": "Bing"
+          },
+          {
+            "q": "garmin api",
+            "engine": "Bing"
           }
         ]
       },
@@ -124,10 +120,10 @@ export const API_DEMAND: Record<string, ApiDemand> = {
         ]
       },
       {
-        "href": "/pt-br/integrate/garmin-api",
+        "href": "/compare/whoop-vs-garmin",
         "queries": [
           {
-            "q": "api garmin connect",
+            "q": "garmin api and whopo api difference",
             "engine": "Bing"
           }
         ]
@@ -150,15 +146,6 @@ export const API_DEMAND: Record<string, ApiDemand> = {
         ]
       },
       {
-        "href": "/compare/whoop-vs-garmin",
-        "queries": [
-          {
-            "q": "garmin api and whopo api difference",
-            "engine": "Bing"
-          }
-        ]
-      },
-      {
         "href": "/libraries/compare/garminconnect-vs-garth",
         "queries": [
           {
@@ -171,7 +158,7 @@ export const API_DEMAND: Record<string, ApiDemand> = {
   },
   "oura": {
     "google": 22,
-    "bing": 14,
+    "bing": 18,
     "pages": [
       {
         "href": "/integrate/oura-api",
@@ -189,12 +176,21 @@ export const API_DEMAND: Record<string, ApiDemand> = {
             "engine": "Google"
           }
         ]
+      },
+      {
+        "href": "/own-your-data/oura-export",
+        "queries": [
+          {
+            "q": "oura membership hub",
+            "engine": "Bing"
+          }
+        ]
       }
     ]
   },
   "whoop": {
-    "google": 70,
-    "bing": 28,
+    "google": 33,
+    "bing": 8,
     "pages": [
       {
         "href": "/compare/apple-watch-vs-whoop",
@@ -205,10 +201,6 @@ export const API_DEMAND: Record<string, ApiDemand> = {
           },
           {
             "q": "whoop vs apple watch",
-            "engine": "Google"
-          },
-          {
-            "q": "is a whoop better than an apple watch?",
             "engine": "Google"
           }
         ]
@@ -221,11 +213,7 @@ export const API_DEMAND: Record<string, ApiDemand> = {
             "engine": "Google"
           },
           {
-            "q": "whoop api",
-            "engine": "Bing"
-          },
-          {
-            "q": "whoop developer",
+            "q": "whoop developer program",
             "engine": "Google"
           }
         ]
@@ -233,8 +221,8 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     ]
   },
   "strava": {
-    "google": 69,
-    "bing": 13,
+    "google": 56,
+    "bing": 15,
     "pages": [
       {
         "href": "/integrate/strava-api",
@@ -256,8 +244,8 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     ]
   },
   "polar": {
-    "google": 52,
-    "bing": 21,
+    "google": 28,
+    "bing": 23,
     "pages": [
       {
         "href": "/integrate/polar-api",
@@ -279,8 +267,8 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     ]
   },
   "healthkit": {
-    "google": 319,
-    "bing": 58,
+    "google": 228,
+    "bing": 48,
     "pages": [
       {
         "href": "/compare/cliniko-vs-healthkit",
@@ -322,28 +310,6 @@ export const API_DEMAND: Record<string, ApiDemand> = {
         ]
       },
       {
-        "href": "/compliance/app-store-health-data-rules",
-        "queries": [
-          {
-            "q": "healthkit permissions",
-            "engine": "Google"
-          },
-          {
-            "q": "healthkit apple",
-            "engine": "Google"
-          }
-        ]
-      },
-      {
-        "href": "/healthkit-identifiers/sleep-analysis",
-        "queries": [
-          {
-            "q": "healthkit sleep tracker",
-            "engine": "Google"
-          }
-        ]
-      },
-      {
         "href": "/healthkit-identifiers",
         "queries": [
           {
@@ -351,12 +317,21 @@ export const API_DEMAND: Record<string, ApiDemand> = {
             "engine": "Google"
           }
         ]
+      },
+      {
+        "href": "/compliance/app-store-health-data-rules",
+        "queries": [
+          {
+            "q": "healthkit apple",
+            "engine": "Google"
+          }
+        ]
       }
     ]
   },
   "health-connect": {
-    "google": 30,
-    "bing": 59,
+    "google": 17,
+    "bing": 67,
     "pages": [
       {
         "href": "/test/health-connect-test-data",
@@ -377,14 +352,10 @@ export const API_DEMAND: Record<string, ApiDemand> = {
         ]
       },
       {
-        "href": "/health-connect-api/permission-ui-guidelines",
+        "href": "/compliance/google-play-health-connect-publishing-requirements",
         "queries": [
           {
-            "q": "explain how the health connect app syncs data and manages permissions",
-            "engine": "Google"
-          },
-          {
-            "q": "health connect permissions",
+            "q": "health connect api",
             "engine": "Google"
           }
         ]
@@ -395,15 +366,6 @@ export const API_DEMAND: Record<string, ApiDemand> = {
           {
             "q": "flutter healthconnect",
             "engine": "Bing"
-          }
-        ]
-      },
-      {
-        "href": "/compliance/google-play-health-connect-publishing-requirements",
-        "queries": [
-          {
-            "q": "health connect api",
-            "engine": "Google"
           }
         ]
       },
@@ -419,8 +381,8 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     ]
   },
   "terra": {
-    "google": 79,
-    "bing": 13,
+    "google": 53,
+    "bing": 15,
     "pages": [
       {
         "href": "/integrate/terra-api",
@@ -434,7 +396,7 @@ export const API_DEMAND: Record<string, ApiDemand> = {
             "engine": "Google"
           },
           {
-            "q": "terra integration",
+            "q": "terra wearable api",
             "engine": "Google"
           }
         ]
@@ -444,10 +406,6 @@ export const API_DEMAND: Record<string, ApiDemand> = {
         "queries": [
           {
             "q": "terra api alternative",
-            "engine": "Google"
-          },
-          {
-            "q": "terra wearable api",
             "engine": "Google"
           }
         ]
@@ -468,8 +426,8 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     ]
   },
   "junction": {
-    "google": 10,
-    "bing": 6,
+    "google": 8,
+    "bing": 8,
     "pages": [
       {
         "href": "/fitness-apis/terra-vs-vital",
@@ -483,13 +441,13 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     ]
   },
   "rook": {
-    "google": 60,
+    "google": 46,
     "bing": 10,
     "pages": []
   },
   "spike": {
-    "google": 15,
-    "bing": 10,
+    "google": 11,
+    "bing": 8,
     "pages": [
       {
         "href": "/compare/terra-vs-spike",
@@ -512,7 +470,7 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     ]
   },
   "nutritionix": {
-    "google": 16,
+    "google": 13,
     "bing": 2,
     "pages": [
       {
@@ -556,7 +514,7 @@ export const API_DEMAND: Record<string, ApiDemand> = {
   },
   "usda-fdc": {
     "google": 2,
-    "bing": 4,
+    "bing": 2,
     "pages": [
       {
         "href": "/fitness-apis/nutrition-apis",
@@ -571,12 +529,12 @@ export const API_DEMAND: Record<string, ApiDemand> = {
   },
   "open-food-facts": {
     "google": 1,
-    "bing": 2,
+    "bing": 0,
     "pages": []
   },
   "exercisedb": {
-    "google": 73,
-    "bing": 0,
+    "google": 60,
+    "bing": 2,
     "pages": [
       {
         "href": "/pricing/exercise-database-api-pricing",
@@ -612,7 +570,7 @@ export const API_DEMAND: Record<string, ApiDemand> = {
   },
   "wger": {
     "google": 0,
-    "bing": 7,
+    "bing": 9,
     "pages": []
   },
   "your-move": {
@@ -657,7 +615,7 @@ export const API_DEMAND: Record<string, ApiDemand> = {
   },
   "mediapipe": {
     "google": 6,
-    "bing": 98,
+    "bing": 118,
     "pages": [
       {
         "href": "/compare/ml-kit-vs-mediapipe",
@@ -676,11 +634,11 @@ export const API_DEMAND: Record<string, ApiDemand> = {
             "engine": "Bing"
           },
           {
-            "q": "mediapipe heavy",
+            "q": "mediapipe pose landmarker lite",
             "engine": "Bing"
           },
           {
-            "q": "mediapipe pose landmarker lite",
+            "q": "mediapipe pose landmarker heavy",
             "engine": "Bing"
           }
         ]
@@ -688,10 +646,6 @@ export const API_DEMAND: Record<string, ApiDemand> = {
       {
         "href": "/compare/mediapipe-vs-yolo-pose",
         "queries": [
-          {
-            "q": "yolo vs mediapipe",
-            "engine": "Bing"
-          },
           {
             "q": "mediapipe vs yolo",
             "engine": "Bing"
@@ -706,7 +660,7 @@ export const API_DEMAND: Record<string, ApiDemand> = {
     "pages": []
   },
   "apple-vision": {
-    "google": 15,
+    "google": 11,
     "bing": 2,
     "pages": [
       {
