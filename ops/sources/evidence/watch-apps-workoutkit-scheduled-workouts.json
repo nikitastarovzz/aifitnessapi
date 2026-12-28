@@ -1,0 +1,77 @@
+[
+ {
+  "claim": "Apple's abstract for WorkoutKit.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "Create, preview, and sync workout compositions to the Workout app."
+ },
+ {
+  "claim": "CustomWorkout, in Apple's words.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "A structured interval workout with a series of steps containing custom goals and alerts"
+ },
+ {
+  "claim": "SingleGoalWorkout.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "A workout with a single goal, such as distance, energy, or time"
+ },
+ {
+  "claim": "PacerWorkout.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "A workout with distance and time goals"
+ },
+ {
+  "claim": "SwimBikeRunWorkout.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "A workout that allows triathletes to seamlessly transition between swim, bike, and run activities"
+ },
+ {
+  "claim": "What a plan provides.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "which provides methods for previewing, syncing, or exporting the plan."
+ },
+ {
+  "claim": "Scheduling with permission.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "create and maintain a workout schedule and, with the user’s permission, sync scheduled compositions to Apple Watch."
+ },
+ {
+  "claim": "Where scheduled compositions appear.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "These compositions appear in a dedicated space in the Workout app and include your app’s icon and name."
+ },
+ {
+  "claim": "Health data lives in HealthKit.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit.json",
+  "quote": "To access health data for the workout, see the"
+ },
+ {
+  "claim": "WorkoutPlan, in Apple's words.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit/workoutplan.json",
+  "quote": "A wrapper around a workout object that your app can use to open the object in Workout or schedule it for later."
+ },
+ {
+  "claim": "openInWorkoutApp, in Apple's words.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit/workoutplan/openinworkoutapp().json",
+  "quote": "Opens the workout in Workout on Apple Watch."
+ },
+ {
+  "claim": "isSupported.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit/workoutscheduler.json",
+  "quote": "A Boolean value that indicates whether the current device supports scheduled workouts."
+ },
+ {
+  "claim": "scheduledWorkouts.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit/workoutscheduler.json",
+  "quote": "An array of all the workouts scheduled by your app."
+ },
+ {
+  "claim": "maxAllowedScheduledWorkoutCount.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit/workoutscheduler.json",
+  "quote": "The maximum number of workouts your app can schedule."
+ },
+ {
+  "claim": "markComplete.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/workoutkit/workoutscheduler.json",
+  "quote": "Marks the workout as complete."
+ }
+]
