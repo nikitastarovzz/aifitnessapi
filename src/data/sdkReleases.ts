@@ -35,7 +35,7 @@ export type SdkRepo = {
 };
 
 /** The date CI last reached the GitHub API. */
-export const SDK_CHECKED_ON = "2026-12-21";
+export const SDK_CHECKED_ON = "2026-12-28";
 
 export const SDK_REPOS: SdkRepo[] = [
   {
@@ -44,7 +44,7 @@ export const SDK_REPOS: SdkRepo[] = [
     "why": "The most-used bridge from React Native to Apple HealthKit. Its releases are where HealthKit type support arrives for RN apps.",
     "covers": "Apple HealthKit",
     "url": "https://github.com/agencyenterprise/react-native-health",
-    "stars": 1164,
+    "stars": 1162,
     "archived": false,
     "pushedAt": "2026-04-27",
     "releases": [
@@ -91,9 +91,9 @@ export const SDK_REPOS: SdkRepo[] = [
     "why": "The React Native wrapper for Android Health Connect, supporting both the old and new RN architectures.",
     "covers": "Android Health Connect",
     "url": "https://github.com/matinzd/react-native-health-connect",
-    "stars": 428,
+    "stars": 429,
     "archived": false,
-    "pushedAt": "2026-12-18",
+    "pushedAt": "2026-12-23",
     "releases": [
       {
         "tag": "v6.0.0",
