@@ -1,12 +1,12 @@
 {
   "generatedBy": "scripts/build-deprecation-rules.mjs",
   "site": "https://aifitnessapi.com",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "inputs": {
     "graveyard": "2026-12-27",
     "fitbitWebApi": "2026-11-05",
     "googleHealthApi": "2026-12-23",
-    "libraries": "2026-12-22",
+    "libraries": "2026-12-29",
     "signatures": "2026-12-23"
   },
   "counts": {
@@ -5978,7 +5978,7 @@
           "publisher": "npm registry",
           "quote": "registry description: \"A React Native bridge module for interacting with Google Fit\"",
           "literal": "react-native-google-fit",
-          "checkedOn": "2026-12-22",
+          "checkedOn": "2026-12-29",
           "via": "direct"
         }
       ],
@@ -6017,7 +6017,7 @@
           "publisher": "PyPI",
           "quote": "registry description: \"Fitbit API Wrapper.\"",
           "literal": "fitbit",
-          "checkedOn": "2026-12-22",
+          "checkedOn": "2026-12-29",
           "via": "direct"
         }
       ],

@@ -63,7 +63,7 @@ export type Library = {
 };
 
 /** The date this file was last written from a successful run. */
-export const LIBRARIES_FETCHED_ON = "2026-12-22";
+export const LIBRARIES_FETCHED_ON = "2026-12-29";
 
 /** Rows the generator expects; it refuses to write fewer. */
 export const LIBRARIES_EXPECTED_ROWS = 20;
@@ -103,16 +103,16 @@ export const LIBRARIES: Library[] = [
     "repo": "agencyenterprise/react-native-healthkit",
     "repoFullName": "agencyenterprise/react-native-health",
     "repoStats": {
-      "stars": 1164,
+      "stars": 1162,
       "openIssues": 157,
       "pushedAt": "2026-04-27",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2024-10-15",
       "sha": "84d946aad6f2",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -152,15 +152,15 @@ export const LIBRARIES: Library[] = [
     "repoFullName": "kingstinct/react-native-healthkit",
     "repoStats": {
       "stars": 723,
-      "openIssues": 24,
-      "pushedAt": "2026-12-03",
+      "openIssues": 26,
+      "pushedAt": "2026-12-23",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
-      "date": "2026-12-03",
-      "sha": "8a7196fbb830",
-      "checkedOn": "2026-12-22"
+      "date": "2026-12-23",
+      "sha": "e497ef2e41ac",
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -203,16 +203,16 @@ export const LIBRARIES: Library[] = [
     "repo": "matinzd/react-native-health-connect",
     "repoFullName": "matinzd/react-native-health-connect",
     "repoStats": {
-      "stars": 428,
-      "openIssues": 9,
-      "pushedAt": "2026-12-18",
+      "stars": 429,
+      "openIssues": 11,
+      "pushedAt": "2026-12-23",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-12-18",
       "sha": "b3d9d23698d1",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -256,12 +256,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 1,
       "pushedAt": "2026-08-01",
       "archived": true,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-08-01",
       "sha": "36856dff8cfc",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -303,12 +303,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 6,
       "pushedAt": "2026-11-13",
       "archived": true,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-13",
       "sha": "244504d70390",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -353,12 +353,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 6,
       "pushedAt": "2026-09-23",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-09-23",
       "sha": "7666a54bf3a2",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -401,14 +401,14 @@ export const LIBRARIES: Library[] = [
     "repoStats": {
       "stars": 35,
       "openIssues": 4,
-      "pushedAt": "2026-12-22",
+      "pushedAt": "2026-12-28",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
-      "date": "2026-12-22",
-      "sha": "a479f7ef0f9f",
-      "checkedOn": "2026-12-22"
+      "date": "2026-12-28",
+      "sha": "468ea22fce26",
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -453,12 +453,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 13,
       "pushedAt": "2025-02-13",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2025-02-13",
       "sha": "59a6dedd4158",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -505,12 +505,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 19,
       "pushedAt": "2026-11-12",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-12",
       "sha": "eb85a7a76be6",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -554,12 +554,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 189,
       "pushedAt": "2026-11-20",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-20",
       "sha": "3c9bb3bc6541",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -603,12 +603,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 8,
       "pushedAt": "2026-12-21",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-12-21",
       "sha": "f6bce9e47018",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -650,12 +650,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 2,
       "pushedAt": "2026-10-10",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-10-10",
       "sha": "6dba9c5af44e",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -698,12 +698,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 18,
       "pushedAt": "2024-07-29",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2023-07-04",
       "sha": "d35ff4c4b0d6",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -714,10 +714,10 @@ export const LIBRARIES: Library[] = [
     "why": "The Python client most people reach for to read their own Garmin Connect data.",
     "registryUrl": "https://pypi.org/project/garminconnect/",
     "description": "Python 3 API wrapper for Garmin Connect",
-    "latestVersion": "0.3.22",
-    "latestPublished": "2026-12-06",
+    "latestVersion": "0.3.23",
+    "latestPublished": "2026-12-24",
     "firstPublished": "2020-01-04",
-    "versionCount": 115,
+    "versionCount": 116,
     "license": "MIT",
     "licenseEvidence": "PyPI license field",
     "repositoryUrl": "https://github.com/cyberjunky/python-garminconnect",
@@ -738,16 +738,16 @@ export const LIBRARIES: Library[] = [
     "repo": "cyberjunky/python-garminconnect",
     "repoFullName": "cyberjunky/python-garminconnect",
     "repoStats": {
-      "stars": 3351,
-      "openIssues": 8,
-      "pushedAt": "2026-12-06",
+      "stars": 3365,
+      "openIssues": 7,
+      "pushedAt": "2026-12-24",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
-      "date": "2026-12-06",
-      "sha": "453af0623179",
-      "checkedOn": "2026-12-22"
+      "date": "2026-12-24",
+      "sha": "781c5ed78a5a",
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -782,16 +782,16 @@ export const LIBRARIES: Library[] = [
     "repo": "matin/garth",
     "repoFullName": "matin/garth",
     "repoStats": {
-      "stars": 822,
+      "stars": 823,
       "openIssues": 12,
       "pushedAt": "2026-06-09",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-03-28",
       "sha": "f99159a15c4c",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -827,15 +827,15 @@ export const LIBRARIES: Library[] = [
     "repoFullName": "stravalib/stravalib",
     "repoStats": {
       "stars": 1002,
-      "openIssues": 20,
+      "openIssues": 22,
       "pushedAt": "2026-12-12",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-12-12",
       "sha": "47fc767c8b9d",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -874,12 +874,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 2,
       "pushedAt": "2026-11-14",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2026-11-09",
       "sha": "50ecd2499f6a",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -918,12 +918,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 7,
       "pushedAt": "2024-04-23",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2024-04-23",
       "sha": "35fd39c1b1ad",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -960,12 +960,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 61,
       "pushedAt": "2024-07-23",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2019-08-12",
       "sha": "6a0a7cba26c2",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   },
   {
@@ -1004,12 +1004,12 @@ export const LIBRARIES: Library[] = [
       "openIssues": 10,
       "pushedAt": "2022-04-22",
       "archived": false,
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     },
     "lastCommitOnDefaultBranch": {
       "date": "2022-03-05",
       "sha": "69c21c32449b",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-29"
     }
   }
 ];
