@@ -1,0 +1,62 @@
+[
+ {
+  "claim": "caniuse's description of Web Bluetooth.",
+  "url": "https://raw.githubusercontent.com/Fyrd/caniuse/main/features-json/web-bluetooth.json",
+  "quote": "communicate over GATT with nearby user-selected Bluetooth devices in a secure and privacy-preserving way."
+ },
+ {
+  "claim": "The iOS polyfill is a Safari web extension.",
+  "url": "https://raw.githubusercontent.com/Fyrd/caniuse/main/features-json/web-bluetooth.json",
+  "quote": "so a website can use Web Bluetooth once a user installs and enables the extension."
+ },
+ {
+  "claim": "The polyfill is not WebKit.",
+  "url": "https://raw.githubusercontent.com/Fyrd/caniuse/main/features-json/web-bluetooth.json",
+  "quote": "This is userland support and not part of WebKit, so the support status above stays unsupported."
+ },
+ {
+  "claim": "Chrome ships it on four platforms.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/implementation-status.md",
+  "quote": "the GATT Communication API is shipped without any flag."
+ },
+ {
+  "claim": "Linux is not supported.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/implementation-status.md",
+  "quote": "is partially implemented and not supported."
+ },
+ {
+  "claim": "Windows needs Windows 10 1703.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/implementation-status.md",
+  "quote": "The Windows implementation is available in Chrome 70.0.3526.0 and requires"
+ },
+ {
+  "claim": "Opera desktop is not working.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/implementation-status.md",
+  "quote": "Supported but not working on latest versions on desktop:"
+ },
+ {
+  "claim": "Opera on Android.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/implementation-status.md",
+  "quote": "Works on Android since version 46."
+ },
+ {
+  "claim": "Firefox and Safari have no plan.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/implementation-status.md",
+  "quote": "Not supported and no plan to support it in the near future:"
+ },
+ {
+  "claim": "Edge from 79.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/implementation-status.md",
+  "quote": "Supported as of version 79."
+ },
+ {
+  "claim": "Only secure contexts.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/index.bs",
+  "quote": "this specification requires that only"
+ },
+ {
+  "claim": "A user gesture to trigger a scan.",
+  "url": "https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/index.bs",
+  "quote": "for a website to trigger a scan"
+ }
+]
