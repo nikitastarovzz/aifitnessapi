@@ -1,0 +1,47 @@
+[
+ {
+  "claim": "Apple's abstract for errorAnotherWorkoutSessionStarted.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkerror/code/erroranotherworkoutsessionstarted.json",
+  "quote": "Another app started a workout session."
+ },
+ {
+  "claim": "Apple's discussion of it.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkerror/code/erroranotherworkoutsessionstarted.json",
+  "quote": "This error occurs whenever a second workout session is started. Apple Watch only runs one workout session at a time. If the user begins a second workout session in a different app, the original session receives this error message and then ends. The second session then starts."
+ },
+ {
+  "claim": "Apple's abstract for errorUserExitedWorkoutSession.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkerror/code/erroruserexitedworkoutsession.json",
+  "quote": "The user exited your application while a workout session was running."
+ },
+ {
+  "claim": "Apple's discussion of it.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkerror/code/erroruserexitedworkoutsession.json",
+  "quote": "Workout sessions end when the app goes into the background."
+ },
+ {
+  "claim": "The delegate receives the displaced-session error.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "If a second workout starts while your workout is running, your"
+ },
+ {
+  "claim": "The session then ends.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/hkworkoutsession.json",
+  "quote": "error, and your session ends."
+ },
+ {
+  "claim": "Active sessions can run in the background.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "Apps with an active workout session can run in the background, so you need to add the background modes capability to your WatchKit App Extension."
+ },
+ {
+  "claim": "The Workout processing mode is required.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "Workout sessions require the Workout processing background mode."
+ },
+ {
+  "claim": "Crash recovery.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/running-workout-sessions.json",
+  "quote": "If your app crashes during a workout session, the system calls your extension delegate’s"
+ }
+]
