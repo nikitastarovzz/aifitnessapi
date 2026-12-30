@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "firstSeen": {
     "/": "2026-07-08",
     "/about": "2026-07-12",
@@ -123,6 +123,7 @@
     "/blog/wearable-api-user-side-cost": "2026-10-11",
     "/blog/welcome-to-aifitnessapi": "2026-07-11",
     "/bluetooth-fitness": "2026-10-24",
+    "/bluetooth-fitness/activity-goal": "2026-12-29",
     "/bluetooth-fitness/blood-pressure-measurement": "2026-10-21",
     "/bluetooth-fitness/blood-pressure-record": "2026-10-24",
     "/bluetooth-fitness/body-composition-measurement": "2026-10-18",
