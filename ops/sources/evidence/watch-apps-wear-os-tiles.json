@@ -1,0 +1,77 @@
+[
+ {
+  "claim": "How the carousel is reached.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "The tiles carousel is revealed by a swipe on the watch face, and additional swipes will switch between tiles."
+ },
+ {
+  "claim": "Tiles cannot be scrolled.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "Tiles themselves cannot be scrolled."
+ },
+ {
+  "claim": "Users choose their tiles.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "Users can choose what tiles they want to see."
+ },
+ {
+  "claim": "Google's fitness examples.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "track daily fitness progress, quick-start a workout"
+ },
+ {
+  "claim": "Built with protolayout and tiles libraries.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "Tiles are defined declaratively using Jetpack's protolayout and tiles libraries."
+ },
+ {
+  "claim": "Rendered remotely.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "Because Tiles are rendered in a separate, remote environment, they require different approaches to load, display, and update data within them."
+ },
+ {
+  "claim": "A few seconds of glance.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "Wear OS provides tiles as a way for you to show a small amount of key information, which users can read through after they glance at a tile for a few seconds."
+ },
+ {
+  "claim": "Do not overcrowd.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "Don't overcrowd tiles with too much content. Instead, allow users to tap on tiles to learn more and take action on another surface in your app."
+ },
+ {
+  "claim": "No long work in the tile service.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "Don't fetch content frequently or start long-running asynchronous work in your tile service."
+ },
+ {
+  "claim": "WorkManager and local storage.",
+  "url": "https://developer.android.com/training/wearables/tiles?hl=en",
+  "quote": "to schedule background tasks, and cache or store the results in local storage."
+ },
+ {
+  "claim": "Freshness interval.",
+  "url": "https://developer.android.com/training/wearables/tiles/update?hl=en",
+  "quote": "set a freshness interval at the time of creating a tile, which specifies how long the tile is valid."
+ },
+ {
+  "claim": "Without one the system does not call back.",
+  "url": "https://developer.android.com/training/wearables/tiles/update?hl=en",
+  "quote": "If you don't set a freshness interval, the system doesn't call"
+ },
+ {
+  "claim": "Data binding for platform data.",
+  "url": "https://developer.android.com/training/wearables/tiles/update?hl=en",
+  "quote": "use data binding so that the system updates the data automatically."
+ },
+ {
+  "claim": "A 1-2 second timer.",
+  "url": "https://developer.android.com/training/wearables/tiles/update?hl=en",
+  "quote": "Start a timer for 1-2 seconds."
+ },
+ {
+  "claim": "Fall back to the cached value.",
+  "url": "https://developer.android.com/training/wearables/tiles/update?hl=en",
+  "quote": "Otherwise, show a cached local value."
+ }
+]
