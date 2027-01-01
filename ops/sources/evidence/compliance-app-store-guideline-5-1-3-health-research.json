@@ -1,0 +1,82 @@
+[
+ {
+  "claim": "The guidelines' own update date.",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "Last Updated: October 16, 2026"
+ },
+ {
+  "claim": "5.1.3 opening sentence.",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "Health, fitness, and medical data are especially sensitive and apps in this space have some additional rules to make sure customer privacy is protected:"
+ },
+ {
+  "claim": "5.1.3(i), use and disclosure.",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "for advertising, marketing, or other use-based data mining purposes other than improving health management, or for the purpose of health research, and then only with permission."
+ },
+ {
+  "claim": "5.1.3(i), the benefit carve-out.",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "provided that the app is submitted by the entity providing the benefit, and the data is not shared with a third party."
+ },
+ {
+  "claim": "5.1.3(i), disclosure.",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "You must disclose the specific health data that you are collecting from the device."
+ },
+ {
+  "claim": "5.1.3(ii).",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "Apps must not write false or inaccurate data into HealthKit or any other medical research or health management apps, and may not store personal health information in iCloud."
+ },
+ {
+  "claim": "5.1.3(iii), consent.",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "Apps conducting health-related human subject research must obtain consent from participants or, in the case of minors, their parent or guardian."
+ },
+ {
+  "claim": "5.1.3(iv), ethics review.",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "Apps conducting health-related human subject research must secure approval from an independent ethics review board. Proof of such approval must be provided upon request."
+ },
+ {
+  "claim": "5.1.2(vi).",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "may not be used for marketing, advertising or use-based data mining, including by third parties."
+ },
+ {
+  "claim": "2.5.18, as now worded.",
+  "url": "https://developer.apple.com/app-store/review/guidelines/",
+  "quote": "may not engage in targeted or behavioral advertising based on sensitive user data such as health/medical data (such as from the HealthKit APIs)"
+ },
+ {
+  "claim": "HealthKit data may not serve ads.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/protecting-user-privacy.json",
+  "quote": "Your app may not use information gained through the use of the HealthKit framework for advertising or similar services."
+ },
+ {
+  "claim": "Third-party disclosure needs express permission.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/protecting-user-privacy.json",
+  "quote": "You must not disclose any information gained through HealthKit to a third party without express permission from the user."
+ },
+ {
+  "claim": "No sale to ad platforms or data brokers.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/protecting-user-privacy.json",
+  "quote": "sell information gained through HealthKit to advertising platforms, data brokers, or information resellers."
+ },
+ {
+  "claim": "Sharing for medical research with consent.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/protecting-user-privacy.json",
+  "quote": "If the user consents, you may share their HealthKit data with a third party for medical research."
+ },
+ {
+  "claim": "Disclosure to the user.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/protecting-user-privacy.json",
+  "quote": "You must clearly disclose to the user how you and your app will use their HealthKit data."
+ },
+ {
+  "claim": "Health or fitness purpose condition.",
+  "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/protecting-user-privacy.json",
+  "quote": "your app must not access the HealthKit APIs unless the use is for health or fitness purposes and this usage is clear in both your marketing text and your user interface."
+ }
+]
