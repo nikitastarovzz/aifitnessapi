@@ -59,7 +59,7 @@ function fail(msg) {
 
 // The service-account path (a signed JWT traded for a webmasters.readonly
 // token) lives in scripts/lib/gsc-auth.mjs, shared with
-// scripts/index-governor.mjs. It returns null when no key is configured, so
+// it until 2027-01-02. It returns null when no key is configured, so
 // the proxy-injected path below runs exactly as before, and throws a message
 // ready to print when the key is unusable.
 let sa;

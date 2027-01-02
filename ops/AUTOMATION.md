@@ -17,14 +17,19 @@
 > below names them, they are in the history before 2027-01-02. The last open
 > pull requests of the loops (#148, #160, #175) were closed unmerged.
 >
-> **Kept, because other work depends on them:** the index governor
-> (`npm run governor`, by hand), since `ops/GSC-DROP-2026-12-21.md` lifts the
-> recovery hold on its 7-day share; and `publish-packages.yml` and
-> `dataset-mirror.yml` with their scripts, which are steps 2 and 3 of
-> `ops/LAUNCH-2027-01.md` and run only on a push, doing nothing until their
-> credentials exist. `ops/social/`, `ops/outreach-log.jsonl` and the
-> `measure` fields in `ops/content-log.jsonl` stay as the record of what was
-> drafted, sent and changed.
+> **Removed next, also at the owner's request, after they were told what
+> relied on each:** the index governor (`scripts/index-governor.mjs`, its
+> library and test, `ops/INDEX.md`, `data/gsc/first-seen.json` and
+> `data/gsc/index-state.json`), and `publish-packages.yml` and
+> `dataset-mirror.yml` with `scripts/publish-package.mjs`,
+> `scripts/mirror-datasets.mjs`, their tests and the mirror's README
+> template. `ops/GSC-DROP-2026-12-21.md`, `ops/LAUNCH-2027-01.md` and
+> `ops/DISTRIBUTION.md` say what that changes for the recovery hold and for
+> publishing. All of it is in the history before 2027-01-02.
+>
+> **Kept:** `ops/social/`, `ops/outreach-log.jsonl` and the `measure` fields
+> in `ops/content-log.jsonl`, as the record of what was drafted, sent and
+> changed; `ops/DAILY-CONTENT.md` for its research rules; `ops/RECOVERY-HOLD`.
 
 Set up 2026-11-14 at the owner's request ("5 big automations ... go ahead and
 do the first 4"). The goal they set: ten times the search impressions and a

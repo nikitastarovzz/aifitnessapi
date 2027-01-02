@@ -7,10 +7,8 @@ free tier (oss.exercisedb.dev) and aifitnessapi.com's static JSON copy of
 free-exercise-db (`/api/v1/exercises`). No API keys, no paid providers, no
 dependencies, TypeScript with ESM output.
 
-**npm.** Published as `@aifitnessapi/exercise-adapter` by the repository's
-publish workflow (`.github/workflows/publish-packages.yml`); see
-[npmjs.com](https://www.npmjs.com/package/@aifitnessapi/exercise-adapter) for
-releases. It also works from a clone of this repository.
+**npm.** Not on npm yet (checked 2027-01-02). Use it from a clone of this
+repository.
 
 ## Providers
 
@@ -109,12 +107,7 @@ npm run test:exercise-adapter   # from the repository root; also part of npm tes
 
 ## Publishing
 
-`.github/workflows/publish-packages.yml` publishes this package with
-`@aifitnessapi/mcp` and `@aifitnessapi/health-data`: on a push to `main` that
-touches this directory it runs `npm ci`, `npm run build` and `npm test` here,
-then `scripts/publish-package.mjs`, which publishes only when the packed
-files (`dist/`, `src/`, this README, `LICENSE`, `package.json`) changed since
-the registry's latest release. It skips with a notice until the repository
-secret `NPM_TOKEN` exists; the workflow's SETUP comment lists the owner's
-one-time steps. The code is MIT (`LICENSE`); the data each provider returns
+This package is published by hand: `npm ci`, `npm run build` and `npm test`
+here, then `npm publish --access public`, after raising `version` in
+`package.json`. The code is MIT (`LICENSE`); the data each provider returns
 keeps its source's license, as the table above says.

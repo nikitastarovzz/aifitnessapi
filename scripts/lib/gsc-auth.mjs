@@ -1,6 +1,6 @@
 /**
  * Search Console credentials for the scripts that read the Search Analytics
- * API (scripts/search-pull.mjs, scripts/index-governor.mjs).
+ * API (scripts/search-pull.mjs).
  *
  * Two paths, chosen by the environment:
  *   - GSC_SERVICE_ACCOUNT_JSON set (the GitHub workflows, from the repository
