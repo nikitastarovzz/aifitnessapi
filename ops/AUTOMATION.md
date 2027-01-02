@@ -1,5 +1,17 @@
 # Automation — the four loops
 
+> **Stopped on 2027-01-02 at the owner's request.** Nothing in this file
+> runs any more. The three scheduled tasks (daily search loop, vendor watch,
+> weekly distribution) were deleted and their three sessions archived. The
+> schedules of the tracker workflows (SDK releases, libraries, MCP servers,
+> Bluetooth GATT, Google Health API, library weather) and of the daily
+> `source-quotes` run are commented out; manual runs and the pull request
+> gate still work. The index governor, the change judge, the playbooks and
+> the publish and mirror workflows are still in the repository, unused, and
+> the rest of this file is kept as the record of what ran from 2026-11-14.
+> `ops/INDEX.md` and `ops/QUEUE.md` are no longer refreshed, so their
+> figures are as of their last run.
+
 Set up 2026-11-14 at the owner's request ("5 big automations ... go ahead and
 do the first 4"). The goal they set: ten times the search impressions and a
 higher click-through rate within three months. This file is the map: what

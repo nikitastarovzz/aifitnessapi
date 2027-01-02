@@ -29,8 +29,12 @@ on:
     paths:
       - "ops/sources/evidence/**"
       - "scripts/check-source-quotes.mjs"
-  schedule:
-    - cron: "17 6 * * *" # daily 06:17 UTC, before the vendor-watch session
+  # Schedule PAUSED 2027-01-02 at the owner's request, with the rest of the
+  # automation (ops/AUTOMATION.md): the daily run was a feed for the
+  # vendor-watch session, which was deleted the same day. The pull request
+  # gate above and manual runs are unchanged.
+  # schedule:
+  #   - cron: "17 6 * * *" # daily 06:17 UTC
   workflow_dispatch: {}
 
 permissions:

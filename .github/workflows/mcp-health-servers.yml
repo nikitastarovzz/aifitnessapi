@@ -6,16 +6,15 @@ name: Health MCP server directory
 # file, so a server published, deprecated or deleted in the registry reaches
 # the site within a week of the registry saying so.
 on:
-  # On again since 2026-11-14 (ops/AUTOMATION.md, loop 3). It was paused on
-  # 2026-10-06 because the pull request step failed with "GitHub Actions is
-  # not permitted to create or approve pull requests" and emailed a failure
-  # on every run. scripts/bot-pr.sh now ends the run green in that case and
-  # leaves the pushed branch for the daily vendor-watch session to open, and
-  # dispatches ci.yml so the required check runs when the setting is on.
-  schedule:
-    # 05:13 UTC every Wednesday. Off the hour, and a day after the library
-    # tracker (Tuesday 04:37).
-    - cron: "13 5 * * 3"
+  # PAUSED 2027-01-02 at the owner's request, with the rest of the automation
+  # (ops/AUTOMATION.md). The scheduled vendor-watch session that opened this
+  # workflow's pull requests was deleted the same day, so a scheduled run
+  # would only leave bot/ branches nobody opens. Uncomment to turn it back on;
+  # manual runs still work (Actions tab, Run workflow).
+  # schedule:
+  #   # 05:13 UTC every Wednesday. Off the hour, and a day after the library
+  #   # tracker (Tuesday 04:37).
+  #   - cron: "13 5 * * 3"
   workflow_dispatch:
 
 permissions:

@@ -153,8 +153,11 @@ inglês)", and translating never moves an English stamp.
 ## Binding documents
 
 - `ops/AUTOMATION.md` — the four scheduled loops (daily search loop, index
-  governor, vendor watch, weekly distribution), what each may ship, the pause
-  switch (`ops/AUTOMATION-PAUSED`) and what only the owner can do. Their
+  governor, vendor watch, weekly distribution). **Stopped on 2027-01-02 at
+  the owner's request**: the scheduled tasks are deleted and the tracker
+  schedules are commented out, so nothing runs by itself and `ops/INDEX.md`
+  is no longer refreshed. The file records what each loop could ship, the
+  pause switch (`ops/AUTOMATION-PAUSED`) and what only the owner can do. Their
   playbooks: `ops/DAILY-CONTENT.md`, `ops/VENDOR-WATCH.md`,
   `ops/WEEKLY-DISTRIBUTION.md`. An interactive session that adds pages
   spends the governor's weekly allowance; read `ops/INDEX.md` first.
