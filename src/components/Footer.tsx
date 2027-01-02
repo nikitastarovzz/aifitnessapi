@@ -3,11 +3,10 @@ import type { ComponentProps } from "react";
 import Container from "./Container";
 import FooterFunding from "./FooterFunding";
 import FooterGroup from "./FooterGroup";
-import { SDK_REPOS } from "@/data/sdkReleases";
 import { site } from "@/lib/site";
 import { clusterMap } from "@/lib/clusterRegistry";
 
-// No prefetch: ~90 footer links on every page would each fetch a route payload
+// No prefetch: ~60 footer links on every page would each fetch a route payload
 // once scrolled into view (or hovered) — edge requests nobody asked for.
 function FooterLink(props: ComponentProps<typeof Link>) {
   return <Link {...props} prefetch={false} />;
@@ -16,10 +15,12 @@ function FooterLink(props: ComponentProps<typeof Link>) {
 type FooterEntry = { href: string; label: string; cluster?: string; external?: boolean };
 
 /**
- * The footer's links, in five titled groups. Every href the flat footer
- * carried is still here (qa's ORPHAN and inbound counts read them), only
- * sorted by the question a reader brings: which section, which tool, what
- * changed, which reference table, who runs this. Rows are 44px on phones
+ * The footer's links, in five titled groups. Sorted by
+ * the question a reader brings: which section, which tool, what changed,
+ * which reference table, who runs this. Trimmed 2027-01-02 from 88 links to
+ * about 60: pages that never earned a search click and are one step away from
+ * /tools, /changes, /healthkit, /datasets or /site-index no longer repeat on
+ * every page (ops/GSC-DROP-2026-12-21.md, "Third pass"). Rows are 44px on phones
  * (Fitts's law, the 2.5.5 target size) and denser on wider screens.
  */
 const GROUPS: { title: string; links: FooterEntry[] }[] = [
@@ -58,43 +59,23 @@ const GROUPS: { title: string; links: FooterEntry[] }[] = [
     title: "Directory & tools",
     links: [
       { href: "/apis", label: "API Directory" },
-      { href: "/market-map", label: "API Market Map" },
-      { href: "/fitness-api-index", label: "Fitness API Index" },
-      { href: "/graveyard", label: "API Graveyard" },
-      { href: "/compare-apis", label: "Compare APIs" },
       { href: "/picker", label: "API Picker" },
       { href: "/cost-planner", label: "Cost Planner" },
       { href: "/tools", label: "Tools" },
-      { href: "/daily", label: "Daily Puzzle" },
-      { href: "/play/ship-it", label: "Ship It (game)" },
-      { href: "/one-heartbeat", label: "One heartbeat" },
-      { href: "/challenge", label: "Rep Challenge" },
-      { href: "/paths", label: "Reading paths" },
       { href: "/saved", label: "Saved pages" },
       { href: "/glossary", label: "Glossary" },
-      { href: "/questions", label: "All questions" },
-      { href: "/search", label: "Search" },
       { href: "/site-index", label: "Site index" },
     ],
   },
   {
     title: "Reports & updates",
     links: [
-      { href: "/ai-fitness-app", label: "Build an AI Fitness App" },
       { href: "/no-code-fitness-app", label: "No-Code Fitness App" },
       { href: "/state-of-fitness-apis-2026", label: "State of Fitness APIs" },
-      { href: "/2026", label: "Fitness APIs in 2026" },
-      { href: "/press", label: "Press numbers" },
       { href: "/research", label: "Research" },
       { href: "/changes", label: "Changes & Deadlines" },
-      { href: "/alerts", label: "Change Alerts" },
-      { href: "/digest", label: "Monthly Digest" },
-      { href: "/weekly", label: "Weekly Roundup" },
-      { href: "/history", label: "Fitness API History" },
       { href: "/blog", label: "Blog" },
       { href: "/newsletter", label: "Newsletter" },
-      { href: "/signup", label: "Free decision kit" },
-      { href: "/changelog", label: "Changelog" },
       { href: "/feed.xml", label: "RSS", external: true },
     ],
   },
@@ -105,19 +86,14 @@ const GROUPS: { title: string; links: FooterEntry[] }[] = [
       { href: "/healthkit", label: "HealthKit reference" },
       { href: "/healthkit-identifiers", label: "Every HealthKit identifier" },
       { href: "/healthkit-errors", label: "Every HealthKit error code" },
-      { href: "/healthkit-units", label: "HKUnit families by type" },
       { href: "/healthkit-metadata-keys", label: "HealthKit metadata keys" },
-      { href: "/healthkit-versions", label: "HealthKit types by iOS version" },
       { href: "/health-connect", label: "Health Connect record types" },
       { href: "/error-codes", label: "Error code reference" },
       { href: "/health-connect-releases", label: "Health Connect SDK releases" },
-      { href: "/wear-os-data-types", label: "Wear OS Health Services data types" },
       { href: "/pose-keypoints", label: "Pose keypoint maps" },
       { href: "/google-health-api", label: "Google Health API reference" },
       { href: "/health-mcp-servers", label: "Health MCP servers" },
       { href: "/bluetooth-fitness", label: "Bluetooth GATT byte layouts" },
-      { href: "/workout-types", label: "Workout type crosswalk" },
-      { href: "/sdk-releases", label: "SDK release tracker", cluster: "sdk" },
       { href: "/libraries", label: "Open-source libraries" },
       { href: "/datasets", label: "Open Datasets" },
       { href: "/developers", label: "Developer API & MCP" },
@@ -128,7 +104,6 @@ const GROUPS: { title: string; links: FooterEntry[] }[] = [
     title: "About",
     links: [
       { href: "/about", label: "About" },
-      { href: "/contributors", label: "Contributors" },
       { href: "/methodology", label: "How We Verify" },
       { href: "/gates", label: "What We Refuse To Ship" },
       { href: "/corrections", label: "Corrections" },
@@ -147,7 +122,6 @@ export default function Footer() {
   const populated = clusterMap();
   const shown = (l: FooterEntry) => {
     if (!l.cluster) return true;
-    if (l.cluster === "sdk") return SDK_REPOS.length > 0;
     return (populated[l.cluster]?.length ?? 0) > 0;
   };
   return (

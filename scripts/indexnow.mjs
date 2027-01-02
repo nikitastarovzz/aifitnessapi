@@ -81,7 +81,10 @@ async function readSitemapXml(file) {
   if (!/<sitemapindex\b/.test(top)) return top;
   const children = [...top.matchAll(/<sitemap>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?<\/sitemap>/g)]
     .map((m) => unescapeXml(m[1].trim()))
-    .filter((u) => u.startsWith(`${SITE_URL}/`));
+    .filter((u) => u.startsWith(`${SITE_URL}/`))
+    // Withdrawn pages listed so Google fetches them again; Google does not
+    // read IndexNow, and Bing has no reason to be pinged about them.
+    .filter((u) => !u.endsWith("/sitemaps/recrawl.xml"));
   if (!children.length) throw new Error("The sitemap index lists no child sitemaps on this site.");
   const parts = [];
   for (const u of children) parts.push(await fetchXml(u));

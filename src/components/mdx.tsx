@@ -1,3 +1,4 @@
+import { isFunderUrl } from "@/lib/measure.mjs";
 import Link from "next/link";
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -28,7 +29,10 @@ const components = {
     if (isInternal) {
       return <Link href={href} {...props} />;
     }
-    return <a href={href} target="_blank" rel="noreferrer" {...props} />;
+    // The funder's own pages get rel="sponsored" in prose too: Google's
+    // link-spam policy asks for it on every link a commercial interest pays
+    // for (qa: FUNDER-LINK-REL).
+    return <a href={href} target="_blank" rel={isFunderUrl(href) ? "sponsored noreferrer" : "noreferrer"} {...props} />;
   },
   // A comparison table is often wider than a phone. Give it its own scroll
   // container so it never widens the document — a page that scrolls sideways

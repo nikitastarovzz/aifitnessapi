@@ -360,6 +360,7 @@ export default function KinestexNote({ path }: { path: string }) {
         <a
           href={funderHref("kinestex_note", path)}
           data-funder="kinestex_note"
+          rel="sponsored"
           className="font-semibold text-brand-600 hover:text-brand-500"
         >
           {note.anchor}

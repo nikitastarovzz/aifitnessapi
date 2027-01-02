@@ -179,10 +179,11 @@ export function funderHref(placement, pagePath, target = "/") {
   return u.toString();
 }
 
-/** True for a link to the funder's site (kinestex.com or a subdomain). */
+/** True for a link to the funder's site (kinestex.com or a subdomain, or the
+ *  public seed deck it hosts on Vercel). */
 export function isFunderUrl(href) {
   const u = parseUrl(href);
-  return !!u && (u.host === "kinestex.com" || u.host.endsWith(".kinestex.com"));
+  return !!u && (u.host === "kinestex.com" || u.host.endsWith(".kinestex.com") || u.host === "kinestex-pitch.vercel.app");
 }
 
 // ── The picker answer on later clicks ─────────────────────────────────────
