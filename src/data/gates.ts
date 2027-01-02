@@ -288,6 +288,39 @@ export const GATES: { code: string; refuses: string; area: string }[] = [
     refuses: "A hub on the hand-decided noindex list, or a listed page whose hub is not itself indexed and listed.",
   },
   {
+    code: "GOOGLE-NOINDEX-READ",
+    area: "Hosting and crawl",
+    refuses: "A build in which the list of pages withdrawn from Google only (GOOGLE_NOINDEX_PAGES in src/data/noindex.ts) cannot be found.",
+  },
+  {
+    code: "GOOGLE-NOINDEX-ROBOTS",
+    area: "Hosting and crawl",
+    refuses:
+      "A page withdrawn from Google only that does not say noindex, follow to Googlebot, or that says noindex to every other search engine too; and a Googlebot noindex on a page the list does not name.",
+  },
+  {
+    code: "GOOGLE-NOINDEX-SITEMAP",
+    area: "Hosting and crawl",
+    refuses: "A page withdrawn from Google that an ordinary sitemap section still lists.",
+  },
+  {
+    code: "GOOGLE-NOINDEX-HUB",
+    area: "Hosting and crawl",
+    refuses: "A hub on the Google-only noindex list, or a listed page whose hub is not itself indexed and listed.",
+  },
+  {
+    code: "RECRAWL-SITEMAP",
+    area: "Hosting and crawl",
+    refuses:
+      "A temporary recrawl sitemap that lists anything but withdrawn pages, misses one, dates a row by anything but the day the page was withdrawn, or is still served after its end date.",
+  },
+  {
+    code: "FUNDER-LINK-REL",
+    area: "Hosting and crawl",
+    refuses:
+      "A link to KinesteX, the company that funds this site, without rel=\"sponsored\" or rel=\"nofollow\". Readers get a written disclosure; this is the same disclosure for search engines.",
+  },
+  {
     code: "OPENSEARCH-NOINDEX",
     area: "Hosting and crawl",
     refuses:

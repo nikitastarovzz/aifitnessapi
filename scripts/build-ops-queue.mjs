@@ -64,7 +64,7 @@ import {
   indexLag,
   normalisePath,
 } from "./lib/gsc-sections.mjs";
-import { readBuiltSitemap } from "./lib/sitemap-files.mjs";
+import { readBuiltSitemap, RECRAWL_CHILD } from "./lib/sitemap-files.mjs";
 
 const SNAP_DIR = "data/gsc/snapshots";
 const LATEST = "data/gsc/latest.json";
@@ -208,7 +208,7 @@ async function sitemapPaths() {
       if (!res.ok) throw new Error(`${u}: HTTP ${res.status}`);
       const xml = await res.text();
       const found = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
-      if (/<sitemapindex\b/.test(xml)) for (const child of found) await fetchXml(child);
+      if (/<sitemapindex\b/.test(xml)) for (const child of found.filter((c) => !c.endsWith(RECRAWL_CHILD))) await fetchXml(child);
       else locs.push(...found);
     };
     await fetchXml(url);

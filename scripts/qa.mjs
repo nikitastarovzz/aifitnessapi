@@ -4051,6 +4051,87 @@ function checkSitemapIndex(SITE) {
   }
 }
 
+// ── Pages withdrawn from Google only (GOOGLE_NOINDEX_PAGES in
+// src/data/noindex.ts) and the temporary recrawl sitemap that asks Google to
+// fetch withdrawn pages again (src/data/recrawl.ts, built by
+// scripts/build-recrawl.mjs). The Google-only list must render a googlebot
+// noindex and keep the robots meta indexable, or Bing loses the page too. The
+// recrawl child is the one place a withdrawn page may be listed, so it may
+// list nothing else, and it has to be gone after its end date.
+{
+  const SITE = "https://aifitnessapi.com";
+  const locs = (xml) => [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, u]) => ({
+    path: (/<loc>([^<]*)<\/loc>/.exec(u)?.[1] ?? "").slice(SITE.length),
+    lastmod: /<lastmod>([^<]*)<\/lastmod>/.exec(u)?.[1]?.slice(0, 10) ?? null,
+  }));
+  const listed = new Set(locs(SITEMAP.xml).map((r) => r.path || "/"));
+  const htmlByRoute = new Map(htmls.map((h) => [routeOf(h), h]));
+  const googlebotOf = (html) =>
+    [...html.matchAll(/<meta\b[^>]*\bname="googlebot"[^>]*>/g)].map((m) => /\bcontent="([^"]*)"/.exec(m[0])?.[1] ?? "").join(" | ");
+  const withdrawnByGooglebot = new Set();
+  for (const h of htmls) {
+    if (/\bnoindex\b/i.test(googlebotOf(fs.readFileSync(h, "utf8")))) withdrawnByGooglebot.add(routeOf(h));
+  }
+  const nsrc = fs.readFileSync("src/data/noindex.ts", "utf8");
+  const block = /export const GOOGLE_NOINDEX_PAGES[^=]*=\s*new Set\(\[([\s\S]*?)\]\)/.exec(nsrc)?.[1];
+  const pages = block === undefined ? [] : [...block.matchAll(/"(\/[^"]+)"/g)].map((x) => x[1]);
+  if (pages.length === 0) problems.push("GOOGLE-NOINDEX-READ  GOOGLE_NOINDEX_PAGES not found in src/data/noindex.ts, or empty");
+  for (const p of pages) {
+    const h = htmlByRoute.get(p);
+    if (!h || notFoundSet.has(p)) {
+      problems.push(`GOOGLE-NOINDEX-ROBOTS  ${p} is in GOOGLE_NOINDEX_PAGES but no page builds there`);
+      continue;
+    }
+    const html = fs.readFileSync(h, "utf8");
+    const g = googlebotOf(html);
+    const robots = robotsOf(html).join(" | ");
+    if (!/\bnoindex\b/i.test(g) || !/\bfollow\b/i.test(g) || /\bnofollow\b/i.test(g)) problems.push(`GOOGLE-NOINDEX-ROBOTS  ${p} is in GOOGLE_NOINDEX_PAGES but renders googlebot "${g}"`);
+    if (/\bnoindex\b/i.test(robots)) problems.push(`GOOGLE-NOINDEX-ROBOTS  ${p} is withdrawn from Google only but its robots meta says "${robots}", which every engine obeys`);
+    const hub = `/${p.split("/")[1]}`;
+    if (p.split("/").length < 3 || !listed.has(hub) || withdrawnByGooglebot.has(hub)) problems.push(`GOOGLE-NOINDEX-HUB  ${p} is a hub, or its hub ${hub} is not indexed and listed`);
+  }
+  const pageSet = new Set(pages);
+  for (const r of withdrawnByGooglebot) if (!pageSet.has(r)) problems.push(`GOOGLE-NOINDEX-ROBOTS  ${r} renders a googlebot noindex but is not in GOOGLE_NOINDEX_PAGES`);
+  for (const r of listed) if (withdrawnByGooglebot.has(r)) problems.push(`GOOGLE-NOINDEX-SITEMAP  ${r} is withdrawn from Google but an ordinary sitemap section lists it`);
+
+  const rsrc = fs.existsSync("src/data/recrawl.ts") ? fs.readFileSync("src/data/recrawl.ts", "utf8") : "";
+  const until = /RECRAWL_UNTIL = "(\d{4}-\d{2}-\d{2})"/.exec(rsrc)?.[1];
+  const want = new Map([...rsrc.matchAll(/^  \["(\/[^"]+)", "(\d{4}-\d{2}-\d{2})"\],$/gm)].map((m) => [m[1], m[2]]));
+  const today = new Date().toISOString().slice(0, 10);
+  if (!until || want.size === 0) problems.push("RECRAWL-SITEMAP  src/data/recrawl.ts has no readable RECRAWL_UNTIL or rows — run node scripts/build-recrawl.mjs");
+  else if (SITEMAP.recrawl === null) {
+    if (today <= until) problems.push(`RECRAWL-SITEMAP  /sitemaps/recrawl.xml is missing although it runs to ${until}`);
+  } else {
+    if (today > until) problems.push(`RECRAWL-SITEMAP  /sitemaps/recrawl.xml is still served after its end date ${until}`);
+    const rows = locs(SITEMAP.recrawl);
+    for (const r of rows) {
+      if (!htmlByRoute.has(r.path)) problems.push(`RECRAWL-SITEMAP  ${r.path} is listed but no built page answers it`);
+      else if (!noindexSet.has(r.path) && !withdrawnByGooglebot.has(r.path)) problems.push(`RECRAWL-SITEMAP  ${r.path} is indexable on Google, so it does not belong in the recrawl sitemap — run node scripts/build-recrawl.mjs`);
+      if (r.lastmod !== want.get(r.path)) problems.push(`RECRAWL-SITEMAP  ${r.path} is dated ${r.lastmod ?? "(none)"}, src/data/recrawl.ts says ${want.get(r.path) ?? "(no row)"}`);
+    }
+    for (const p of pages) if (!want.has(p)) problems.push(`RECRAWL-SITEMAP  ${p} is withdrawn from Google but missing from src/data/recrawl.ts — run node scripts/build-recrawl.mjs`);
+    console.log(`Recrawl sitemap: ${rows.length} withdrawn pages listed for Google to fetch again, until ${until}.`);
+  }
+  console.log(`Google-only noindex: ${pages.length} pages render googlebot noindex, stay indexable elsewhere and are out of the ordinary sitemap.`);
+}
+
+// ── Every link to the site's funder says so to search engines. Google's
+// link-spam policy allows paid and sponsored links only when they carry
+// rel="sponsored" or rel="nofollow"; until 2027-01-02 the in-page notes and
+// the links in post and article prose did not.
+{
+  let links = 0;
+  for (const h of htmls) {
+    const html = fs.readFileSync(h, "utf8");
+    for (const m of html.matchAll(/<a\b[^>]*\bhref="https?:\/\/(?:[a-z0-9-]+\.)*(?:kinestex\.com|kinestex-pitch\.vercel\.app)(?=[\/"?#])[^"]*"[^>]*>/g)) {
+      links++;
+      if (!/\brel="[^"]*\b(?:sponsored|nofollow)\b/.test(m[0])) problems.push(`FUNDER-LINK-REL  ${routeOf(h)} links the funder without rel="sponsored": ${m[0].slice(0, 120)}`);
+    }
+  }
+  if (links < htmls.length / 2) problems.push(`FUNDER-LINK-REL  found only ${links} funder links; the check is probably not reading them`);
+  else console.log(`Funder links: ${links}, all marked sponsored or nofollow.`);
+}
+
 // ── /opensearch.xml is for browsers, not for results pages: Google showed it
 // for "fitness api" (ops/SEO-10-2026-10-27.md item 8). An XML file cannot
 // carry a robots meta, so next.config.ts sends X-Robots-Tag: noindex for it.

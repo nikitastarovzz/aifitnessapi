@@ -296,13 +296,124 @@ export const NOINDEX_PAGES: ReadonlySet<string> = new Set([
   "/watch-apps/wear-os-phone-sync",
 ]);
 
-/** True when a page asks not to be indexed by either rule. */
+/**
+ * Pages withdrawn from Google only, 2027-01-02 (ops/GSC-DROP-2026-12-21.md,
+ * "Third pass"). Each was published on or before 2026-10-13, so it had at
+ * least 60 days before the 2026-12-12 cliff, and no person ever clicked it in
+ * Google (2026-07-01 to 2027-01-02, live pull) or Bing (every committed pull).
+ * They render `googlebot: noindex, follow` and leave the robots meta alone,
+ * so Bing and the AI assistants that read its index keep them. Top-level
+ * hubs, tools, research, the directory and the Portuguese edition were not
+ * judged; generated reference pages have their own rule in ./indexDemand.ts.
+ *
+ * A page comes back by leaving this list: when its subject earns clicks on
+ * another page, or when its content is rebuilt around something a reader
+ * cannot get from the vendor's own documentation. qa: GOOGLE-NOINDEX-*.
+ */
+export const GOOGLE_NOINDEX_PAGES: ReadonlySet<string> = new Set([
+  "/accessibility/talkback-workout-screens",
+  "/accessibility/touch-targets-during-a-workout",
+  "/alternatives/google-fit-api-alternatives",
+  "/alternatives/whoop-api-alternatives",
+  "/architecture/background-sync",
+  "/architecture/historical-backfill",
+  "/architecture/incremental-sync",
+  "/architecture/missing-data-and-gaps",
+  "/architecture/normalize-wearable-data",
+  "/architecture/offline-first-conflict-resolution",
+  "/architecture/time-series-storage",
+  "/architecture/webhook-ingestion",
+  "/audio-coaching/android-audio-focus-may-duck",
+  "/audio-coaching/audio-interruptions-during-workout-ios",
+  "/audio-coaching/audioattributes-usage-coaching-cues",
+  "/audio-coaching/avaudiosession-category-workout-app",
+  "/audio-coaching/avaudiosession-duckothers-workout-cues",
+  "/audio-coaching/avspeechsynthesizer-workout-cues",
+  "/audio-coaching/headphones-disconnect-route-change",
+  "/audio-coaching/texttospeech-workout-cues-android",
+  "/audio-coaching/wear-os-watchos-workout-audio",
+  "/blog/health-connect-219-permissions",
+  "/blog/healthkit-error-that-never-fires",
+  "/blog/healthkit-newest-types-roadmap",
+  "/blog/how-to-choose-a-fitness-api",
+  "/blog/hrv-sdnn-vs-rmssd",
+  "/blog/no-data-means-four-things",
+  "/build/cycling-app",
+  "/build/hiit-app",
+  "/build/rehab-physical-therapy-app",
+  "/build/sleep-tracking-app",
+  "/compare/apple-watch-vs-garmin",
+  "/compare/apple-watch-vs-whoop",
+  "/compare/fitbit-vs-apple-watch",
+  "/compare/fitbit-vs-oura",
+  "/compare/kinestex-vs-quickpose",
+  "/compare/nutritionix-vs-edamam",
+  "/compliance/app-store-guideline-2-5-1-healthkit-software-requirements",
+  "/compliance/app-store-guideline-2-5-4-background-services",
+  "/compliance/gdpr-fitness-app",
+  "/data/gps-activity-api",
+  "/data/health-connect-medical-records-api",
+  "/data/mental-health-assessments-api",
+  "/data/resting-heart-rate-api",
+  "/data/sleep-tracking-api",
+  "/devices/apple-watch-live-heart-rate",
+  "/engagement/android-live-updates-workout",
+  "/fitness-apis/garmin-connect-iq-vs-health-api",
+  "/fix/google-fit-api-deprecated",
+  "/fix/health-connect-changes-token-expired",
+  "/fix/health-connect-securityexception",
+  "/fix/healthkit-authorization-not-determined",
+  "/fix/healthkit-workout-session-errors",
+  "/fix/oauth-redirect-uri-mismatch",
+  "/guides/ai-workout-tracking-android-kotlin",
+  "/health-connect-api/getchanges-incremental-sync",
+  "/health-connect-api/healthkit-vs-health-connect-api-equivalents",
+  "/health-connect-api/permissioncontroller-request-permissions",
+  "/health-connect-api/read-health-data-in-background",
+  "/healthkit/activity",
+  "/healthkit/body-measurements",
+  "/healthkit/characteristics",
+  "/healthkit/environment-and-hearing",
+  "/healthkit/exercise-and-fitness",
+  "/healthkit/lab-and-test-results",
+  "/healthkit/mobility",
+  "/healthkit/nutrition",
+  "/healthkit/reproductive-health",
+  "/healthkit/sleep-mindfulness-self-care",
+  "/healthkit/workout-activities",
+  "/integrate/nutritionix-api",
+  "/learn/what-is-a-fitness-api",
+  "/learn/what-is-hrv",
+  "/learn/what-is-oauth-for-health-data",
+  "/migrate/fitbit-research-studies-after-turndown",
+  "/migrate/google-fit-to-health-connect",
+  "/pricing/nutrition-api-pricing",
+  "/test/background-sync",
+  "/test/camera-features-without-a-device",
+  "/test/rate-limits-and-outages",
+  "/watch-apps/apple-watch-background-execution",
+  "/watch-apps/healthkit-on-apple-watch",
+  "/watch-apps/watch-platform-differences",
+  "/watch-apps/watchos-workout-app-anatomy",
+  "/watch-apps/workoutkit-customworkout-swift",
+  "/watch-apps/workoutkit-scheduled-workouts",
+]);
+
+/** True when a page is withdrawn from Google but not from other engines. */
+export function isGoogleNoindexed(path: string): boolean {
+  return GOOGLE_NOINDEX_PAGES.has(path);
+}
+
+/** True when a page asks no engine to index it, by either rule. */
 export function isNoindexed(path: string): boolean {
   return NOINDEX_PAGES.has(path) || NOINDEX_GENERATED.has(path);
 }
 
 /** The metadata fragment a page spreads into generateMetadata: noindex,
- *  follow when either rule names it, nothing otherwise. */
+ *  follow when either rule names it, the same for Googlebot alone when the
+ *  Google-only list does, nothing otherwise. */
 export function robotsFor(path: string): Pick<Metadata, "robots"> {
-  return isNoindexed(path) ? { robots: { index: false, follow: true } } : {};
+  if (isNoindexed(path)) return { robots: { index: false, follow: true } };
+  if (isGoogleNoindexed(path)) return { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } };
+  return {};
 }

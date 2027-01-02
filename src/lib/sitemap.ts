@@ -18,7 +18,8 @@ import { OPENNESS_UPDATED } from "@/lib/openness";
 import { OPENNESS_PATH } from "@/lib/opennessIndex.mjs";
 import { DAILY_PATH, dailyDataDate } from "@/lib/dailyBank";
 import { YEAR_PATH, yearDataDate } from "@/lib/year2026";
-import { isNoindexed } from "@/data/noindex";
+import { isGoogleNoindexed, isNoindexed } from "@/data/noindex";
+import { RECRAWL_ROWS, RECRAWL_UNTIL } from "@/data/recrawl";
 import { ptPages, ptIndexIndexable, PT_PREFIX } from "@/lib/translations";
 import { digests, DIGEST_PATH, type Digest } from "@/data/digest";
 import { HC_FETCHED_ON } from "@/data/healthConnectRecords";
@@ -113,7 +114,7 @@ function newest(dates: (string | null | undefined)[]): string | undefined {
 
 /** The sections, in the order the index lists them. Each is one child
  *  sitemap at /sitemaps/<id>.xml. */
-export const SITEMAP_SECTIONS = ["pages", "guides", "healthkit", "reference", "libraries", "apis", "blog", "pt-br"] as const;
+export const SITEMAP_SECTIONS = ["pages", "guides", "healthkit", "reference", "libraries", "apis", "blog", "pt-br", "recrawl"] as const;
 export type SitemapSectionId = (typeof SITEMAP_SECTIONS)[number];
 export type SitemapAlternate = { hreflang: string; href: string };
 export type SitemapRow = { path: string; lastmod?: string; alternates?: SitemapAlternate[] };
@@ -482,6 +483,12 @@ function computeSections(): SitemapSection[] {
       ...current.map((p) => row(p.t.path, p.t.translatedOn)),
       ...(ptIndexIndexable() ? [row(PT_PREFIX, newest(ptPages().map((p) => p.t.translatedOn)))] : []),
     ],
+    // Temporary, and the one section that lists withdrawn pages: Google only
+    // acts on a noindex once it has fetched the page again, which it says can
+    // take months, and a sitemap is how it asks to be told about many URLs.
+    // Each row is dated by the day the page's robots meta changed. Builds
+    // after RECRAWL_UNTIL leave the section out (qa: RECRAWL-SITEMAP).
+    recrawl: new Date().toISOString().slice(0, 10) <= RECRAWL_UNTIL ? RECRAWL_ROWS.map(([p, d]) => row(p, d)) : [],
   };
 
   // Pages that ask not to be indexed leave the sitemap in one place, whatever
@@ -491,7 +498,7 @@ function computeSections(): SitemapSection[] {
   // listing a noindex page would contradict the page (qa: SITEMAP-NOINDEX).
   return SITEMAP_SECTIONS.map((id) => {
     const rows = sections[id]
-      .filter((r) => !isNoindexed(r.path))
+      .filter((r) => id === "recrawl" || (!isNoindexed(r.path) && !isGoogleNoindexed(r.path)))
       .map((r) => (pairs.has(r.path) ? { ...r, alternates: pairs.get(r.path) } : r));
     return { id, rows, lastmod: newest(rows.map((r) => r.lastmod)) };
   });

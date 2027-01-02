@@ -22,6 +22,7 @@ import HcRecordNames from "@/components/hc/HcRecordNames";
 import { HK_READONLY_SET } from "@/data/healthkitWritability";
 import { hkIdentifierPagePath } from "@/data/hkIdentifierPages";
 import { absoluteUrl, site } from "@/lib/site";
+import { robotsFor } from "@/data/noindex";
 import { orgRef, WEBSITE_ID } from "@/lib/schema";
 import { stringSeed } from "@/lib/cluster";
 
@@ -136,6 +137,7 @@ export async function generateMetadata({
     title: entry.title,
     description: entry.metaDescription,
     alternates: { canonical },
+    ...robotsFor(canonical),
     openGraph: {
       type: "website",
       title: entry.title,
