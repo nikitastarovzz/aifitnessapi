@@ -11,10 +11,7 @@ on:
   # on every run. scripts/bot-pr.sh now ends the run green in that case and
   # leaves the pushed branch for the daily vendor-watch session to open, and
   # dispatches ci.yml so the required check runs when the setting is on.
-  schedule:
-    # 04:37 UTC every Tuesday. Off the hour and away from the daily SDK
-    # tracker (06:20).
-    - cron: "37 4 * * 2"
+  # The schedule was removed 2027-01-02 at the owner's request; run it by hand.
   workflow_dispatch:
 
 permissions:

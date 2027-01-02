@@ -38,8 +38,7 @@ name: Weekly search snapshot
 # prints the key, the token or the Bing key.
 
 on:
-  schedule:
-    - cron: "41 6 * * 1" # Mondays 06:41 UTC; the window ends three days earlier
+  # The schedule was removed 2027-01-02 at the owner's request; run it by hand.
   workflow_dispatch: {}
 
 permissions:

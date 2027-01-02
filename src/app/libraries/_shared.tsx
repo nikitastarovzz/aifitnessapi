@@ -192,7 +192,7 @@ export function factRows(l: Library): FactRow[] {
       </>
     ) : (
       <span className="text-[var(--muted)]">
-        Not yet read — the GitHub API was not reachable from the run that wrote this data. The weekly refresh fills it in;
+        Not yet read — the GitHub API was not reachable from the run that wrote this data. The next refresh fills it in;
         nothing here is estimated.
       </span>
     ),

@@ -1245,7 +1245,7 @@ export const GATES: { code: string; refuses: string; area: string }[] = [
   {
     code: "LIBS-FRESH",
     area: "Derived blocks",
-    refuses: "Library pages whose registry facts were read more than 45 days ago, which means the weekly refresh has stopped running.",
+    refuses: "Library pages whose registry facts were read more than 45 days ago, which means nobody has run the refresh.",
   },
   {
     code: "LIBS-LANDING-ROWS",

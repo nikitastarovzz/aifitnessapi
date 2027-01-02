@@ -15,7 +15,7 @@ import { deriveOpenness, OPENNESS_CHECKS, OPENNESS_VENDORS, type OpennessVendor 
 /**
  * The day the index was compiled and its quotes checked against the evidence
  * files. The quotes themselves were read on the dates their evidence files
- * and modules record, and source-quotes.yml re-reads them every week.
+ * and modules record, and source-quotes.yml can re-read them.
  */
 export const OPENNESS_UPDATED = "2026-11-06";
 
@@ -109,7 +109,7 @@ export const OPENNESS_METHOD: Seg[][] = [
     ". When one of those changes, the index changes with it at the next build.",
   ],
   [
-    "The other four, self-serve start, sandbox, public pricing and a disconnect or deletion call, are one quote each, copied verbatim from an evidence file the site already holds for an integration guide or a pricing page. Those files are re-read against the live vendor pages every week by the source-quotes check, so a sentence a vendor removes turns the check red.",
+    "The other four, self-serve start, sandbox, public pricing and a disconnect or deletion call, are one quote each, copied verbatim from an evidence file the site already holds for an integration guide or a pricing page. The source-quotes check can re-read those files against the live vendor pages; it runs when evidence changes, not on a schedule.",
   ],
   [
     "The count is documented basics over the basics that apply. A basic the pages read do not mention scores nothing and is labeled as not documented: it is a statement about what was read, not a finding that the vendor lacks it. Nothing is weighted and nothing is ranked; the table is alphabetical. KinesteX, which funds this site, makes a motion SDK rather than a wearable-data API, so it is not in the index.",

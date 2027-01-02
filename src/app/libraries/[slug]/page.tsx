@@ -366,7 +366,7 @@ export default async function LibraryPage({ params }: { params: Promise<Params> 
 
         <p className="mt-8 text-sm text-[var(--muted)]">
           Registry facts read by <code className="font-mono text-xs">scripts/fetch-libraries.mjs</code> on{" "}
-          {LIBRARIES_FETCHED_ON} and refreshed weekly; the latest release was published {sinceRead(l.latestPublished)}.
+          {LIBRARIES_FETCHED_ON}; the latest release was published {sinceRead(l.latestPublished)}.
           README quotes identify the project&rsquo;s own statements; the selection, grouping and comparisons are{" "}
           {site.name}&rsquo;s. For tagged releases of the main bridges, see the{" "}
           <Link href="/sdk-releases" className="font-medium text-brand-600 hover:text-brand-500">

@@ -259,7 +259,7 @@ export const LIBRARY_EDITORIAL: LibraryEditorial[] = [
     ],
     nativeLinks: [
       ...HK_LINKS,
-      { href: "/sdk-releases", label: "Health SDK release tracker", why: "This package's GitHub releases, refreshed daily." },
+      { href: "/sdk-releases", label: "Health SDK release tracker", why: "This package's GitHub releases." },
     ],
     faqs: [
       {
@@ -408,7 +408,7 @@ export const LIBRARY_EDITORIAL: LibraryEditorial[] = [
     nativeLinks: [
       ...HC_LINKS,
       { href: "/migrate/google-fit-to-health-connect", label: "Migrate from Google Fit to Health Connect", why: "If this package is replacing react-native-google-fit in your app." },
-      { href: "/sdk-releases", label: "Health SDK release tracker", why: "This package's GitHub releases, refreshed daily." },
+      { href: "/sdk-releases", label: "Health SDK release tracker", why: "This package's GitHub releases." },
     ],
     faqs: [
       {

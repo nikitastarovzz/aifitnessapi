@@ -253,7 +253,7 @@ function libraryLines(): string[] {
   // Open-source libraries.
   out.push(`# Open-source health and fitness libraries — ${absoluteUrl(LIBRARIES_BASE)}`, "");
   out.push(
-    "Open-source packages for HealthKit, Health Connect and fitness APIs, with registry facts (version, release date, license) read from npm, pub.dev and PyPI and refreshed weekly, plus caveats quoted from each README.",
+    "Open-source packages for HealthKit, Health Connect and fitness APIs, with registry facts (version, release date, license) read from npm, pub.dev and PyPI, plus caveats quoted from each README.",
     "",
   );
   for (const f of LIBRARIES_HUB_FAQS) out.push(`- Q: ${f.q}\n  A: ${f.a}`);

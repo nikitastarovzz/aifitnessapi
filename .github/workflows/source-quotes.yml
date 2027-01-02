@@ -29,8 +29,7 @@ on:
     paths:
       - "ops/sources/evidence/**"
       - "scripts/check-source-quotes.mjs"
-  schedule:
-    - cron: "17 6 * * *" # daily 06:17 UTC, before the vendor-watch session
+  # The schedule was removed 2027-01-02 at the owner's request; run it by hand.
   workflow_dispatch: {}
 
 permissions:

@@ -46,8 +46,7 @@ on:
         type: string
         required: false
         default: ""
-  schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC — diff catch-up
+  # The schedule was removed 2027-01-02 at the owner's request; run it by hand.
 
 jobs:
   # Vercel's deployment events carry the commit SHA as their ref, so a run they

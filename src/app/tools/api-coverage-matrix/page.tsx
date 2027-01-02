@@ -148,7 +148,7 @@ export default function ApiCoverageMatrixPage() {
               <li>
                 Every mark, delivery note and history note quotes a vendor page already cited by that vendor&rsquo;s
                 integration guide, copied from the guide&rsquo;s evidence file. A test fails the build if a quote is
-                not in that file under the same URL, and a weekly job re-checks the evidence against the live pages.
+                not in that file under the same URL.
               </li>
               <li>
                 The Google Health API column is built from Google&rsquo;s data-types table as the site&rsquo;s
