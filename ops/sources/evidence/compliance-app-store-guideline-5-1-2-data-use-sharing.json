@@ -1,0 +1,72 @@
+[
+  {
+    "claim": "Apple's App Review Guidelines were last updated October 16, 2026",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Last Updated: October 16, 2026"
+  },
+  {
+    "claim": "5.1.2(i): permission before using, transmitting or sharing personal data",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Unless otherwise permitted by law, you may not use, transmit, or share someone’s personal data without first obtaining their permission. You must provide access to information about how and where the data will be used."
+  },
+  {
+    "claim": "5.1.2(i): disclosure and explicit permission before sharing with third parties, including third-party AI",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "You must clearly disclose where personal data will be shared with third parties, including with third-party AI, and obtain explicit permission before doing so."
+  },
+  {
+    "claim": "5.1.2(i): sharing only to improve the app or serve advertising",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Data collected from apps may only be shared with third parties to improve the app or serve advertising (in compliance with the"
+  },
+  {
+    "claim": "5.1.2(i): tracking needs App Tracking Transparency",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "You must receive explicit permission from users via the App Tracking Transparency APIs to track their activity."
+  },
+  {
+    "claim": "5.1.2(i): the app may not require system functionalities",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Your app may not require users to enable system functionalities (such as push notifications, location services, tracking) in order to access functionality, content, use the app, or receive monetary or other compensation, including but not limited to gift cards and codes."
+  },
+  {
+    "claim": "5.1.2(i): removal for sharing without consent",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Apps that share user data without user consent or otherwise complying with data privacy laws may be removed from sale and may result in your removal from the Apple Developer Program."
+  },
+  {
+    "claim": "5.1.2(ii): no repurposing without further consent",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Data collected for one purpose may not be repurposed without further consent unless otherwise explicitly permitted by law."
+  },
+  {
+    "claim": "5.1.2(iii): no profile building or re-identification",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Apps should not attempt to surreptitiously build a user profile based on collected data and may not attempt, facilitate, or encourage others to identify anonymous users or reconstruct user profiles based on data collected from Apple-provided APIs or any data that you say has been collected in an “anonymized,” “aggregated,” or otherwise non-identifiable way."
+  },
+  {
+    "claim": "5.1.2(vi): HealthKit and related data may not be used for marketing, advertising or use-based data mining",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Data gathered from the HomeKit API, HealthKit, Clinical Health Records API, MovementDisorder APIs, ClassKit or from depth and/or facial mapping tools (such as ARKit, Camera APIs, or Photo APIs) may not be used for marketing, advertising or use-based data mining, including by third parties."
+  },
+  {
+    "claim": "5.1.2 has seven sub-items; (vii) covers Apple Pay data",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "Apps using Apple Pay may only share user data acquired via Apple Pay with third parties to facilitate or improve delivery of goods and services."
+  },
+  {
+    "claim": "2.5.18 bars targeted advertising based on health data",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "engage in targeted or behavioral advertising based on sensitive user data such as health/medical data (such as from the HealthKit APIs)"
+  },
+  {
+    "claim": "HealthKit data may be shared only with a third party that also provides a health or fitness service",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/protecting-user-privacy.json",
+    "quote": "Even with permission, you can only share information to a third party if they also provide a health or fitness service to the user"
+  },
+  {
+    "claim": "HealthKit store data can't be used to serve ads",
+    "url": "https://developer.apple.com/tutorials/data/documentation/healthkit/protecting-user-privacy.json",
+    "quote": "you can’t use data from the HealthKit store to serve ads."
+  }
+]
