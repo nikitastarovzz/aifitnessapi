@@ -13,11 +13,12 @@
 #    create and approve pull requests" off (Settings -> Actions -> General),
 #    GitHub refuses this with "not permitted to create or approve pull
 #    requests". That refusal is not a failure of the tracker: the refreshed
-#    data is on the pushed branch. So it ends the run green with a notice,
-#    and the daily vendor-watch session (ops/VENDOR-WATCH.md, step 1) opens
-#    the pull request for any bot/* branch that has none. Every tracker was
+#    data is on the pushed branch. So it ends the run green with a notice
+#    that names the branch, and a person opens the pull request. (Until
+#    2027-01-02 a scheduled vendor-watch session did that; it was deleted
+#    with the rest of the automation, ops/AUTOMATION.md.) Every tracker was
 #    paused on 2026-10-06 because this refusal emailed a failure on every
-#    run; ending green is what lets the schedules be on again.
+#    run.
 #    Any other refusal still fails the run.
 # 2. `gh pr merge --auto --squash --delete-branch`: green merges itself, red
 #    parks as an open pull request.
@@ -34,7 +35,7 @@ body="${3:?body}"
 if ! out=$(gh pr create --base main --head "$branch" --title "$title" --body "$body" 2>&1); then
   echo "$out"
   if printf '%s' "$out" | grep -q "not permitted to create or approve pull requests"; then
-    echo "::notice title=Branch pushed, pull request not opened::The refresh is on ${branch}. This repository does not allow GitHub Actions to open pull requests, so the daily vendor-watch session opens it (ops/VENDOR-WATCH.md). To let this workflow open its own: Settings -> Actions -> General -> Workflow permissions -> Allow GitHub Actions to create and approve pull requests."
+    echo "::notice title=Branch pushed, pull request not opened::The refresh is on ${branch}. This repository does not allow GitHub Actions to open pull requests, so open a pull request from that branch into main by hand. To let this workflow open its own: Settings -> Actions -> General -> Workflow permissions -> Allow GitHub Actions to create and approve pull requests."
     exit 0
   fi
   exit 1

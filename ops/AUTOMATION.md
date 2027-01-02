@@ -9,6 +9,22 @@
 > is kept as a record. One thing to know: `npm run qa` refuses library data read
 > more than 45 days ago, so run `libraries.yml` by hand before a change ships
 > after that.
+>
+> **Removed the same day, at the owner's request:** the vendor-watch and
+> weekly-distribution playbooks (`ops/VENDOR-WATCH.md`,
+> `ops/WEEKLY-DISTRIBUTION.md`) and the change judge
+> (`scripts/judge-changes.mjs`, its library and its test). Where the record
+> below names them, they are in the history before 2027-01-02. The last open
+> pull requests of the loops (#148, #160, #175) were closed unmerged.
+>
+> **Kept, because other work depends on them:** the index governor
+> (`npm run governor`, by hand), since `ops/GSC-DROP-2026-12-21.md` lifts the
+> recovery hold on its 7-day share; and `publish-packages.yml` and
+> `dataset-mirror.yml` with their scripts, which are steps 2 and 3 of
+> `ops/LAUNCH-2027-01.md` and run only on a push, doing nothing until their
+> credentials exist. `ops/social/`, `ops/outreach-log.jsonl` and the
+> `measure` fields in `ops/content-log.jsonl` stay as the record of what was
+> drafted, sent and changed.
 
 Set up 2026-11-14 at the owner's request ("5 big automations ... go ahead and
 do the first 4"). The goal they set: ten times the search impressions and a

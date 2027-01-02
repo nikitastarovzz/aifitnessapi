@@ -156,10 +156,13 @@ inglês)", and translating never moves an English stamp.
   the owner's request; do not recreate one unless they ask. It records the
   four former loops (daily search loop, index
   governor, vendor watch, weekly distribution), what each may ship, the pause
-  switch (`ops/AUTOMATION-PAUSED`) and what only the owner can do. Their
-  playbooks: `ops/DAILY-CONTENT.md`, `ops/VENDOR-WATCH.md`,
-  `ops/WEEKLY-DISTRIBUTION.md`. An interactive session that adds pages
-  spends the governor's weekly allowance; read `ops/INDEX.md` first.
+  switch (`ops/AUTOMATION-PAUSED`) and what only the owner can do. The
+  vendor-watch and weekly-distribution playbooks and the change judge
+  (`scripts/judge-changes.mjs`) were removed the same day;
+  `ops/DAILY-CONTENT.md` stays for its research and anti-fabrication rules.
+  The index governor stays as a tool run by hand (`npm run governor`): the
+  recovery hold in `ops/GSC-DROP-2026-12-21.md` is lifted on its figure, and
+  nothing refreshes `ops/INDEX.md` any more, so run it before relying on it.
 - `ops/GEO.md` — citation/GEO rules; binds every content change. First-party
   (KinesteX) pages must carry the disclosure; never crown our own product.
 - `ops/DAILY-CONTENT.md` — the autonomous daily-content playbook, including
