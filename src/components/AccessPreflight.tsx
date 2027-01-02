@@ -122,7 +122,7 @@ export default function AccessPreflight({ p }: { p: VendorPreflight }) {
         })}
       </div>
       <p className="mt-5 text-xs text-[var(--muted)]">
-        {`Read through a source snapshot (run ${p.snapshotRun}) because the vendor's hosts are blocked from where this site is written; every quote is a row of the site's evidence file, which a scheduled job re-checks against the live page. Requirements change: confirm on the vendor's page before you apply.`}
+        {`Read through a source snapshot (run ${p.snapshotRun}) because the vendor's hosts are blocked from where this site is written; every quote is a row of the site's evidence file. Requirements change: confirm on the vendor's page before you apply.`}
       </p>
     </section>
   );

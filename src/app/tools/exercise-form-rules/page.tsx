@@ -250,8 +250,7 @@ export default function ExerciseFormRulesPage() {
             <li>
               No number is typed by hand. The generator fetches each file, refuses to write unless the quoted
               line is in it, and captures the value from that line; the line that applies the value and the
-              line that computes the angle are stored and checked the same way, and a weekly job re-checks
-              every quote against the live file.
+              line that computes the angle are stored and checked the same way.
             </li>
             <li>
               Peer-reviewed definitions, such as the finite-state exercise definitions cited on{" "}

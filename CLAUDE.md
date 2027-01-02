@@ -152,7 +152,9 @@ inglês)", and translating never moves an English stamp.
 
 ## Binding documents
 
-- `ops/AUTOMATION.md` — the four scheduled loops (daily search loop, index
+- `ops/AUTOMATION.md` — all automations were switched off on 2027-01-02 at
+  the owner's request; do not recreate one unless they ask. It records the
+  four former loops (daily search loop, index
   governor, vendor watch, weekly distribution), what each may ship, the pause
   switch (`ops/AUTOMATION-PAUSED`) and what only the owner can do. Their
   playbooks: `ops/DAILY-CONTENT.md`, `ops/VENDOR-WATCH.md`,

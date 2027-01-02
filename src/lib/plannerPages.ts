@@ -178,7 +178,7 @@ export const COMPLIANCE_WIZARD_PAGE: PlannerPage = {
       heading: "Where the quotes come from",
       blocks: [
         p(
-          "The HHS, FTC, eCFR, GDPR, Washington and FDA passages are the ones this site's compliance pages are written from, re-checked against the live sources every week; EUR-Lex could not be reached, so the GDPR text is the Regulation as adopted, on legislation.gov.uk. The store passages were read on ",
+          "The HHS, FTC, eCFR, GDPR, Washington and FDA passages are the ones this site's compliance pages are written from; EUR-Lex could not be reached, so the GDPR text is the Regulation as adopted, on legislation.gov.uk. The store passages were read on ",
           READ_ON_TEXT,
           ".",
         ),

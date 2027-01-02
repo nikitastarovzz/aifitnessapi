@@ -1,5 +1,15 @@
 # Automation — the four loops
 
+> **Everything below is switched off, 2027-01-02, at the owner's request.** The
+> three scheduled Claude tasks (daily search loop, vendor watch, weekly
+> distribution) are deleted, and the `schedule:` block is gone from all nine
+> tracker workflows. `ops/AUTOMATION-PAUSED` is in place too. What still runs
+> only answers a pull request, a push or a deploy. Nothing refreshes the data by
+> itself now: run a workflow by hand from the Actions tab. The rest of this file
+> is kept as a record. One thing to know: `npm run qa` refuses library data read
+> more than 45 days ago, so run `libraries.yml` by hand before a change ships
+> after that.
+
 Set up 2026-11-14 at the owner's request ("5 big automations ... go ahead and
 do the first 4"). The goal they set: ten times the search impressions and a
 higher click-through rate within three months. This file is the map: what

@@ -88,7 +88,7 @@ export function apiCoverageMatrixMirror(): MirrorDoc {
       "",
       "## How this is built",
       "",
-      "- Every mark, delivery note and history note quotes a vendor page already cited by that vendor’s integration guide, copied from the guide’s evidence file. A test fails the build if a quote is not in that file under the same URL, and a weekly job re-checks the evidence against the live pages.",
+      "- Every mark, delivery note and history note quotes a vendor page already cited by that vendor’s integration guide, copied from the guide’s evidence file. A test fails the build if a quote is not in that file under the same URL.",
       "- The Google Health API column is built from Google’s data-types table as the site’s generator last fetched it, so its resolution and webhook flags are Google’s, row by row.",
       "- The “sources read” date on each card is the date its guide was last verified. The Fitbit Web API is not listed: Google’s timeline sets its turn-off for November 2, 2026, with the Google Health API as its successor.",
       "",

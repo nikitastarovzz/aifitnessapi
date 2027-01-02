@@ -289,7 +289,7 @@ export function pricingStudy(): Study {
     ],
     limits: [
       `It records what the vendor's page says, not what a customer pays: a published price is a starting price, and discounts, overages and negotiated terms are not here.`,
-      `It covers the vendors this site's pricing pages discuss, not the whole market. A vendor's class can change with one edit to its pricing page; the evidence files are re-read weekly, and the pages carry their own review dates.`,
+      `It covers the vendors this site's pricing pages discuss, not the whole market. A vendor's class can change with one edit to its pricing page; the pages carry their own review dates.`,
       `Prices published only inside a marketplace listing, a signed-in dashboard or a sales deck count as not published, because no quoted line shows them.`,
     ],
     faqs: [

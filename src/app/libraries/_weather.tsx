@@ -65,7 +65,7 @@ export function LibraryWeatherBox({ w }: { w: LibraryWeather }) {
       <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
         {`This is a signal of reported breakage, not proof the library is broken: an issue is one person's report, and a title can match a keyword without being about sign-in at all. ` +
           `Counted from GitHub's REST API on ${w.asOf}: issues only (no pull requests) opened on or after ${w.since.short} and ${w.since.long}, whose title contains, at the start of a word and ignoring case, one of: ${LIBRARY_WEATHER_KEYWORDS.join(", ")} ("auth" does not count "author"). ` +
-          `Bodies and comments are not read. Refreshed weekly.`}
+          `Bodies and comments are not read.`}
       </p>
     </aside>
   );

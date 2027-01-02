@@ -156,7 +156,7 @@ export default function FitbitToGoogleHealthPage() {
               </a>{" "}
               and API specifications page, read {FG_GOOGLE_READ_ON} by this site’s Google Health API generator. dev.fitbit.com cannot be reached from where
               this site is built, so Fitbit’s pages were read on a GitHub runner; every quoted path, scope and field is listed with its page in the
-              site’s evidence file, which a weekly workflow re-checks against the live pages.
+              site’s evidence file.
             </p>
             <p>
               A row maps names, not values. Google notes where a value changes meaning (Activity Calories is reconstructed by adding BMR, for one); read the

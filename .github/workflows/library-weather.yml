@@ -8,10 +8,7 @@ name: Library weather
 # "Weather" box, so a run of "login fails" issues reaches the page within a
 # week. Modeled on .github/workflows/libraries.yml.
 on:
-  schedule:
-    # 05:23 UTC every Wednesday. Off the hour, a day after the library
-    # tracker (Tuesday 04:37) and away from the daily SDK tracker (06:20).
-    - cron: "23 5 * * 3"
+  # The schedule was removed 2027-01-02 at the owner's request; run it by hand.
   workflow_dispatch:
 
 permissions:

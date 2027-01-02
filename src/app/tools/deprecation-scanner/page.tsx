@@ -283,7 +283,7 @@ export default function DeprecationScannerPage() {
               {DS_BUNDLE.inputs.fitbitWebApi} through source snapshots), Google’s migration tables (read {DS_BUNDLE.inputs.googleHealthApi}), the library
               registry data (read {DS_BUNDLE.inputs.libraries}) and the pages behind the other patterns (read up to {DS_BUNDLE.inputs.signatures}; hosts blocked
               from where this site is built were read on a GitHub runner, and old API docs through Internet Archive captures). Each quoted passage is in an
-              evidence file that a weekly workflow re-checks against the live page.
+              evidence file.
             </p>
             <p>
               A text scan cannot see a URL assembled across files, a call made inside a dependency, or an SDK pulled in by another SDK. A clean result

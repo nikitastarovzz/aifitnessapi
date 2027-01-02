@@ -260,7 +260,7 @@ export default function LibrariesHub() {
               {
                 href: "/sdk-releases",
                 name: "SDK release tracker",
-                blurb: "Tagged GitHub releases for the main bridges, refreshed daily from the GitHub API.",
+                blurb: "Tagged GitHub releases for the main bridges, read from the GitHub API on the date shown.",
               },
             ].map((t) => (
               <li key={t.href}>
@@ -296,7 +296,7 @@ export default function LibrariesHub() {
 
         <p className="mt-8 text-sm text-[var(--muted)]">
           Read by <code className="font-mono text-xs">scripts/fetch-libraries.mjs</code>{" "}from the npm registry,
-          pub.dev, PyPI and the packages&rsquo; repositories, and refreshed weekly. The list is curated, not
+          pub.dev, PyPI and the packages&rsquo; repositories. The list is curated, not
           exhaustive: packages that were placeholders, empty, or had no repository were left out. README notes on
           each page were checked on {LIBRARIES_VERIFIED_ON}. Compiled by {site.name}, which publishes none of these
           packages.
