@@ -3,7 +3,9 @@
 > **Not in use since 2027-01-02.** The scheduled task that followed this
 > playbook was deleted at the owner's request (ops/AUTOMATION.md), and
 > `scripts/judge-changes.mjs`, which step 4 of §1 and the `measure` rule in
-> §6 call, was removed the same day. The file is kept for its research,
+> §6 call, was removed the same day, and so was the index governor that
+> steps 1 and 2 of §1 run (`scripts/index-governor.mjs`, `ops/INDEX.md`). The
+> file is kept for its research,
 > anti-fabrication and verification rules (§3 to §5), which still bind any
 > content change, and for the recovery hold it describes.
 

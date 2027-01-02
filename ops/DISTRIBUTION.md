@@ -22,24 +22,23 @@ file (`scripts/build-deprecation-rules.mjs`).
 | `packages/exercise-adapter/` → `@aifitnessapi/exercise-adapter` | One `Exercise` type over four free exercise sources; `dist/` built by `tsc` at publish time, not committed | 12 tests against saved fixtures (`npm test` there) | MIT (`LICENSE` in the package) |
 | `packages/deprecation-check/` → `@aifitnessapi/deprecation-check` | The deprecation scanner on the command line, the same file as `/kit/deprecation-check.mjs`. Added 2026-12-23 and not yet published: no page may tell a reader to `npx` it until npm lists it | child-process tests on a temporary folder (`npm test` there) | MIT (`LICENSE` in the package) |
 
-`.github/workflows/publish-packages.yml` publishes all four on a push to
-`main` that changes them, deciding per package from a content hash of what
-`npm pack` would upload (`scripts/publish-package.mjs`); for the adapter it
-runs `npm ci` and `npm run build` first. It skips with a notice until the
-repository secret `NPM_TOKEN` exists. The owner's one-time steps are the
-SETUP comment at the top of that workflow: create the `aifitnessapi`
-organization on npm, make a granular token with read and write on the
-`@aifitnessapi` scope, and add it as `NPM_TOKEN`. A manual run with
-`dry_run` ticked needs no token.
+None of the four is on npm (the registry answered "Not found" for each on
+2027-01-02). The workflow that published them on a push
+(`publish-packages.yml`) and its script were removed that day at the owner's
+request, so publishing is by hand, as it was before 2026-11-14. The owner's
+one-time step is to create the `aifitnessapi` organization on npm.
 
-To check a package locally without publishing:
+From the repository root, one line per package (tests first, then publish):
 
 ```bash
-node scripts/publish-package.mjs mcp --dry-run
-node scripts/publish-package.mjs packages/health-data --dry-run
-node scripts/publish-package.mjs packages/deprecation-check --dry-run
-(cd packages/exercise-adapter && npm ci && npm run build) && node scripts/publish-package.mjs packages/exercise-adapter --dry-run
+cd mcp && npm ci && node test.mjs && npm publish --access public
+cd packages/health-data && node test.mjs && npm publish --access public
+cd packages/deprecation-check && npm test && npm publish --access public
+cd packages/exercise-adapter && npm ci && npm run build && npm test && npm publish --access public
 ```
+
+Each later release needs its `version` raised in that package's
+`package.json` first; the removed script did that from a content hash.
 
 **Why the MCP server matters more than its download count.** It puts verified
 answers inside the coding assistants where this audience now asks their
