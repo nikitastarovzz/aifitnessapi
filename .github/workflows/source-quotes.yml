@@ -17,10 +17,11 @@ name: Source quotes
 #     failure of this repository, and a run that fails every morning until
 #     someone re-reads the page is the kind of email the owner switched the
 #     trackers off for. So the scheduled run lists what moved in its summary
-#     and its log, raises a warning, and ends green. The daily vendor-watch
-#     session (ops/VENDOR-WATCH.md, step 2) reads the newest scheduled run's
-#     log for its "✗" lines, re-reads those sources and corrects the page
-#     the same day. The weekly run it replaces failed three weeks running
+#     and its log, raises a warning, and ends green. Until 2027-01-02 a
+#     scheduled vendor-watch session read that log and corrected the pages;
+#     it and this workflow's schedule were removed with the rest of the
+#     automation (ops/AUTOMATION.md), so this branch of the step no longer
+#     runs. The weekly run it replaced failed three weeks running
 #     (2026-10-28 to 11-11) with nobody reading it.
 
 on:
@@ -63,7 +64,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" -ne 0 ] && [ "$EVENT_NAME" = "schedule" ]; then
-            echo "::warning title=Sources moved::${moved} quoted passages were not found in their sources. The vendor-watch session re-reads them (ops/VENDOR-WATCH.md)."
+            echo "::warning title=Sources moved::${moved} quoted passages were not found in their sources. Re-read each source and correct the page or the quote."
             exit 0
           fi
           exit "$status"

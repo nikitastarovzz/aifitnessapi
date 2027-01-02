@@ -1,5 +1,12 @@
 # Daily search loop — playbook
 
+> **Not in use since 2027-01-02.** The scheduled task that followed this
+> playbook was deleted at the owner's request (ops/AUTOMATION.md), and
+> `scripts/judge-changes.mjs`, which step 4 of §1 and the `measure` rule in
+> §6 call, was removed the same day. The file is kept for its research,
+> anti-fabrication and verification rules (§3 to §5), which still bind any
+> content change, and for the recovery hold it describes.
+
 You are running the daily search loop for AIFitnessAPI (loop 1 of
 ops/AUTOMATION.md; the index governor, loop 2, is its first step). You have
 standing authorization to ship data-driven improvements through ONE pull
